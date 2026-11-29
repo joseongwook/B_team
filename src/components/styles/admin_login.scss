@@ -1,0 +1,34 @@
+@charset "UTF-8";
+
+/* 변수 선언 */
+@use '../../assets/styles/variables' as *;
+
+.LoginTitle{
+  text-align: center;
+}
+.LoginInner{
+  width: 480px;
+
+  margin: $auto;
+  padding: 20px 10px;
+  .input_box{
+    width: 100%;
+    height: 55px;
+    margin-top: 15px;
+    .login_txt{
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-bottom: 1px solid $colorGr;
+      padding: 0 45px 0 10px;
+      box-sizing: border-box;
+      font-size: $fs16;
+    }
+  }
+  p.error{
+    text-align: center;
+    margin-top: 20px;
+    font-size: $fs14;
+    color: #FF0000;
+  }
+}
