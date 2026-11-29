@@ -1,0 +1,148 @@
+@charset "UTF-8";
+/* 변수 선언 */
+/* font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+/* 폰트 변수 */
+/* 색상 */
+/* 폰트 사이즈 */
+/* margin-top */
+/* margin-bottom */
+/* 폰트 굵기 */
+/* 컨텐츠 사이즈 */
+/* 중앙정렬 */
+/* line-height */
+/* text align */
+@font-face {
+  font-family: "SUIT Variable";
+  src: url("../fonts/SUIT-Variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GmarketSans";
+  src: url("../fonts/GmarketSansMedium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+/* 헤더 영역 */
+header {
+  font-family: "SUIT Variable";
+  width: 100%;
+  height: 88px;
+  background-color: #FFFFFF;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #E5E7EB;
+  box-sizing: border-box;
+}
+header .logo {
+  width: 256px;
+  padding: 0 20px;
+}
+header .logo h1 {
+  height: 100%;
+}
+header .logo h1 img {
+  width: 100%;
+  object-fit: cover;
+}
+header .admin_member_info {
+  display: flex;
+  gap: 25px;
+  height: 100%;
+  padding-right: 50px;
+}
+header .admin_member_info .bell {
+  width: 50px;
+  height: 50px;
+  position: relative;
+  padding-top: 19px;
+}
+header .admin_member_info .bell .fa-bell {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+header .admin_member_info .bell .bellNum {
+  bottom: 0;
+  right: 0;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  background-color: #f00;
+  color: #FFFFFF;
+  line-height: 20px;
+  font-size: 12px;
+  text-align: center;
+}
+header .admin_member_info .AD {
+  position: relative;
+  margin-top: 19px;
+  background-color: #720333;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+}
+header .admin_member_info .AD .char {
+  position: absolute;
+  color: #FFFFFF;
+  font-size: 20px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+header .admin_member_info .admin_member {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-end;
+  justify-content: flex-end;
+  padding-bottom: 19px;
+}
+header .admin_member_info .admin_member p {
+  color: #434656;
+  font-size: 1rem;
+  margin: 0;
+}
+header .admin_member_info .admin_member span {
+  color: #A7AABC;
+  font-size: 0.875rem;
+}
+
+/* 메인영역 */
+.Admin {
+  width: 100%;
+  display: flex;
+}
+.Admin aside {
+  width: 256px;
+  height: 100%;
+}
+.Admin main {
+  width: calc(100% - 256px);
+  background-color: #E6F4F1;
+}
+
+/* 푸터 영역 */
+footer {
+  width: 100%;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  color: #434656;
+  background-color: #FAFBFF;
+}
+footer p {
+  margin: 0;
+  padding: 0;
+}
+footer {
+  box-sizing: border-box;
+}
+
+/*# sourceMappingURL=admin.common.css.map */
