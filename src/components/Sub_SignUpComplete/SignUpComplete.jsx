@@ -1,8 +1,20 @@
-// src/components/Sub_SignUpComplete/SignUpComplete.jsx
+import userCheck from '../../assets/images/user-check.svg';
+import '../styles/SignUpComplete.css';
+
 function SignUpComplete() {
   return (
-    <section className="">
-      {/* 회원가입 완료 안내 영역 */}
+    <section className="complete">
+      <img
+        src={userCheck}
+        className="complete_icon"
+        alt="회원가입 완료"
+      />
+      <p>회원가입이 완료되었습니다!</p>
+      <p>이제 쿠팡에서 더 편리한 쇼핑을 시작해 보세요.</p>
+
+      <div className="btn">
+              <button>쿠팡 홈으로</button>
+            </div>
     </section>
   );
 }

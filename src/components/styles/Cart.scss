@@ -1,0 +1,599 @@
+
+@charset "utf-8";
+
+@use '../../assets/styles/variables' as *;
+
+
+// ======================================
+// 01. FONT
+// ======================================
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@font-face {
+  font-family: 'SUIT Variable';
+  src: url('../../assets/fonts/SUIT-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('../../assets/fonts/GmarketSansMedium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+// ======================================
+// 02. 배송 종류 탭
+// ======================================
+
+.delivery_tab {
+  display: flex;
+  align-items: center;
+
+  .rocket_btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 160px;
+    height: 50px;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    background: transparent;
+    border: none;
+    border-bottom: 5px solid transparent;
+    cursor: pointer;
+
+    // 배송 로고
+    img {
+      display: block;
+      width: 100px;
+      height: auto;
+      object-fit: contain;
+      filter: saturate(0);
+    }
+
+    // 판매자배송 텍스트
+    span {
+      color: #999;
+
+      font: {
+        family: $fontSuit;
+        size: $fs18;
+        weight: $fw700;
+      }
+    }
+
+    // 활성화된 탭
+    &.active {
+      img {
+        filter: saturate(1);
+      }
+
+      // 로켓배송
+      &:nth-child(1) {
+        border-bottom-color: $colorBl;
+      }
+
+      // 로켓프레시
+      &:nth-child(2) {
+        border-bottom-color: $colorGre;
+      }
+
+      // 로켓직구
+      &:nth-child(3) {
+        border-bottom-color: $colorPr;
+      }
+
+      // 판매자배송
+      &:last-child {
+        border-bottom-color: $colorBl;
+
+        span {
+          color: $colorBl;
+        }
+      }
+    }
+  }
+}
+
+
+// ======================================
+// 03. 장바구니 메인
+// ======================================
+
+.cart {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 100vh;
+  background-color: $colorIb;
+  color: $colorCh;
+
+
+  // ------------------------------------
+  // 03-1. 공통 체크박스
+  // ------------------------------------
+
+  input[type="checkbox"] {
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border: 1px solid $colorGr;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+
+    // 체크 표시
+    &::after {
+      content: '';
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      width: 5px;
+      height: 10px;
+      border-right: 2px solid $colorGr;
+      border-bottom: 2px solid $colorGr;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    // 선택된 상태
+    &:checked {
+      background-color: $colorBl;
+      border-color: $colorBl;
+
+      &::after {
+        border-color: #fff;
+      }
+    }
+
+    // 키보드 포커스
+    &:focus-visible {
+      outline: 2px solid $colorBl;
+      outline-offset: 3px;
+    }
+  }
+
+
+  // ------------------------------------
+  // 03-2. 로켓배송 안내 및 전체 선택
+  // ------------------------------------
+
+  
+// ======================================
+// 03-2. 배송 안내 및 전체 선택 공통 영역
+// ======================================
+
+  .delivery_content {
+
+    // 배송 안내 문구
+    .delivery_notice {
+      font-size: $fs14;
+      color: $colorCh;
+      margin: 10px 0 20px;
+    }
+
+
+    // 전체 선택 및 삭제 영역
+    .cart_select {
+      display: flex;
+      align-items: center;
+
+      label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      span {
+        margin-right: 10px;
+        font-size: $fs14;
+        font-weight: $fw500;
+        color: $colorCh;
+        cursor: pointer;
+      }
+
+      button {
+        border: none;
+        background: transparent;
+        color: $colorCh;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+    }
+
+
+    // ====================================
+    // 빈 장바구니
+    // ====================================
+
+    .empty_cart {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-sizing: border-box;
+      min-height: 500px;
+      border-top: 1px solid $colorCh;
+      border-bottom: 1px solid $colorGr;
+      color: $colorCh;
+      gap: 5px;
+
+      p {
+        margin: 0;
+
+        font: {
+          family: $fontSuit;
+          size: $fs16;
+          weight: $fw500;
+        }
+      }
+    }
+
+
+    // 판매자배송 전용 여백
+    &.seller {
+      .cart_select {
+        margin-top: 55px;
+      }
+    }
+  }
+
+
+
+  // ====================================
+  // 04. 상품 목록
+  // ====================================
+
+  .cart_list {
+    background-color: #fff;
+    border-top: 1px solid $colorCh;
+    border-bottom: 1px solid $colorCh;
+
+
+    // ----------------------------------
+    // 04-1. 개별 상품
+    // ----------------------------------
+
+    .cart_item {
+      display: flex;
+      gap: 20px;
+      padding: 35px 20px;
+
+      // 마지막 상품을 제외한 구분선
+      &:not(:last-child) {
+        border-bottom: 1px solid $colorGr;
+      }
+
+
+      // --------------------------------
+      // 04-2. 상품 이미지
+      // --------------------------------
+
+      .product_img {
+        flex-shrink: 0;
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+
+      // --------------------------------
+      // 04-3. 상품 정보
+      // --------------------------------
+
+      .product_info {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 180px;
+
+        // 상품명
+        .product_name {
+          width: 210px;
+          margin: 0;
+          color: $colorCh;
+
+          font: {
+            family: $fontSuit;
+            weight: $fw600;
+          }
+        }
+
+
+        // ------------------------------
+        // 04-4. 가격 영역
+        // ------------------------------
+
+        .product_bottom {
+          display: flex;
+          flex-direction: column;
+
+          // 할인 전 가격
+          .original_price {
+            font-size: $fs18;
+            color: $colorGr;
+          }
+
+          // 판매 가격 및 할인율
+          .price_box {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+
+            // 판매 가격
+            .price {
+              color: $colorCh;
+
+              font: {
+                family: $fontSuit;
+                size: $fs24;
+                weight: $fw700;
+              }
+            }
+
+            // 할인율
+            .discount {
+              color: $colorPk;
+
+              font: {
+                family: $fontSuit;
+                size: $fs22;
+                weight: $fw600;
+              }
+            }
+
+            // 개당 가격
+            .unit_price {
+              color: $colorGr;
+
+              font: {
+                family: $fontSuit;
+                size: 14px;
+              }
+            }
+          }
+
+
+          // ----------------------------
+          // 04-5. 수량 조절
+          // ----------------------------
+
+          .quantity {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+            color: $colorCh;
+
+            // 수량 증감 버튼
+            button {
+              background: transparent;
+              border: none;
+              font-size: 20px;
+              color: $colorCh;
+              cursor: pointer;
+            }
+
+            // 현재 수량
+            span {
+              font: {
+                family: $fontSuit;
+                size: 18px;
+                weight: $fw600;
+              }
+            }
+          }
+        }
+      }
+
+
+      // --------------------------------
+      // 04-6. 상품 삭제 버튼
+      // --------------------------------
+
+      .delete_btn {
+        appearance: none;
+        position: relative;
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+
+        // X 아이콘 공통 서식
+        &::before,
+        &::after {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 24px;
+          height: 1.5px;
+          background-color: $colorGr;
+        }
+
+        &::before {
+          transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        &::after {
+          transform: translate(-50%, -50%) rotate(-45deg);
+        }
+
+        &:hover{
+          border: 1px solid $colorGr;
+          border-radius: 5px;
+        }
+      }
+    }
+  }
+
+
+  // ====================================
+  // 05. 상품 추가 안내 영역
+  // ====================================
+
+  .add_alert {
+    display: flex;
+    justify-content: space-between;
+    color: $colorCh;
+
+    font: {
+      family: $fontSuit;
+      size: 14px;
+      weight: $fw400;
+    }
+
+    // 로켓배송 상품 추가하기
+    button {
+      border: none;
+      background: none;
+      text-decoration: underline;
+      color: $colorBl;
+      cursor: pointer;
+
+      font: {
+        family: $fontSuit;
+        size: 14px;
+        weight: $fw400;
+      }
+    }
+  }
+
+
+  // ====================================
+  // 06. 주문 예상 금액
+  // ====================================
+
+  .cart_R {
+    position: sticky;
+    top: 20px;
+    align-self: flex-start;
+    flex-shrink: 0;
+    width: 320px;
+    margin-top: 130px;
+    margin-left: 30px;
+    color: $colorCh;
+
+
+    // ----------------------------------
+    // 06-1. 주문 예상 금액 박스
+    // ----------------------------------
+
+    .price_inner {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 18px;
+      background-color: $colorWh;
+      border: 1px solid $colorGr;
+      border-radius: 10px;
+      line-height: 26px;
+      font-family: $fontSuit;
+      color: $colorCh;
+
+      // 제목
+      h3 {
+        margin-top: 0;
+        padding-bottom: 10px;
+        border-bottom: 1px dotted $colorGr;
+      }
+
+
+      // --------------------------------
+      // 06-2. 금액 행 공통 서식
+      // --------------------------------
+
+      .price_row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        > :first-child {
+          font-weight: $fw600;
+        }
+      }
+
+
+      // --------------------------------
+      // 06-3. 할인 금액
+      // --------------------------------
+
+      .discount_area {
+
+        // 총 할인 금액
+        .total_discount {
+          margin-top: 10px;
+          font-weight: $fw600;
+
+          strong {
+            color: #DD0000;
+          }
+        }
+
+        // 쿠팡 할인 및 쿠폰 할인
+        .sub_discount {
+          font-size: 14px;
+          color: $colorGr;
+          line-height: 20px;
+        }
+      }
+
+
+      // --------------------------------
+      // 06-4. 배송비
+      // --------------------------------
+
+      .delivery_price {
+        margin: 10px 0;
+        font-weight: $fw600;
+      }
+
+
+      // --------------------------------
+      // 06-5. 최종 주문 금액
+      // --------------------------------
+
+      .total_price {
+        border-top: 1px dotted $colorGr;
+        padding-top: 10px;
+        font-weight: $fw700;
+      }
+    }
+
+
+    // ----------------------------------
+    // 06-6. 주문하기 버튼
+    // ----------------------------------
+
+    .order_btn {
+      box-sizing: border-box;
+      width: 100%;
+      height: 50px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      background-color: $colorBl;
+      color: $colorWh;
+      font-size: $fs16;
+      cursor: pointer;
+
+      &:hover {
+        border: 1px solid $colorBl;
+        color: $colorBl;
+        background-color: $colorWh;
+      }
+    }
+  }
+}

@@ -1,0 +1,201 @@
+@charset "utf-8";
+
+@use '../../assets/styles/variables' as *;
+
+/* font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@font-face {
+  font-family: 'SUIT Variable';
+  src: url('../../assets/fonts/SUIT-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('../../assets/fonts/GmarketSansMedium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==============================
+  변수 선언
+============================== */
+
+.signUp {
+  position: relative;
+  width: 480px;
+  margin: $auto;
+  text-align: $txt_center;
+
+  .signUp_top p {
+  float: none;
+  text-align: left;
+  margin: 20px 0 15px;
+  }
+.input_box {
+    position: relative;
+    width: 100%;
+
+    > input {
+      display: block;
+      width: 100%;
+      height: 55px;
+      border: none;
+      border-bottom: 1px solid $colorGr;
+      padding: 0 45px 0 10px;
+      box-sizing: border-box;
+
+      font: {
+        family: $fontSuit;
+        size: $fs16;
+      }
+
+      &:focus {
+        outline: none;
+        border-bottom-color: $colorBl;
+      }
+    }
+
+    // X 버튼, 눈 아이콘
+    > button {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      font-size: $fs18;
+      color: $colorGr;
+      cursor: pointer;
+    }
+  }
+
+
+
+
+.agreement {
+  width: 100%;
+  margin-top: 30px;
+  text-align: left;
+  font-family: $fontSuit;
+  color: $colorCh;
+
+  // 체크박스 및 문구 공통 서식
+  label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    line-height: $lh_15;
+
+    input[type="checkbox"] {
+      appearance: none;
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      border: 1px solid $colorGr;
+      border-radius: 5px;
+      background: $colorWh;
+      box-sizing: border-box;
+      cursor: pointer;
+
+      display: grid;
+      place-items: center;
+
+      // 체크 모양
+      &::before {
+        content: '✓';
+        color: $colorGr;
+        font-size: $fs16;
+      }
+
+      // 체크된 상태
+      &:checked {
+        background: $colorBl;
+        border-color: $colorBl;
+
+        &::before {
+          color: $colorWh;
+        }
+      }
+
+      &:focus-visible {
+        outline: 2px solid $colorBl;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  // 전체 동의 영역
+  .agree_all {
+    margin-bottom: 20px;
+
+    label {
+      font-size: $fs16;
+      font-weight: $fw700;
+    }
+
+    p {
+      margin: 5px 0 0 28px;
+      font-size: $fs12;
+      color: $colorGr;
+      line-height: $lh_14;
+    }
+  }
+
+  // 개별 약관 목록
+  .agree_list {
+    width: 100%;
+    margin: 0;
+    padding: 15px 12px;
+    box-sizing: border-box;
+    border: 1px solid $colorGr;
+    background: $colorWh;
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    > li {
+      font-size: $fs14;
+      color: $colorGr;
+    }
+
+    // 하위 동의 항목 들여쓰기
+    > .sub_agree {
+      padding-left: 25px;
+    }
+  }
+
+  // 개인정보 안내
+  .privacy_notice {
+    margin: 10px 0 20px;
+    font-size: $fs14;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  // 가입 버튼
+  .join_btn {
+    width: 100%;
+    height: 50px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 10px;
+    background: $colorBl;
+    color: $colorWh;
+    cursor: pointer;
+
+    font: {
+      family: $fontSuit;
+      size: $fs20;
+      weight: $fw500;
+    }
+  }
+}
+
+}

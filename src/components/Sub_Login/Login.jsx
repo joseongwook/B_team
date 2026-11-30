@@ -1,6 +1,7 @@
 import { useState } from "react";
 import logo from '../../assets/images/logo.svg';
 import '../styles/login.css';
+import loginQr from '../../assets/images/login_qr.png';
 
 function Login() {
 
@@ -19,21 +20,21 @@ function Login() {
         <div className="login_tab">
 
           <button
-            className="login_btn"
+            className={`login_btn ${loginTab === 1 ? 'active' : ''}`}
             onClick={() => setLoginTab(1)}
           >
             이메일 로그인
           </button>
 
           <button
-            className="login_btn"
+            className={`login_btn ${loginTab === 2 ? 'active' : ''}`}
             onClick={() => setLoginTab(2)}
           >
             휴대폰번호 로그인
           </button>
 
           <button
-            className="login_btn"
+            className={`login_btn ${loginTab === 3 ? 'active' : ''}`}
             onClick={() => setLoginTab(3)}
           >
             QR코드 로그인
@@ -151,10 +152,37 @@ function Login() {
 
         {loginTab === 3 && (
           <div id="tab3" className="qr">
+            <div className="qr_top">
 
-            <h2>QR코드</h2>
+            <div className="qr_L">
+              <p>쿠팡 앱을 통해 바로 로그인하려면 다음 단계에 따라 진행해주세요.</p>
+              <ol>
+                <li>휴대폰 카메라로 우측 QR코드를 스캔하세요.</li>
+                <li>화면에서 아래의 숫자를 선택하면 로그인 됩니다.</li>
+              </ol>
+              <div className="code">
+                <p>29</p>
+              </div>
+              <p className="qr_notice">
+                <span>ⓘ</span>
+                최신 버전의 쿠팡 앱에서만 QR로그인이 가능합니다.
+              </p>
+            </div>
 
-            {/* 추가할 내용은 여기에 작성 */}
+            <div className="qr_R">
+              <img src={loginQr} alt="QR 로그인 코드" />
+
+              <p className="qr_time">
+                남은 시간 <span>02:59</span>
+              </p>
+            </div>
+
+            </div>
+
+             {/* 회원가입 버튼 */}
+            <div className="btn">
+              <button>회원가입</button>
+            </div>
 
           </div>
         )}
