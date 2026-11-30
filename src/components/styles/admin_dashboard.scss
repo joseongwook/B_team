@@ -1,0 +1,57 @@
+@charset "UTF-8";
+
+/* 변수 선언 */
+@use '../../assets/styles/variables' as *;
+
+.admin_board_title{
+  padding-left: 34px;
+  padding-top: 31px;
+  h2{
+    font-size: 32px;
+  }
+  p{
+    font-size: 17px;
+  }
+}
+
+.admin_board_content{
+  padding-top: 30px;
+  padding-left: 34px;
+  .admin_board_content_banner{
+    width: 100%;
+    height: 200px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    .admin_board_content_banner_img{
+      width: 980px;
+      height: 192px;
+      img{
+        width: 100%;
+        height: 100%;
+      }
+    }
+    .admin_board_content_banner_text{
+      width: 580px;
+      height: 192px;
+      background-color: $colorIb;
+      padding: 16px 20px 0 20px;
+      h3{
+        font-size: 22px;
+        margin:0;
+      }
+      ul{
+        width:525px;
+        height:130px;
+        list-style: none;
+        padding-left: 0;
+        li{
+          height: 36px;
+          padding-top: 5px;
+          font-size: 17px;
+          border-bottom: 1px solid $colorCh;
+        }
+      }
+    }
+  }
+}
