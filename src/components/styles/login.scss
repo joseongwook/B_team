@@ -27,18 +27,35 @@
 .login {
   position: relative;
   width: 480px;
+  max-width: 100%;
+  min-height: 100vh;
   margin: $auto;
+  box-sizing: border-box;
   text-align: $txt_center;
 
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  // 화면 높이에 따른 상단 여백
+  padding-top: max(30px, calc((100vh - 600px) / 2));
+  padding-bottom: 30px;
+
+  // 쿠팡 로고
+  > img {
+    display: block;
+    align-self: center;
+    margin: 0 auto;
+  }
+
+
   // 로그인 탭
+  // ======================================
+
   .login_tab {
     display: flex;
     width: 100%;
-    margin: {
-      top: 10px;
-      bottom: 10px;
-    };
-    
+    margin: 20px 0;
 
     .login_btn {
       flex: 1;
@@ -47,12 +64,19 @@
       border: none;
       box-sizing: border-box;
       border-bottom: 4px solid $colorGr;
+      color: $colorGr;
       cursor: pointer;
 
       font: {
         family: $fontSuit;
-        weight: bold;
+        weight: $fw700;
         size: $fs18;
+      }
+
+      // 활성화된 로그인 탭
+      &.active {
+        color: $colorCh;
+        border-bottom-color: $colorBl;
       }
     }
   }
@@ -122,18 +146,18 @@
   }
 
   .phone {
-    p{
-      float: left;
-      font-size: $fs16;
-      color: $colorCh;
-      font-weight: $fw600;
-      margin-top: 30px;
-
-    }
-    .input_box{
-      margin-bottom: 0px;
-    }
+  > p {
+    text-align: left;
+    font-size: $fs16;
+    color: $colorCh;
+    font-weight: $fw600;
+    margin: 30px 0 10px;
   }
+
+  .input_box {
+    margin-bottom: 0;
+  }
+}
 
   .qr {
   width: 100%;

@@ -31,14 +31,26 @@
 .login {
   position: relative;
   width: 480px;
+  max-width: 100%;
+  min-height: 100vh;
   margin: 0 auto;
+  box-sizing: border-box;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: max(30px, (100vh - 600px) / 2);
+  padding-bottom: 30px;
+}
+.login > img {
+  display: block;
+  align-self: center;
+  margin: 0 auto;
 }
 .login .login_tab {
   display: flex;
   width: 100%;
-  margin-top: 10px;
-  margin-bottom: 10px;
+  margin: 20px 0;
 }
 .login .login_tab .login_btn {
   flex: 1;
@@ -47,10 +59,15 @@
   border: none;
   box-sizing: border-box;
   border-bottom: 4px solid #A7AABC;
+  color: #A7AABC;
   cursor: pointer;
   font-family: "SUIT Variable";
-  font-weight: bold;
+  font-weight: 700;
   font-size: 1.125rem;
+}
+.login .login_tab .login_btn.active {
+  color: #434656;
+  border-bottom-color: #0073E9;
 }
 .login .email, .login .phone {
   width: 100%;
@@ -102,15 +119,15 @@
   margin: 0;
   cursor: pointer;
 }
-.login .phone p {
-  float: left;
+.login .phone > p {
+  text-align: left;
   font-size: 1rem;
   color: #434656;
   font-weight: 600;
-  margin-top: 30px;
+  margin: 30px 0 10px;
 }
 .login .phone .input_box {
-  margin-bottom: 0px;
+  margin-bottom: 0;
 }
 .login .qr {
   width: 100%;
