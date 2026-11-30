@@ -64,9 +64,66 @@ main{background:#F6F8FF;}
 .contents01{
   background: $colorWh;
   .title_wrap{
+    margin-bottom: 50px;
     text-align: $txt_center;
     .txt_p{
       color: $colorGr;
+    }
+  }
+}
+
+/* Contents02 */
+.contents02 {
+  width: $inner;
+  margin: $auto;
+  min-height: 910px;
+
+  .title_wrap {
+    margin-bottom: 50px;
+    text-align: $txt_center;
+    .txt_p {
+      color: $colorGr;
+    }
+  }
+
+  .tab_wrap {
+    max-width: 1300px;
+    margin: $auto;
+    height: 100%;
+
+    .tab_list {
+      display: flex;
+      border-bottom: 5px solid rgba(0, 155, 233, 0.15); // 전체 트랙 라인
+
+      .tab_item {
+        position: relative; // ::after 기준점
+        width: 260px; // 1300px / 5개 = 260px
+        height: 40px;
+        line-height: 40px;
+        text-align: $txt_center;
+        cursor: pointer;
+
+        &.on {
+          color: $colorBl;
+          font-weight: 700;
+
+          &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -5px;
+            height: 5px;
+            background-color: $colorBl;
+          }
+        }
+      }
+    }
+  }
+  .tab_content{
+    height: 910px;
+    .product_list{
+      height: 100%;
     }
   }
 }

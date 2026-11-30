@@ -151,7 +151,7 @@ function MainSlide() {
               <span className='txt_span'>쿠팡 플레이</span>
             </li>
             <li onClick={() => alert('준비중입니다.😭')}>
-              <div className='img_wrap'><img src={Categoryimg07}/></div>
+              <div className='img_wrap'><img src={Categoryimg07} alt="카테고리이미지"/></div>
               <span className='txt_span'>쿠팡 트레블</span>
             </li>
           </ul>

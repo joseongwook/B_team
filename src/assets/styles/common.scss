@@ -7,9 +7,7 @@
 /* 변수 선언 */
 @use '../styles/variables' as *;
 
-
-
-/* 푸터 영역 */
+/* 탑배너 영역 */
 .top_banner {
 	background: $colorPm;
 	height: 50px;
@@ -86,7 +84,7 @@
 	}
 }
 
-/* 탑 배너 영역 */
+/* 하단 푸터 영역 */
 footer {
 	background: #333333;
 	color: $colorWh;
@@ -142,3 +140,5 @@ footer {
 		line-height: $lh_14;
 	}
 }
+
+

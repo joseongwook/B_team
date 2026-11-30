@@ -10,6 +10,27 @@
 /* 중앙정렬 */
 /* line-height */
 /* text align */
+/* button style */
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border: 1px solid #d9dce2;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.button:hover {
+  background-color: #222222;
+  color: #FFFFFF;
+}
+
 /* section 공통 */
 .section_wrap {
   padding: 100px 0;
@@ -96,8 +117,59 @@ main {
   background: #FFFFFF;
 }
 .contents01 .title_wrap {
+  margin-bottom: 50px;
   text-align: center;
 }
 .contents01 .title_wrap .txt_p {
   color: #A7AABC;
+}
+
+/* Contents02 */
+.contents02 {
+  width: 1600px;
+  margin: 0 auto;
+  min-height: 910px;
+}
+.contents02 .title_wrap {
+  margin-bottom: 50px;
+  text-align: center;
+}
+.contents02 .title_wrap .txt_p {
+  color: #A7AABC;
+}
+.contents02 .tab_wrap {
+  max-width: 1300px;
+  margin: 0 auto;
+  height: 100%;
+}
+.contents02 .tab_wrap .tab_list {
+  display: flex;
+  border-bottom: 5px solid rgba(0, 155, 233, 0.15);
+}
+.contents02 .tab_wrap .tab_list .tab_item {
+  position: relative;
+  width: 260px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  cursor: pointer;
+}
+.contents02 .tab_wrap .tab_list .tab_item.on {
+  color: #0073E9;
+  font-weight: 700;
+}
+.contents02 .tab_wrap .tab_list .tab_item.on::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 5px;
+  background-color: #0073E9;
+}
+.contents02 .tab_content {
+  height: 910px;
+}
+.contents02 .tab_content .product_list {
+  height: 100%;
 }/*# sourceMappingURL=main.css.map */
