@@ -3,7 +3,8 @@
 /* 변수 선언 */
 @use '../../assets/styles/variables' as *;
 
-/* section_title */
+/* section 공통 */
+.section_wrap {padding:100px 0;}
 .section_title{font-size: $fs40; color: $colorCh; line-height: $lh_15;}
 .blind{border: 0;clip: rect(0 0 0 0); clip-path: inset(50%);width: 1px;height: 1px;margin: -1px;overflow: hidden;padding: 0;position: absolute;white-space: nowrap;}
 
@@ -11,8 +12,6 @@
 main{background:#F6F8FF;}
 
 /* 메인 슬라이드 영역 */
-.section_wrap {
-  padding: 100px 0;
   .main_slide {
     position: relative;
 
@@ -47,6 +46,8 @@ main{background:#F6F8FF;}
     }
   }
   .category_list_wrap{
+    width:1200px;
+    margin:$auto;
     padding:60px 0;
     .category_list{
       display:flex;
@@ -55,6 +56,17 @@ main{background:#F6F8FF;}
       gap:50px;
       .img_wrap{margin-bottom: $mb10;}
       .txt_span{text-align: $txt_center;display: block;}
+    }
+  }
+
+
+/* Contents01 */
+.contents01{
+  padding:100px 0;
+  .title_wrap{
+    text-align: $txt_center;
+    .txt_p{
+      color: $colorGr;
     }
   }
 }

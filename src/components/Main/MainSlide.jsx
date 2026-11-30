@@ -19,7 +19,7 @@ import Categoryimg06 from '../images/main/category_menu06.png'
 import Categoryimg07 from '../images/main/category_menu07.png'
 function MainSlide() {
   return (
-    <section className="section_wrap main_slide">
+    <section className="section_wrap main_slide_wrap">
         <h2 className='section_title blind'>메인슬라이드</h2>
         <Swiper
           modules={[Navigation, Pagination, Scrollbar, Autoplay]}
@@ -124,7 +124,7 @@ function MainSlide() {
             </div>
           </SwiperSlide>
         </Swiper>
-        <div className='wrap category_list_wrap'>
+        <div className='category_list_wrap'>
           <ul className='category_list'>
             <li onClick={() => alert('준비중입니다.😭')}>
               <div className='img_wrap'><img src={Categoryimg01} alt="카테고리이미지"/></div>
