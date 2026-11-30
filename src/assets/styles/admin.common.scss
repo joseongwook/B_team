@@ -24,7 +24,7 @@ header{
     h1{
       height:100%;
       img{
-        width:100%;
+        width:200px;
         object-fit: cover;
       }
     }
@@ -38,14 +38,14 @@ header{
       width:50px;
       height:50px;
       position:relative;
-      padding-top:19px;
+      padding-top:17px;
       .fa-bell{
         position:absolute;
         width:30px;
         height:30px;
-        top:50%;
+        top:30px;
         left:50%;
-        transform:translate(-50%,-50%);
+        transform:translateX(-50%);
       }
       .bellNum{
         bottom:0;
@@ -99,10 +99,46 @@ header{
 /* 메인영역 */
 .Admin{
   width:100%;
+  height: calc(100vh - 88px);
   display:flex;
   aside{
     width:256px;
     height:100%;
+
+    .menuTitle{
+      text-align: center;
+      font-size: $fs16;
+      font-weight: 600;
+      color: $colorGr;
+      padding: 20px 0;
+    }
+    ul{
+      list-style:none;
+      padding:0;
+      margin:0;
+      text-align:center;
+      li{
+        padding:15px 0;
+        cursor:pointer;
+        font-size:$fs13;
+        .square{
+          display:inline-block;
+          border: 2px solid $colorBk;
+          width:14px;
+          height:14px;
+          line-height:14px;
+          margin-right:10px;
+        }
+        &:hover{
+          background-color: $colorPm;
+          color:$colorGr;
+          transition:0.3s;
+          .square{
+            border-color:$colorGr;
+          }
+        }
+      }
+    }
   }
   main{
     width: calc(100% - 256px);
@@ -118,6 +154,8 @@ footer{
   text-align:center;
   color:$colorCh;
   background-color: $colorIb;
+  position:fixed;
+  bottom:0;
   p {margin: 0;padding:0}
   box-sizing: border-box;
 }
