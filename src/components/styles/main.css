@@ -10,6 +10,26 @@
 /* 중앙정렬 */
 /* line-height */
 /* text align */
+/* section_title */
+.section_title {
+  font-size: 2.5rem;
+  color: #434656;
+  line-height: 1.5;
+}
+
+.blind {
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+}
+
 /* 메인 배경색 영역 */
 main {
   background: #F6F8FF;
@@ -49,4 +69,20 @@ main {
 }
 .section_wrap .main_slide .swiper-slide .text_box .txt_p span {
   font-size: 14px;
+}
+.section_wrap .category_list_wrap {
+  padding: 60px 0;
+}
+.section_wrap .category_list_wrap .category_list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+}
+.section_wrap .category_list_wrap .category_list .img_wrap {
+  margin-bottom: 10%;
+}
+.section_wrap .category_list_wrap .category_list .txt_span {
+  text-align: center;
+  display: block;
 }/*# sourceMappingURL=main.css.map */

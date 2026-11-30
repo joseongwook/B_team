@@ -33,6 +33,11 @@
 			display: flex;
 			gap: 20px;
 			justify-content: flex-end;
+			.className{
+				width:1px;
+				height:12px;
+				background: $colorGr;
+			}
 		}
 	}
 	.logo_area {

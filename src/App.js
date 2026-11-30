@@ -1,16 +1,46 @@
+import './assets/styles/reset.css';
+import { BrowserRouter, Routes, Route } from 'react-router';
 import Header from './layout/Header';
 import Main from './layout/Main';
 import Footer from './layout/Footer';
 import Topbanner from './layout/Topbanner';
+import Login from './components/Sub_Login/Login.jsx';
+import SignUP from './components/Sub_SignUp/SignUp.jsx';
+import Business from './components/Sub_Business/Business.jsx';
+import Cscenter from './components/Sub_Cscenter/Cscenter.jsx';
+import Fashion from './components/Sub_Fashion/Fashion.jsx';
+import Living from './components/Sub_Living/Living.jsx';
+import Food from './components/Sub_Food/Food.jsx';
+import Digital from './components/Sub_Digital/Digital.jsx';
+import Mobility from './components/Sub_Mobility/Mobility.jsx';
+import Hobby from './components/Sub_Hobby/Hobby.jsx';
+import Family from './components/Sub_Family/Family.jsx';
+import Rocket from './components/Sub_Rocket/Rocket.jsx';
+import Notfound from './components/Sub_Notfound/Notfound.jsx';
 
 function App() {
   return (
-    <div className="App">
-      <Topbanner/>
+    <BrowserRouter basename={process.env.PUBLIC_URL}>
+      <Topbanner />
       <Header />
-      <Main/>
+      <Routes>
+        <Route path="/" element={<Main />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<SignUP />} />
+        <Route path="/business" element={<Business />} />
+        <Route path="/sub/cscenter" element={<Cscenter />} />
+        <Route path="/sub/fashion" element={<Fashion />} />
+        <Route path="/sub/living" element={<Living />} />
+        <Route path="/sub/food" element={<Food />} />
+        <Route path="/sub/digital" element={<Digital />} />
+        <Route path="/sub/mobility" element={<Mobility />} />
+        <Route path="/sub/hobby" element={<Hobby />} />
+        <Route path="/sub/family" element={<Family />} />
+        <Route path="/sub/rocket" element={<Rocket />} />
+        <Route path="*" element={<Notfound />} />
+      </Routes>
       <Footer />
-    </div>
+    </BrowserRouter>
   );
 }
 

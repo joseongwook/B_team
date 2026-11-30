@@ -46,7 +46,8 @@ header .logo h1 {
 }
 header .logo h1 img {
   width: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 header .admin_member_info {
   display: flex;
@@ -143,6 +144,4 @@ footer p {
 }
 footer {
   box-sizing: border-box;
-}
-
-/*# sourceMappingURL=admin.common.css.map */
+}/*# sourceMappingURL=admin.common.css.map */

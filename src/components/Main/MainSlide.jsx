@@ -10,9 +10,17 @@ import Mainslideimg02 from '../images/main/main_slide_img02.jpg';
 import Mainslideimg03 from '../images/main/main_slide_img03.jpg';
 import Mainslideimg04 from '../images/main/main_slide_img04.jpg';
 import Mainslideimg05 from '../images/main/main_slide_img05.jpg';
+import Categoryimg01 from '../images/main/category_menu01.png'
+import Categoryimg02 from '../images/main/category_menu02.png'
+import Categoryimg03 from '../images/main/category_menu03.png'
+import Categoryimg04 from '../images/main/category_menu04.png'
+import Categoryimg05 from '../images/main/category_menu05.png'
+import Categoryimg06 from '../images/main/category_menu06.png'
+import Categoryimg07 from '../images/main/category_menu07.png'
 function MainSlide() {
   return (
     <section className="section_wrap main_slide">
+        <h2 className='section_title blind'>메인슬라이드</h2>
         <Swiper
           modules={[Navigation, Pagination, Scrollbar, Autoplay]}
           spaceBetween={16} //슬라이드간격
@@ -116,6 +124,38 @@ function MainSlide() {
             </div>
           </SwiperSlide>
         </Swiper>
+        <div className='wrap category_list_wrap'>
+          <ul className='category_list'>
+            <li onClick={() => alert('준비중입니다.😭')}>
+              <div className='img_wrap'><img src={Categoryimg01} alt="카테고리이미지"/></div>
+              <span className='txt_span'>내몸 챙기는 건강식</span>
+            </li>
+            <li onClick={() => alert('준비중입니다.😭')}>
+              <div className='img_wrap'><img src={Categoryimg02} alt="카테고리이미지"/></div>
+              <span className='txt_span'>우리 아이 간식</span>
+            </li>
+            <li onClick={() => alert('준비중입니다.😭')}>
+              <div className='img_wrap'><img src={Categoryimg03} alt="카테고리이미지"/></div>
+              <span className='txt_span'>마음을 전하는 선물</span>
+            </li>
+            <li onClick={() => alert('준비중입니다.😭')}>
+              <div className='img_wrap'><img src={Categoryimg04} alt="카테고리이미지"/></div>
+              <span className='txt_span'>오늘의 발견</span>
+            </li>
+            <li onClick={() => alert('준비중입니다.😭')}>
+              <div className='img_wrap'><img src={Categoryimg05} alt="카테고리이미지"/></div>
+              <span className='txt_span'>올 겨울도 따뜻하게</span>
+            </li>
+            <li onClick={() => alert('준비중입니다.😭')}>
+              <div className='img_wrap'><img src={Categoryimg06} alt="카테고리이미지"/></div>
+              <span className='txt_span'>쿠팡 플레이</span>
+            </li>
+            <li onClick={() => alert('준비중입니다.😭')}>
+              <div className='img_wrap'><img src={Categoryimg07}/></div>
+              <span className='txt_span'>쿠팡 트레블</span>
+            </li>
+          </ul>
+        </div>
     </section>
   );
 }

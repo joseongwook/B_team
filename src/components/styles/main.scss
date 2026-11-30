@@ -3,6 +3,9 @@
 /* 변수 선언 */
 @use '../../assets/styles/variables' as *;
 
+/* section_title */
+.section_title{font-size: $fs40; color: $colorCh; line-height: $lh_15;}
+.blind{border: 0;clip: rect(0 0 0 0); clip-path: inset(50%);width: 1px;height: 1px;margin: -1px;overflow: hidden;padding: 0;position: absolute;white-space: nowrap;}
 
 /* 메인 배경색 영역 */
 main{background:#F6F8FF;}
@@ -41,6 +44,17 @@ main{background:#F6F8FF;}
           }
         }
       }
+    }
+  }
+  .category_list_wrap{
+    padding:60px 0;
+    .category_list{
+      display:flex;
+      align-items: center;
+      justify-content: center;
+      gap:50px;
+      .img_wrap{margin-bottom: $mb10;}
+      .txt_span{text-align: $txt_center;display: block;}
     }
   }
 }
