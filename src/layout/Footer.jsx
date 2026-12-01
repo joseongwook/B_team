@@ -1,5 +1,4 @@
 import React from 'react'
-// src/layout/Footer.jsx
 import "../assets/styles/common.css";
 import "../assets/styles/reset.css";
 import Blog from "../assets/images/footer_icon_blog.svg";

@@ -1,6 +1,8 @@
 import React from 'react'
 import AdminNav from './Admin_Nav'
 import AdminLogin from '../components/Admin_Login/Admin_Login'
+import AdminDashBoard from '../components/Admin_DashBoard/Admin_DashBoard'
+import {Routes, Route} from "react-router";
 // import AdminDashBoard from "../components/Admin_DashBoard/Admin_DashBoard";
 function Admin_Main() {
     return (
@@ -9,8 +11,10 @@ function Admin_Main() {
                 <AdminNav/>
             </aside>
             <main>
-                <AdminLogin/>
-                {/*<AdminDashBoard/>*/}
+                <Routes>
+                    <Route path="/admin/login" element={<AdminLogin/>} />
+                    <Route path="/admin/dashboard" element={<AdminDashBoard/>} />
+                </Routes>
             </main>
         </>
     )

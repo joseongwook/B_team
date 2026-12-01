@@ -9,7 +9,7 @@
 @font-face {font-family: 'GmarketSans';src: url('../fonts/GmarketSansMedium.otf') format('opentype');font-weight: 500;font-style: normal;  font-display: swap;}
 
 /* 헤더 영역 */
-header{
+.admin_header{
   font-family:$fontSuit;
   width:100%;
   height:88px;
@@ -147,7 +147,7 @@ header{
 }
 
 /* 푸터 영역 */
-footer{
+.admin_footer{
   width:100%;
   height:40px;
   line-height:40px;
@@ -156,6 +156,6 @@ footer{
   background-color: $colorIb;
   position:fixed;
   bottom:0;
-  p {margin: 0;padding:0}
+  padding:0;margin:0;
   box-sizing: border-box;
 }

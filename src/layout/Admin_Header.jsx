@@ -5,7 +5,7 @@ import {faBell} from '@fortawesome/free-solid-svg-icons';
 function AdminHeader() {
     return (
         <>
-            <header>
+            <header className="admin_header">
                 <div className="logo">
                     <h1>
                         <img src={Logo} alt="Logo"/>
