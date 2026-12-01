@@ -17,10 +17,13 @@ import Hobby from './components/Sub_Hobby/Hobby.jsx';
 import Family from './components/Sub_Family/Family.jsx';
 import Rocket from './components/Sub_Rocket/Rocket.jsx';
 import Notfound from './components/Sub_Notfound/Notfound.jsx';
+import OrderPayment from './components/Sub_OrderPayment/OrderPayment.jsx';
+import OrderPaymentComplete from './components/Sub_OrderPaymentComplete/OrderPaymentComplete.jsx';
+import AdminApp from './AdminApp';
 
-function App() {
+function CustomerApp() {
   return (
-    <BrowserRouter basename={process.env.PUBLIC_URL}>
+    <>
       <Topbanner />
       <Header />
       <Routes>
@@ -37,9 +40,22 @@ function App() {
         <Route path="/sub/hobby" element={<Hobby />} />
         <Route path="/sub/family" element={<Family />} />
         <Route path="/sub/rocket" element={<Rocket />} />
+        <Route path="/sub/OrderPayment" element={<OrderPayment />} />
+        <Route path="/sub/OrderPaymentComplete" element={<OrderPaymentComplete />} />
         <Route path="*" element={<Notfound />} />
       </Routes>
       <Footer />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter basename={process.env.PUBLIC_URL}>
+      <Routes>
+        <Route path="/admin/*" element={<AdminApp />} />
+        <Route path="/*" element={<CustomerApp />} />
+      </Routes>
     </BrowserRouter>
   );
 }

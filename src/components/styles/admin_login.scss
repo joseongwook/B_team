@@ -4,11 +4,12 @@
 @use '../../assets/styles/variables' as *;
 
 .LoginTitle{
+  margin-top: 100px;
+  font-size: $fs24;
   text-align: center;
 }
 .LoginInner{
   width: 480px;
-
   margin: $auto;
   padding: 20px 10px;
   .input_box{
@@ -25,10 +26,32 @@
       font-size: $fs16;
     }
   }
-  p.error{
+  p.error, p.blank{
     text-align: center;
     margin-top: 20px;
     font-size: $fs14;
     color: #FF0000;
+  }
+  button.login_btn{
+    margin-top: 15px;
+    width: 100%;
+    height: 55px;
+    background-color: $colorGr;
+    color: $colorWh;
+    font-size: $fs16;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button.login_btn:hover{
+    background-color: $colorBl;
+    transition: 0.3s;
+    color: $colorWh;
+  }
+  .login_info{
+    text-align: center;
+    margin-top: 15px;
+    font-size: $fs14;
+    color: $colorCh;
   }
 }
