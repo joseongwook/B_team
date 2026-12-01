@@ -23,7 +23,7 @@ function Contents02() {
   return (
     <>
       <section className='section_wrap contents02'>
-        <div className='content_wrap'>
+        <article className='content_wrap'>
           <div className='title_wrap'>
             <h2 className='section_title'>지금 세일 중이에요</h2>
             <p className='txt_p'>카테고리별 인기 상품을 지금 가장 합리적인 특가로 만나보세요!</p>
@@ -223,7 +223,7 @@ function Contents02() {
             </ul>
             <button className='button more_btn'>식품 전체보기 <i className='fa-solid fa-chevron-right right_arrow'></i></button>
           </div>
-        </div>
+        </article>
       </section>
     </>
   )
