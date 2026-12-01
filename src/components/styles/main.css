@@ -168,7 +168,7 @@ main {
   background-color: #0073E9;
 }
 .contents02 .tab_content {
-  height: 910px;
+  display: none;
 }
 .contents02 .tab_content .product_list {
   height: 100%;
