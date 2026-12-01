@@ -12,7 +12,8 @@
 /* text align */
 /* button style */
 .button {
-  display: inline-flex;
+  display: flex;
+  margin: 0 auto;
   justify-content: center;
   align-items: center;
   gap: 12px;

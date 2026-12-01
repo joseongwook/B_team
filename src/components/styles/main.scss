@@ -11,7 +11,14 @@
 /* 메인 배경색 영역 */
 main{background:#F6F8FF;}
 
+/* 버튼 서식 아이콘 */
+.right_arrow{
+  font-style: $fs14;
+}
+
 /* 메인 슬라이드 영역 */
+.main_slide_wrap{
+  background: $colorWh;
   .main_slide {
     position: relative;
 
@@ -58,11 +65,10 @@ main{background:#F6F8FF;}
       .txt_span{text-align: $txt_center;display: block;}
     }
   }
-
+}
 
 /* Contents01 */
 .contents01{
-  background: $colorWh;
   .title_wrap{
     margin-bottom: 50px;
     text-align: $txt_center;
@@ -73,57 +79,162 @@ main{background:#F6F8FF;}
 }
 
 /* Contents02 */
-.contents02 {
-  width: $inner;
-  margin: $auto;
-  min-height: 910px;
-
-  .title_wrap {
-    margin-bottom: 50px;
-    text-align: $txt_center;
-    .txt_p {
-      color: $colorGr;
-    }
-  }
-
-  .tab_wrap {
-    max-width: 1300px;
+.contents02{
+  background: $colorWh;
+  .content_wrap {
+    width: $inner;
     margin: $auto;
-    height: 100%;
+    .title_wrap {
+      margin-bottom: 50px;
+      text-align: $txt_center;
+      .txt_p {
+        color: $colorGr;
+      }
+    }
 
-    .tab_list {
-      display: flex;
-      border-bottom: 5px solid rgba(0, 155, 233, 0.15); // 전체 트랙 라인
+    .tab_wrap {
+      max-width: 1300px;
+      margin: $auto;
+      height: 100%;
 
-      .tab_item {
-        position: relative; // ::after 기준점
-        width: 260px; // 1300px / 5개 = 260px
-        height: 40px;
-        line-height: 40px;
-        text-align: $txt_center;
-        cursor: pointer;
+      .tab_list {
+        display: flex;
+        border-bottom: 8px solid rgba(0, 155, 233, 0.15);
+        margin-bottom: $mb5;
 
-        &.on {
-          color: $colorBl;
-          font-weight: 700;
+        .tab_item {
+          position: relative; 
+          width: 260px;
+          height: 40px;
+          line-height: 40px;
+          text-align: $txt_center;
+          cursor: pointer;
+          font-size: $fs24;
+          font-weight: $fw600;
+          margin-bottom: 10px;
 
-          &::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -5px;
-            height: 5px;
-            background-color: $colorBl;
+          &.on {
+            color: $colorBl;
+            font-weight: 700;
+
+            &::after {
+              content: '';
+              position: absolute;
+              left: 0;
+              right: 0;
+              bottom: -18px;
+              height: 8px;
+              background-color: $colorBl;
+            }
           }
         }
       }
     }
-  }
-  .tab_content{
-    display: none;
-    .product_list{
-      height: 100%;
+    .tab_content{
+      display: none;
+      &.on{
+        display:block;
+      }
+      .product_list{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap:40px;
+        margin-bottom: $mb7;
+
+        .product_list_item{
+          width: 23%;
+          .img_box{
+            position: relative;
+            margin-bottom: $mb3;
+            .rocket_badge{
+              position: absolute;
+              left: 0px;
+              top: 0px;
+              display: inline-block;
+              padding: 8px 18px;
+              background-color: $colorWh;
+              img{
+                max-width: 99px;
+              }
+            }
+            .discount_badge{
+              position: absolute;
+              right: 12px;
+              bottom: 12px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: $fs28;
+              font-weight: $fw700;
+              color: $colorWh;
+              background: $colorPk;
+              border-radius: 50%;
+              padding:10px;
+              height: 70px;
+              width: 70px;
+
+              .percent{
+                font-size: $fs20;
+              }
+            }
+          }
+
+          .text_box{
+            .info_box{
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-end;
+              .txt_p{
+                font-size: $fs16;
+                color: $colorCh;
+              }
+              .price.cost{
+                font-size: $fs18;
+                color: $colorGr;
+                text-decoration: line-through;
+                font-weight: $fw400;
+              }
+              &.bottom{
+                .discount{
+                  font-size: $fs34;
+                  font-weight: $fw700;
+                  color: $colorRed;
+                  line-height: $lh_12;
+
+                  .price_won{
+                    font-size: $fs30;
+                    font-weight: $fw600;
+                  }
+                }
+                .txt_p{
+                  display:flex;
+                  justify-content: center;
+                  align-items: center;
+                  gap: 5px;
+                  font-size: $fs14;
+
+                  .review_count{
+                    color: $colorGr;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      .more_btn{
+        width: 100%;
+        max-width: 278px;
+        gap: 20px;
+      }
     }
   }
+}
+
+/* Contents03 */
+.contents03{
+  padding: 0 60px;
+  display: flex;
 }

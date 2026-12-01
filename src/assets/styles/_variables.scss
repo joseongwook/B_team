@@ -8,6 +8,7 @@ $colorBl:#0073E9;
 $colorLb:#F6F8FF;
 $colorCh:#434656;
 $colorGr:#A7AABC;
+$colorRed:#DD0000;
 $colorPk:#FF6E8C;
 $colorIb:#FAFBFF;
 $colorPm:#E6F4F1;
@@ -89,7 +90,8 @@ $txt_left:left;
 
 /* button style */
 .button {
-  display: inline-flex; // 또는 flex (문맥에 맞게 선택)
+  display: flex;
+  margin: $auto;
   justify-content: center;
   align-items: center;
   gap: 12px;
