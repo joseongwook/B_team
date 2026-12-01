@@ -4,6 +4,7 @@
   "private": true,
   "homepage": "https://joseongwook.github.io/B_team_Front",
   "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/free-regular-svg-icons": "^7.3.1",
