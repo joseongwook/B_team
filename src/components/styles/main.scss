@@ -9,7 +9,7 @@
 .blind{border: 0;clip: rect(0 0 0 0); clip-path: inset(50%);width: 1px;height: 1px;margin: -1px;overflow: hidden;padding: 0;position: absolute;white-space: nowrap;}
 
 /* 메인 배경색 영역 */
-main{background:#F6F8FF; padding: 70px 0;}
+main{background:#F6F8FF;}
 
 /* 버튼 서식 아이콘 */
 .right_arrow{
@@ -235,6 +235,36 @@ main{background:#F6F8FF; padding: 70px 0;}
 
 /* Contents03 */
 .contents03{
-  padding: 0 60px;
+  padding: 120px 60px;
   display: flex;
+  justify-content: space-between;
+  .left{
+    width: 25%;
+  }
+  .right{
+    width: 70%;
+
+    .deal_prd_list{
+      display: flex;
+      flex-wrap: wrap;
+      gap:40px;
+      
+      .deal_prd_item{
+        width: 48%;
+        display: flex;
+        justify-content: space-between;
+        background: $colorWh;
+        border-radius: 20px;
+
+        .img_box{
+          max-width: 250px;
+          width: 35%;
+        }
+        .text_box{
+          width: 60%;
+        }
+      }
+    }
+  }
+  
 }

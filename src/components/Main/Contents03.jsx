@@ -24,8 +24,8 @@ function Contents03() {
         </article>
         <article className='deal_side_box right'>
           <div className='deal_prd_box'>
-            <ul>
-              <li>
+            <ul className='deal_prd_list'>
+              <li className='deal_prd_item'>
                 <div className='img_box'>
                   <img src={SpecialSale01} alt="특가상품"/>
                 </div>
@@ -47,7 +47,7 @@ function Contents03() {
                   </div>
                 </div>
               </li>
-              <li>
+              <li className='deal_prd_item'>
                 <div className='img_box'>
                   <img src={SpecialSale02} alt="특가상품"/>
                 </div>
@@ -69,7 +69,7 @@ function Contents03() {
                   </div>
                 </div>
               </li>
-              <li>
+              <li className='deal_prd_item'>
                 <div className='img_box'>
                   <img src={SpecialSale03} alt="특가상품"/>
                 </div>
@@ -91,7 +91,7 @@ function Contents03() {
                   </div>
                 </div>
               </li>
-              <li>
+              <li className='deal_prd_item'>
                 <div className='img_box'>
                   <img src={SpecialSale04} alt="특가상품"/>
                 </div>

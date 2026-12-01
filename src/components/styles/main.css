@@ -59,7 +59,6 @@
 /* 메인 배경색 영역 */
 main {
   background: #F6F8FF;
-  padding: 70px 0;
 }
 
 /* 버튼 서식 아이콘 */
@@ -273,6 +272,32 @@ main {
 
 /* Contents03 */
 .contents03 {
-  padding: 0 60px;
+  padding: 120px 60px;
   display: flex;
+  justify-content: space-between;
+}
+.contents03 .left {
+  width: 25%;
+}
+.contents03 .right {
+  width: 70%;
+}
+.contents03 .right .deal_prd_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.contents03 .right .deal_prd_list .deal_prd_item {
+  width: 48%;
+  display: flex;
+  justify-content: space-between;
+  background: #FFFFFF;
+  border-radius: 20px;
+}
+.contents03 .right .deal_prd_list .deal_prd_item .img_box {
+  max-width: 250px;
+  width: 35%;
+}
+.contents03 .right .deal_prd_list .deal_prd_item .text_box {
+  width: 60%;
 }/*# sourceMappingURL=main.css.map */
