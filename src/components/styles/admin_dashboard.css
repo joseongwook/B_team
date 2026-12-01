@@ -1,0 +1,85 @@
+@charset "UTF-8";
+/* 변수 선언 */
+/* 폰트 변수 */
+/* 색상 */
+/* 폰트 사이즈 */
+/* margin-top */
+/* margin-bottom */
+/* 폰트 굵기 */
+/* 컨텐츠 사이즈 */
+/* 중앙정렬 */
+/* line-height */
+/* text align */
+/* button style */
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border: 1px solid #d9dce2;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.button:hover {
+  background-color: #222222;
+  color: #FFFFFF;
+}
+
+.admin_board_title {
+  padding-left: 34px;
+  padding-top: 31px;
+}
+.admin_board_title h2 {
+  font-size: 32px;
+}
+.admin_board_title p {
+  font-size: 17px;
+}
+
+.admin_board_content {
+  padding-top: 30px;
+  padding-left: 34px;
+}
+.admin_board_content .admin_board_content_banner {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.admin_board_content .admin_board_content_banner .admin_board_content_banner_img {
+  width: 980px;
+  height: 192px;
+}
+.admin_board_content .admin_board_content_banner .admin_board_content_banner_img img {
+  width: 100%;
+  height: 100%;
+}
+.admin_board_content .admin_board_content_banner .admin_board_content_banner_text {
+  width: 580px;
+  height: 192px;
+  background-color: #FAFBFF;
+  padding: 16px 20px 0 20px;
+}
+.admin_board_content .admin_board_content_banner .admin_board_content_banner_text h3 {
+  font-size: 22px;
+  margin: 0;
+}
+.admin_board_content .admin_board_content_banner .admin_board_content_banner_text ul {
+  width: 525px;
+  height: 130px;
+  list-style: none;
+  padding-left: 0;
+}
+.admin_board_content .admin_board_content_banner .admin_board_content_banner_text ul li {
+  height: 36px;
+  padding-top: 5px;
+  font-size: 17px;
+  border-bottom: 1px solid #434656;
+}/*# sourceMappingURL=admin_dashboard.css.map */

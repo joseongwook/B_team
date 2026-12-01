@@ -86,3 +86,25 @@ $lh_2:2;
 $txt_center:center;
 $txt_right:right;
 $txt_left:left;
+
+/* button style */
+.button {
+  display: inline-flex; // 또는 flex (문맥에 맞게 선택)
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border: 1px solid #d9dce2;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+
+  &:hover {
+    background-color: $colorBk;
+    color: $colorWh;
+  }
+}

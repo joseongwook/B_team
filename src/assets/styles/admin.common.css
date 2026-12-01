@@ -12,6 +12,27 @@
 /* 중앙정렬 */
 /* line-height */
 /* text align */
+/* button style */
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border: 1px solid #d9dce2;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.button:hover {
+  background-color: #222222;
+  color: #FFFFFF;
+}
+
 @font-face {
   font-family: "SUIT Variable";
   src: url("../fonts/SUIT-Variable.woff2") format("woff2-variations");
