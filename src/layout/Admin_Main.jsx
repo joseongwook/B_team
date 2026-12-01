@@ -1,19 +1,21 @@
 import React from 'react'
+import {Routes, Route} from "react-router";
 import AdminNav from './Admin_Nav'
 import AdminLogin from '../components/Admin_Login/Admin_Login'
 import AdminDashBoard from '../components/Admin_DashBoard/Admin_DashBoard'
-import {Routes, Route} from "react-router";
-// import AdminDashBoard from "../components/Admin_DashBoard/Admin_DashBoard";
+import Notfound from "../components/Sub_Notfound/Notfound";
+
 function Admin_Main() {
     return (
         <>
-            <aside>
+            <aside className='adminAside'>
                 <AdminNav/>
             </aside>
-            <main>
+            <main className='adminMain'>
                 <Routes>
-                    <Route path="/admin/login" element={<AdminLogin/>} />
-                    <Route path="/admin/dashboard" element={<AdminDashBoard/>} />
+                    <Route path="/login" element={<AdminLogin/>} />
+                    <Route path="/dashboard" element={<AdminDashBoard/>} />
+                    <Route path="*" element={<Notfound />} />
                 </Routes>
             </main>
         </>
