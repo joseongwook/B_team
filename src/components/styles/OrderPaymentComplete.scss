@@ -1,0 +1,99 @@
+
+@charset "utf-8";
+
+@use '../../assets/styles/variables' as *;
+
+
+// ======================================
+// 01. FONT
+// ======================================
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@font-face {
+  font-family: 'SUIT Variable';
+  src: url('../../assets/fonts/SUIT-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('../../assets/fonts/GmarketSansMedium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+// ==========================
+
+.fa-calendar-days {
+  color: #0073E9;
+  font-size: 16px;
+  margin-left: 5px;
+}
+
+// ======================================
+// 주문 상품 목록
+// ======================================
+
+.order_list {
+  width: 100%;
+  background-color: $colorWh;
+
+  // 개별 상품
+  .order_item {
+    display: flex;
+    gap: 20px;
+    padding: 25px;
+    color: $colorCh;
+
+    // 마지막 상품을 제외한 구분선
+    &:not(:last-child) {
+      border-bottom: 1px dashed $colorGr;
+    }
+
+    // 상품 이미지
+    .order_img {
+      display: block;
+      flex-shrink: 0;
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    // 상품 정보
+    .order_info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      // 상품명
+      .order_name {
+        max-width: 320px;
+        margin: 0;
+
+        font: {
+          family: $fontSuit;
+          size: $fs18;
+          weight: $fw600;
+        }
+      }
+
+      // 상품 수량
+      .order_quantity {
+        margin: 0;
+
+        font: {
+          family: $fontSuit;
+          size: $fs16;
+          weight: $fw400;
+        }
+      }
+    }
+  }
+}
+
