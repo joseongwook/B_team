@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import logo from '../../assets/images/logo.svg';
-import '../styles/login.css';
+import '../styles/Login.css';
 import loginQr from '../../assets/images/login_qr.png';
 
 function Login() {
@@ -11,7 +11,7 @@ function Login() {
 
   return (
     <>
-      <section className="login">
+      <section className="login section_wrap">
 
         {/* 공통 영역 : 쿠팡 로고 */}
         <img src={logo} alt="쿠팡 로고" />

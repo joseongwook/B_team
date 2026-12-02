@@ -46,49 +46,46 @@
   font-style: normal;
   font-display: swap;
 }
-.fa-calendar-days {
-  color: #0073E9;
-  font-size: 16px;
-  margin-left: 5px;
-}
-
-.order_list {
-  width: 100%;
-  background-color: #FFFFFF;
-}
-.order_list .order_item {
-  display: flex;
-  gap: 20px;
-  padding: 25px;
+.order_complete {
+  width: 1600px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 100px 20px;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: "SUIT Variable";
   color: #434656;
 }
-.order_list .order_item:not(:last-child) {
-  border-bottom: 1px dashed #A7AABC;
-}
-.order_list .order_item .order_img {
+.order_complete img {
   display: block;
-  flex-shrink: 0;
-  width: 120px;
-  height: 120px;
-  -o-object-fit: cover;
-     object-fit: cover;
-  border-radius: 5px;
+  width: 60px;
+  height: auto;
+  margin: 0 auto 25px;
 }
-.order_list .order_item .order_info {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.order_list .order_item .order_info .order_name {
-  max-width: 320px;
-  margin: 0;
-  font-family: "SUIT Variable";
-  font-size: 1.125rem;
+.order_complete p {
+  margin-bottom: 40px;
+  font-size: 1.375rem;
   font-weight: 600;
 }
-.order_list .order_item .order_info .order_quantity {
-  margin: 0;
+.order_complete button {
+  display: block;
+  width: 400px;
+  height: 45px;
+  margin: 0 auto;
+  border: 1px solid #0073E9;
+  border-radius: 7px;
+  box-sizing: border-box;
+  cursor: pointer;
   font-family: "SUIT Variable";
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 600;
+}
+.order_complete button:first-of-type {
+  background-color: #FFFFFF;
+  color: #0073E9;
+  margin-bottom: 15px;
+}
+.order_complete button:last-of-type {
+  background-color: #0073E9;
+  color: #FFFFFF;
 }/*# sourceMappingURL=OrderPaymentComplete.css.map */
