@@ -17,7 +17,7 @@ const agreements = [
 
 function SignUp() {
   return (
-    <section className="signUp">
+    <section className="signUp section_wrap">
       <img src={logo} alt="쿠팡 로고" />
       
       <div className='signUp_top'>

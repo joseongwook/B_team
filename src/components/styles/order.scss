@@ -28,80 +28,727 @@
 
 // ===============================
 
-.order{
+.order {
   width: $inner;
   margin: $auto;
+  padding: 40px 0 80px;
+  font-family: 'SUIT Variable', sans-serif;
+  color: $colorCh;
 
-    h2{
-      margin-bottom: 10px;
+  h2 {
+    margin-bottom: 25px;
+    font-weight: $fw700;
+  }
+
+  h3 {
+    font: {
+      size: $fs18;
+      weight: $fw700;
     }
-  
-    h3{
-      font:{
-        size: $fs18;
-        weight: $fw700;
+  }
+
+  // ======================================
+  // 01. 공통 입력 요소
+  // ======================================
+
+  button,
+  input,
+  select {
+    font-family: inherit;
+    color: $colorCh;
+    box-sizing: border-box;
+  }
+
+  button,
+  select,
+  label {
+    cursor: pointer;
+  }
+
+  // 라디오 버튼
+
+  input[type="radio"] {
+    appearance: none;
+    display: inline-block;
+    position: relative;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    border: 1px solid $colorGr;
+    border-radius: 50%;
+    background-color: $colorWh;
+    vertical-align: middle;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    &:checked {
+      border-color: $colorBl;
+      background-color: $colorBl;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: $colorWh;
+        transform: translate(-50%, -50%);
+      }
+
+      + label {
+        color: $colorBl;
+        font-weight: $fw600;
       }
     }
+  }
+
+  // 체크박스
+
+  input[type="checkbox"] {
+    appearance: none;
+    position: relative;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    border: 1px solid $colorGr;
+    border-radius: 5px;
+    background-color: $colorWh;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    &:checked {
+      background-color: $colorBl;
+      border-color: $colorBl;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        width: 5px;
+        height: 10px;
+        border-right: 2px solid $colorWh;
+        border-bottom: 2px solid $colorWh;
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+    }
+  }
+
+  input:focus-visible,
+  button:focus-visible,
+  select:focus-visible {
+    outline: 2px solid $colorBl;
+    outline-offset: 3px;
+  }
+
+  // 셀렉트 및 텍스트 입력창
+
+  select,
+  input[type="text"],
+  input[type="tel"] {
+    height: 48px;
+    padding: 0 15px;
+    border: 1px solid $colorGr;
+    border-radius: 5px;
+    background-color: $colorWh;
+    font-size: $fs16;
+  }
 
 
-  .order_inner{
+  // ======================================
+  // 02. 전체 주문 영역
+  // ======================================
+
+  .order_inner {
     display: flex;
+    align-items: flex-start;
     gap: 30px;
 
-    .order_L{background-color: $colorWh; width: 1150px; padding: 20px; box-sizing: border-box;
-    
-      .address_top{
+
+    // ======================================
+    // 03. 왼쪽 주문 정보 영역
+    // ======================================
+
+    .order_L {
+      flex: 1;
+      min-width: 0;
+      width: 1150px;
+      padding: 20px;
+      box-sizing: border-box;
+      background-color: $colorWh;
+
+
+      // ======================================
+      // 03-1. 배송지 상단
+      // ======================================
+
+      .address_top {
         display: flex;
-        gap: 30px;
+        align-items: center;
+        gap: 25px;
         border-bottom: 1px solid $colorGr;
-      }
 
-      .address_bottom{
-        .badge{
-          margin:{
-            top: 10px;
-            bottom: 20px;
-          };
-          
-          display: flex;
-          gap: 8px;
+        h3 {
+          margin-right: 15px;
+        }
 
-          p{
-          border-radius: 50px;
-          padding: 2px 8px;
-          box-sizing: border-box;
-          font-weight: $fw500;
+        button {
+          padding: 10px 15px;
+          border: none;
+          border-bottom: 2px solid transparent;
+          background: transparent;
+          font-size: $fs14;
+          color: $colorGr;
 
-          &:first-child{
-            border: 1px solid $colorGr;
-            color: $colorCh;
+          &:first-of-type {
+            border-bottom-color: $colorBl;
+            color: $colorBl;
+            font-weight: $fw600;
           }
-          &:nth-child(2){
-            border: 1px solid #023A8B;
-            color: #023A8B;
+
+          &:hover {
+            color: $colorBl;
           }
-          &:last-child{
-            border: 1px solid #0073E9;
-            color: #0073E9;
+
+          &:last-child {
+            padding: 10px;
           }
         }
       }
+
+
+      // ======================================
+      // 03-2. 배송지 하단
+      // ======================================
+
+      .address_bottom {
+        display: block;
+
+        .badge {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin: 10px 0 20px;
+
+          p {
+            margin: 0;
+            padding: 2px 8px;
+            border-radius: 50px;
+            box-sizing: border-box;
+
+            font: {
+              size: $fs14;
+              weight: $fw500;
+            }
+
+            &:first-child {
+              border: 1px solid $colorGr;
+              color: $colorCh;
+            }
+
+            &:nth-child(2) {
+              border: 1px solid #023A8B;
+              color: #023A8B;
+            }
+
+            &:last-child {
+              border: 1px solid #0073E9;
+              color: #0073E9;
+            }
+          }
+        }
+
+        .address {
+          display: block;
+
+          p {
+            margin: 0 0 5px;
+            font-size: $fs16;
+            line-height: 1.6;
+
+            &:last-child {
+              margin: 15px 0 50px;
+            }
+          }
+        }
       }
-      .address p:last-child{
-        margin: 10px 0px 40px;
+
+
+      // ======================================
+      // 04. 배송 상품 영역
+      // ======================================
+
+      .delivery {
+        display: block;
+
+        // 도착 예정일
+
+        .arrive {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 7px;
+          margin-top: 15px;
+          padding-bottom: 15px;
+          border-bottom: 1px solid $colorGr;
+          font-weight: $fw600;
+
+          label {
+            margin-right: 20px;
+
+            i {
+              margin-left: 5px;
+              color: $colorBl;
+            }
+          }
+        }
+
+
+        // ======================================
+        // 04-1. 주문 상품 리스트
+        // ======================================
+
+        .order_list {
+          width: 100%;
+          background-color: $colorWh;
+
+          .order_item {
+            display: flex;
+            align-items: stretch;
+            gap: 20px;
+            padding: 20px 10px;
+
+            &:not(:last-child) {
+              border-bottom: 1px dashed $colorGr;
+            }
+
+            // 상품 이미지
+
+            .order_img {
+              display: block;
+              flex-shrink: 0;
+              width: 100px;
+              height: 100px;
+              object-fit: cover;
+              border-radius: 5px;
+            }
+
+            // 상품 정보
+
+            .order_info {
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              padding: 3px 0;
+
+              .order_name {
+                max-width: 1000px;
+                margin: 0;
+                line-height: 1.5;
+
+                font: {
+                  size: $fs16;
+                  weight: $fw600;
+                }
+              }
+
+              .order_quantity {
+                margin: 0;
+                font-size: $fs14;
+              }
+            }
+          }
+        }
+      }
+
+
+      // ======================================
+      // 05. 결제 수단
+      // ======================================
+
+      .payment {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 10px;
+        margin-top: 45px;
+        
+
+        h3 {
+          width: 100%;
+          margin-bottom: 15px;
+        }
+
+
+        // ======================================
+        // 05-1. 결제 수단 선택 버튼
+        // ======================================
+
+        .payment_option {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 7px;
+          width: 100%;
+          margin-bottom: 20px;
+          padding-bottom: 15px;
+          border-bottom: 1px solid $colorGr;
+
+          label {
+            margin-right: 20px;
+            font-size: $fs16;
+          }
+        }
+
+
+        // ======================================
+        // 05-2. 쿠페이 머니
+        // ======================================
+
+        .money_payment {
+          flex: 1;
+          padding: 5px 0 10px 25px;
+
+          p {
+            margin: 5px 0;
+            font-size: $fs14;
+            line-height: 1.6;
+          }
+        }
+
+
+        // ======================================
+        // 05-3. 신용 / 체크카드
+        // ======================================
+
+        .card_payment {
+          display: flex;
+          flex: 1;
+          min-width: 0;
+          align-items: center;
+          gap: 15px;
+          padding-left: 25px;
+
+          select {
+            min-width: 0;
+
+            &:first-child {
+              flex: 2;
+            }
+
+            &:last-child {
+              flex: 1;
+            }
+          }
+        }
+
+
+        // ======================================
+        // 05-4. 다른 결제 수단
+        // ======================================
+
+        .other_payment_wrap {
+          flex: 1;
+          padding: 20px 25px;
+          box-sizing: border-box;
+          border-radius: 5px;
+
+
+          // 세부 결제 수단 선택
+
+          .other_payment_option {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 20px;
+
+            label {
+              margin-right: 15px;
+              font-size: $fs14;
+            }
+          }
+
+
+          // 계좌이체
+
+          .other_payment {
+            select {
+              width: 300px;
+              max-width: 100%;
+            }
+          }
+
+
+          // 법인카드, 휴대폰, 무통장입금 공통
+
+          .corporate_card,
+          .mobile_payment,
+          .virtual_payment {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+
+            select,
+            input[type="text"],
+            input[type="tel"] {
+              width: 240px;
+              max-width: 100%;
+            }
+
+            p {
+              width: 100%;
+              margin: 0;
+              font-size: $fs14;
+              line-height: 1.6;
+            }
+          }
+
+
+          // 현금영수증 신청
+
+          .cash_receipt {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            width: 100%;
+            margin-top: 10px;
+            font-size: $fs14;
+          }
+        }
+
+
+        // ======================================
+        // 05-5. 기본 결제 수단 설정
+        // ======================================
+
+        .default_payment {
+          display: flex;
+          align-items: center;
+          gap: 7px;
+          margin: 15px 0 15px auto;
+          font-size: $fs14;
+          white-space: nowrap;
+        }
+
+        .card_payment + .default_payment {
+          margin: 0 0 0 auto;
+        }
+      }
     }
 
-    .arrive{
-      margin-top: 15px;
-      border-bottom: 1px solid $colorGr;
-      font-weight: $fw600;
-      :nth-child(2),input{
-        margin-right: 7px;
+
+    // ======================================
+    // 06. 오른쪽 최종 결제 금액 영역
+    // ======================================
+
+    .order_R {
+      position: sticky;
+      top: 30px;
+      flex-shrink: 0;
+      width: 420px;
+      max-width: 35%;
+      height: auto;
+      box-sizing: border-box;
+
+
+      // ======================================
+      // 06-1. 최종 결제 금액 박스
+      // ======================================
+
+      .price_inner {
+        width: 100%;
+        padding: 20px;
+        border: 1px solid $colorGr;
+        background-color: $colorWh;
+        border-radius: 10px;
+        box-sizing: border-box;
+
+        h3 {
+          padding-bottom: 15px;
+          margin-bottom: 15px;
+          border-bottom: 1px dashed $colorGr;
+        }
+
+
+        // 금액 공통 행
+
+        .price_row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 12px;
+
+          span {
+            font-size: $fs16;
+          }
+
+          strong {
+            font: {
+              size: $fs18;
+              weight: $fw600;
+            }
+          }
+        }
+
+
+        // ======================================
+        // 06-2. 할인 금액
+        // ======================================
+
+        .discount_area {
+          margin-bottom: 15px;
+
+          .total_discount {
+            margin-bottom: 7px;
+
+            strong {
+              color: #e53935;
+            }
+          }
+
+          .sub_discount {
+            margin-bottom: 5px;
+
+            span {
+              color: $colorGr;
+              font-size: $fs14;
+            }
+          }
+        }
+
+
+        // 배송비
+
+        .delivery_price {
+          margin-bottom: 20px;
+        }
+
+
+        // ======================================
+        // 06-3. 총 주문 금액
+        // ======================================
+
+        .total_price {
+          padding-top: 20px;
+          margin-bottom: 0;
+          border-top: 1px dashed $colorGr;
+
+          span {
+            font: {
+              size: $fs18;
+              weight: $fw700;
+            }
+          }
+
+          strong {
+            font: {
+              size: 24px;
+              weight: $fw700;
+            }
+          }
+        }
+      }
+      
+
+      // ======================================
+      // 06-4. 약관 동의
+      // ======================================
+
+      .agree {
+        border: 1px solid $colorGr;
+        background-color: $colorWh;
+        width: 100%;
+        margin-top: 20px;
+        padding: 20px;
+        border-bottom: 1px solid $colorGr;
+        box-sizing: border-box;
+
+        // 약관 문구 및 보기 버튼
+        .agree_row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 15px;
+          margin-bottom: 12px;
+
+          p {
+            flex: 1;
+            min-width: 0;
+            margin: 0;
+            font: {
+              size: $fs14;
+              weight: $fw500;
+            }
+            color: $colorCh;
+            line-height: 1.5;
+          }
+
+          button {
+            flex-shrink: 0;
+            padding: 0;
+            border: none;
+            background: transparent;
+            font-size: 12px;
+            color: #767676;
+            white-space: nowrap;
+
+            &:hover {
+              color: $colorBl;
+              text-decoration: underline;
+            }
+          }
+        }
+
+        // 오픈마켓 안내 문구
+        .agree_notice {
+          margin: 20px 0 0;
+          font-size: 12px;
+          color: #767676;
+          line-height: 1.5;
+          word-break: keep-all;
+        }
+      }
+
+      // 최종 결제 동의 문구
+      .agree_final {
+        margin: 15px 5px 0;
+        font-size: 12px;
+        color: $colorCh;
+        line-height: 1.6;
+        word-break: keep-all;
+      }
+      
+      
+      // ======================================
+      // 06-5. 결제하기 버튼
+      // ======================================
+
+      .order_btn {
+        width: 100%;
+        height: 60px;
+        margin-top: 25px;
+        border: none;
+        border-radius: 8px;
+        background-color: $colorBl;
+        color: $colorWh;
+
+        font: {
+          size: $fs18;
+          weight: $fw600;
+        }
+
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background-color: #005fc5;
+        }
       }
     }
-  }
-    .order_R{background-color: red; width: 420px; height: 380px;}
   }
 }
-
-
