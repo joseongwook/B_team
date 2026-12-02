@@ -16,6 +16,18 @@ main{background:#F6F8FF;}
   font-style: $fs14;
 }
 
+/* 섹션 타이틀 공통 */
+@mixin Title($align: $txt_center, $margin-bottom: 50px) {
+  .title_wrap {
+    margin-bottom: $margin-bottom;
+    text-align: $align;
+
+    .txt_p {
+      color: $colorGr;
+    }
+  }
+}
+
 /* 메인 슬라이드 영역 */
 .main_slide_wrap{
   background: $colorWh;
@@ -69,13 +81,7 @@ main{background:#F6F8FF;}
 
 /* Contents01 */
 .contents01{
-  .title_wrap{
-    margin-bottom: 50px;
-    text-align: $txt_center;
-    .txt_p{
-      color: $colorGr;
-    }
-  }
+ @include Title();
 }
 
 /* Contents02 */
@@ -84,13 +90,7 @@ main{background:#F6F8FF;}
   .content_wrap {
     width: $inner;
     margin: $auto;
-    .title_wrap {
-      margin-bottom: 50px;
-      text-align: $txt_center;
-      .txt_p {
-        color: $colorGr;
-      }
-    }
+    @include Title();
 
     .tab_wrap {
       max-width: 1300px;
@@ -234,37 +234,202 @@ main{background:#F6F8FF;}
 }
 
 /* Contents03 */
-.contents03{
-  padding: 120px 60px;
+.contents03 {
+  padding: 120px 60px 200px;
   display: flex;
   justify-content: space-between;
-  .left{
+
+  .left {
     width: 25%;
+
+    .title_wrap {
+      .txt_p {
+        color: $colorGr;
+        margin-bottom: $mb5;
+      }
+    }
+
+    .timer_wrap {
+      color: $colorBl;
+      font-size: $fs34;
+      font-weight: $fw600;
+      margin-bottom: $mb3;
+    }
+    .view_btn{
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
   }
-  .right{
+
+  .right {
     width: 70%;
 
-    .deal_prd_list{
+    .deal_prd_list {
       display: flex;
       flex-wrap: wrap;
-      gap:40px;
-      
-      .deal_prd_item{
-        width: 48%;
+      gap: 40px;
+
+      .deal_prd_item {
+        width: calc((100% - 40px) / 2);
         display: flex;
         justify-content: space-between;
         background: $colorWh;
         border-radius: 20px;
 
-        .img_box{
+        .img_box {
           max-width: 250px;
           width: 35%;
         }
-        .text_box{
-          width: 60%;
+
+        .text_box {
+          width: 65%;
+          display: flex;
+          justify-content: space-between;
+          flex-direction: column;
+          padding: 15px 20px;
+
+          .info_box {
+            .txt_p {
+              font-size: $fs16;
+              line-height: $lh_12;
+              color: $colorCh;
+
+              .price.cost {
+                font-size: $fs18;
+                color: $colorGr;
+                text-decoration: line-through;
+                font-weight: $fw400;
+              }
+            }
+
+            .price_info {
+              display: flex;
+              gap: 10px;
+              align-items: flex-end;
+
+              .discount {
+                font-size: $fs34;
+                font-weight: $fw700;
+                color: $colorRed;
+                line-height: $lh_12;
+
+                .price_won {
+                  font-size: $fs30;
+                  font-weight: $fw600;
+                }
+              }
+
+              .percent {
+                font-size: $fs28;
+                font-weight: $fw700;
+                color: $colorBl;
+                line-height: $lh_12;
+
+                .price_percent {
+                  font-size: $fs20;
+                  font-weight: $fw600;
+                }
+              }
+            }
+
+            .cart_btn {
+              margin-top: 15px;
+              width: 100%;
+
+              img {
+                max-width: 23px;
+                transition: filter 0.2s ease;
+              }
+
+              &:hover {
+                background-color: #222;
+                color: #fff;
+
+                img {
+                  filter: brightness(0) invert(1);
+                }
+              }
+            }
+          }
         }
       }
     }
   }
-  
+}
+
+
+/* banner 공통 영역 */
+.banner_wrap{
+  .img_box{
+    position: relative;
+
+    .text_box{
+      position: absolute;
+      left:60px;
+      top: 50%;
+      transform: translateY(-50%);
+      .txt_p{
+        font-size: $fs34;
+        font-weight: $fw700;
+        margin-bottom: 13px;
+      }
+      .txt_span{
+        font-size: $fs20;
+      }
+    }
+  }
+}
+
+/* Contents04 */
+.contents04{
+  background: $colorWh;
+  @include Title();
+
+  .content_slide_wrap{
+    width: $inner;
+    margin: $auto 100px;
+
+    .promothion_slide{
+
+      .swiper-slide{
+        overflow: hidden;
+        border-radius: 20px;
+        position: relative;
+
+        .text_box{
+          position: absolute;
+          left: 50px;
+          top: 20%;
+          .txt_p{
+            font-size: $fs30;
+            font-weight: $fw700;
+            color: $colorCh;
+            line-height: $lh_13;
+            margin-bottom: 75px;
+            .txt_span{
+              display: block;
+              font-weight: $fw400;
+              font-size: $fs16;
+              &.top{
+                font-size: $fs14;
+                margin-bottom: $mb5;
+              }
+              &.bottom{
+                margin-top: $mt3;
+              }
+            }
+          }
+        }
+        .more_btn{
+          max-width: 240px;
+          padding: 20px 10px;
+          margin: 0;
+        }
+      }
+    }
+  }
+  .more_btn{
+    max-width: 270px;
+    margin: $auto;
+  }
 }

@@ -56,7 +56,9 @@ function Contents02() {
                         <span className='rating_score'>4.8</span>
                         <span className='review_count'>(2,511)</span>
                       </div>
-                      <strong className='price discount'>24,500 <span className='price_won'>원</span></strong>
+                      <div className='price_info'>
+                        <strong className='price discount'>24,500 <span className='price_won'>원</span></strong>
+                      </div>
                   </div>
                 </div>
               </li>
@@ -77,7 +79,9 @@ function Contents02() {
                         <span className='rating_score'>4.1</span>
                         <span className='review_count'>(1,258)</span>
                       </div>
-                      <strong className='price discount'>18,200 <span className='price_won'>원</span></strong>
+                      <div className='price_info'>
+                        <strong className='price discount'>18,200 <span className='price_won'>원</span></strong>
+                      </div>
                   </div>
                 </div>
               </li>
@@ -98,7 +102,9 @@ function Contents02() {
                         <span className='rating_score'>3.8</span>
                         <span className='review_count'>(258)</span>
                       </div>
-                      <strong className='price discount'>32,000 <span className='price_won'>원</span></strong>
+                      <div className='price_info'>
+                        <strong className='price discount'>32,000 <span className='price_won'>원</span></strong>
+                      </div>
                   </div>
                 </div>
               </li>
@@ -119,7 +125,9 @@ function Contents02() {
                         <span className='rating_score'>4.9</span>
                         <span className='review_count'>(5,918)</span>
                       </div>
-                      <strong className='price discount'>46,000 <span className='price_won'>원</span></strong>
+                      <div className='price_info'>
+                        <strong className='price discount'>46,000 <span className='price_won'>원</span></strong>
+                      </div>
                   </div>
                 </div>
               </li>
@@ -140,7 +148,9 @@ function Contents02() {
                         <span className='rating_score'>4.2</span>
                         <span className='review_count'>(1,915)</span>
                       </div>
-                      <strong className='price discount'>15,500 <span className='price_won'>원</span></strong>
+                      <div className='price_info'>
+                        <strong className='price discount'>15,500 <span className='price_won'>원</span></strong>
+                      </div>
                   </div>
                 </div>
               </li>
@@ -161,7 +171,9 @@ function Contents02() {
                         <span className='rating_score'>4.2</span>
                         <span className='review_count'>(7,247)</span>
                       </div>
-                      <strong className='price discount'>21,700 <span className='price_won'>원</span></strong>
+                      <div className='price_info'>
+                        <strong className='price discount'>21,700 <span className='price_won'>원</span></strong>
+                      </div>
                   </div>
                 </div>
               </li>
@@ -182,7 +194,9 @@ function Contents02() {
                         <span className='rating_score'>4.1</span>
                         <span className='review_count'>(2,111)</span>
                       </div>
-                      <strong className='price discount'>24,500 <span className='price_won'>원</span></strong>
+                      <div className='price_info'>
+                        <strong className='price discount'>24,500 <span className='price_won'>원</span></strong>
+                      </div>
                   </div>
                 </div>
               </li>
@@ -203,7 +217,9 @@ function Contents02() {
                         <span className='rating_score'>4.2</span>
                         <span className='review_count'>(1,031)</span>
                       </div>
-                      <strong className='price discount'>24,500 <span className='price_won'>원</span></strong>
+                      <div className='price_info'>
+                        <strong className='price discount'>24,500 <span className='price_won'>원</span></strong>
+                      </div>
                   </div>
                 </div>
               </li>

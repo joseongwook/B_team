@@ -3,6 +3,8 @@ import MainSlide from '../components/Main/MainSlide'
 import Contents01 from '../components/Main/Contents01'
 import Contents02 from '../components/Main/Contents02'
 import Contents03 from '../components/Main/Contents03'
+import Banner01 from '../components/Main/Banner01'
+import Contents04 from '../components/Main/Contents04'
 function Main() {
   return (
     <>
@@ -11,6 +13,8 @@ function Main() {
         <Contents01/>
         <Contents02/>
         <Contents03/>
+        <Banner01/>
+        <Contents04/>
       </main>
     </>
   )
