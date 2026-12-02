@@ -27,7 +27,7 @@ function MyPage() {
           image: product2,
           name: '유메르 코넬리 블라우스 [6colors]',
           quantity: 1,
-          price: 57200 
+          price: 57200
         },
         {
           id: 3,
