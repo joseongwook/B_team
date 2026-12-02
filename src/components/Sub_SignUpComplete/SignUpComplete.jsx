@@ -3,7 +3,7 @@ import '../styles/SignUpComplete.css';
 
 function SignUpComplete() {
   return (
-    <section className="complete">
+    <section className="complete section_wrap">
       <img
         src={userCheck}
         className="complete_icon"

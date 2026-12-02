@@ -19,6 +19,7 @@ import Rocket from './components/Sub_Rocket/Rocket.jsx';
 import Notfound from './components/Sub_Notfound/Notfound.jsx';
 import OrderPayment from './components/Sub_OrderPayment/OrderPayment.jsx';
 import OrderPaymentComplete from './components/Sub_OrderPaymentComplete/OrderPaymentComplete.jsx';
+import MyPage from './components/Sub_MyPage/MyPage.jsx';
 import AdminApp from './AdminApp';
 
 function CustomerApp() {
@@ -41,6 +42,7 @@ function CustomerApp() {
         <Route path="/sub/family" element={<Family />} />
         <Route path="/sub/rocket" element={<Rocket />} />
         <Route path="/sub/OrderPayment" element={<OrderPayment />} />
+        <Route path="/sub/MyPage" element={<MyPage />} />
         <Route path="/sub/OrderPaymentComplete" element={<OrderPaymentComplete />} />
         <Route path="*" element={<Notfound />} />
       </Routes>
