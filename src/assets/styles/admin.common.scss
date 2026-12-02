@@ -100,7 +100,6 @@
 /* 메인영역 */
 .Admin{
   width:100%;
-  height: calc(100vh - 88px);
   display:flex;
   .adminAside{
     width:256px;
@@ -146,6 +145,8 @@
     height:783px;
     background-color: $colorPm;
     border-bottom: 1px solid $colorGr;
+    padding:0;margin:0;
+    box-sizing: border-box;
   }
 }
 

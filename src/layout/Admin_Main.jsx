@@ -3,6 +3,7 @@ import {Routes, Route} from "react-router";
 import AdminNav from './Admin_Nav'
 import AdminLogin from '../components/Admin_Login/Admin_Login'
 import AdminDashBoard from '../components/Admin_DashBoard/Admin_DashBoard'
+import AdminProductList from '../components/Admin_Product_List/Admin_Product_List'
 import Notfound from "../components/Sub_Notfound/Notfound";
 
 function Admin_Main() {
@@ -15,6 +16,7 @@ function Admin_Main() {
                 <Routes>
                     <Route path="/login" element={<AdminLogin/>} />
                     <Route path="/dashboard" element={<AdminDashBoard/>} />
+                    <Route path="/product-list" element={<AdminProductList/>} />
                     <Route path="*" element={<Notfound />} />
                 </Routes>
             </main>
