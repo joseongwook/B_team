@@ -1,0 +1,4945 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "originX": 0,
+    "originY": 0,
+    "zoomLevel": 0.25,
+    "show": 511,
+    "database": 4,
+    "databaseName": "coupang_renewal",
+    "canvasType": "ERD",
+    "language": 16,
+    "tableNameCase": 8,
+    "columnNameCase": 8,
+    "bracketType": 8,
+    "relationshipDataTypeSync": true,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": 200,
+    "lockSettings": 63
+  },
+  "doc": {
+    "tableIds": [
+      "03hb12onxg0ow7o3959adod80",
+      "03hb16agyt42r351qwvobq0ox",
+      "03hb16dfwqct7a04npp2ga871",
+      "03hb17lwhyshtzklrup9yc6jd",
+      "03hb19bqjqhwpwkr7wqdsef9h",
+      "03hb19wbg9wwrwypgftjchw21",
+      "03hb1b9ef996slzcv7wuqko68",
+      "03hb1bnl2vv12td1r0qv0newo",
+      "03hb1d21s5xv8k048oor9ne2b",
+      "03hb1ep0ucfhzg9zowouxivvk",
+      "03hb1iqqoj2mghiglf6uuy5vi",
+      "03hb1jmtzu5fzzdsoidfa8pbj",
+      "03hb1mi0el7z72etn9794m36k",
+      "03hb1mn8cecsn0rmn58fqcz2r",
+      "03hb1mpozzei7gjuzzpkp8cfb",
+      "03hb1msj9ao2m45lkslnixfqy",
+      "03hb2lvjlm7r5pkd7dimzkhsm",
+      "8a1770e6f5414436a33a4e41",
+      "6f19dbd8d4e54080b684ccf6",
+      "d5de49a6a7344c54a7300e14",
+      "27dca60006e84193983b1e34",
+      "f7c01758fc0f4b918637fa84",
+      "c300129ff01f4575a7ff0cbf",
+      "dd1b24805c2d4e22bd6411ed",
+      "92d3eed6b05942229f7695af",
+      "9228f502aa634a46b270215d",
+      "1539122ca6ab423382a7e113",
+      "b5c7eb16835c4fc5a8498e6a",
+      "14c1ff03de7c413883fb0db2",
+      "983ddc796f324a6ea98fca57",
+      "4e3d94c00a514348bdde3219",
+      "a47fdceb46cb45808650ff3b",
+      "43a77458e4284edf9ddbe005",
+      "aee6fc88edf74e8b995e7344",
+      "14ad60ef68b446b28ab501fe",
+      "eb057c8439de486d8bdd1e99",
+      "a702bdc6532e4a739e6f40c4"
+    ],
+    "relationshipIds": [
+      "a16021d2451a4760bb8b0cab",
+      "09e1a32a120e44d699e7ffee",
+      "1908a9c7ff5945b0ae5e3a6d",
+      "6fb23b0b14a84515ae6933b1",
+      "c96acfc93e7a4be0bd2f8625",
+      "895027a6f971478b9314f95c",
+      "a13f441bd281426b8a820dcc",
+      "fbf908b871de47e287199757",
+      "b49e271991a84373981e9a08",
+      "3e8a9c9b9d734d64b55aa9c2",
+      "bfb4d0b6d8fa4435b9122b47",
+      "ea56c6bba1394351a7440d3b",
+      "e3a3821a44ce4b948814bacd",
+      "ad6ec244cceb488cbcc998a3",
+      "7bbb92cc746c47178c4a66c7",
+      "a288bc996d344f4a8f15666c",
+      "a132b94f7032478fb966197d",
+      "c4ba73745ecc4dabac096614",
+      "2debef0ab46248569334de0c",
+      "8f750a694fa9494a9545d9c2",
+      "024311dde61f41c3883d2cfb",
+      "2167a448e08e4553acdab68c",
+      "e381be679e254830b874f0f9",
+      "018d1e985fab42eb99f95ba8",
+      "a193ac3f43e44cffaa4e1784",
+      "bcec691cd11d4eeaa2a7f055",
+      "8ea4efe6a8934b84b4902e17",
+      "d04ea1c4e8a04c4dba55d5d7",
+      "1650d66ea3a444c38bd7442f",
+      "0bdf9c3741d741f5b93c75ee",
+      "5a8d8ab1c9794a0da5f48782",
+      "9a31c6044c264821a886d765",
+      "76ab2e0a0a5b45febbf1e236",
+      "2aab1ec5c7284b988ab3e8f5",
+      "36f632d38822481ea084ee0f",
+      "4851244cba5d4916a0561594",
+      "3cd62cb0fa984d34baec8c33",
+      "6702f95eb89543ddb1ca5892",
+      "4b27a45da0c54a1cbc2f7b0f",
+      "196df08780ca424fa0f21efa",
+      "5e14a21f734b4ad4a89a3ba9",
+      "038de6d64bf544ae9d99282f",
+      "8beb416399eb4e1db0b093b5",
+      "d89d7aae1a6f46ac94251071",
+      "fe5dcc6c66fe469892c331e6",
+      "b0d31e8067694726ad15c073",
+      "d30c4bf870e14880ae06d3ac",
+      "dd7dede8d95d4e6faf62456f",
+      "d6d4b0e356e04353923fb2b3",
+      "52a87210ecaa46779069253f",
+      "622f9eb7ff0644b4bf59c648",
+      "e0dcf99aaaef4faa8b513553",
+      "c94f18223b5d4295a99d1e7a",
+      "c5fd5412164942d592370378",
+      "ae407f1c1eed45f3a354f7f6"
+    ],
+    "indexIds": [
+      "f65c39c443f24d739cf31133",
+      "0ec0d58ba5a84458b3678b4d",
+      "bc1440109c49403a85e3113c",
+      "f92120734db64e82ae362660",
+      "1077c8efa17a478f8fe784f8",
+      "617dd9ae6ed947b3b97f1a1f",
+      "bed828555943444cb041cd31",
+      "6fb3d38d229c4ffe97dbe9d9",
+      "22be3372d9bf4317b765ca14",
+      "73cda78cf6214be58907f31c",
+      "4bf01420335345528a312b44",
+      "dc5e14ae311c4f198169f835",
+      "566aa16081694d7c8fb9412d",
+      "aab5ea9936a34a9d94a0b95c",
+      "fc1eb71c8e1e453c990ce966",
+      "ce7080fbab334fcbbf708265",
+      "102acb90b0f44b42a7f6d517",
+      "cb51f303eb134691b79a9af1",
+      "4743778f23854a38822ec002",
+      "4d6fb2a35c85417c9a253f61",
+      "8b411a49b58c4143bbe5fe7d",
+      "b0bb030f752242dc99c8c053",
+      "0162fe975ad7478096d0f369",
+      "8329f109d1f04d30ac1a4072",
+      "3c1237364ff9453faf05b8f5",
+      "a3d1116168324075a6817694",
+      "01f97110588444be8ecf98cd",
+      "fe947ebda82845c386154951",
+      "4e7b228c47cc44d2a54a3bcb",
+      "f84b02ea2bf44c558eccaea5",
+      "e2edee479f794485a04d57e8",
+      "647924a007e641f58d4e8cb3"
+    ]
+  },
+  "collections": {
+    "tableEntities": {
+      "03hb12onxg0ow7o3959adod80": {
+        "id": "03hb12onxg0ow7o3959adod80",
+        "name": "category",
+        "comment": "상품 분류: GNB 2Depth, 필요시 관리용 하위분류",
+        "columnIds": [
+          "03hb12um42l5cxy3mo3x46vf2",
+          "03hb12ypostk396tc7d7vqigb",
+          "03hb19kbf0mbu7tvejc796smq",
+          "03hb19pl4gzordcwct4zlcyzd",
+          "10b46aae84a6400e9c3c5ff3",
+          "6d53d18232bb4ec2b1e29dd6",
+          "4f971149da8e4dadbc5b8d2b",
+          "5e622ba1bc364b10b8c8a143"
+        ],
+        "ui": {
+          "x": -36.8421,
+          "y": 96.0524,
+          "color": "#0073E9"
+        }
+      },
+      "03hb16agyt42r351qwvobq0ox": {
+        "id": "03hb16agyt42r351qwvobq0ox",
+        "name": "filter_info",
+        "comment": "카테고리별 필터 연결",
+        "columnIds": [
+          "03hb1ju047ihqeain4amqswy3",
+          "03hb16fu6htaf40azoyotgij7",
+          "03hb16ii0m1cn2q2a2892zaan",
+          "13b270dcd6f94879aecb889c"
+        ],
+        "ui": {
+          "x": 131.5786,
+          "y": 392.4867,
+          "color": "#0073E9"
+        }
+      },
+      "03hb16dfwqct7a04npp2ga871": {
+        "id": "03hb16dfwqct7a04npp2ga871",
+        "name": "filter",
+        "comment": "필터 정의",
+        "columnIds": [
+          "03hb16ljcntffgncaxdifxz9g",
+          "03hb16mghzq0wfc3xql9wil38",
+          "03hb16nokwdms5u6qgfklv8hu",
+          "03hb16pzpy9ag9rhba4w5i890"
+        ],
+        "ui": {
+          "x": -606.579,
+          "y": 423.0526,
+          "color": "#0073E9"
+        }
+      },
+      "03hb17lwhyshtzklrup9yc6jd": {
+        "id": "03hb17lwhyshtzklrup9yc6jd",
+        "name": "filter_details",
+        "comment": "선택형 필터 값",
+        "columnIds": [
+          "03hb17q3ni6hv1c4r5e95zpxl",
+          "03hb17wrzrktvx7g1jmwmrukn",
+          "03hb180ijkjf81ldbr8gu66y4",
+          "e8515704c9ef4a66abf09b38"
+        ],
+        "ui": {
+          "x": -536.8417,
+          "y": 645.8422,
+          "color": "#0073E9"
+        }
+      },
+      "03hb19bqjqhwpwkr7wqdsef9h": {
+        "id": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "products",
+        "comment": "상품 마스터: 기본 판매가, 판매 및 노출 상태",
+        "columnIds": [
+          "03hb19dr0s7nhd1bwihlqu9j0",
+          "71693876451248adb42cc851",
+          "b29c946eb5c442d4ab3b3a6d",
+          "03hb19gog0pazbwmhtoopgxih",
+          "0e43dd092e3841a6846c2f27",
+          "c02bb5b6db5146e4afcd30a1",
+          "03hb1k53hr9n2q6k1qy3mbe0h",
+          "03hb1k7h136v6nuyg8p7fh0tj",
+          "47b0c8d423cf4bffa89f587a",
+          "03hb1kfg36xjfym1z795xgxzs",
+          "03hb1kiug5rrgg18vg9b84g4d",
+          "03hb1dhp4klymw4bura9hvnu1",
+          "03hb1dkgruugp55z2eh8fz2nu",
+          "03hb1dmvwaw6v6mro10g1t19m",
+          "03hb1doufmjm7zz5yh3sd80dg",
+          "03hb1kpuwtx33prwbb0ep9a8q",
+          "03hb1lj6907lxmzrcf4plf21l",
+          "4c3aa25a61474b6e958a22de",
+          "1c9e7ce84f1045e188638354",
+          "707a3f18c32b4ac9abc51a1b",
+          "f68a7e98ce3144d58eebd68c",
+          "21d735f443584343936df003",
+          "9181a2b6befc4f7f9f8bc762",
+          "da96495ef8314d0fa8d66225",
+          "5b11fbaa059344239e91b2e1",
+          "7e109415f33b40a1a2391423",
+          "1fb1a59ab2a64a149e67ddb8",
+          "365c7e9c44aa4650884b90b7",
+          "a4d02b264f2e44b981b7df48",
+          "25134e3e5aea42ab9c18cf46"
+        ],
+        "ui": {
+          "x": 950,
+          "y": 150,
+          "color": "#0073E9"
+        }
+      },
+      "03hb19wbg9wwrwypgftjchw21": {
+        "id": "03hb19wbg9wwrwypgftjchw21",
+        "name": "product_images",
+        "comment": "상품 이미지 및 순서",
+        "columnIds": [
+          "03hb19yno7oly41c1ria82okf",
+          "03hb1a1vntaw5aj3vmkq33cij",
+          "03hb1a4t1j5dewqypob1ezo9g",
+          "03hb1a8nzbbxima0tl2qmfv67",
+          "03hb1abv35vcswannilo3v2b7",
+          "03hb1afnp90dofehlc23u2cn3",
+          "03hb1aiwhpndd5rk6afii9kd9",
+          "03hb1al2pcbigvjvbaq2k7i5i",
+          "03hb1fxwmf6617o4vplpokx37",
+          "b5f012d2f67b4c839f053f2b",
+          "2b9b16832189452b8d9a406f"
+        ],
+        "ui": {
+          "x": 950,
+          "y": 1720,
+          "color": "#0073E9"
+        }
+      },
+      "03hb1b9ef996slzcv7wuqko68": {
+        "id": "03hb1b9ef996slzcv7wuqko68",
+        "name": "product_option",
+        "comment": "구매 가능한 옵션 조합 SKU: 색상+사이즈 등",
+        "columnIds": [
+          "03hb1bbe351yp7jpvsi4b3rip",
+          "03hb1bg0koniifmf1bk55kh14",
+          "03hb1j0j0orzb9v03juxle2iy",
+          "700bd126a8934f4bad961e46",
+          "1f85ff9594fb4baf9436ae8e",
+          "b613358a5a3d4fb982a95776",
+          "e8a68758d367455baad4e824",
+          "c5f1adf3f96048bd812f5bc6",
+          "f9f934a6f82843cebbbbeb06",
+          "588ef0e1fbb84763ae1b37b5"
+        ],
+        "ui": {
+          "x": 950,
+          "y": 1275,
+          "color": "#0073E9"
+        }
+      },
+      "03hb1bnl2vv12td1r0qv0newo": {
+        "id": "03hb1bnl2vv12td1r0qv0newo",
+        "name": "product_discount",
+        "comment": "일반 세일 및 반짝특가 통합: 상품 단위 기간 할인",
+        "columnIds": [
+          "03hb1c0slh8iqgu5jjatcgcqs",
+          "03hb1hs873s6mtpd4nyhuikq1",
+          "9c7a9e849af948278741c23f",
+          "03hb1huszp6mufubf6tt927eo",
+          "7c0f493732744be8a31a7842",
+          "88fd1f711bfa490ab0058653",
+          "0e69221d630c4aec8df93d26"
+        ],
+        "ui": {
+          "x": 4350,
+          "y": 595,
+          "color": "#B87925"
+        }
+      },
+      "03hb1d21s5xv8k048oor9ne2b": {
+        "id": "03hb1d21s5xv8k048oor9ne2b",
+        "name": "product_filter",
+        "comment": "상품별 필터 값: 선택형 또는 수치형",
+        "columnIds": [
+          "03hb1d47l28ic1fnks98d6wwb",
+          "03hb1d9jcn6n95kft4rlj0hvm",
+          "03hb1dwbw05y2v9exye75vfkr",
+          "7676658c9e9d406f9616d5be",
+          "aa8c5665984e46e6a2a28789"
+        ],
+        "ui": {
+          "x": 134.2107,
+          "y": 596.0526,
+          "color": "#0073E9"
+        }
+      },
+      "03hb1ep0ucfhzg9zowouxivvk": {
+        "id": "03hb1ep0ucfhzg9zowouxivvk",
+        "name": "product_info",
+        "comment": "상품 제공고시 및 원산지, 보관방법 등",
+        "columnIds": [
+          "03hb1eqxqkrv2pj3bgyem8c3r",
+          "03hb1eugbg3dplvg7f6n8htxc",
+          "03hb1eyki73kdxrrcvbiukt92",
+          "03hb1f37rjdepbnalasvr5qma",
+          "968b51f0953a44c7900bbaf1"
+        ],
+        "ui": {
+          "x": 950,
+          "y": 2199,
+          "color": "#0073E9"
+        }
+      },
+      "03hb1iqqoj2mghiglf6uuy5vi": {
+        "id": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "customer",
+        "comment": "회원 및 관리자 계정",
+        "columnIds": [
+          "03hb1iu8cl57ddz7ev8iix2hu",
+          "03hb1j6gq5gxpzgpb0ry74zdj",
+          "03hb1jbbg20ml1xnl7hg1dg0h",
+          "14db6e9e46b44018bbfd0f07",
+          "03hb1je8sk49m6jt0c7g3rka4",
+          "b672d55623cb42e88f8ce9bc",
+          "1cea7ffb524e4e51bec9e4ab",
+          "03hb1jjoyf1wcr835z050keig",
+          "eed27791108646bc98b6d66f",
+          "03hb1m662jrcyvs9wmfeeha5a",
+          "f84c6a65197b444c9ee1266e",
+          "34964aad4a344d2e9374cdf9",
+          "668189e68f1e45278d3730b4",
+          "fce4af7226ff408dbada40f2",
+          "9c9dccaef3d14e80a06a8257",
+          "d347c3246db74393b5a4250b"
+        ],
+        "ui": {
+          "x": 1800,
+          "y": 150,
+          "color": "#20867D"
+        }
+      },
+      "03hb1jmtzu5fzzdsoidfa8pbj": {
+        "id": "03hb1jmtzu5fzzdsoidfa8pbj",
+        "name": "product_status",
+        "comment": "판매 상태 코드",
+        "columnIds": [
+          "03hb1jpd3of8codymf9dnd7fy",
+          "03hb1k302zkgo53pbggqclgl4",
+          "b38553f8f7c14229baf47527"
+        ],
+        "ui": {
+          "x": 950,
+          "y": 2474,
+          "color": "#0073E9"
+        }
+      },
+      "03hb1mi0el7z72etn9794m36k": {
+        "id": "03hb1mi0el7z72etn9794m36k",
+        "name": "user_status",
+        "comment": "회원 상태 코드",
+        "columnIds": [
+          "598edb8743de42ea8916910e",
+          "58bc180b80014b66a3acf896",
+          "675a79c5eba54bfab0ad1726"
+        ],
+        "ui": {
+          "x": 1800,
+          "y": 799,
+          "color": "#20867D"
+        }
+      },
+      "03hb1mn8cecsn0rmn58fqcz2r": {
+        "id": "03hb1mn8cecsn0rmn58fqcz2r",
+        "name": "user_status_history",
+        "comment": "회원 상태 및 등급 변경 이력",
+        "columnIds": [
+          "f69efa22c9a64bda916fd746",
+          "45a820eb91d844099f7faf7c",
+          "09c9838567b943f0b56d5163",
+          "ddaae4a9116d4da6b1e62673",
+          "3a462a3b0c6d40228f166c81",
+          "7317f76c539d47469299611c",
+          "b38aca524a5d415787ab161b",
+          "3f560b5e6c5047d192146a92",
+          "57590067015140239a492894",
+          "0e508cac534a44a9aff2fe92",
+          "7029e784d0ad49ec9885643f"
+        ],
+        "ui": {
+          "x": 1800,
+          "y": 1658,
+          "color": "#20867D"
+        }
+      },
+      "03hb1mpozzei7gjuzzpkp8cfb": {
+        "id": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "product_order",
+        "comment": "모의 주문 헤더 및 주문 당시 배송지/금액 스냅샷; 결제 연동 없음",
+        "columnIds": [
+          "8e12660a7c7e4fd0a09a4261",
+          "b340d43a63384c35b88e1676",
+          "60b1882028f144c19aa02f01",
+          "d6f90dad6e1c441dbc551803",
+          "53dc80d619f54393999b1e3f",
+          "d7c862388d86408182af324a",
+          "624788bd99b1409ea816d05b",
+          "9aff2ef162d14085ac55d546",
+          "6f378c632c3b4a78b6cf7675",
+          "75feda41635649adb7535972",
+          "41d045b52b8e453bacb36975",
+          "f7e3110428354b268f6aac29",
+          "d3bbc89a198f48b8bfc6b9f9",
+          "71cf9a7e23394633bd2e6714",
+          "2006f28f729f41c481b291a1",
+          "fe4290db31894e1984aa707c"
+        ],
+        "ui": {
+          "x": 2650,
+          "y": 527,
+          "color": "#B84E69"
+        }
+      },
+      "03hb1msj9ao2m45lkslnixfqy": {
+        "id": "03hb1msj9ao2m45lkslnixfqy",
+        "name": "product_cart",
+        "comment": "회원 장바구니 항목",
+        "columnIds": [
+          "5090069ade4d45c09f4a6a00",
+          "474f7de62189450daadc7b56",
+          "536d03e3c4a74ffdb2d86daf",
+          "bf973bf3c355452fbc3bbd43",
+          "c244a05b02db48d88ca81c96",
+          "4674979d073740e5a84f20c9",
+          "157dd382c83f4c0e96fa7614",
+          "bd8ddfc97b9a4e43ac14d6ee"
+        ],
+        "ui": {
+          "x": 2650,
+          "y": 150,
+          "color": "#B84E69"
+        }
+      },
+      "03hb2lvjlm7r5pkd7dimzkhsm": {
+        "id": "03hb2lvjlm7r5pkd7dimzkhsm",
+        "name": "review",
+        "comment": "구매 후기: 구매한 주문 항목만 작성",
+        "columnIds": [
+          "d4fe57d640e84689883c38da",
+          "d913700ac4464020bdd8b1c5",
+          "cc4389bda41040df8b108a63",
+          "e431462fc7d44cca97af8714",
+          "933bf2ba028449dcacc7978e",
+          "86a5338d1dad40a78f63c7dd",
+          "64808a6ce4b640a186940f2f"
+        ],
+        "ui": {
+          "x": 3500,
+          "y": 150,
+          "color": "#7B61A8"
+        }
+      },
+      "14ad60ef68b446b28ab501fe": {
+        "id": "14ad60ef68b446b28ab501fe",
+        "name": "order_claim",
+        "comment": "취소/교환/반품 요청 (확장 기능)",
+        "columnIds": [
+          "c882b037c9824709ab81576d",
+          "f0f60a8651ae4c1096b6533f",
+          "2d8187de56a642e99c11b5e6",
+          "409565e0315b4ee6a6ffd4a1",
+          "c84d7a8e744843d0b4745b8d",
+          "a6557bafe4d2422595db129f",
+          "9d581043902949149b278220",
+          "568c8369101e4b87abdccd86",
+          "fed0f804a2864d61a7483f28"
+        ],
+        "ui": {
+          "x": 2650,
+          "y": 2168,
+          "color": "#B84E69"
+        }
+      },
+      "14c1ff03de7c413883fb0db2": {
+        "id": "14c1ff03de7c413883fb0db2",
+        "name": "banner",
+        "comment": "메인 슬라이드/띠배너/GNB/중간배너",
+        "columnIds": [
+          "6350ab70c59d4f008d9feddb",
+          "0749dd11283d4882a57419e7",
+          "c172c282128548b4b52d1311",
+          "3c69e07c88954a999df69786",
+          "d159ddb2a1884b72b77c4b6d",
+          "75c4542deb0e42be8fcec62c",
+          "e881a80273de49d4a3035d98",
+          "ba3cb84870ab4c7d9d1cd485",
+          "d2d671105a7248688d6aea9c",
+          "9f746e52b292442cb1b882ef"
+        ],
+        "ui": {
+          "x": 4350,
+          "y": 150,
+          "color": "#B87925"
+        }
+      },
+      "1539122ca6ab423382a7e113": {
+        "id": "1539122ca6ab423382a7e113",
+        "name": "product_view_history",
+        "comment": "최근 본 상품 및 맞춤 추천 근거",
+        "columnIds": [
+          "9966470e90034bc18e8af3b3",
+          "885c97b11b814f6f80fbb302",
+          "e3468a0c9dad473dacc2546a",
+          "72e5bf5561624aa2b4746d82",
+          "97263913bd7443e491275265"
+        ],
+        "ui": {
+          "x": 3473.1708,
+          "y": 1335.561,
+          "color": "#7B61A8"
+        }
+      },
+      "27dca60006e84193983b1e34": {
+        "id": "27dca60006e84193983b1e34",
+        "name": "order_item",
+        "comment": "주문 상세: 구매 당시 상품명/옵션/가격 보존",
+        "columnIds": [
+          "d7bd3320e35840e7aeb856af",
+          "a673609b67bf4f4ba495776e",
+          "4dd91a94eed74f1fb32c52bb",
+          "7617f52f2e0a49199b0fd262",
+          "792554a0aef84d0c9064b631",
+          "45d005bbc85e4693914705e3",
+          "1b54b95fcaaa428787e80217",
+          "1a88dc20bc324dd0a0995be8",
+          "c0f662c04e01408f9e26f898",
+          "162f44e333e747a9bdfce6bb",
+          "db2ebd3887cf4a2eb580e173",
+          "89ee50c32b84422e93276616",
+          "81cf75c1aa514e77914e8964",
+          "02278b8f29f24440a11e2df1"
+        ],
+        "ui": {
+          "x": 2650,
+          "y": 1176,
+          "color": "#B84E69"
+        }
+      },
+      "43a77458e4284edf9ddbe005": {
+        "id": "43a77458e4284edf9ddbe005",
+        "name": "coupon",
+        "comment": "쿠폰 정책",
+        "columnIds": [
+          "26fe2bb11a864cffa44d003b",
+          "b4b638cab88d45b2aa074e31",
+          "1ced8c3657bd4eb1a4913656",
+          "898a861c00fc4e909e221f23",
+          "afc31580e12c425ba20850c0",
+          "c9d4127e3f6842a694833595",
+          "bc31215a7c8d413998279350",
+          "8f0fa03042b6457fa181dfcc"
+        ],
+        "ui": {
+          "x": 2650,
+          "y": 2579,
+          "color": "#B84E69"
+        }
+      },
+      "4e3d94c00a514348bdde3219": {
+        "id": "4e3d94c00a514348bdde3219",
+        "name": "user_terms",
+        "comment": "약관별 회원 동의 이력",
+        "columnIds": [
+          "b059e4b3d18146a28bb83246",
+          "bc51cb2e82d04625b6b86923",
+          "8ab0b6931eea41a4bb0d0c39",
+          "be3af9c69fe24b7697c6c6ae",
+          "edfa6d622d2a4ca986470131"
+        ],
+        "ui": {
+          "x": 1800,
+          "y": 2480,
+          "color": "#20867D"
+        }
+      },
+      "6f19dbd8d4e54080b684ccf6": {
+        "id": "6f19dbd8d4e54080b684ccf6",
+        "name": "user_address",
+        "comment": "회원 배송지 주소록",
+        "columnIds": [
+          "d5c3dd9b04ea41f5aa77f49c",
+          "5fd2896cd1c24cc0aab0c94d",
+          "9d01f71a83974788bf3598bd",
+          "4721eb0bdb7c4e45a87b6129",
+          "871059086b02423f8ec25a75",
+          "1c5c633c23f3478689ff0fc3",
+          "d5c12047a73a4adbb9ad9cdd",
+          "bf05df9043ea498c9bf80904",
+          "7390581da9d04f2a969a88ac",
+          "320cfd2b07bc48d5a90d4c83"
+        ],
+        "ui": {
+          "x": 1800,
+          "y": 1213,
+          "color": "#20867D"
+        }
+      },
+      "8a1770e6f5414436a33a4e41": {
+        "id": "8a1770e6f5414436a33a4e41",
+        "name": "user_grade",
+        "comment": "회원 등급",
+        "columnIds": [
+          "31fcdfe13b8848038d55cfbf",
+          "9fb0c21c82ac48a3b3e54598",
+          "09e9c46fd03448fea74ce4d4"
+        ],
+        "ui": {
+          "x": 1800,
+          "y": 1006,
+          "color": "#20867D"
+        }
+      },
+      "9228f502aa634a46b270215d": {
+        "id": "9228f502aa634a46b270215d",
+        "name": "search_history",
+        "comment": "최근 검색어: 회원/비회원 세션",
+        "columnIds": [
+          "bbbdc8f251d6477da282f6db",
+          "f4d2ad3a25bd4a929f6efdde",
+          "c46978112a984237a55d2173",
+          "90c2362e203543969039e64b",
+          "f420035b3e974e2996cea107"
+        ],
+        "ui": {
+          "x": 100,
+          "y": 1800,
+          "color": "#0073E9"
+        }
+      },
+      "92d3eed6b05942229f7695af": {
+        "id": "92d3eed6b05942229f7695af",
+        "name": "review_keyword_map",
+        "comment": "후기와 속성 키워드 매핑",
+        "columnIds": [
+          "aa603bfa6d084dfdae60e201",
+          "d55dfd94be8046929daf7196"
+        ],
+        "ui": {
+          "x": 3500,
+          "y": 941,
+          "color": "#7B61A8"
+        }
+      },
+      "983ddc796f324a6ea98fca57": {
+        "id": "983ddc796f324a6ea98fca57",
+        "name": "terms",
+        "comment": "회원가입 약관 버전 관리",
+        "columnIds": [
+          "d66f2d28bb304f74be85e4c7",
+          "7edc32d85957433e81dcfcb9",
+          "f2a98b6281e0439bbc88608c",
+          "86d3cabb5ffc42dfb9ed5cab",
+          "a4c7d6147bac41a792d23095",
+          "3e80af61f07e4fde8bf3640b",
+          "97bb17f90cfe460f8cbfba15"
+        ],
+        "ui": {
+          "x": 1800,
+          "y": 2137,
+          "color": "#20867D"
+        }
+      },
+      "a47fdceb46cb45808650ff3b": {
+        "id": "a47fdceb46cb45808650ff3b",
+        "name": "product_change_history",
+        "comment": "상품 등록/수정/판매상태/노출 변경 이력",
+        "columnIds": [
+          "21e5290b8c1f40a295492b31",
+          "13c5f2cd319946e7a6bb5d13",
+          "f2b56702dedd43f4a3db8018",
+          "2488b3de9ad441b4bbf0eca9",
+          "d191c150aeea47d087dfe45e",
+          "10ae0596a82b45089914bc59",
+          "70b2de7850a54008886feab9",
+          "21db4209bab24fcba51046ec"
+        ],
+        "ui": {
+          "x": 950,
+          "y": 2922,
+          "color": "#0073E9"
+        }
+      },
+      "a702bdc6532e4a739e6f40c4": {
+        "id": "a702bdc6532e4a739e6f40c4",
+        "name": "search_suggestion",
+        "comment": "연관 추천 검색어 (운영 또는 집계 결과)",
+        "columnIds": [
+          "758c8f28d177456aab25eb73",
+          "121ec12e5cf04d80a2e3727c",
+          "7305d7f6dca547b6b1387185",
+          "22c6314571f8467d94ba241d",
+          "1869b56bfc0d49dda8501920"
+        ],
+        "ui": {
+          "x": 100,
+          "y": 1525,
+          "color": "#0073E9"
+        }
+      },
+      "aee6fc88edf74e8b995e7344": {
+        "id": "aee6fc88edf74e8b995e7344",
+        "name": "user_coupon",
+        "comment": "회원 쿠폰 발급 및 사용 기록",
+        "columnIds": [
+          "20d51d1d560c4733bc335792",
+          "953b9d00c54941609e415734",
+          "c48453f6d993496ab528e774",
+          "ccc2d6f3a4ae497da8eb9711",
+          "cffa96f522614f9f8dccbc42",
+          "863e8cb0bd554a1ebc2f0a72"
+        ],
+        "ui": {
+          "x": 2650,
+          "y": 2956,
+          "color": "#B84E69"
+        }
+      },
+      "b5c7eb16835c4fc5a8498e6a": {
+        "id": "b5c7eb16835c4fc5a8498e6a",
+        "name": "wishlist",
+        "comment": "찜 목록",
+        "columnIds": [
+          "7493732b6cb641d88f19dd54",
+          "e4a60bf33b8e4e3b9b4d673f",
+          "bed94b9ffae24e3890dc610d"
+        ],
+        "ui": {
+          "x": 3500,
+          "y": 1131,
+          "color": "#7B61A8"
+        }
+      },
+      "c300129ff01f4575a7ff0cbf": {
+        "id": "c300129ff01f4575a7ff0cbf",
+        "name": "review_image",
+        "comment": "리뷰 첨부 이미지",
+        "columnIds": [
+          "5d753fa280fa4732ab2fc4b1",
+          "4482f2011d4f46c6b4e17b90",
+          "0140567ef1a54298a5f161e8",
+          "1a9ad33dddd5415784fb0927"
+        ],
+        "ui": {
+          "x": 3500,
+          "y": 493,
+          "color": "#7B61A8"
+        }
+      },
+      "d5de49a6a7344c54a7300e14": {
+        "id": "d5de49a6a7344c54a7300e14",
+        "name": "shipping_type",
+        "comment": "배송 유형: 상품 분류와 별도로 관리",
+        "columnIds": [
+          "d4347d6c22c447c7a20f35a1",
+          "18ce5866e08c45d4b86e1ba3",
+          "387516bc49034682b6d4b348",
+          "d4c9d8fcfd594ba595ef209f"
+        ],
+        "ui": {
+          "x": 950,
+          "y": 2681,
+          "color": "#0073E9"
+        }
+      },
+      "dd1b24805c2d4e22bd6411ed": {
+        "id": "dd1b24805c2d4e22bd6411ed",
+        "name": "review_keyword",
+        "comment": "속성별 후기 필터 키워드",
+        "columnIds": [
+          "537e2dd97dac4dc58f568b7b",
+          "4393041126ad458c8dddec1f",
+          "a6a63974ac51483f90d885ee"
+        ],
+        "ui": {
+          "x": 3500,
+          "y": 734,
+          "color": "#7B61A8"
+        }
+      },
+      "eb057c8439de486d8bdd1e99": {
+        "id": "eb057c8439de486d8bdd1e99",
+        "name": "member_admin_note",
+        "comment": "관리자 회원 메모 / 탈퇴 검토",
+        "columnIds": [
+          "0b4597003b1742d78897e004",
+          "a9cae2a3223a4c21b4c9dc6d",
+          "b61279bde739411d9b303bce",
+          "531c3cce4f634f9fa94f1e7a",
+          "ff00ab1c40e548c387252f62",
+          "3ff93f93161e47aa90d01ec5"
+        ],
+        "ui": {
+          "x": 1800,
+          "y": 2755,
+          "color": "#20867D"
+        }
+      },
+      "f7c01758fc0f4b918637fa84": {
+        "id": "f7c01758fc0f4b918637fa84",
+        "name": "shipment",
+        "comment": "배송 내역: 주문 상세별 배송 추적",
+        "columnIds": [
+          "90bbd4f2a335496798e0b289",
+          "c4cd54d2db1e4371bcf4b47b",
+          "0f898d49c4924e20af045207",
+          "a6a2c8c88e66407781f14b4d",
+          "37fc95d101c1485484c53a38",
+          "88676359a49943298afe9836",
+          "169bf288c4024cdebb45de6f",
+          "f6f3d41bf21440dba3215964",
+          "a9991cadf24049afbf0ee085"
+        ],
+        "ui": {
+          "x": 2577.586,
+          "y": 1805.276,
+          "color": "#B84E69"
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "03hb12um42l5cxy3mo3x46vf2": {
+        "id": "03hb12um42l5cxy3mo3x46vf2",
+        "tableId": "03hb12onxg0ow7o3959adod80",
+        "name": "category_id",
+        "comment": "카테고리 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "03hb12ypostk396tc7d7vqigb": {
+        "id": "03hb12ypostk396tc7d7vqigb",
+        "tableId": "03hb12onxg0ow7o3959adod80",
+        "name": "category_name",
+        "comment": "카테고리명",
+        "dataType": "VARCHAR(80)",
+        "options": 8
+      },
+      "03hb19kbf0mbu7tvejc796smq": {
+        "id": "03hb19kbf0mbu7tvejc796smq",
+        "tableId": "03hb12onxg0ow7o3959adod80",
+        "name": "category_depth",
+        "comment": "1~3단계; GNB는 1~2단계만 노출",
+        "dataType": "TINYINT",
+        "options": 8
+      },
+      "03hb19pl4gzordcwct4zlcyzd": {
+        "id": "03hb19pl4gzordcwct4zlcyzd",
+        "tableId": "03hb12onxg0ow7o3959adod80",
+        "name": "category_high_id",
+        "comment": "상위 분류 FK; 루트 NULL, 자기 참조/순환 금지, 부모 깊이+1",
+        "dataType": "INT",
+        "options": 0
+      },
+      "10b46aae84a6400e9c3c5ff3": {
+        "id": "10b46aae84a6400e9c3c5ff3",
+        "tableId": "03hb12onxg0ow7o3959adod80",
+        "name": "sort_order",
+        "comment": "노출 순서",
+        "dataType": "INT",
+        "default": "0",
+        "options": 8
+      },
+      "4f971149da8e4dadbc5b8d2b": {
+        "id": "4f971149da8e4dadbc5b8d2b",
+        "tableId": "03hb12onxg0ow7o3959adod80",
+        "name": "category_url",
+        "comment": "선택 카테고리 경로; 미지정 시 category_id 기반 React Router 이동",
+        "dataType": "VARCHAR(100)",
+        "options": 4
+      },
+      "5e622ba1bc364b10b8c8a143": {
+        "id": "5e622ba1bc364b10b8c8a143",
+        "tableId": "03hb12onxg0ow7o3959adod80",
+        "name": "icon_url",
+        "comment": "카테고리 아이콘 경로",
+        "dataType": "VARCHAR(1000)",
+        "options": 0
+      },
+      "6d53d18232bb4ec2b1e29dd6": {
+        "id": "6d53d18232bb4ec2b1e29dd6",
+        "tableId": "03hb12onxg0ow7o3959adod80",
+        "name": "active_yn",
+        "comment": "사용 여부",
+        "dataType": "CHAR(1)",
+        "default": "'Y'",
+        "options": 8
+      },
+      "03hb16fu6htaf40azoyotgij7": {
+        "id": "03hb16fu6htaf40azoyotgij7",
+        "tableId": "03hb16agyt42r351qwvobq0ox",
+        "name": "category_id",
+        "comment": "카테고리 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hb16ii0m1cn2q2a2892zaan": {
+        "id": "03hb16ii0m1cn2q2a2892zaan",
+        "tableId": "03hb16agyt42r351qwvobq0ox",
+        "name": "f_id",
+        "comment": "필터 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hb1ju047ihqeain4amqswy3": {
+        "id": "03hb1ju047ihqeain4amqswy3",
+        "tableId": "03hb16agyt42r351qwvobq0ox",
+        "name": "fi_id",
+        "comment": "매핑 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "13b270dcd6f94879aecb889c": {
+        "id": "13b270dcd6f94879aecb889c",
+        "tableId": "03hb16agyt42r351qwvobq0ox",
+        "name": "sort_order",
+        "comment": "정렬 순서",
+        "dataType": "INT",
+        "default": "0",
+        "options": 8
+      },
+      "03hb16ljcntffgncaxdifxz9g": {
+        "id": "03hb16ljcntffgncaxdifxz9g",
+        "tableId": "03hb16dfwqct7a04npp2ga871",
+        "name": "f_id",
+        "comment": "필터 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "03hb16mghzq0wfc3xql9wil38": {
+        "id": "03hb16mghzq0wfc3xql9wil38",
+        "tableId": "03hb16dfwqct7a04npp2ga871",
+        "name": "f_name",
+        "comment": "필터명",
+        "dataType": "VARCHAR(80)",
+        "options": 8
+      },
+      "03hb16nokwdms5u6qgfklv8hu": {
+        "id": "03hb16nokwdms5u6qgfklv8hu",
+        "tableId": "03hb16dfwqct7a04npp2ga871",
+        "name": "f_type",
+        "comment": "RADIO=단일 선택, CHECKBOX=복수 선택, RANGE=수치; 등록 시 유형과 값 일치 검증",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "03hb16pzpy9ag9rhba4w5i890": {
+        "id": "03hb16pzpy9ag9rhba4w5i890",
+        "tableId": "03hb16dfwqct7a04npp2ga871",
+        "name": "f_desc",
+        "comment": "설명",
+        "dataType": "TEXT",
+        "options": 0
+      },
+      "03hb17q3ni6hv1c4r5e95zpxl": {
+        "id": "03hb17q3ni6hv1c4r5e95zpxl",
+        "tableId": "03hb17lwhyshtzklrup9yc6jd",
+        "name": "fd_id",
+        "comment": "필터 값 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "03hb17wrzrktvx7g1jmwmrukn": {
+        "id": "03hb17wrzrktvx7g1jmwmrukn",
+        "tableId": "03hb17lwhyshtzklrup9yc6jd",
+        "name": "f_id",
+        "comment": "필터 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hb180ijkjf81ldbr8gu66y4": {
+        "id": "03hb180ijkjf81ldbr8gu66y4",
+        "tableId": "03hb17lwhyshtzklrup9yc6jd",
+        "name": "f_option",
+        "comment": "표시 값",
+        "dataType": "VARCHAR(100)",
+        "options": 8
+      },
+      "e8515704c9ef4a66abf09b38": {
+        "id": "e8515704c9ef4a66abf09b38",
+        "tableId": "03hb17lwhyshtzklrup9yc6jd",
+        "name": "sort_order",
+        "comment": "정렬 순서",
+        "dataType": "INT",
+        "default": "0",
+        "options": 8
+      },
+      "03hb19dr0s7nhd1bwihlqu9j0": {
+        "id": "03hb19dr0s7nhd1bwihlqu9j0",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "p_id",
+        "comment": "상품 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "03hb19gog0pazbwmhtoopgxih": {
+        "id": "03hb19gog0pazbwmhtoopgxih",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "category_id",
+        "comment": "상품 분류 FK; 임시저장은 NULL 허용, 판매 전 필수",
+        "dataType": "INT",
+        "options": 0
+      },
+      "03hb1dhp4klymw4bura9hvnu1": {
+        "id": "03hb1dhp4klymw4bura9hvnu1",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "create_date",
+        "comment": "등록일",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "03hb1dkgruugp55z2eh8fz2nu": {
+        "id": "03hb1dkgruugp55z2eh8fz2nu",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "create_id",
+        "comment": "등록 관리자 FK",
+        "dataType": "INT",
+        "options": 0
+      },
+      "03hb1dmvwaw6v6mro10g1t19m": {
+        "id": "03hb1dmvwaw6v6mro10g1t19m",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "last_update_date",
+        "comment": "수정일",
+        "dataType": "DATETIME",
+        "options": 0
+      },
+      "03hb1doufmjm7zz5yh3sd80dg": {
+        "id": "03hb1doufmjm7zz5yh3sd80dg",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "last_update_id",
+        "comment": "수정 관리자 FK",
+        "dataType": "INT",
+        "options": 0
+      },
+      "03hb1k53hr9n2q6k1qy3mbe0h": {
+        "id": "03hb1k53hr9n2q6k1qy3mbe0h",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "p_status",
+        "comment": "판매 상태 FK; 최초 DRAFT, 판매 전 필수값 및 기본 옵션 검증",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hb1k7h136v6nuyg8p7fh0tj": {
+        "id": "03hb1k7h136v6nuyg8p7fh0tj",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "p_view_yn",
+        "comment": "고객 노출 여부 Y/N; 임시저장·삭제·판매종료는 노출 금지",
+        "dataType": "CHAR(1)",
+        "default": "'N'",
+        "options": 8
+      },
+      "03hb1kfg36xjfym1z795xgxzs": {
+        "id": "03hb1kfg36xjfym1z795xgxzs",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "p_original_price",
+        "comment": "정가; 임시저장은 NULL 허용, 판매 전 필수",
+        "dataType": "DECIMAL(12,0)",
+        "options": 0
+      },
+      "03hb1kiug5rrgg18vg9b84g4d": {
+        "id": "03hb1kiug5rrgg18vg9b84g4d",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "p_price",
+        "comment": "기본 판매가; 임시저장은 NULL 허용, 판매 전 필수",
+        "dataType": "DECIMAL(12,0)",
+        "options": 0
+      },
+      "03hb1kpuwtx33prwbb0ep9a8q": {
+        "id": "03hb1kpuwtx33prwbb0ep9a8q",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "p_address",
+        "comment": "발송지",
+        "dataType": "VARCHAR(255)",
+        "options": 0
+      },
+      "03hb1lj6907lxmzrcf4plf21l": {
+        "id": "03hb1lj6907lxmzrcf4plf21l",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "del_yn",
+        "comment": "논리 삭제 여부",
+        "dataType": "CHAR(1)",
+        "default": "'N'",
+        "options": 8
+      },
+      "0e43dd092e3841a6846c2f27": {
+        "id": "0e43dd092e3841a6846c2f27",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "brand_name",
+        "comment": "브랜드",
+        "dataType": "VARCHAR(100)",
+        "options": 0
+      },
+      "1c9e7ce84f1045e188638354": {
+        "id": "1c9e7ce84f1045e188638354",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "p_desc",
+        "comment": "상품 상세설명",
+        "dataType": "LONGTEXT",
+        "options": 0
+      },
+      "1fb1a59ab2a64a149e67ddb8": {
+        "id": "1fb1a59ab2a64a149e67ddb8",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "unit_base_quantity",
+        "comment": "표시 기준량 예: 100g",
+        "dataType": "DECIMAL(12,3)",
+        "options": 0
+      },
+      "21d735f443584343936df003": {
+        "id": "21d735f443584343936df003",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "free_shipping_min",
+        "comment": "무료배송 기준",
+        "dataType": "DECIMAL(12,0)",
+        "options": 0
+      },
+      "25134e3e5aea42ab9c18cf46": {
+        "id": "25134e3e5aea42ab9c18cf46",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "delivery_guide",
+        "comment": "보관/수령 팁 및 배송 안내",
+        "dataType": "TEXT",
+        "options": 0
+      },
+      "365c7e9c44aa4650884b90b7": {
+        "id": "365c7e9c44aa4650884b90b7",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "selling_point",
+        "comment": "상품 상세 핵심 카피",
+        "dataType": "VARCHAR(255)",
+        "options": 0
+      },
+      "47b0c8d423cf4bffa89f587a": {
+        "id": "47b0c8d423cf4bffa89f587a",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "shipping_type_id",
+        "comment": "배송 유형 FK; 임시저장은 NULL 허용, 판매 전 필수",
+        "dataType": "INT",
+        "options": 0
+      },
+      "4c3aa25a61474b6e958a22de": {
+        "id": "4c3aa25a61474b6e958a22de",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "seller_name",
+        "comment": "선택 표시용 판매자명(직접 입력); 별도 판매자 계정 및 관리 기능 없음",
+        "dataType": "VARCHAR(100)",
+        "options": 0
+      },
+      "5b11fbaa059344239e91b2e1": {
+        "id": "5b11fbaa059344239e91b2e1",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "unit_quantity",
+        "comment": "단위가격 계산용 총 용량/중량",
+        "dataType": "DECIMAL(12,3)",
+        "options": 0
+      },
+      "707a3f18c32b4ac9abc51a1b": {
+        "id": "707a3f18c32b4ac9abc51a1b",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "return_address",
+        "comment": "교환 반품 주소",
+        "dataType": "VARCHAR(255)",
+        "options": 0
+      },
+      "71693876451248adb42cc851": {
+        "id": "71693876451248adb42cc851",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "p_code",
+        "comment": "상품 관리 코드; 전체 상품에서 유일, 임시저장 시에도 자동 발급",
+        "dataType": "VARCHAR(80)",
+        "options": 12
+      },
+      "7e109415f33b40a1a2391423": {
+        "id": "7e109415f33b40a1a2391423",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "unit_name",
+        "comment": "단위 g/ml/개 등",
+        "dataType": "VARCHAR(20)",
+        "options": 0
+      },
+      "9181a2b6befc4f7f9f8bc762": {
+        "id": "9181a2b6befc4f7f9f8bc762",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "rocket_growth_yn",
+        "comment": "로켓그로스 체크 여부",
+        "dataType": "CHAR(1)",
+        "default": "'N'",
+        "options": 8
+      },
+      "a4d02b264f2e44b981b7df48": {
+        "id": "a4d02b264f2e44b981b7df48",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "return_policy",
+        "comment": "교환/반품 안내",
+        "dataType": "TEXT",
+        "options": 0
+      },
+      "b29c946eb5c442d4ab3b3a6d": {
+        "id": "b29c946eb5c442d4ab3b3a6d",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "p_name",
+        "comment": "상품명; 임시저장은 NULL 허용, 판매 전 필수",
+        "dataType": "VARCHAR(255)",
+        "options": 0
+      },
+      "c02bb5b6db5146e4afcd30a1": {
+        "id": "c02bb5b6db5146e4afcd30a1",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "manufacturer",
+        "comment": "제조사",
+        "dataType": "VARCHAR(100)",
+        "options": 0
+      },
+      "da96495ef8314d0fa8d66225": {
+        "id": "da96495ef8314d0fa8d66225",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "low_stock_threshold",
+        "comment": "재고 부족 기준(기본 10개 미만)",
+        "dataType": "INT",
+        "default": "10",
+        "options": 8
+      },
+      "f68a7e98ce3144d58eebd68c": {
+        "id": "f68a7e98ce3144d58eebd68c",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "shipping_fee",
+        "comment": "기본 배송비",
+        "dataType": "DECIMAL(12,0)",
+        "default": "0",
+        "options": 8
+      },
+      "03hb19yno7oly41c1ria82okf": {
+        "id": "03hb19yno7oly41c1ria82okf",
+        "tableId": "03hb19wbg9wwrwypgftjchw21",
+        "name": "img_id",
+        "comment": "이미지번호",
+        "dataType": "INT",
+        "options": 11
+      },
+      "03hb1a1vntaw5aj3vmkq33cij": {
+        "id": "03hb1a1vntaw5aj3vmkq33cij",
+        "tableId": "03hb19wbg9wwrwypgftjchw21",
+        "name": "img_name",
+        "comment": "이미지명",
+        "dataType": "VARCHAR(255)",
+        "options": 0
+      },
+      "03hb1a4t1j5dewqypob1ezo9g": {
+        "id": "03hb1a4t1j5dewqypob1ezo9g",
+        "tableId": "03hb19wbg9wwrwypgftjchw21",
+        "name": "img_server_name",
+        "comment": "서버이미지명",
+        "dataType": "VARCHAR(255)",
+        "options": 0
+      },
+      "03hb1a8nzbbxima0tl2qmfv67": {
+        "id": "03hb1a8nzbbxima0tl2qmfv67",
+        "tableId": "03hb19wbg9wwrwypgftjchw21",
+        "name": "img_path",
+        "comment": "이미지 URL 또는 경로",
+        "dataType": "VARCHAR(1000)",
+        "options": 8
+      },
+      "03hb1abv35vcswannilo3v2b7": {
+        "id": "03hb1abv35vcswannilo3v2b7",
+        "tableId": "03hb19wbg9wwrwypgftjchw21",
+        "name": "create_date",
+        "comment": "등록일",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "03hb1afnp90dofehlc23u2cn3": {
+        "id": "03hb1afnp90dofehlc23u2cn3",
+        "tableId": "03hb19wbg9wwrwypgftjchw21",
+        "name": "create_id",
+        "comment": "등록 관리자 FK",
+        "dataType": "INT",
+        "options": 0
+      },
+      "03hb1aiwhpndd5rk6afii9kd9": {
+        "id": "03hb1aiwhpndd5rk6afii9kd9",
+        "tableId": "03hb19wbg9wwrwypgftjchw21",
+        "name": "last_update_date",
+        "comment": "수정일",
+        "dataType": "DATETIME",
+        "options": 0
+      },
+      "03hb1al2pcbigvjvbaq2k7i5i": {
+        "id": "03hb1al2pcbigvjvbaq2k7i5i",
+        "tableId": "03hb19wbg9wwrwypgftjchw21",
+        "name": "last_update_id",
+        "comment": "수정 관리자 FK",
+        "dataType": "INT",
+        "options": 0
+      },
+      "03hb1fxwmf6617o4vplpokx37": {
+        "id": "03hb1fxwmf6617o4vplpokx37",
+        "tableId": "03hb19wbg9wwrwypgftjchw21",
+        "name": "p_id",
+        "comment": "상품 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "2b9b16832189452b8d9a406f": {
+        "id": "2b9b16832189452b8d9a406f",
+        "tableId": "03hb19wbg9wwrwypgftjchw21",
+        "name": "sort_order",
+        "comment": "노출 순서",
+        "dataType": "INT",
+        "default": "0",
+        "options": 8
+      },
+      "b5f012d2f67b4c839f053f2b": {
+        "id": "b5f012d2f67b4c839f053f2b",
+        "tableId": "03hb19wbg9wwrwypgftjchw21",
+        "name": "image_type",
+        "comment": "THUMB/MAIN/SUB/DETAIL 이미지 유형",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "03hb1bbe351yp7jpvsi4b3rip": {
+        "id": "03hb1bbe351yp7jpvsi4b3rip",
+        "tableId": "03hb1b9ef996slzcv7wuqko68",
+        "name": "o_id",
+        "comment": "옵션 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "03hb1bg0koniifmf1bk55kh14": {
+        "id": "03hb1bg0koniifmf1bk55kh14",
+        "tableId": "03hb1b9ef996slzcv7wuqko68",
+        "name": "p_id",
+        "comment": "상품 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hb1j0j0orzb9v03juxle2iy": {
+        "id": "03hb1j0j0orzb9v03juxle2iy",
+        "tableId": "03hb1b9ef996slzcv7wuqko68",
+        "name": "o_name",
+        "comment": "옵션 조합 표시명",
+        "dataType": "VARCHAR(150)",
+        "options": 8
+      },
+      "1f85ff9594fb4baf9436ae8e": {
+        "id": "1f85ff9594fb4baf9436ae8e",
+        "tableId": "03hb1b9ef996slzcv7wuqko68",
+        "name": "price_delta",
+        "comment": "기본가 또는 유효 행사가에 더할 옵션 추가금; 최종 단가 0 이상",
+        "dataType": "DECIMAL(12,0)",
+        "default": "0",
+        "options": 8
+      },
+      "588ef0e1fbb84763ae1b37b5": {
+        "id": "588ef0e1fbb84763ae1b37b5",
+        "tableId": "03hb1b9ef996slzcv7wuqko68",
+        "name": "is_default",
+        "comment": "기본 옵션 Y/N; 상품별 최대 1개, 판매 등록 시 1개 필수",
+        "dataType": "CHAR(1)",
+        "default": "'N'",
+        "options": 8
+      },
+      "700bd126a8934f4bad961e46": {
+        "id": "700bd126a8934f4bad961e46",
+        "tableId": "03hb1b9ef996slzcv7wuqko68",
+        "name": "sku_code",
+        "comment": "SKU 코드",
+        "dataType": "VARCHAR(80)",
+        "options": 12
+      },
+      "b613358a5a3d4fb982a95776": {
+        "id": "b613358a5a3d4fb982a95776",
+        "tableId": "03hb1b9ef996slzcv7wuqko68",
+        "name": "stock_qty",
+        "comment": "옵션별 실제 재고 원본; 0 이상, 주문 시 트랜잭션으로 차감",
+        "dataType": "INT",
+        "default": "0",
+        "options": 8
+      },
+      "c5f1adf3f96048bd812f5bc6": {
+        "id": "c5f1adf3f96048bd812f5bc6",
+        "tableId": "03hb1b9ef996slzcv7wuqko68",
+        "name": "sort_order",
+        "comment": "정렬 순서",
+        "dataType": "INT",
+        "default": "0",
+        "options": 8
+      },
+      "e8a68758d367455baad4e824": {
+        "id": "e8a68758d367455baad4e824",
+        "tableId": "03hb1b9ef996slzcv7wuqko68",
+        "name": "active_yn",
+        "comment": "사용 여부",
+        "dataType": "CHAR(1)",
+        "default": "'Y'",
+        "options": 8
+      },
+      "f9f934a6f82843cebbbbeb06": {
+        "id": "f9f934a6f82843cebbbbeb06",
+        "tableId": "03hb1b9ef996slzcv7wuqko68",
+        "name": "unit_quantity",
+        "comment": "옵션 실제 용량/중량",
+        "dataType": "DECIMAL(12,3)",
+        "options": 0
+      },
+      "03hb1c0slh8iqgu5jjatcgcqs": {
+        "id": "03hb1c0slh8iqgu5jjatcgcqs",
+        "tableId": "03hb1bnl2vv12td1r0qv0newo",
+        "name": "discount_id",
+        "comment": "할인 행사 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "03hb1hs873s6mtpd4nyhuikq1": {
+        "id": "03hb1hs873s6mtpd4nyhuikq1",
+        "tableId": "03hb1bnl2vv12td1r0qv0newo",
+        "name": "p_id",
+        "comment": "상품 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hb1huszp6mufubf6tt927eo": {
+        "id": "03hb1huszp6mufubf6tt927eo",
+        "tableId": "03hb1bnl2vv12td1r0qv0newo",
+        "name": "discount_price",
+        "comment": "행사 판매가; 0 이상",
+        "dataType": "DECIMAL(12,0)",
+        "options": 8
+      },
+      "0e69221d630c4aec8df93d26": {
+        "id": "0e69221d630c4aec8df93d26",
+        "tableId": "03hb1bnl2vv12td1r0qv0newo",
+        "name": "active_yn",
+        "comment": "행사 사용 여부",
+        "dataType": "CHAR(1)",
+        "default": "'Y'",
+        "options": 8
+      },
+      "7c0f493732744be8a31a7842": {
+        "id": "7c0f493732744be8a31a7842",
+        "tableId": "03hb1bnl2vv12td1r0qv0newo",
+        "name": "start_at",
+        "comment": "행사 시작 시각(포함)",
+        "dataType": "DATETIME",
+        "options": 8
+      },
+      "88fd1f711bfa490ab0058653": {
+        "id": "88fd1f711bfa490ab0058653",
+        "tableId": "03hb1bnl2vv12td1r0qv0newo",
+        "name": "end_at",
+        "comment": "행사 종료 시각(미포함); SPECIAL은 시작 후 24시간",
+        "dataType": "DATETIME",
+        "options": 8
+      },
+      "9c7a9e849af948278741c23f": {
+        "id": "9c7a9e849af948278741c23f",
+        "tableId": "03hb1bnl2vv12td1r0qv0newo",
+        "name": "discount_type",
+        "comment": "SALE=일반 세일, SPECIAL=24시간 반짝특가",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "03hb1d47l28ic1fnks98d6wwb": {
+        "id": "03hb1d47l28ic1fnks98d6wwb",
+        "tableId": "03hb1d21s5xv8k048oor9ne2b",
+        "name": "pf_id",
+        "comment": "상품 필터 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "03hb1d9jcn6n95kft4rlj0hvm": {
+        "id": "03hb1d9jcn6n95kft4rlj0hvm",
+        "tableId": "03hb1d21s5xv8k048oor9ne2b",
+        "name": "p_id",
+        "comment": "상품 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hb1dwbw05y2v9exye75vfkr": {
+        "id": "03hb1dwbw05y2v9exye75vfkr",
+        "tableId": "03hb1d21s5xv8k048oor9ne2b",
+        "name": "f_id",
+        "comment": "필터 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "7676658c9e9d406f9616d5be": {
+        "id": "7676658c9e9d406f9616d5be",
+        "tableId": "03hb1d21s5xv8k048oor9ne2b",
+        "name": "fd_id",
+        "comment": "선택형 필터 값 FK; numeric_value와 둘 중 하나만 입력",
+        "dataType": "INT",
+        "options": 0
+      },
+      "aa8c5665984e46e6a2a28789": {
+        "id": "aa8c5665984e46e6a2a28789",
+        "tableId": "03hb1d21s5xv8k048oor9ne2b",
+        "name": "numeric_value",
+        "comment": "RANGE 필터 수치; 상품·필터당 최대 하나(보완 SQL 또는 서비스에서 강제)",
+        "dataType": "DECIMAL(14,3)",
+        "options": 0
+      },
+      "03hb1eqxqkrv2pj3bgyem8c3r": {
+        "id": "03hb1eqxqkrv2pj3bgyem8c3r",
+        "tableId": "03hb1ep0ucfhzg9zowouxivvk",
+        "name": "pi_id",
+        "comment": "제공정보아이디",
+        "dataType": "INT",
+        "options": 11
+      },
+      "03hb1eugbg3dplvg7f6n8htxc": {
+        "id": "03hb1eugbg3dplvg7f6n8htxc",
+        "tableId": "03hb1ep0ucfhzg9zowouxivvk",
+        "name": "p_id",
+        "comment": "상품 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "03hb1eyki73kdxrrcvbiukt92": {
+        "id": "03hb1eyki73kdxrrcvbiukt92",
+        "tableId": "03hb1ep0ucfhzg9zowouxivvk",
+        "name": "pi_name",
+        "comment": "고시 항목명",
+        "dataType": "VARCHAR(100)",
+        "options": 8
+      },
+      "03hb1f37rjdepbnalasvr5qma": {
+        "id": "03hb1f37rjdepbnalasvr5qma",
+        "tableId": "03hb1ep0ucfhzg9zowouxivvk",
+        "name": "pi_desc",
+        "comment": "고시 값",
+        "dataType": "TEXT",
+        "options": 8
+      },
+      "968b51f0953a44c7900bbaf1": {
+        "id": "968b51f0953a44c7900bbaf1",
+        "tableId": "03hb1ep0ucfhzg9zowouxivvk",
+        "name": "sort_order",
+        "comment": "정렬 순서",
+        "dataType": "INT",
+        "default": "0",
+        "options": 8
+      },
+      "03hb1iu8cl57ddz7ev8iix2hu": {
+        "id": "03hb1iu8cl57ddz7ev8iix2hu",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "uid",
+        "comment": "회원 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "03hb1j6gq5gxpzgpb0ry74zdj": {
+        "id": "03hb1j6gq5gxpzgpb0ry74zdj",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "email",
+        "comment": "로그인 이메일",
+        "dataType": "VARCHAR(254)",
+        "options": 12
+      },
+      "03hb1jbbg20ml1xnl7hg1dg0h": {
+        "id": "03hb1jbbg20ml1xnl7hg1dg0h",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "password_hash",
+        "comment": "비밀번호 단방향 해시(bcrypt/Argon2 등); 이메일 로그인 필수, 평문 금지",
+        "dataType": "VARCHAR(255)",
+        "options": 8
+      },
+      "03hb1je8sk49m6jt0c7g3rka4": {
+        "id": "03hb1je8sk49m6jt0c7g3rka4",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "tel_no",
+        "comment": "휴대폰 번호",
+        "dataType": "VARCHAR(30)",
+        "options": 12
+      },
+      "03hb1jjoyf1wcr835z050keig": {
+        "id": "03hb1jjoyf1wcr835z050keig",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "admin_yn",
+        "comment": "관리자 권한",
+        "dataType": "CHAR(1)",
+        "default": "'N'",
+        "options": 8
+      },
+      "03hb1m662jrcyvs9wmfeeha5a": {
+        "id": "03hb1m662jrcyvs9wmfeeha5a",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "referral_path",
+        "comment": "가입 경로",
+        "dataType": "VARCHAR(100)",
+        "options": 0
+      },
+      "14db6e9e46b44018bbfd0f07": {
+        "id": "14db6e9e46b44018bbfd0f07",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "user_name",
+        "comment": "회원 이름",
+        "dataType": "VARCHAR(80)",
+        "options": 8
+      },
+      "1cea7ffb524e4e51bec9e4ab": {
+        "id": "1cea7ffb524e4e51bec9e4ab",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "grade_id",
+        "comment": "회원 등급 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "34964aad4a344d2e9374cdf9": {
+        "id": "34964aad4a344d2e9374cdf9",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "search_history_yn",
+        "comment": "검색 기록 저장 여부",
+        "dataType": "CHAR(1)",
+        "default": "'Y'",
+        "options": 8
+      },
+      "668189e68f1e45278d3730b4": {
+        "id": "668189e68f1e45278d3730b4",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "joined_at",
+        "comment": "가입일",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "9c9dccaef3d14e80a06a8257": {
+        "id": "9c9dccaef3d14e80a06a8257",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "password_changed_at",
+        "comment": "최근 비밀번호 변경",
+        "dataType": "DATETIME",
+        "options": 0
+      },
+      "b672d55623cb42e88f8ce9bc": {
+        "id": "b672d55623cb42e88f8ce9bc",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "status_id",
+        "comment": "회원 상태 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "d347c3246db74393b5a4250b": {
+        "id": "d347c3246db74393b5a4250b",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "withdrawn_at",
+        "comment": "탈퇴일",
+        "dataType": "DATETIME",
+        "options": 0
+      },
+      "eed27791108646bc98b6d66f": {
+        "id": "eed27791108646bc98b6d66f",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "blacklist_yn",
+        "comment": "블랙리스트 여부",
+        "dataType": "CHAR(1)",
+        "default": "'N'",
+        "options": 8
+      },
+      "f84c6a65197b444c9ee1266e": {
+        "id": "f84c6a65197b444c9ee1266e",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "profile_image",
+        "comment": "프로필 이미지",
+        "dataType": "VARCHAR(1000)",
+        "options": 0
+      },
+      "fce4af7226ff408dbada40f2": {
+        "id": "fce4af7226ff408dbada40f2",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "name": "last_login_at",
+        "comment": "최근 세션 로그인 시각(회원 정보); 별도 인증·로그인 테이블 없음",
+        "dataType": "DATETIME",
+        "options": 0
+      },
+      "03hb1jpd3of8codymf9dnd7fy": {
+        "id": "03hb1jpd3of8codymf9dnd7fy",
+        "tableId": "03hb1jmtzu5fzzdsoidfa8pbj",
+        "name": "ps_id",
+        "comment": "판매 상태 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "03hb1k302zkgo53pbggqclgl4": {
+        "id": "03hb1k302zkgo53pbggqclgl4",
+        "tableId": "03hb1jmtzu5fzzdsoidfa8pbj",
+        "name": "ps_name",
+        "comment": "판매 상태명: 임시저장/판매중/품절/판매중지/판매종료",
+        "dataType": "VARCHAR(40)",
+        "options": 8
+      },
+      "b38553f8f7c14229baf47527": {
+        "id": "b38553f8f7c14229baf47527",
+        "tableId": "03hb1jmtzu5fzzdsoidfa8pbj",
+        "name": "status_code",
+        "comment": "DRAFT/ON_SALE/SOLD_OUT/SUSPENDED/DISCONTINUED; 품절은 활성 옵션 재고와 동기화",
+        "dataType": "VARCHAR(30)",
+        "options": 12
+      },
+      "58bc180b80014b66a3acf896": {
+        "id": "58bc180b80014b66a3acf896",
+        "tableId": "03hb1mi0el7z72etn9794m36k",
+        "name": "status_code",
+        "comment": "정상/휴면/이용제한/정지/탈퇴 코드",
+        "dataType": "VARCHAR(30)",
+        "options": 12
+      },
+      "598edb8743de42ea8916910e": {
+        "id": "598edb8743de42ea8916910e",
+        "tableId": "03hb1mi0el7z72etn9794m36k",
+        "name": "status_id",
+        "comment": "상태 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "675a79c5eba54bfab0ad1726": {
+        "id": "675a79c5eba54bfab0ad1726",
+        "tableId": "03hb1mi0el7z72etn9794m36k",
+        "name": "status_name",
+        "comment": "상태명",
+        "dataType": "VARCHAR(50)",
+        "options": 8
+      },
+      "09c9838567b943f0b56d5163": {
+        "id": "09c9838567b943f0b56d5163",
+        "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+        "name": "admin_id",
+        "comment": "처리 관리자 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "0e508cac534a44a9aff2fe92": {
+        "id": "0e508cac534a44a9aff2fe92",
+        "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+        "name": "before_blacklist_yn",
+        "comment": "이전 블랙리스트 상태",
+        "dataType": "CHAR(1)",
+        "options": 0
+      },
+      "3a462a3b0c6d40228f166c81": {
+        "id": "3a462a3b0c6d40228f166c81",
+        "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+        "name": "after_status_id",
+        "comment": "변경 상태 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "3f560b5e6c5047d192146a92": {
+        "id": "3f560b5e6c5047d192146a92",
+        "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+        "name": "reason",
+        "comment": "변경 사유",
+        "dataType": "VARCHAR(500)",
+        "options": 8
+      },
+      "45a820eb91d844099f7faf7c": {
+        "id": "45a820eb91d844099f7faf7c",
+        "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+        "name": "uid",
+        "comment": "대상 회원 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "57590067015140239a492894": {
+        "id": "57590067015140239a492894",
+        "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+        "name": "created_at",
+        "comment": "처리 일시",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "7029e784d0ad49ec9885643f": {
+        "id": "7029e784d0ad49ec9885643f",
+        "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+        "name": "after_blacklist_yn",
+        "comment": "변경 블랙리스트 상태",
+        "dataType": "CHAR(1)",
+        "options": 0
+      },
+      "7317f76c539d47469299611c": {
+        "id": "7317f76c539d47469299611c",
+        "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+        "name": "before_grade_id",
+        "comment": "이전 등급 FK",
+        "dataType": "INT",
+        "options": 0
+      },
+      "b38aca524a5d415787ab161b": {
+        "id": "b38aca524a5d415787ab161b",
+        "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+        "name": "after_grade_id",
+        "comment": "변경 등급 FK",
+        "dataType": "INT",
+        "options": 0
+      },
+      "ddaae4a9116d4da6b1e62673": {
+        "id": "ddaae4a9116d4da6b1e62673",
+        "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+        "name": "before_status_id",
+        "comment": "이전 상태 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "f69efa22c9a64bda916fd746": {
+        "id": "f69efa22c9a64bda916fd746",
+        "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+        "name": "history_id",
+        "comment": "이력 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "2006f28f729f41c481b291a1": {
+        "id": "2006f28f729f41c481b291a1",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "created_at",
+        "comment": "주문 일시",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "41d045b52b8e453bacb36975": {
+        "id": "41d045b52b8e453bacb36975",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "product_amount",
+        "comment": "주문 상세 unit_price × quantity의 합계(상품 행사가 적용 후, 쿠폰 차감 전)",
+        "dataType": "DECIMAL(12,0)",
+        "options": 8
+      },
+      "53dc80d619f54393999b1e3f": {
+        "id": "53dc80d619f54393999b1e3f",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "recipient_name",
+        "comment": "수령인 스냅샷",
+        "dataType": "VARCHAR(80)",
+        "options": 8
+      },
+      "60b1882028f144c19aa02f01": {
+        "id": "60b1882028f144c19aa02f01",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "uid",
+        "comment": "주문 회원 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "624788bd99b1409ea816d05b": {
+        "id": "624788bd99b1409ea816d05b",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "postal_code",
+        "comment": "우편번호",
+        "dataType": "VARCHAR(10)",
+        "options": 8
+      },
+      "6f378c632c3b4a78b6cf7675": {
+        "id": "6f378c632c3b4a78b6cf7675",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "address_line2",
+        "comment": "상세 주소",
+        "dataType": "VARCHAR(255)",
+        "options": 0
+      },
+      "71cf9a7e23394633bd2e6714": {
+        "id": "71cf9a7e23394633bd2e6714",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "total_amount",
+        "comment": "최종 주문금액 = product_amount - discount_amount + shipping_amount; 실제 결제 없음",
+        "dataType": "DECIMAL(12,0)",
+        "options": 8
+      },
+      "75feda41635649adb7535972": {
+        "id": "75feda41635649adb7535972",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "delivery_request",
+        "comment": "배송 요청사항",
+        "dataType": "VARCHAR(255)",
+        "options": 0
+      },
+      "8e12660a7c7e4fd0a09a4261": {
+        "id": "8e12660a7c7e4fd0a09a4261",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "order_id",
+        "comment": "주문 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "9aff2ef162d14085ac55d546": {
+        "id": "9aff2ef162d14085ac55d546",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "address_line1",
+        "comment": "기본 주소",
+        "dataType": "VARCHAR(255)",
+        "options": 8
+      },
+      "b340d43a63384c35b88e1676": {
+        "id": "b340d43a63384c35b88e1676",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "order_no",
+        "comment": "유일 주문번호; 주문 재시도 시 동일 번호로 중복 주문 방지",
+        "dataType": "VARCHAR(40)",
+        "options": 12
+      },
+      "d3bbc89a198f48b8bfc6b9f9": {
+        "id": "d3bbc89a198f48b8bfc6b9f9",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "shipping_amount",
+        "comment": "배송비 합계",
+        "dataType": "DECIMAL(12,0)",
+        "default": "0",
+        "options": 8
+      },
+      "d6f90dad6e1c441dbc551803": {
+        "id": "d6f90dad6e1c441dbc551803",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "order_status",
+        "comment": "ORDERED/SHIPPING/DELIVERED/COMPLETED/CANCELLED/PARTIAL_CANCELLED 등; 실제 결제 없음",
+        "dataType": "VARCHAR(30)",
+        "default": "'ORDERED'",
+        "options": 8
+      },
+      "d7c862388d86408182af324a": {
+        "id": "d7c862388d86408182af324a",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "recipient_phone",
+        "comment": "연락처 스냅샷",
+        "dataType": "VARCHAR(30)",
+        "options": 8
+      },
+      "f7e3110428354b268f6aac29": {
+        "id": "f7e3110428354b268f6aac29",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "discount_amount",
+        "comment": "주문 상세 할인액 합계(쿠폰 등 추가 할인만); 상품 행사가 중복 차감 금지",
+        "dataType": "DECIMAL(12,0)",
+        "default": "0",
+        "options": 8
+      },
+      "fe4290db31894e1984aa707c": {
+        "id": "fe4290db31894e1984aa707c",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "name": "updated_at",
+        "comment": "주문 상태 또는 주문 정보 최종 변경 시각; 서버에서 갱신",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "157dd382c83f4c0e96fa7614": {
+        "id": "157dd382c83f4c0e96fa7614",
+        "tableId": "03hb1msj9ao2m45lkslnixfqy",
+        "name": "created_at",
+        "comment": "담은 일시",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "4674979d073740e5a84f20c9": {
+        "id": "4674979d073740e5a84f20c9",
+        "tableId": "03hb1msj9ao2m45lkslnixfqy",
+        "name": "selected_yn",
+        "comment": "선택 여부",
+        "dataType": "CHAR(1)",
+        "default": "'Y'",
+        "options": 8
+      },
+      "474f7de62189450daadc7b56": {
+        "id": "474f7de62189450daadc7b56",
+        "tableId": "03hb1msj9ao2m45lkslnixfqy",
+        "name": "uid",
+        "comment": "회원 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "5090069ade4d45c09f4a6a00": {
+        "id": "5090069ade4d45c09f4a6a00",
+        "tableId": "03hb1msj9ao2m45lkslnixfqy",
+        "name": "cart_id",
+        "comment": "장바구니 항목 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "536d03e3c4a74ffdb2d86daf": {
+        "id": "536d03e3c4a74ffdb2d86daf",
+        "tableId": "03hb1msj9ao2m45lkslnixfqy",
+        "name": "p_id",
+        "comment": "상품 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "bd8ddfc97b9a4e43ac14d6ee": {
+        "id": "bd8ddfc97b9a4e43ac14d6ee",
+        "tableId": "03hb1msj9ao2m45lkslnixfqy",
+        "name": "updated_at",
+        "comment": "수정 일시",
+        "dataType": "DATETIME",
+        "options": 0
+      },
+      "bf973bf3c355452fbc3bbd43": {
+        "id": "bf973bf3c355452fbc3bbd43",
+        "tableId": "03hb1msj9ao2m45lkslnixfqy",
+        "name": "o_id",
+        "comment": "선택 옵션 FK; 옵션 없는 상품도 기본 옵션 1개 생성",
+        "dataType": "INT",
+        "options": 8
+      },
+      "c244a05b02db48d88ca81c96": {
+        "id": "c244a05b02db48d88ca81c96",
+        "tableId": "03hb1msj9ao2m45lkslnixfqy",
+        "name": "quantity",
+        "comment": "수량",
+        "dataType": "INT",
+        "default": "1",
+        "options": 8
+      },
+      "64808a6ce4b640a186940f2f": {
+        "id": "64808a6ce4b640a186940f2f",
+        "tableId": "03hb2lvjlm7r5pkd7dimzkhsm",
+        "name": "updated_at",
+        "comment": "수정일",
+        "dataType": "DATETIME",
+        "options": 0
+      },
+      "86a5338d1dad40a78f63c7dd": {
+        "id": "86a5338d1dad40a78f63c7dd",
+        "tableId": "03hb2lvjlm7r5pkd7dimzkhsm",
+        "name": "created_at",
+        "comment": "작성일",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "933bf2ba028449dcacc7978e": {
+        "id": "933bf2ba028449dcacc7978e",
+        "tableId": "03hb2lvjlm7r5pkd7dimzkhsm",
+        "name": "visible_yn",
+        "comment": "노출 여부",
+        "dataType": "CHAR(1)",
+        "default": "'Y'",
+        "options": 8
+      },
+      "cc4389bda41040df8b108a63": {
+        "id": "cc4389bda41040df8b108a63",
+        "tableId": "03hb2lvjlm7r5pkd7dimzkhsm",
+        "name": "rating",
+        "comment": "별점 1~5",
+        "dataType": "TINYINT",
+        "options": 8
+      },
+      "d4fe57d640e84689883c38da": {
+        "id": "d4fe57d640e84689883c38da",
+        "tableId": "03hb2lvjlm7r5pkd7dimzkhsm",
+        "name": "review_id",
+        "comment": "리뷰 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "d913700ac4464020bdd8b1c5": {
+        "id": "d913700ac4464020bdd8b1c5",
+        "tableId": "03hb2lvjlm7r5pkd7dimzkhsm",
+        "name": "order_item_id",
+        "comment": "구매 상품 FK",
+        "dataType": "INT",
+        "options": 12
+      },
+      "e431462fc7d44cca97af8714": {
+        "id": "e431462fc7d44cca97af8714",
+        "tableId": "03hb2lvjlm7r5pkd7dimzkhsm",
+        "name": "content",
+        "comment": "리뷰 본문",
+        "dataType": "TEXT",
+        "options": 8
+      },
+      "2d8187de56a642e99c11b5e6": {
+        "id": "2d8187de56a642e99c11b5e6",
+        "tableId": "14ad60ef68b446b28ab501fe",
+        "name": "claim_type",
+        "comment": "CANCEL/RETURN/EXCHANGE",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "409565e0315b4ee6a6ffd4a1": {
+        "id": "409565e0315b4ee6a6ffd4a1",
+        "tableId": "14ad60ef68b446b28ab501fe",
+        "name": "quantity",
+        "comment": "요청 수량",
+        "dataType": "INT",
+        "options": 8
+      },
+      "568c8369101e4b87abdccd86": {
+        "id": "568c8369101e4b87abdccd86",
+        "tableId": "14ad60ef68b446b28ab501fe",
+        "name": "requested_at",
+        "comment": "요청일",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "9d581043902949149b278220": {
+        "id": "9d581043902949149b278220",
+        "tableId": "14ad60ef68b446b28ab501fe",
+        "name": "refund_amount",
+        "comment": "취소/반품 시 모의 환불 계산액; 실제 지급 또는 PG 환불 없음",
+        "dataType": "DECIMAL(12,0)",
+        "default": "0",
+        "options": 8
+      },
+      "a6557bafe4d2422595db129f": {
+        "id": "a6557bafe4d2422595db129f",
+        "tableId": "14ad60ef68b446b28ab501fe",
+        "name": "status",
+        "comment": "REQUESTED/APPROVED/REJECTED/COMPLETED",
+        "dataType": "VARCHAR(30)",
+        "options": 8
+      },
+      "c84d7a8e744843d0b4745b8d": {
+        "id": "c84d7a8e744843d0b4745b8d",
+        "tableId": "14ad60ef68b446b28ab501fe",
+        "name": "reason",
+        "comment": "사유",
+        "dataType": "VARCHAR(500)",
+        "options": 8
+      },
+      "c882b037c9824709ab81576d": {
+        "id": "c882b037c9824709ab81576d",
+        "tableId": "14ad60ef68b446b28ab501fe",
+        "name": "claim_id",
+        "comment": "클레임 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "f0f60a8651ae4c1096b6533f": {
+        "id": "f0f60a8651ae4c1096b6533f",
+        "tableId": "14ad60ef68b446b28ab501fe",
+        "name": "order_item_id",
+        "comment": "주문 상세 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "fed0f804a2864d61a7483f28": {
+        "id": "fed0f804a2864d61a7483f28",
+        "tableId": "14ad60ef68b446b28ab501fe",
+        "name": "completed_at",
+        "comment": "처리일",
+        "dataType": "DATETIME",
+        "options": 0
+      },
+      "0749dd11283d4882a57419e7": {
+        "id": "0749dd11283d4882a57419e7",
+        "tableId": "14c1ff03de7c413883fb0db2",
+        "name": "category_id",
+        "comment": "GNB 연결 카테고리 FK",
+        "dataType": "INT",
+        "options": 0
+      },
+      "3c69e07c88954a999df69786": {
+        "id": "3c69e07c88954a999df69786",
+        "tableId": "14c1ff03de7c413883fb0db2",
+        "name": "title",
+        "comment": "배너명",
+        "dataType": "VARCHAR(200)",
+        "options": 8
+      },
+      "6350ab70c59d4f008d9feddb": {
+        "id": "6350ab70c59d4f008d9feddb",
+        "tableId": "14c1ff03de7c413883fb0db2",
+        "name": "banner_id",
+        "comment": "배너 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "75c4542deb0e42be8fcec62c": {
+        "id": "75c4542deb0e42be8fcec62c",
+        "tableId": "14c1ff03de7c413883fb0db2",
+        "name": "link_url",
+        "comment": "연결 경로",
+        "dataType": "VARCHAR(1000)",
+        "options": 0
+      },
+      "9f746e52b292442cb1b882ef": {
+        "id": "9f746e52b292442cb1b882ef",
+        "tableId": "14c1ff03de7c413883fb0db2",
+        "name": "active_yn",
+        "comment": "노출 여부",
+        "dataType": "CHAR(1)",
+        "default": "'Y'",
+        "options": 8
+      },
+      "ba3cb84870ab4c7d9d1cd485": {
+        "id": "ba3cb84870ab4c7d9d1cd485",
+        "tableId": "14c1ff03de7c413883fb0db2",
+        "name": "start_at",
+        "comment": "시작일",
+        "dataType": "DATETIME",
+        "options": 0
+      },
+      "c172c282128548b4b52d1311": {
+        "id": "c172c282128548b4b52d1311",
+        "tableId": "14c1ff03de7c413883fb0db2",
+        "name": "placement",
+        "comment": "TOP/MAIN/GNB/MIDDLE",
+        "dataType": "VARCHAR(30)",
+        "options": 8
+      },
+      "d159ddb2a1884b72b77c4b6d": {
+        "id": "d159ddb2a1884b72b77c4b6d",
+        "tableId": "14c1ff03de7c413883fb0db2",
+        "name": "image_url",
+        "comment": "이미지 경로",
+        "dataType": "VARCHAR(1000)",
+        "options": 8
+      },
+      "d2d671105a7248688d6aea9c": {
+        "id": "d2d671105a7248688d6aea9c",
+        "tableId": "14c1ff03de7c413883fb0db2",
+        "name": "end_at",
+        "comment": "종료일",
+        "dataType": "DATETIME",
+        "options": 0
+      },
+      "e881a80273de49d4a3035d98": {
+        "id": "e881a80273de49d4a3035d98",
+        "tableId": "14c1ff03de7c413883fb0db2",
+        "name": "sort_order",
+        "comment": "노출 순서",
+        "dataType": "INT",
+        "default": "0",
+        "options": 8
+      },
+      "72e5bf5561624aa2b4746d82": {
+        "id": "72e5bf5561624aa2b4746d82",
+        "tableId": "1539122ca6ab423382a7e113",
+        "name": "p_id",
+        "comment": "상품 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "885c97b11b814f6f80fbb302": {
+        "id": "885c97b11b814f6f80fbb302",
+        "tableId": "1539122ca6ab423382a7e113",
+        "name": "uid",
+        "comment": "회원 FK, 비회원 NULL",
+        "dataType": "INT",
+        "options": 0
+      },
+      "97263913bd7443e491275265": {
+        "id": "97263913bd7443e491275265",
+        "tableId": "1539122ca6ab423382a7e113",
+        "name": "viewed_at",
+        "comment": "조회일",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "9966470e90034bc18e8af3b3": {
+        "id": "9966470e90034bc18e8af3b3",
+        "tableId": "1539122ca6ab423382a7e113",
+        "name": "view_id",
+        "comment": "조회 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "e3468a0c9dad473dacc2546a": {
+        "id": "e3468a0c9dad473dacc2546a",
+        "tableId": "1539122ca6ab423382a7e113",
+        "name": "visitor_key",
+        "comment": "비회원 임시 식별자",
+        "dataType": "VARCHAR(100)",
+        "options": 0
+      },
+      "02278b8f29f24440a11e2df1": {
+        "id": "02278b8f29f24440a11e2df1",
+        "tableId": "27dca60006e84193983b1e34",
+        "name": "seller_name",
+        "comment": "주문 당시 상품에 표시된 판매자명 스냅샷; 미입력 시 NULL",
+        "dataType": "VARCHAR(100)",
+        "options": 0
+      },
+      "162f44e333e747a9bdfce6bb": {
+        "id": "162f44e333e747a9bdfce6bb",
+        "tableId": "27dca60006e84193983b1e34",
+        "name": "item_status",
+        "comment": "ORDERED/SHIPPING/DELIVERED/COMPLETED/CANCELLED/RETURNED/EXCHANGED 등",
+        "dataType": "VARCHAR(30)",
+        "default": "'ORDERED'",
+        "options": 8
+      },
+      "1a88dc20bc324dd0a0995be8": {
+        "id": "1a88dc20bc324dd0a0995be8",
+        "tableId": "27dca60006e84193983b1e34",
+        "name": "quantity",
+        "comment": "구매 수량",
+        "dataType": "INT",
+        "options": 8
+      },
+      "1b54b95fcaaa428787e80217": {
+        "id": "1b54b95fcaaa428787e80217",
+        "tableId": "27dca60006e84193983b1e34",
+        "name": "unit_price",
+        "comment": "주문 당시 유효 상품 판매가 + 옵션 추가금(쿠폰 차감 전)",
+        "dataType": "DECIMAL(12,0)",
+        "options": 8
+      },
+      "45d005bbc85e4693914705e3": {
+        "id": "45d005bbc85e4693914705e3",
+        "tableId": "27dca60006e84193983b1e34",
+        "name": "option_name",
+        "comment": "구매 당시 옵션명",
+        "dataType": "VARCHAR(150)",
+        "options": 0
+      },
+      "4dd91a94eed74f1fb32c52bb": {
+        "id": "4dd91a94eed74f1fb32c52bb",
+        "tableId": "27dca60006e84193983b1e34",
+        "name": "p_id",
+        "comment": "상품 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "7617f52f2e0a49199b0fd262": {
+        "id": "7617f52f2e0a49199b0fd262",
+        "tableId": "27dca60006e84193983b1e34",
+        "name": "o_id",
+        "comment": "선택 옵션 FK; 옵션 없는 상품도 기본 옵션 1개 생성",
+        "dataType": "INT",
+        "options": 8
+      },
+      "792554a0aef84d0c9064b631": {
+        "id": "792554a0aef84d0c9064b631",
+        "tableId": "27dca60006e84193983b1e34",
+        "name": "product_name",
+        "comment": "구매 당시 상품명",
+        "dataType": "VARCHAR(255)",
+        "options": 8
+      },
+      "81cf75c1aa514e77914e8964": {
+        "id": "81cf75c1aa514e77914e8964",
+        "tableId": "27dca60006e84193983b1e34",
+        "name": "thumbnail_url",
+        "comment": "주문 당시 썸네일",
+        "dataType": "VARCHAR(1000)",
+        "options": 0
+      },
+      "89ee50c32b84422e93276616": {
+        "id": "89ee50c32b84422e93276616",
+        "tableId": "27dca60006e84193983b1e34",
+        "name": "original_unit_price",
+        "comment": "주문 당시 정가 + 옵션 추가금; 표시 참고용, 주문 합계 계산에 사용하지 않음",
+        "dataType": "DECIMAL(12,0)",
+        "options": 8
+      },
+      "a673609b67bf4f4ba495776e": {
+        "id": "a673609b67bf4f4ba495776e",
+        "tableId": "27dca60006e84193983b1e34",
+        "name": "order_id",
+        "comment": "주문 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "c0f662c04e01408f9e26f898": {
+        "id": "c0f662c04e01408f9e26f898",
+        "tableId": "27dca60006e84193983b1e34",
+        "name": "discount_amount",
+        "comment": "이 주문 항목 전체에 배분된 쿠폰 등 추가 할인액; 단가 할인 재차감 금지",
+        "dataType": "DECIMAL(12,0)",
+        "default": "0",
+        "options": 8
+      },
+      "d7bd3320e35840e7aeb856af": {
+        "id": "d7bd3320e35840e7aeb856af",
+        "tableId": "27dca60006e84193983b1e34",
+        "name": "order_item_id",
+        "comment": "주문 상세 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "db2ebd3887cf4a2eb580e173": {
+        "id": "db2ebd3887cf4a2eb580e173",
+        "tableId": "27dca60006e84193983b1e34",
+        "name": "shipping_type_id",
+        "comment": "주문 시 배송 유형 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "1ced8c3657bd4eb1a4913656": {
+        "id": "1ced8c3657bd4eb1a4913656",
+        "tableId": "43a77458e4284edf9ddbe005",
+        "name": "discount_type",
+        "comment": "AMOUNT/PERCENT",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "26fe2bb11a864cffa44d003b": {
+        "id": "26fe2bb11a864cffa44d003b",
+        "tableId": "43a77458e4284edf9ddbe005",
+        "name": "coupon_id",
+        "comment": "쿠폰 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "898a861c00fc4e909e221f23": {
+        "id": "898a861c00fc4e909e221f23",
+        "tableId": "43a77458e4284edf9ddbe005",
+        "name": "discount_value",
+        "comment": "할인 값",
+        "dataType": "DECIMAL(12,2)",
+        "options": 8
+      },
+      "8f0fa03042b6457fa181dfcc": {
+        "id": "8f0fa03042b6457fa181dfcc",
+        "tableId": "43a77458e4284edf9ddbe005",
+        "name": "end_at",
+        "comment": "종료일",
+        "dataType": "DATETIME",
+        "options": 8
+      },
+      "afc31580e12c425ba20850c0": {
+        "id": "afc31580e12c425ba20850c0",
+        "tableId": "43a77458e4284edf9ddbe005",
+        "name": "min_order_amount",
+        "comment": "최소 주문액",
+        "dataType": "DECIMAL(12,0)",
+        "default": "0",
+        "options": 8
+      },
+      "b4b638cab88d45b2aa074e31": {
+        "id": "b4b638cab88d45b2aa074e31",
+        "tableId": "43a77458e4284edf9ddbe005",
+        "name": "coupon_name",
+        "comment": "쿠폰명",
+        "dataType": "VARCHAR(150)",
+        "options": 8
+      },
+      "bc31215a7c8d413998279350": {
+        "id": "bc31215a7c8d413998279350",
+        "tableId": "43a77458e4284edf9ddbe005",
+        "name": "start_at",
+        "comment": "시작일",
+        "dataType": "DATETIME",
+        "options": 8
+      },
+      "c9d4127e3f6842a694833595": {
+        "id": "c9d4127e3f6842a694833595",
+        "tableId": "43a77458e4284edf9ddbe005",
+        "name": "max_discount_amount",
+        "comment": "최대 할인액",
+        "dataType": "DECIMAL(12,0)",
+        "options": 0
+      },
+      "8ab0b6931eea41a4bb0d0c39": {
+        "id": "8ab0b6931eea41a4bb0d0c39",
+        "tableId": "4e3d94c00a514348bdde3219",
+        "name": "terms_id",
+        "comment": "약관 버전 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "b059e4b3d18146a28bb83246": {
+        "id": "b059e4b3d18146a28bb83246",
+        "tableId": "4e3d94c00a514348bdde3219",
+        "name": "consent_id",
+        "comment": "동의 이력 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "bc51cb2e82d04625b6b86923": {
+        "id": "bc51cb2e82d04625b6b86923",
+        "tableId": "4e3d94c00a514348bdde3219",
+        "name": "uid",
+        "comment": "회원 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "be3af9c69fe24b7697c6c6ae": {
+        "id": "be3af9c69fe24b7697c6c6ae",
+        "tableId": "4e3d94c00a514348bdde3219",
+        "name": "agreed_yn",
+        "comment": "동의 여부",
+        "dataType": "CHAR(1)",
+        "options": 8
+      },
+      "edfa6d622d2a4ca986470131": {
+        "id": "edfa6d622d2a4ca986470131",
+        "tableId": "4e3d94c00a514348bdde3219",
+        "name": "created_at",
+        "comment": "약관 동의 또는 철회 시각; 최신 상태는 created_at DESC, consent_id DESC로 확인",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "1c5c633c23f3478689ff0fc3": {
+        "id": "1c5c633c23f3478689ff0fc3",
+        "tableId": "6f19dbd8d4e54080b684ccf6",
+        "name": "postal_code",
+        "comment": "우편번호",
+        "dataType": "VARCHAR(10)",
+        "options": 8
+      },
+      "320cfd2b07bc48d5a90d4c83": {
+        "id": "320cfd2b07bc48d5a90d4c83",
+        "tableId": "6f19dbd8d4e54080b684ccf6",
+        "name": "is_default",
+        "comment": "기본 배송지 Y/N; 회원별 최대 1개, 배송지 변경 시 서버 트랜잭션 처리",
+        "dataType": "CHAR(1)",
+        "default": "'N'",
+        "options": 8
+      },
+      "4721eb0bdb7c4e45a87b6129": {
+        "id": "4721eb0bdb7c4e45a87b6129",
+        "tableId": "6f19dbd8d4e54080b684ccf6",
+        "name": "recipient_name",
+        "comment": "수령인",
+        "dataType": "VARCHAR(80)",
+        "options": 8
+      },
+      "5fd2896cd1c24cc0aab0c94d": {
+        "id": "5fd2896cd1c24cc0aab0c94d",
+        "tableId": "6f19dbd8d4e54080b684ccf6",
+        "name": "uid",
+        "comment": "회원 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "7390581da9d04f2a969a88ac": {
+        "id": "7390581da9d04f2a969a88ac",
+        "tableId": "6f19dbd8d4e54080b684ccf6",
+        "name": "delivery_request",
+        "comment": "배송 요청사항",
+        "dataType": "VARCHAR(255)",
+        "options": 0
+      },
+      "871059086b02423f8ec25a75": {
+        "id": "871059086b02423f8ec25a75",
+        "tableId": "6f19dbd8d4e54080b684ccf6",
+        "name": "recipient_phone",
+        "comment": "연락처",
+        "dataType": "VARCHAR(30)",
+        "options": 8
+      },
+      "9d01f71a83974788bf3598bd": {
+        "id": "9d01f71a83974788bf3598bd",
+        "tableId": "6f19dbd8d4e54080b684ccf6",
+        "name": "address_label",
+        "comment": "집/회사 등",
+        "dataType": "VARCHAR(50)",
+        "options": 8
+      },
+      "bf05df9043ea498c9bf80904": {
+        "id": "bf05df9043ea498c9bf80904",
+        "tableId": "6f19dbd8d4e54080b684ccf6",
+        "name": "address_line2",
+        "comment": "상세 주소",
+        "dataType": "VARCHAR(255)",
+        "options": 0
+      },
+      "d5c12047a73a4adbb9ad9cdd": {
+        "id": "d5c12047a73a4adbb9ad9cdd",
+        "tableId": "6f19dbd8d4e54080b684ccf6",
+        "name": "address_line1",
+        "comment": "기본 주소",
+        "dataType": "VARCHAR(255)",
+        "options": 8
+      },
+      "d5c3dd9b04ea41f5aa77f49c": {
+        "id": "d5c3dd9b04ea41f5aa77f49c",
+        "tableId": "6f19dbd8d4e54080b684ccf6",
+        "name": "address_id",
+        "comment": "배송지 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "09e9c46fd03448fea74ce4d4": {
+        "id": "09e9c46fd03448fea74ce4d4",
+        "tableId": "8a1770e6f5414436a33a4e41",
+        "name": "grade_name",
+        "comment": "등급명",
+        "dataType": "VARCHAR(50)",
+        "options": 8
+      },
+      "31fcdfe13b8848038d55cfbf": {
+        "id": "31fcdfe13b8848038d55cfbf",
+        "tableId": "8a1770e6f5414436a33a4e41",
+        "name": "grade_id",
+        "comment": "등급 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "9fb0c21c82ac48a3b3e54598": {
+        "id": "9fb0c21c82ac48a3b3e54598",
+        "tableId": "8a1770e6f5414436a33a4e41",
+        "name": "grade_code",
+        "comment": "NORMAL/WOW 등",
+        "dataType": "VARCHAR(30)",
+        "options": 12
+      },
+      "90c2362e203543969039e64b": {
+        "id": "90c2362e203543969039e64b",
+        "tableId": "9228f502aa634a46b270215d",
+        "name": "keyword",
+        "comment": "검색어",
+        "dataType": "VARCHAR(255)",
+        "options": 8
+      },
+      "bbbdc8f251d6477da282f6db": {
+        "id": "bbbdc8f251d6477da282f6db",
+        "tableId": "9228f502aa634a46b270215d",
+        "name": "search_id",
+        "comment": "검색 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c46978112a984237a55d2173": {
+        "id": "c46978112a984237a55d2173",
+        "tableId": "9228f502aa634a46b270215d",
+        "name": "visitor_key",
+        "comment": "비회원 임시 식별자",
+        "dataType": "VARCHAR(100)",
+        "options": 0
+      },
+      "f420035b3e974e2996cea107": {
+        "id": "f420035b3e974e2996cea107",
+        "tableId": "9228f502aa634a46b270215d",
+        "name": "searched_at",
+        "comment": "검색 일시",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "f4d2ad3a25bd4a929f6efdde": {
+        "id": "f4d2ad3a25bd4a929f6efdde",
+        "tableId": "9228f502aa634a46b270215d",
+        "name": "uid",
+        "comment": "회원 FK, 비회원 NULL",
+        "dataType": "INT",
+        "options": 0
+      },
+      "aa603bfa6d084dfdae60e201": {
+        "id": "aa603bfa6d084dfdae60e201",
+        "tableId": "92d3eed6b05942229f7695af",
+        "name": "review_id",
+        "comment": "리뷰 FK 및 PK",
+        "dataType": "INT",
+        "options": 10
+      },
+      "d55dfd94be8046929daf7196": {
+        "id": "d55dfd94be8046929daf7196",
+        "tableId": "92d3eed6b05942229f7695af",
+        "name": "keyword_id",
+        "comment": "키워드 FK 및 PK",
+        "dataType": "INT",
+        "options": 10
+      },
+      "3e80af61f07e4fde8bf3640b": {
+        "id": "3e80af61f07e4fde8bf3640b",
+        "tableId": "983ddc796f324a6ea98fca57",
+        "name": "required_yn",
+        "comment": "필수 여부",
+        "dataType": "CHAR(1)",
+        "options": 8
+      },
+      "7edc32d85957433e81dcfcb9": {
+        "id": "7edc32d85957433e81dcfcb9",
+        "tableId": "983ddc796f324a6ea98fca57",
+        "name": "terms_code",
+        "comment": "약관 구분",
+        "dataType": "VARCHAR(50)",
+        "options": 8
+      },
+      "86d3cabb5ffc42dfb9ed5cab": {
+        "id": "86d3cabb5ffc42dfb9ed5cab",
+        "tableId": "983ddc796f324a6ea98fca57",
+        "name": "title",
+        "comment": "약관명",
+        "dataType": "VARCHAR(200)",
+        "options": 8
+      },
+      "97bb17f90cfe460f8cbfba15": {
+        "id": "97bb17f90cfe460f8cbfba15",
+        "tableId": "983ddc796f324a6ea98fca57",
+        "name": "effective_at",
+        "comment": "시행일",
+        "dataType": "DATETIME",
+        "options": 8
+      },
+      "a4c7d6147bac41a792d23095": {
+        "id": "a4c7d6147bac41a792d23095",
+        "tableId": "983ddc796f324a6ea98fca57",
+        "name": "content",
+        "comment": "약관 내용",
+        "dataType": "LONGTEXT",
+        "options": 8
+      },
+      "d66f2d28bb304f74be85e4c7": {
+        "id": "d66f2d28bb304f74be85e4c7",
+        "tableId": "983ddc796f324a6ea98fca57",
+        "name": "terms_id",
+        "comment": "약관 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "f2a98b6281e0439bbc88608c": {
+        "id": "f2a98b6281e0439bbc88608c",
+        "tableId": "983ddc796f324a6ea98fca57",
+        "name": "version",
+        "comment": "약관 버전",
+        "dataType": "VARCHAR(30)",
+        "options": 8
+      },
+      "10ae0596a82b45089914bc59": {
+        "id": "10ae0596a82b45089914bc59",
+        "tableId": "a47fdceb46cb45808650ff3b",
+        "name": "after_data",
+        "comment": "변경 후 값",
+        "dataType": "JSON",
+        "options": 0
+      },
+      "13c5f2cd319946e7a6bb5d13": {
+        "id": "13c5f2cd319946e7a6bb5d13",
+        "tableId": "a47fdceb46cb45808650ff3b",
+        "name": "p_id",
+        "comment": "상품 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "21db4209bab24fcba51046ec": {
+        "id": "21db4209bab24fcba51046ec",
+        "tableId": "a47fdceb46cb45808650ff3b",
+        "name": "created_at",
+        "comment": "처리일",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "21e5290b8c1f40a295492b31": {
+        "id": "21e5290b8c1f40a295492b31",
+        "tableId": "a47fdceb46cb45808650ff3b",
+        "name": "change_id",
+        "comment": "변경 이력 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "2488b3de9ad441b4bbf0eca9": {
+        "id": "2488b3de9ad441b4bbf0eca9",
+        "tableId": "a47fdceb46cb45808650ff3b",
+        "name": "action_type",
+        "comment": "CREATE/EDIT/STATUS/VISIBILITY",
+        "dataType": "VARCHAR(30)",
+        "options": 8
+      },
+      "70b2de7850a54008886feab9": {
+        "id": "70b2de7850a54008886feab9",
+        "tableId": "a47fdceb46cb45808650ff3b",
+        "name": "reason",
+        "comment": "변경 사유",
+        "dataType": "VARCHAR(500)",
+        "options": 0
+      },
+      "d191c150aeea47d087dfe45e": {
+        "id": "d191c150aeea47d087dfe45e",
+        "tableId": "a47fdceb46cb45808650ff3b",
+        "name": "before_data",
+        "comment": "변경 전 값",
+        "dataType": "JSON",
+        "options": 0
+      },
+      "f2b56702dedd43f4a3db8018": {
+        "id": "f2b56702dedd43f4a3db8018",
+        "tableId": "a47fdceb46cb45808650ff3b",
+        "name": "admin_id",
+        "comment": "처리 관리자 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "121ec12e5cf04d80a2e3727c": {
+        "id": "121ec12e5cf04d80a2e3727c",
+        "tableId": "a702bdc6532e4a739e6f40c4",
+        "name": "source_keyword",
+        "comment": "입력/기준 검색어",
+        "dataType": "VARCHAR(150)",
+        "options": 8
+      },
+      "1869b56bfc0d49dda8501920": {
+        "id": "1869b56bfc0d49dda8501920",
+        "tableId": "a702bdc6532e4a739e6f40c4",
+        "name": "active_yn",
+        "comment": "노출 여부",
+        "dataType": "CHAR(1)",
+        "default": "'Y'",
+        "options": 8
+      },
+      "22c6314571f8467d94ba241d": {
+        "id": "22c6314571f8467d94ba241d",
+        "tableId": "a702bdc6532e4a739e6f40c4",
+        "name": "sort_order",
+        "comment": "우선순위",
+        "dataType": "INT",
+        "default": "0",
+        "options": 8
+      },
+      "7305d7f6dca547b6b1387185": {
+        "id": "7305d7f6dca547b6b1387185",
+        "tableId": "a702bdc6532e4a739e6f40c4",
+        "name": "suggested_keyword",
+        "comment": "추천 검색어",
+        "dataType": "VARCHAR(150)",
+        "options": 8
+      },
+      "758c8f28d177456aab25eb73": {
+        "id": "758c8f28d177456aab25eb73",
+        "tableId": "a702bdc6532e4a739e6f40c4",
+        "name": "suggestion_id",
+        "comment": "추천어 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "20d51d1d560c4733bc335792": {
+        "id": "20d51d1d560c4733bc335792",
+        "tableId": "aee6fc88edf74e8b995e7344",
+        "name": "user_coupon_id",
+        "comment": "발급 쿠폰 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "863e8cb0bd554a1ebc2f0a72": {
+        "id": "863e8cb0bd554a1ebc2f0a72",
+        "tableId": "aee6fc88edf74e8b995e7344",
+        "name": "used_at",
+        "comment": "사용 시각; order_id와 함께 설정 또는 해제(취소 시 정책에 따라)",
+        "dataType": "DATETIME",
+        "options": 0
+      },
+      "953b9d00c54941609e415734": {
+        "id": "953b9d00c54941609e415734",
+        "tableId": "aee6fc88edf74e8b995e7344",
+        "name": "uid",
+        "comment": "회원 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "c48453f6d993496ab528e774": {
+        "id": "c48453f6d993496ab528e774",
+        "tableId": "aee6fc88edf74e8b995e7344",
+        "name": "coupon_id",
+        "comment": "쿠폰 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "ccc2d6f3a4ae497da8eb9711": {
+        "id": "ccc2d6f3a4ae497da8eb9711",
+        "tableId": "aee6fc88edf74e8b995e7344",
+        "name": "order_id",
+        "comment": "쿠폰 사용 주문 FK; 회원 uid도 주문과 일치해야 함. 주문당 쿠폰 1개, 미사용 NULL",
+        "dataType": "INT",
+        "options": 4
+      },
+      "cffa96f522614f9f8dccbc42": {
+        "id": "cffa96f522614f9f8dccbc42",
+        "tableId": "aee6fc88edf74e8b995e7344",
+        "name": "issued_at",
+        "comment": "발급일",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "7493732b6cb641d88f19dd54": {
+        "id": "7493732b6cb641d88f19dd54",
+        "tableId": "b5c7eb16835c4fc5a8498e6a",
+        "name": "uid",
+        "comment": "회원 FK 및 PK",
+        "dataType": "INT",
+        "options": 10
+      },
+      "bed94b9ffae24e3890dc610d": {
+        "id": "bed94b9ffae24e3890dc610d",
+        "tableId": "b5c7eb16835c4fc5a8498e6a",
+        "name": "created_at",
+        "comment": "찜 등록일",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "e4a60bf33b8e4e3b9b4d673f": {
+        "id": "e4a60bf33b8e4e3b9b4d673f",
+        "tableId": "b5c7eb16835c4fc5a8498e6a",
+        "name": "p_id",
+        "comment": "상품 FK 및 PK",
+        "dataType": "INT",
+        "options": 10
+      },
+      "0140567ef1a54298a5f161e8": {
+        "id": "0140567ef1a54298a5f161e8",
+        "tableId": "c300129ff01f4575a7ff0cbf",
+        "name": "image_url",
+        "comment": "이미지 경로",
+        "dataType": "VARCHAR(1000)",
+        "options": 8
+      },
+      "1a9ad33dddd5415784fb0927": {
+        "id": "1a9ad33dddd5415784fb0927",
+        "tableId": "c300129ff01f4575a7ff0cbf",
+        "name": "sort_order",
+        "comment": "정렬 순서",
+        "dataType": "INT",
+        "default": "0",
+        "options": 8
+      },
+      "4482f2011d4f46c6b4e17b90": {
+        "id": "4482f2011d4f46c6b4e17b90",
+        "tableId": "c300129ff01f4575a7ff0cbf",
+        "name": "review_id",
+        "comment": "리뷰 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "5d753fa280fa4732ab2fc4b1": {
+        "id": "5d753fa280fa4732ab2fc4b1",
+        "tableId": "c300129ff01f4575a7ff0cbf",
+        "name": "review_image_id",
+        "comment": "이미지 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "18ce5866e08c45d4b86e1ba3": {
+        "id": "18ce5866e08c45d4b86e1ba3",
+        "tableId": "d5de49a6a7344c54a7300e14",
+        "name": "shipping_code",
+        "comment": "ROCKET/FRESH/GLOBAL/SELLER",
+        "dataType": "VARCHAR(30)",
+        "options": 12
+      },
+      "387516bc49034682b6d4b348": {
+        "id": "387516bc49034682b6d4b348",
+        "tableId": "d5de49a6a7344c54a7300e14",
+        "name": "shipping_name",
+        "comment": "배송 유형명",
+        "dataType": "VARCHAR(60)",
+        "options": 8
+      },
+      "d4347d6c22c447c7a20f35a1": {
+        "id": "d4347d6c22c447c7a20f35a1",
+        "tableId": "d5de49a6a7344c54a7300e14",
+        "name": "shipping_type_id",
+        "comment": "배송 유형 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "d4c9d8fcfd594ba595ef209f": {
+        "id": "d4c9d8fcfd594ba595ef209f",
+        "tableId": "d5de49a6a7344c54a7300e14",
+        "name": "min_order_amount",
+        "comment": "최소 주문금액",
+        "dataType": "DECIMAL(12,0)",
+        "default": "0",
+        "options": 8
+      },
+      "4393041126ad458c8dddec1f": {
+        "id": "4393041126ad458c8dddec1f",
+        "tableId": "dd1b24805c2d4e22bd6411ed",
+        "name": "category_id",
+        "comment": "카테고리 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "537e2dd97dac4dc58f568b7b": {
+        "id": "537e2dd97dac4dc58f568b7b",
+        "tableId": "dd1b24805c2d4e22bd6411ed",
+        "name": "keyword_id",
+        "comment": "키워드 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "a6a63974ac51483f90d885ee": {
+        "id": "a6a63974ac51483f90d885ee",
+        "tableId": "dd1b24805c2d4e22bd6411ed",
+        "name": "keyword_name",
+        "comment": "신선도/당도/포장 등",
+        "dataType": "VARCHAR(80)",
+        "options": 8
+      },
+      "0b4597003b1742d78897e004": {
+        "id": "0b4597003b1742d78897e004",
+        "tableId": "eb057c8439de486d8bdd1e99",
+        "name": "note_id",
+        "comment": "메모 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "3ff93f93161e47aa90d01ec5": {
+        "id": "3ff93f93161e47aa90d01ec5",
+        "tableId": "eb057c8439de486d8bdd1e99",
+        "name": "created_at",
+        "comment": "작성일",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8
+      },
+      "531c3cce4f634f9fa94f1e7a": {
+        "id": "531c3cce4f634f9fa94f1e7a",
+        "tableId": "eb057c8439de486d8bdd1e99",
+        "name": "note_type",
+        "comment": "MEMO/WITHDRAW_REVIEW",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "a9cae2a3223a4c21b4c9dc6d": {
+        "id": "a9cae2a3223a4c21b4c9dc6d",
+        "tableId": "eb057c8439de486d8bdd1e99",
+        "name": "uid",
+        "comment": "대상 회원 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "b61279bde739411d9b303bce": {
+        "id": "b61279bde739411d9b303bce",
+        "tableId": "eb057c8439de486d8bdd1e99",
+        "name": "admin_id",
+        "comment": "작성 관리자 FK",
+        "dataType": "INT",
+        "options": 8
+      },
+      "ff00ab1c40e548c387252f62": {
+        "id": "ff00ab1c40e548c387252f62",
+        "tableId": "eb057c8439de486d8bdd1e99",
+        "name": "content",
+        "comment": "관리 메모",
+        "dataType": "TEXT",
+        "options": 8
+      },
+      "0f898d49c4924e20af045207": {
+        "id": "0f898d49c4924e20af045207",
+        "tableId": "f7c01758fc0f4b918637fa84",
+        "name": "carrier",
+        "comment": "택배사",
+        "dataType": "VARCHAR(80)",
+        "options": 0
+      },
+      "169bf288c4024cdebb45de6f": {
+        "id": "169bf288c4024cdebb45de6f",
+        "tableId": "f7c01758fc0f4b918637fa84",
+        "name": "shipped_at",
+        "comment": "발송일",
+        "dataType": "DATETIME",
+        "options": 0
+      },
+      "37fc95d101c1485484c53a38": {
+        "id": "37fc95d101c1485484c53a38",
+        "tableId": "f7c01758fc0f4b918637fa84",
+        "name": "status",
+        "comment": "READY/SHIPPED/DELIVERED",
+        "dataType": "VARCHAR(30)",
+        "options": 8
+      },
+      "88676359a49943298afe9836": {
+        "id": "88676359a49943298afe9836",
+        "tableId": "f7c01758fc0f4b918637fa84",
+        "name": "estimated_at",
+        "comment": "도착 예정",
+        "dataType": "DATETIME",
+        "options": 0
+      },
+      "90bbd4f2a335496798e0b289": {
+        "id": "90bbd4f2a335496798e0b289",
+        "tableId": "f7c01758fc0f4b918637fa84",
+        "name": "shipment_id",
+        "comment": "배송 PK",
+        "dataType": "INT",
+        "options": 11
+      },
+      "a6a2c8c88e66407781f14b4d": {
+        "id": "a6a2c8c88e66407781f14b4d",
+        "tableId": "f7c01758fc0f4b918637fa84",
+        "name": "tracking_no",
+        "comment": "운송장 번호",
+        "dataType": "VARCHAR(80)",
+        "options": 0
+      },
+      "a9991cadf24049afbf0ee085": {
+        "id": "a9991cadf24049afbf0ee085",
+        "tableId": "f7c01758fc0f4b918637fa84",
+        "name": "shipping_fee",
+        "comment": "품목 배분 배송비",
+        "dataType": "DECIMAL(12,0)",
+        "default": "0",
+        "options": 8
+      },
+      "c4cd54d2db1e4371bcf4b47b": {
+        "id": "c4cd54d2db1e4371bcf4b47b",
+        "tableId": "f7c01758fc0f4b918637fa84",
+        "name": "order_item_id",
+        "comment": "주문 상세 FK",
+        "dataType": "INT",
+        "options": 12
+      },
+      "f6f3d41bf21440dba3215964": {
+        "id": "f6f3d41bf21440dba3215964",
+        "tableId": "f7c01758fc0f4b918637fa84",
+        "name": "delivered_at",
+        "comment": "배송 완료일",
+        "dataType": "DATETIME",
+        "options": 0
+      }
+    },
+    "relationshipEntities": {
+      "018d1e985fab42eb99f95ba8": {
+        "id": "018d1e985fab42eb99f95ba8",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "8a1770e6f5414436a33a4e41",
+          "columnIds": [
+            "31fcdfe13b8848038d55cfbf"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+          "columnIds": [
+            "7317f76c539d47469299611c"
+          ]
+        }
+      },
+      "024311dde61f41c3883d2cfb": {
+        "id": "024311dde61f41c3883d2cfb",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+          "columnIds": [
+            "09c9838567b943f0b56d5163"
+          ]
+        }
+      },
+      "038de6d64bf544ae9d99282f": {
+        "id": "038de6d64bf544ae9d99282f",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb12onxg0ow7o3959adod80",
+          "columnIds": [
+            "03hb12um42l5cxy3mo3x46vf2"
+          ]
+        },
+        "end": {
+          "tableId": "14c1ff03de7c413883fb0db2",
+          "columnIds": [
+            "0749dd11283d4882a57419e7"
+          ]
+        }
+      },
+      "09e1a32a120e44d699e7ffee": {
+        "id": "09e1a32a120e44d699e7ffee",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb12onxg0ow7o3959adod80",
+          "columnIds": [
+            "03hb12um42l5cxy3mo3x46vf2"
+          ]
+        },
+        "end": {
+          "tableId": "03hb16agyt42r351qwvobq0ox",
+          "columnIds": [
+            "03hb16fu6htaf40azoyotgij7"
+          ]
+        }
+      },
+      "0bdf9c3741d741f5b93c75ee": {
+        "id": "0bdf9c3741d741f5b93c75ee",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "d5de49a6a7344c54a7300e14",
+          "columnIds": [
+            "d4347d6c22c447c7a20f35a1"
+          ]
+        },
+        "end": {
+          "tableId": "27dca60006e84193983b1e34",
+          "columnIds": [
+            "db2ebd3887cf4a2eb580e173"
+          ]
+        }
+      },
+      "1650d66ea3a444c38bd7442f": {
+        "id": "1650d66ea3a444c38bd7442f",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+          "columnIds": [
+            "8e12660a7c7e4fd0a09a4261"
+          ]
+        },
+        "end": {
+          "tableId": "27dca60006e84193983b1e34",
+          "columnIds": [
+            "a673609b67bf4f4ba495776e"
+          ]
+        }
+      },
+      "1908a9c7ff5945b0ae5e3a6d": {
+        "id": "1908a9c7ff5945b0ae5e3a6d",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb16dfwqct7a04npp2ga871",
+          "columnIds": [
+            "03hb16ljcntffgncaxdifxz9g"
+          ]
+        },
+        "end": {
+          "tableId": "03hb16agyt42r351qwvobq0ox",
+          "columnIds": [
+            "03hb16ii0m1cn2q2a2892zaan"
+          ]
+        }
+      },
+      "196df08780ca424fa0f21efa": {
+        "id": "196df08780ca424fa0f21efa",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "b5c7eb16835c4fc5a8498e6a",
+          "columnIds": [
+            "7493732b6cb641d88f19dd54"
+          ]
+        }
+      },
+      "2167a448e08e4553acdab68c": {
+        "id": "2167a448e08e4553acdab68c",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1mi0el7z72etn9794m36k",
+          "columnIds": [
+            "598edb8743de42ea8916910e"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+          "columnIds": [
+            "ddaae4a9116d4da6b1e62673"
+          ]
+        }
+      },
+      "2aab1ec5c7284b988ab3e8f5": {
+        "id": "2aab1ec5c7284b988ab3e8f5",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb12onxg0ow7o3959adod80",
+          "columnIds": [
+            "03hb12um42l5cxy3mo3x46vf2"
+          ]
+        },
+        "end": {
+          "tableId": "dd1b24805c2d4e22bd6411ed",
+          "columnIds": [
+            "4393041126ad458c8dddec1f"
+          ]
+        }
+      },
+      "2debef0ab46248569334de0c": {
+        "id": "2debef0ab46248569334de0c",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "8a1770e6f5414436a33a4e41",
+          "columnIds": [
+            "31fcdfe13b8848038d55cfbf"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "1cea7ffb524e4e51bec9e4ab"
+          ]
+        }
+      },
+      "36f632d38822481ea084ee0f": {
+        "id": "36f632d38822481ea084ee0f",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb2lvjlm7r5pkd7dimzkhsm",
+          "columnIds": [
+            "d4fe57d640e84689883c38da"
+          ]
+        },
+        "end": {
+          "tableId": "92d3eed6b05942229f7695af",
+          "columnIds": [
+            "aa603bfa6d084dfdae60e201"
+          ]
+        }
+      },
+      "3cd62cb0fa984d34baec8c33": {
+        "id": "3cd62cb0fa984d34baec8c33",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "9228f502aa634a46b270215d",
+          "columnIds": [
+            "f4d2ad3a25bd4a929f6efdde"
+          ]
+        }
+      },
+      "3e8a9c9b9d734d64b55aa9c2": {
+        "id": "3e8a9c9b9d734d64b55aa9c2",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+          "columnIds": [
+            "03hb19dr0s7nhd1bwihlqu9j0"
+          ]
+        },
+        "end": {
+          "tableId": "03hb19wbg9wwrwypgftjchw21",
+          "columnIds": [
+            "03hb1fxwmf6617o4vplpokx37"
+          ]
+        }
+      },
+      "4851244cba5d4916a0561594": {
+        "id": "4851244cba5d4916a0561594",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "dd1b24805c2d4e22bd6411ed",
+          "columnIds": [
+            "537e2dd97dac4dc58f568b7b"
+          ]
+        },
+        "end": {
+          "tableId": "92d3eed6b05942229f7695af",
+          "columnIds": [
+            "d55dfd94be8046929daf7196"
+          ]
+        }
+      },
+      "4b27a45da0c54a1cbc2f7b0f": {
+        "id": "4b27a45da0c54a1cbc2f7b0f",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+          "columnIds": [
+            "03hb19dr0s7nhd1bwihlqu9j0"
+          ]
+        },
+        "end": {
+          "tableId": "1539122ca6ab423382a7e113",
+          "columnIds": [
+            "72e5bf5561624aa2b4746d82"
+          ]
+        }
+      },
+      "52a87210ecaa46779069253f": {
+        "id": "52a87210ecaa46779069253f",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1b9ef996slzcv7wuqko68",
+          "columnIds": [
+            "03hb1bg0koniifmf1bk55kh14",
+            "03hb1bbe351yp7jpvsi4b3rip"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1msj9ao2m45lkslnixfqy",
+          "columnIds": [
+            "536d03e3c4a74ffdb2d86daf",
+            "bf973bf3c355452fbc3bbd43"
+          ]
+        }
+      },
+      "5a8d8ab1c9794a0da5f48782": {
+        "id": "5a8d8ab1c9794a0da5f48782",
+        "relationshipType": 2,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "27dca60006e84193983b1e34",
+          "columnIds": [
+            "d7bd3320e35840e7aeb856af"
+          ]
+        },
+        "end": {
+          "tableId": "f7c01758fc0f4b918637fa84",
+          "columnIds": [
+            "c4cd54d2db1e4371bcf4b47b"
+          ]
+        }
+      },
+      "5e14a21f734b4ad4a89a3ba9": {
+        "id": "5e14a21f734b4ad4a89a3ba9",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+          "columnIds": [
+            "03hb19dr0s7nhd1bwihlqu9j0"
+          ]
+        },
+        "end": {
+          "tableId": "b5c7eb16835c4fc5a8498e6a",
+          "columnIds": [
+            "e4a60bf33b8e4e3b9b4d673f"
+          ]
+        }
+      },
+      "622f9eb7ff0644b4bf59c648": {
+        "id": "622f9eb7ff0644b4bf59c648",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1b9ef996slzcv7wuqko68",
+          "columnIds": [
+            "03hb1bg0koniifmf1bk55kh14",
+            "03hb1bbe351yp7jpvsi4b3rip"
+          ]
+        },
+        "end": {
+          "tableId": "27dca60006e84193983b1e34",
+          "columnIds": [
+            "4dd91a94eed74f1fb32c52bb",
+            "7617f52f2e0a49199b0fd262"
+          ]
+        }
+      },
+      "6702f95eb89543ddb1ca5892": {
+        "id": "6702f95eb89543ddb1ca5892",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "1539122ca6ab423382a7e113",
+          "columnIds": [
+            "885c97b11b814f6f80fbb302"
+          ]
+        }
+      },
+      "6fb23b0b14a84515ae6933b1": {
+        "id": "6fb23b0b14a84515ae6933b1",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb16dfwqct7a04npp2ga871",
+          "columnIds": [
+            "03hb16ljcntffgncaxdifxz9g"
+          ]
+        },
+        "end": {
+          "tableId": "03hb17lwhyshtzklrup9yc6jd",
+          "columnIds": [
+            "03hb17wrzrktvx7g1jmwmrukn"
+          ]
+        }
+      },
+      "76ab2e0a0a5b45febbf1e236": {
+        "id": "76ab2e0a0a5b45febbf1e236",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb2lvjlm7r5pkd7dimzkhsm",
+          "columnIds": [
+            "d4fe57d640e84689883c38da"
+          ]
+        },
+        "end": {
+          "tableId": "c300129ff01f4575a7ff0cbf",
+          "columnIds": [
+            "4482f2011d4f46c6b4e17b90"
+          ]
+        }
+      },
+      "7bbb92cc746c47178c4a66c7": {
+        "id": "7bbb92cc746c47178c4a66c7",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+          "columnIds": [
+            "03hb19dr0s7nhd1bwihlqu9j0"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1d21s5xv8k048oor9ne2b",
+          "columnIds": [
+            "03hb1d9jcn6n95kft4rlj0hvm"
+          ]
+        }
+      },
+      "895027a6f971478b9314f95c": {
+        "id": "895027a6f971478b9314f95c",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1jmtzu5fzzdsoidfa8pbj",
+          "columnIds": [
+            "03hb1jpd3of8codymf9dnd7fy"
+          ]
+        },
+        "end": {
+          "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+          "columnIds": [
+            "03hb1k53hr9n2q6k1qy3mbe0h"
+          ]
+        }
+      },
+      "8beb416399eb4e1db0b093b5": {
+        "id": "8beb416399eb4e1db0b093b5",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "4e3d94c00a514348bdde3219",
+          "columnIds": [
+            "bc51cb2e82d04625b6b86923"
+          ]
+        }
+      },
+      "8ea4efe6a8934b84b4902e17": {
+        "id": "8ea4efe6a8934b84b4902e17",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1msj9ao2m45lkslnixfqy",
+          "columnIds": [
+            "474f7de62189450daadc7b56"
+          ]
+        }
+      },
+      "8f750a694fa9494a9545d9c2": {
+        "id": "8f750a694fa9494a9545d9c2",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+          "columnIds": [
+            "45a820eb91d844099f7faf7c"
+          ]
+        }
+      },
+      "9a31c6044c264821a886d765": {
+        "id": "9a31c6044c264821a886d765",
+        "relationshipType": 2,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "27dca60006e84193983b1e34",
+          "columnIds": [
+            "d7bd3320e35840e7aeb856af"
+          ]
+        },
+        "end": {
+          "tableId": "03hb2lvjlm7r5pkd7dimzkhsm",
+          "columnIds": [
+            "d913700ac4464020bdd8b1c5"
+          ]
+        }
+      },
+      "a132b94f7032478fb966197d": {
+        "id": "a132b94f7032478fb966197d",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+          "columnIds": [
+            "03hb19dr0s7nhd1bwihlqu9j0"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1ep0ucfhzg9zowouxivvk",
+          "columnIds": [
+            "03hb1eugbg3dplvg7f6n8htxc"
+          ]
+        }
+      },
+      "a13f441bd281426b8a820dcc": {
+        "id": "a13f441bd281426b8a820dcc",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "d5de49a6a7344c54a7300e14",
+          "columnIds": [
+            "d4347d6c22c447c7a20f35a1"
+          ]
+        },
+        "end": {
+          "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+          "columnIds": [
+            "47b0c8d423cf4bffa89f587a"
+          ]
+        }
+      },
+      "a16021d2451a4760bb8b0cab": {
+        "id": "a16021d2451a4760bb8b0cab",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb12onxg0ow7o3959adod80",
+          "columnIds": [
+            "03hb12um42l5cxy3mo3x46vf2"
+          ]
+        },
+        "end": {
+          "tableId": "03hb12onxg0ow7o3959adod80",
+          "columnIds": [
+            "03hb19pl4gzordcwct4zlcyzd"
+          ]
+        }
+      },
+      "a193ac3f43e44cffaa4e1784": {
+        "id": "a193ac3f43e44cffaa4e1784",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "8a1770e6f5414436a33a4e41",
+          "columnIds": [
+            "31fcdfe13b8848038d55cfbf"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+          "columnIds": [
+            "b38aca524a5d415787ab161b"
+          ]
+        }
+      },
+      "a288bc996d344f4a8f15666c": {
+        "id": "a288bc996d344f4a8f15666c",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb16dfwqct7a04npp2ga871",
+          "columnIds": [
+            "03hb16ljcntffgncaxdifxz9g"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1d21s5xv8k048oor9ne2b",
+          "columnIds": [
+            "03hb1dwbw05y2v9exye75vfkr"
+          ]
+        }
+      },
+      "ad6ec244cceb488cbcc998a3": {
+        "id": "ad6ec244cceb488cbcc998a3",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+          "columnIds": [
+            "03hb19dr0s7nhd1bwihlqu9j0"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1bnl2vv12td1r0qv0newo",
+          "columnIds": [
+            "03hb1hs873s6mtpd4nyhuikq1"
+          ]
+        }
+      },
+      "ae407f1c1eed45f3a354f7f6": {
+        "id": "ae407f1c1eed45f3a354f7f6",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+          "columnIds": [
+            "60b1882028f144c19aa02f01",
+            "8e12660a7c7e4fd0a09a4261"
+          ]
+        },
+        "end": {
+          "tableId": "aee6fc88edf74e8b995e7344",
+          "columnIds": [
+            "953b9d00c54941609e415734",
+            "ccc2d6f3a4ae497da8eb9711"
+          ]
+        }
+      },
+      "b0d31e8067694726ad15c073": {
+        "id": "b0d31e8067694726ad15c073",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "a47fdceb46cb45808650ff3b",
+          "columnIds": [
+            "f2b56702dedd43f4a3db8018"
+          ]
+        }
+      },
+      "b49e271991a84373981e9a08": {
+        "id": "b49e271991a84373981e9a08",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+          "columnIds": [
+            "03hb1doufmjm7zz5yh3sd80dg"
+          ]
+        }
+      },
+      "bcec691cd11d4eeaa2a7f055": {
+        "id": "bcec691cd11d4eeaa2a7f055",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "6f19dbd8d4e54080b684ccf6",
+          "columnIds": [
+            "5fd2896cd1c24cc0aab0c94d"
+          ]
+        }
+      },
+      "bfb4d0b6d8fa4435b9122b47": {
+        "id": "bfb4d0b6d8fa4435b9122b47",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "03hb19wbg9wwrwypgftjchw21",
+          "columnIds": [
+            "03hb1afnp90dofehlc23u2cn3"
+          ]
+        }
+      },
+      "c4ba73745ecc4dabac096614": {
+        "id": "c4ba73745ecc4dabac096614",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1mi0el7z72etn9794m36k",
+          "columnIds": [
+            "598edb8743de42ea8916910e"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "b672d55623cb42e88f8ce9bc"
+          ]
+        }
+      },
+      "c5fd5412164942d592370378": {
+        "id": "c5fd5412164942d592370378",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "eb057c8439de486d8bdd1e99",
+          "columnIds": [
+            "b61279bde739411d9b303bce"
+          ]
+        }
+      },
+      "c94f18223b5d4295a99d1e7a": {
+        "id": "c94f18223b5d4295a99d1e7a",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "eb057c8439de486d8bdd1e99",
+          "columnIds": [
+            "a9cae2a3223a4c21b4c9dc6d"
+          ]
+        }
+      },
+      "c96acfc93e7a4be0bd2f8625": {
+        "id": "c96acfc93e7a4be0bd2f8625",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb12onxg0ow7o3959adod80",
+          "columnIds": [
+            "03hb12um42l5cxy3mo3x46vf2"
+          ]
+        },
+        "end": {
+          "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+          "columnIds": [
+            "03hb19gog0pazbwmhtoopgxih"
+          ]
+        }
+      },
+      "d04ea1c4e8a04c4dba55d5d7": {
+        "id": "d04ea1c4e8a04c4dba55d5d7",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+          "columnIds": [
+            "60b1882028f144c19aa02f01"
+          ]
+        }
+      },
+      "d30c4bf870e14880ae06d3ac": {
+        "id": "d30c4bf870e14880ae06d3ac",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "43a77458e4284edf9ddbe005",
+          "columnIds": [
+            "26fe2bb11a864cffa44d003b"
+          ]
+        },
+        "end": {
+          "tableId": "aee6fc88edf74e8b995e7344",
+          "columnIds": [
+            "c48453f6d993496ab528e774"
+          ]
+        }
+      },
+      "d6d4b0e356e04353923fb2b3": {
+        "id": "d6d4b0e356e04353923fb2b3",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "27dca60006e84193983b1e34",
+          "columnIds": [
+            "d7bd3320e35840e7aeb856af"
+          ]
+        },
+        "end": {
+          "tableId": "14ad60ef68b446b28ab501fe",
+          "columnIds": [
+            "f0f60a8651ae4c1096b6533f"
+          ]
+        }
+      },
+      "d89d7aae1a6f46ac94251071": {
+        "id": "d89d7aae1a6f46ac94251071",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "983ddc796f324a6ea98fca57",
+          "columnIds": [
+            "d66f2d28bb304f74be85e4c7"
+          ]
+        },
+        "end": {
+          "tableId": "4e3d94c00a514348bdde3219",
+          "columnIds": [
+            "8ab0b6931eea41a4bb0d0c39"
+          ]
+        }
+      },
+      "dd7dede8d95d4e6faf62456f": {
+        "id": "dd7dede8d95d4e6faf62456f",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "aee6fc88edf74e8b995e7344",
+          "columnIds": [
+            "953b9d00c54941609e415734"
+          ]
+        }
+      },
+      "e0dcf99aaaef4faa8b513553": {
+        "id": "e0dcf99aaaef4faa8b513553",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb17lwhyshtzklrup9yc6jd",
+          "columnIds": [
+            "03hb17wrzrktvx7g1jmwmrukn",
+            "03hb17q3ni6hv1c4r5e95zpxl"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1d21s5xv8k048oor9ne2b",
+          "columnIds": [
+            "03hb1dwbw05y2v9exye75vfkr",
+            "7676658c9e9d406f9616d5be"
+          ]
+        }
+      },
+      "e381be679e254830b874f0f9": {
+        "id": "e381be679e254830b874f0f9",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1mi0el7z72etn9794m36k",
+          "columnIds": [
+            "598edb8743de42ea8916910e"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+          "columnIds": [
+            "3a462a3b0c6d40228f166c81"
+          ]
+        }
+      },
+      "e3a3821a44ce4b948814bacd": {
+        "id": "e3a3821a44ce4b948814bacd",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+          "columnIds": [
+            "03hb19dr0s7nhd1bwihlqu9j0"
+          ]
+        },
+        "end": {
+          "tableId": "03hb1b9ef996slzcv7wuqko68",
+          "columnIds": [
+            "03hb1bg0koniifmf1bk55kh14"
+          ]
+        }
+      },
+      "ea56c6bba1394351a7440d3b": {
+        "id": "ea56c6bba1394351a7440d3b",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "03hb19wbg9wwrwypgftjchw21",
+          "columnIds": [
+            "03hb1al2pcbigvjvbaq2k7i5i"
+          ]
+        }
+      },
+      "fbf908b871de47e287199757": {
+        "id": "fbf908b871de47e287199757",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+          "columnIds": [
+            "03hb1iu8cl57ddz7ev8iix2hu"
+          ]
+        },
+        "end": {
+          "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+          "columnIds": [
+            "03hb1dkgruugp55z2eh8fz2nu"
+          ]
+        }
+      },
+      "fe5dcc6c66fe469892c331e6": {
+        "id": "fe5dcc6c66fe469892c331e6",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 32,
+        "start": {
+          "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+          "columnIds": [
+            "03hb19dr0s7nhd1bwihlqu9j0"
+          ]
+        },
+        "end": {
+          "tableId": "a47fdceb46cb45808650ff3b",
+          "columnIds": [
+            "13c5f2cd319946e7a6bb5d13"
+          ]
+        }
+      }
+    },
+    "indexEntities": {
+      "0162fe975ad7478096d0f369": {
+        "id": "0162fe975ad7478096d0f369",
+        "name": "ix_shipment_tracking_no",
+        "tableId": "f7c01758fc0f4b918637fa84",
+        "indexColumnIds": [
+          "2f260ceb33604bb0acba13cd"
+        ],
+        "unique": false
+      },
+      "01f97110588444be8ecf98cd": {
+        "id": "01f97110588444be8ecf98cd",
+        "name": "ix_product_discount_period",
+        "tableId": "03hb1bnl2vv12td1r0qv0newo",
+        "indexColumnIds": [
+          "fd15061dd0b343c29122223c",
+          "fcd6825567124f3fb2a0b934",
+          "5bf1288c1eee4a1ab1e547d7",
+          "c306aa1cb48a45e38543c8b5",
+          "f3aa788dca1a45109fc84018"
+        ],
+        "unique": false
+      },
+      "0ec0d58ba5a84458b3678b4d": {
+        "id": "0ec0d58ba5a84458b3678b4d",
+        "name": "uq_filter_details_f_id_f_option",
+        "tableId": "03hb17lwhyshtzklrup9yc6jd",
+        "indexColumnIds": [
+          "676fd259481c4e7ea7832599",
+          "0b2e1babfa054c798f339125"
+        ],
+        "unique": true
+      },
+      "102acb90b0f44b42a7f6d517": {
+        "id": "102acb90b0f44b42a7f6d517",
+        "name": "uq_filter_details_f_id_fd_id",
+        "tableId": "03hb17lwhyshtzklrup9yc6jd",
+        "indexColumnIds": [
+          "f7bcd1bb4f0140d19f1e531c",
+          "f5c5ec117e9d46b781d8ffef"
+        ],
+        "unique": true
+      },
+      "1077c8efa17a478f8fe784f8": {
+        "id": "1077c8efa17a478f8fe784f8",
+        "name": "ix_product_order_uid_created_at",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "indexColumnIds": [
+          "e74c59231fd34e438849481c",
+          "71d4e4a40d4349c2beaab892"
+        ],
+        "unique": false
+      },
+      "22be3372d9bf4317b765ca14": {
+        "id": "22be3372d9bf4317b765ca14",
+        "name": "ix_product_view_history_uid_viewed_at",
+        "tableId": "1539122ca6ab423382a7e113",
+        "indexColumnIds": [
+          "8a9a90daeca648a3bb2f6139",
+          "5f9b170b50e44c3caff21eb8"
+        ],
+        "unique": false
+      },
+      "3c1237364ff9453faf05b8f5": {
+        "id": "3c1237364ff9453faf05b8f5",
+        "name": "ix_product_view_history_visitor_key_viewed_at",
+        "tableId": "1539122ca6ab423382a7e113",
+        "indexColumnIds": [
+          "ce85e588ede2460a82b3a8b6",
+          "21f64650dec74da197e12e39"
+        ],
+        "unique": false
+      },
+      "4743778f23854a38822ec002": {
+        "id": "4743778f23854a38822ec002",
+        "name": "ix_customer_status_id_joined_at",
+        "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
+        "indexColumnIds": [
+          "6fbee39f0d344fe38b9b21d7",
+          "1bf4715e60c543bda907afbc"
+        ],
+        "unique": false
+      },
+      "4bf01420335345528a312b44": {
+        "id": "4bf01420335345528a312b44",
+        "name": "uq_review_keyword_category_id_keyword_name",
+        "tableId": "dd1b24805c2d4e22bd6411ed",
+        "indexColumnIds": [
+          "905dd74fe62046a8a4c5d0f1",
+          "55d114f8aeda424b9a7ff402"
+        ],
+        "unique": true
+      },
+      "4d6fb2a35c85417c9a253f61": {
+        "id": "4d6fb2a35c85417c9a253f61",
+        "name": "ix_products_p_name",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "indexColumnIds": [
+          "6393667cb06241a2a6bfca7d"
+        ],
+        "unique": false
+      },
+      "4e7b228c47cc44d2a54a3bcb": {
+        "id": "4e7b228c47cc44d2a54a3bcb",
+        "name": "uq_product_order_uid_order_id",
+        "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
+        "indexColumnIds": [
+          "d37c725c4a454ee18463eaf9",
+          "1b6428b95e9f453d8b4fde08"
+        ],
+        "unique": true
+      },
+      "566aa16081694d7c8fb9412d": {
+        "id": "566aa16081694d7c8fb9412d",
+        "name": "ix_user_status_history_uid_created_at",
+        "tableId": "03hb1mn8cecsn0rmn58fqcz2r",
+        "indexColumnIds": [
+          "03287e0f46b9497a9dd00972",
+          "4b55dd8dbedd481694505ccf"
+        ],
+        "unique": false
+      },
+      "617dd9ae6ed947b3b97f1a1f": {
+        "id": "617dd9ae6ed947b3b97f1a1f",
+        "name": "ix_order_item_p_id_order_id",
+        "tableId": "27dca60006e84193983b1e34",
+        "indexColumnIds": [
+          "baec3db4ebaf450e904d0a25",
+          "c995549db88b4371b71d491d"
+        ],
+        "unique": false
+      },
+      "647924a007e641f58d4e8cb3": {
+        "id": "647924a007e641f58d4e8cb3",
+        "name": "ix_product_filter_numeric",
+        "tableId": "03hb1d21s5xv8k048oor9ne2b",
+        "indexColumnIds": [
+          "65b8efae440549ae80a5a856",
+          "55a10d8f89ce466984f4e7bf",
+          "7e823469ac574ef081ce1bd3"
+        ],
+        "unique": false
+      },
+      "6fb3d38d229c4ffe97dbe9d9": {
+        "id": "6fb3d38d229c4ffe97dbe9d9",
+        "name": "ix_search_history_uid_searched_at",
+        "tableId": "9228f502aa634a46b270215d",
+        "indexColumnIds": [
+          "cbceac4eb30444f49dca3fe8",
+          "c613c4377a2a4ad8b299d781"
+        ],
+        "unique": false
+      },
+      "73cda78cf6214be58907f31c": {
+        "id": "73cda78cf6214be58907f31c",
+        "name": "uq_terms_terms_code_version",
+        "tableId": "983ddc796f324a6ea98fca57",
+        "indexColumnIds": [
+          "e5b0caf3e51143ee92314e3f",
+          "4fad7a47b4c449c8b6a8d7f8"
+        ],
+        "unique": true
+      },
+      "8329f109d1f04d30ac1a4072": {
+        "id": "8329f109d1f04d30ac1a4072",
+        "name": "ix_search_history_visitor_key_searched_at",
+        "tableId": "9228f502aa634a46b270215d",
+        "indexColumnIds": [
+          "6a0711c93b0c4d7bbf8614af",
+          "f3459d4d044e4e518fd7e770"
+        ],
+        "unique": false
+      },
+      "8b411a49b58c4143bbe5fe7d": {
+        "id": "8b411a49b58c4143bbe5fe7d",
+        "name": "ix_product_images_p_id_image_type_sort_order",
+        "tableId": "03hb19wbg9wwrwypgftjchw21",
+        "indexColumnIds": [
+          "c595871bea7a4e25b3bc149b",
+          "6e0203ba02b2460b9dc70e0f",
+          "f5e2b427794e46168645b1c8"
+        ],
+        "unique": false
+      },
+      "a3d1116168324075a6817694": {
+        "id": "a3d1116168324075a6817694",
+        "name": "ix_review_created_at",
+        "tableId": "03hb2lvjlm7r5pkd7dimzkhsm",
+        "indexColumnIds": [
+          "19d8dc00faf24cf8b7e236ed"
+        ],
+        "unique": false
+      },
+      "aab5ea9936a34a9d94a0b95c": {
+        "id": "aab5ea9936a34a9d94a0b95c",
+        "name": "ix_product_change_history_p_id_created_at",
+        "tableId": "a47fdceb46cb45808650ff3b",
+        "indexColumnIds": [
+          "a4f6e8eac2724bde82f66f91",
+          "43c95c4817d946b48eb77489"
+        ],
+        "unique": false
+      },
+      "b0bb030f752242dc99c8c053": {
+        "id": "b0bb030f752242dc99c8c053",
+        "name": "ix_order_item_order_id_item_status",
+        "tableId": "27dca60006e84193983b1e34",
+        "indexColumnIds": [
+          "6dd80c4e702342fe9563388d",
+          "a1e10ed540c847239881501d"
+        ],
+        "unique": false
+      },
+      "bc1440109c49403a85e3113c": {
+        "id": "bc1440109c49403a85e3113c",
+        "name": "uq_product_filter_p_id_f_id_fd_id",
+        "tableId": "03hb1d21s5xv8k048oor9ne2b",
+        "indexColumnIds": [
+          "9e7ea93d0db8420896406d3c",
+          "bdeb61cd15d64108af86b565",
+          "6a092629424e45359cb8cd76"
+        ],
+        "unique": true
+      },
+      "bed828555943444cb041cd31": {
+        "id": "bed828555943444cb041cd31",
+        "name": "uq_product_cart_uid_p_id_o_id",
+        "tableId": "03hb1msj9ao2m45lkslnixfqy",
+        "indexColumnIds": [
+          "a67e39efed37489a94ac83ee",
+          "13f3eba782a740e2a92840dc",
+          "11cc27fdcb3a4d178207f032"
+        ],
+        "unique": true
+      },
+      "cb51f303eb134691b79a9af1": {
+        "id": "cb51f303eb134691b79a9af1",
+        "name": "uq_search_suggestion_source_keyword_suggested_keyword",
+        "tableId": "a702bdc6532e4a739e6f40c4",
+        "indexColumnIds": [
+          "651940f0e5834868bef86bc2",
+          "24243e8e35e54118ac261d56"
+        ],
+        "unique": true
+      },
+      "ce7080fbab334fcbbf708265": {
+        "id": "ce7080fbab334fcbbf708265",
+        "name": "uq_product_option_p_id_o_id",
+        "tableId": "03hb1b9ef996slzcv7wuqko68",
+        "indexColumnIds": [
+          "ee3725766ff9452089e48100",
+          "26896c4fdbe64092a0ac7bc5"
+        ],
+        "unique": true
+      },
+      "dc5e14ae311c4f198169f835": {
+        "id": "dc5e14ae311c4f198169f835",
+        "name": "ix_banner_placement_active_yn_sort_order",
+        "tableId": "14c1ff03de7c413883fb0db2",
+        "indexColumnIds": [
+          "10eb940f88bb4413a7e91002",
+          "0b15bf7ccfe3421d82ecb8ab",
+          "f48e3b6fc8d94c3499e0f7ee"
+        ],
+        "unique": false
+      },
+      "e2edee479f794485a04d57e8": {
+        "id": "e2edee479f794485a04d57e8",
+        "name": "ix_product_filter_lookup",
+        "tableId": "03hb1d21s5xv8k048oor9ne2b",
+        "indexColumnIds": [
+          "003869af04d94e3f9f082cc7",
+          "15f8efe8c3544675b85961d8",
+          "e3bb5c1068cb4c92bab5c0e2"
+        ],
+        "unique": false
+      },
+      "f65c39c443f24d739cf31133": {
+        "id": "f65c39c443f24d739cf31133",
+        "name": "uq_filter_info_category_id_f_id",
+        "tableId": "03hb16agyt42r351qwvobq0ox",
+        "indexColumnIds": [
+          "0d65fd056c104a8b839e2026",
+          "30bc01f4c4db4d2f90702b6d"
+        ],
+        "unique": true
+      },
+      "f84b02ea2bf44c558eccaea5": {
+        "id": "f84b02ea2bf44c558eccaea5",
+        "name": "ix_products_category_status_view_del",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "indexColumnIds": [
+          "63a8b2fce74a43999106f332",
+          "1bfa7924e6f74c30876f1d9b",
+          "41f300952a12436cb1e7709d",
+          "2a6a8f4ea6ca43ecb369eebf"
+        ],
+        "unique": false
+      },
+      "f92120734db64e82ae362660": {
+        "id": "f92120734db64e82ae362660",
+        "name": "uq_product_option_p_id_o_name",
+        "tableId": "03hb1b9ef996slzcv7wuqko68",
+        "indexColumnIds": [
+          "1a98890497f94e1b89493dfb",
+          "f3162e0f462545baa05c672f"
+        ],
+        "unique": true
+      },
+      "fc1eb71c8e1e453c990ce966": {
+        "id": "fc1eb71c8e1e453c990ce966",
+        "name": "ix_user_coupon_uid_used_at",
+        "tableId": "aee6fc88edf74e8b995e7344",
+        "indexColumnIds": [
+          "3dc637b689104dd39d8cb1ce",
+          "9f13fe4f40bc4ddaa46d4764"
+        ],
+        "unique": false
+      },
+      "fe947ebda82845c386154951": {
+        "id": "fe947ebda82845c386154951",
+        "name": "ix_user_terms_latest",
+        "tableId": "4e3d94c00a514348bdde3219",
+        "indexColumnIds": [
+          "579bf28303c344bcab1bdfd9",
+          "e3a6b37c9aae4159a6d36a68",
+          "bbc38d1e33a74035b9d7dfe4",
+          "f62e7898e1d14aa19a7983e8"
+        ],
+        "unique": false
+      }
+    },
+    "indexColumnEntities": {
+      "2f260ceb33604bb0acba13cd": {
+        "id": "2f260ceb33604bb0acba13cd",
+        "indexId": "0162fe975ad7478096d0f369",
+        "columnId": "a6a2c8c88e66407781f14b4d",
+        "orderType": 1
+      },
+      "5bf1288c1eee4a1ab1e547d7": {
+        "id": "5bf1288c1eee4a1ab1e547d7",
+        "indexId": "01f97110588444be8ecf98cd",
+        "columnId": "0e69221d630c4aec8df93d26",
+        "orderType": 1
+      },
+      "c306aa1cb48a45e38543c8b5": {
+        "id": "c306aa1cb48a45e38543c8b5",
+        "indexId": "01f97110588444be8ecf98cd",
+        "columnId": "7c0f493732744be8a31a7842",
+        "orderType": 1
+      },
+      "f3aa788dca1a45109fc84018": {
+        "id": "f3aa788dca1a45109fc84018",
+        "indexId": "01f97110588444be8ecf98cd",
+        "columnId": "88fd1f711bfa490ab0058653",
+        "orderType": 1
+      },
+      "fcd6825567124f3fb2a0b934": {
+        "id": "fcd6825567124f3fb2a0b934",
+        "indexId": "01f97110588444be8ecf98cd",
+        "columnId": "9c7a9e849af948278741c23f",
+        "orderType": 1
+      },
+      "fd15061dd0b343c29122223c": {
+        "id": "fd15061dd0b343c29122223c",
+        "indexId": "01f97110588444be8ecf98cd",
+        "columnId": "03hb1hs873s6mtpd4nyhuikq1",
+        "orderType": 1
+      },
+      "0b2e1babfa054c798f339125": {
+        "id": "0b2e1babfa054c798f339125",
+        "indexId": "0ec0d58ba5a84458b3678b4d",
+        "columnId": "03hb180ijkjf81ldbr8gu66y4",
+        "orderType": 1
+      },
+      "676fd259481c4e7ea7832599": {
+        "id": "676fd259481c4e7ea7832599",
+        "indexId": "0ec0d58ba5a84458b3678b4d",
+        "columnId": "03hb17wrzrktvx7g1jmwmrukn",
+        "orderType": 1
+      },
+      "f5c5ec117e9d46b781d8ffef": {
+        "id": "f5c5ec117e9d46b781d8ffef",
+        "indexId": "102acb90b0f44b42a7f6d517",
+        "columnId": "03hb17q3ni6hv1c4r5e95zpxl",
+        "orderType": 1
+      },
+      "f7bcd1bb4f0140d19f1e531c": {
+        "id": "f7bcd1bb4f0140d19f1e531c",
+        "indexId": "102acb90b0f44b42a7f6d517",
+        "columnId": "03hb17wrzrktvx7g1jmwmrukn",
+        "orderType": 1
+      },
+      "71d4e4a40d4349c2beaab892": {
+        "id": "71d4e4a40d4349c2beaab892",
+        "indexId": "1077c8efa17a478f8fe784f8",
+        "columnId": "2006f28f729f41c481b291a1",
+        "orderType": 1
+      },
+      "e74c59231fd34e438849481c": {
+        "id": "e74c59231fd34e438849481c",
+        "indexId": "1077c8efa17a478f8fe784f8",
+        "columnId": "60b1882028f144c19aa02f01",
+        "orderType": 1
+      },
+      "5f9b170b50e44c3caff21eb8": {
+        "id": "5f9b170b50e44c3caff21eb8",
+        "indexId": "22be3372d9bf4317b765ca14",
+        "columnId": "97263913bd7443e491275265",
+        "orderType": 1
+      },
+      "8a9a90daeca648a3bb2f6139": {
+        "id": "8a9a90daeca648a3bb2f6139",
+        "indexId": "22be3372d9bf4317b765ca14",
+        "columnId": "885c97b11b814f6f80fbb302",
+        "orderType": 1
+      },
+      "21f64650dec74da197e12e39": {
+        "id": "21f64650dec74da197e12e39",
+        "indexId": "3c1237364ff9453faf05b8f5",
+        "columnId": "97263913bd7443e491275265",
+        "orderType": 1
+      },
+      "ce85e588ede2460a82b3a8b6": {
+        "id": "ce85e588ede2460a82b3a8b6",
+        "indexId": "3c1237364ff9453faf05b8f5",
+        "columnId": "e3468a0c9dad473dacc2546a",
+        "orderType": 1
+      },
+      "1bf4715e60c543bda907afbc": {
+        "id": "1bf4715e60c543bda907afbc",
+        "indexId": "4743778f23854a38822ec002",
+        "columnId": "668189e68f1e45278d3730b4",
+        "orderType": 1
+      },
+      "6fbee39f0d344fe38b9b21d7": {
+        "id": "6fbee39f0d344fe38b9b21d7",
+        "indexId": "4743778f23854a38822ec002",
+        "columnId": "b672d55623cb42e88f8ce9bc",
+        "orderType": 1
+      },
+      "55d114f8aeda424b9a7ff402": {
+        "id": "55d114f8aeda424b9a7ff402",
+        "indexId": "4bf01420335345528a312b44",
+        "columnId": "a6a63974ac51483f90d885ee",
+        "orderType": 1
+      },
+      "905dd74fe62046a8a4c5d0f1": {
+        "id": "905dd74fe62046a8a4c5d0f1",
+        "indexId": "4bf01420335345528a312b44",
+        "columnId": "4393041126ad458c8dddec1f",
+        "orderType": 1
+      },
+      "6393667cb06241a2a6bfca7d": {
+        "id": "6393667cb06241a2a6bfca7d",
+        "indexId": "4d6fb2a35c85417c9a253f61",
+        "columnId": "b29c946eb5c442d4ab3b3a6d",
+        "orderType": 1
+      },
+      "1b6428b95e9f453d8b4fde08": {
+        "id": "1b6428b95e9f453d8b4fde08",
+        "indexId": "4e7b228c47cc44d2a54a3bcb",
+        "columnId": "8e12660a7c7e4fd0a09a4261",
+        "orderType": 1
+      },
+      "d37c725c4a454ee18463eaf9": {
+        "id": "d37c725c4a454ee18463eaf9",
+        "indexId": "4e7b228c47cc44d2a54a3bcb",
+        "columnId": "60b1882028f144c19aa02f01",
+        "orderType": 1
+      },
+      "03287e0f46b9497a9dd00972": {
+        "id": "03287e0f46b9497a9dd00972",
+        "indexId": "566aa16081694d7c8fb9412d",
+        "columnId": "45a820eb91d844099f7faf7c",
+        "orderType": 1
+      },
+      "4b55dd8dbedd481694505ccf": {
+        "id": "4b55dd8dbedd481694505ccf",
+        "indexId": "566aa16081694d7c8fb9412d",
+        "columnId": "57590067015140239a492894",
+        "orderType": 1
+      },
+      "baec3db4ebaf450e904d0a25": {
+        "id": "baec3db4ebaf450e904d0a25",
+        "indexId": "617dd9ae6ed947b3b97f1a1f",
+        "columnId": "4dd91a94eed74f1fb32c52bb",
+        "orderType": 1
+      },
+      "c995549db88b4371b71d491d": {
+        "id": "c995549db88b4371b71d491d",
+        "indexId": "617dd9ae6ed947b3b97f1a1f",
+        "columnId": "a673609b67bf4f4ba495776e",
+        "orderType": 1
+      },
+      "55a10d8f89ce466984f4e7bf": {
+        "id": "55a10d8f89ce466984f4e7bf",
+        "indexId": "647924a007e641f58d4e8cb3",
+        "columnId": "aa8c5665984e46e6a2a28789",
+        "orderType": 1
+      },
+      "65b8efae440549ae80a5a856": {
+        "id": "65b8efae440549ae80a5a856",
+        "indexId": "647924a007e641f58d4e8cb3",
+        "columnId": "03hb1dwbw05y2v9exye75vfkr",
+        "orderType": 1
+      },
+      "7e823469ac574ef081ce1bd3": {
+        "id": "7e823469ac574ef081ce1bd3",
+        "indexId": "647924a007e641f58d4e8cb3",
+        "columnId": "03hb1d9jcn6n95kft4rlj0hvm",
+        "orderType": 1
+      },
+      "c613c4377a2a4ad8b299d781": {
+        "id": "c613c4377a2a4ad8b299d781",
+        "indexId": "6fb3d38d229c4ffe97dbe9d9",
+        "columnId": "f420035b3e974e2996cea107",
+        "orderType": 1
+      },
+      "cbceac4eb30444f49dca3fe8": {
+        "id": "cbceac4eb30444f49dca3fe8",
+        "indexId": "6fb3d38d229c4ffe97dbe9d9",
+        "columnId": "f4d2ad3a25bd4a929f6efdde",
+        "orderType": 1
+      },
+      "4fad7a47b4c449c8b6a8d7f8": {
+        "id": "4fad7a47b4c449c8b6a8d7f8",
+        "indexId": "73cda78cf6214be58907f31c",
+        "columnId": "f2a98b6281e0439bbc88608c",
+        "orderType": 1
+      },
+      "e5b0caf3e51143ee92314e3f": {
+        "id": "e5b0caf3e51143ee92314e3f",
+        "indexId": "73cda78cf6214be58907f31c",
+        "columnId": "7edc32d85957433e81dcfcb9",
+        "orderType": 1
+      },
+      "6a0711c93b0c4d7bbf8614af": {
+        "id": "6a0711c93b0c4d7bbf8614af",
+        "indexId": "8329f109d1f04d30ac1a4072",
+        "columnId": "c46978112a984237a55d2173",
+        "orderType": 1
+      },
+      "f3459d4d044e4e518fd7e770": {
+        "id": "f3459d4d044e4e518fd7e770",
+        "indexId": "8329f109d1f04d30ac1a4072",
+        "columnId": "f420035b3e974e2996cea107",
+        "orderType": 1
+      },
+      "6e0203ba02b2460b9dc70e0f": {
+        "id": "6e0203ba02b2460b9dc70e0f",
+        "indexId": "8b411a49b58c4143bbe5fe7d",
+        "columnId": "b5f012d2f67b4c839f053f2b",
+        "orderType": 1
+      },
+      "c595871bea7a4e25b3bc149b": {
+        "id": "c595871bea7a4e25b3bc149b",
+        "indexId": "8b411a49b58c4143bbe5fe7d",
+        "columnId": "03hb1fxwmf6617o4vplpokx37",
+        "orderType": 1
+      },
+      "f5e2b427794e46168645b1c8": {
+        "id": "f5e2b427794e46168645b1c8",
+        "indexId": "8b411a49b58c4143bbe5fe7d",
+        "columnId": "2b9b16832189452b8d9a406f",
+        "orderType": 1
+      },
+      "19d8dc00faf24cf8b7e236ed": {
+        "id": "19d8dc00faf24cf8b7e236ed",
+        "indexId": "a3d1116168324075a6817694",
+        "columnId": "86a5338d1dad40a78f63c7dd",
+        "orderType": 1
+      },
+      "43c95c4817d946b48eb77489": {
+        "id": "43c95c4817d946b48eb77489",
+        "indexId": "aab5ea9936a34a9d94a0b95c",
+        "columnId": "21db4209bab24fcba51046ec",
+        "orderType": 1
+      },
+      "a4f6e8eac2724bde82f66f91": {
+        "id": "a4f6e8eac2724bde82f66f91",
+        "indexId": "aab5ea9936a34a9d94a0b95c",
+        "columnId": "13c5f2cd319946e7a6bb5d13",
+        "orderType": 1
+      },
+      "6dd80c4e702342fe9563388d": {
+        "id": "6dd80c4e702342fe9563388d",
+        "indexId": "b0bb030f752242dc99c8c053",
+        "columnId": "a673609b67bf4f4ba495776e",
+        "orderType": 1
+      },
+      "a1e10ed540c847239881501d": {
+        "id": "a1e10ed540c847239881501d",
+        "indexId": "b0bb030f752242dc99c8c053",
+        "columnId": "162f44e333e747a9bdfce6bb",
+        "orderType": 1
+      },
+      "6a092629424e45359cb8cd76": {
+        "id": "6a092629424e45359cb8cd76",
+        "indexId": "bc1440109c49403a85e3113c",
+        "columnId": "7676658c9e9d406f9616d5be",
+        "orderType": 1
+      },
+      "9e7ea93d0db8420896406d3c": {
+        "id": "9e7ea93d0db8420896406d3c",
+        "indexId": "bc1440109c49403a85e3113c",
+        "columnId": "03hb1d9jcn6n95kft4rlj0hvm",
+        "orderType": 1
+      },
+      "bdeb61cd15d64108af86b565": {
+        "id": "bdeb61cd15d64108af86b565",
+        "indexId": "bc1440109c49403a85e3113c",
+        "columnId": "03hb1dwbw05y2v9exye75vfkr",
+        "orderType": 1
+      },
+      "11cc27fdcb3a4d178207f032": {
+        "id": "11cc27fdcb3a4d178207f032",
+        "indexId": "bed828555943444cb041cd31",
+        "columnId": "bf973bf3c355452fbc3bbd43",
+        "orderType": 1
+      },
+      "13f3eba782a740e2a92840dc": {
+        "id": "13f3eba782a740e2a92840dc",
+        "indexId": "bed828555943444cb041cd31",
+        "columnId": "536d03e3c4a74ffdb2d86daf",
+        "orderType": 1
+      },
+      "a67e39efed37489a94ac83ee": {
+        "id": "a67e39efed37489a94ac83ee",
+        "indexId": "bed828555943444cb041cd31",
+        "columnId": "474f7de62189450daadc7b56",
+        "orderType": 1
+      },
+      "24243e8e35e54118ac261d56": {
+        "id": "24243e8e35e54118ac261d56",
+        "indexId": "cb51f303eb134691b79a9af1",
+        "columnId": "7305d7f6dca547b6b1387185",
+        "orderType": 1
+      },
+      "651940f0e5834868bef86bc2": {
+        "id": "651940f0e5834868bef86bc2",
+        "indexId": "cb51f303eb134691b79a9af1",
+        "columnId": "121ec12e5cf04d80a2e3727c",
+        "orderType": 1
+      },
+      "26896c4fdbe64092a0ac7bc5": {
+        "id": "26896c4fdbe64092a0ac7bc5",
+        "indexId": "ce7080fbab334fcbbf708265",
+        "columnId": "03hb1bbe351yp7jpvsi4b3rip",
+        "orderType": 1
+      },
+      "ee3725766ff9452089e48100": {
+        "id": "ee3725766ff9452089e48100",
+        "indexId": "ce7080fbab334fcbbf708265",
+        "columnId": "03hb1bg0koniifmf1bk55kh14",
+        "orderType": 1
+      },
+      "0b15bf7ccfe3421d82ecb8ab": {
+        "id": "0b15bf7ccfe3421d82ecb8ab",
+        "indexId": "dc5e14ae311c4f198169f835",
+        "columnId": "9f746e52b292442cb1b882ef",
+        "orderType": 1
+      },
+      "10eb940f88bb4413a7e91002": {
+        "id": "10eb940f88bb4413a7e91002",
+        "indexId": "dc5e14ae311c4f198169f835",
+        "columnId": "c172c282128548b4b52d1311",
+        "orderType": 1
+      },
+      "f48e3b6fc8d94c3499e0f7ee": {
+        "id": "f48e3b6fc8d94c3499e0f7ee",
+        "indexId": "dc5e14ae311c4f198169f835",
+        "columnId": "e881a80273de49d4a3035d98",
+        "orderType": 1
+      },
+      "003869af04d94e3f9f082cc7": {
+        "id": "003869af04d94e3f9f082cc7",
+        "indexId": "e2edee479f794485a04d57e8",
+        "columnId": "03hb1dwbw05y2v9exye75vfkr",
+        "orderType": 1
+      },
+      "15f8efe8c3544675b85961d8": {
+        "id": "15f8efe8c3544675b85961d8",
+        "indexId": "e2edee479f794485a04d57e8",
+        "columnId": "7676658c9e9d406f9616d5be",
+        "orderType": 1
+      },
+      "e3bb5c1068cb4c92bab5c0e2": {
+        "id": "e3bb5c1068cb4c92bab5c0e2",
+        "indexId": "e2edee479f794485a04d57e8",
+        "columnId": "03hb1d9jcn6n95kft4rlj0hvm",
+        "orderType": 1
+      },
+      "0d65fd056c104a8b839e2026": {
+        "id": "0d65fd056c104a8b839e2026",
+        "indexId": "f65c39c443f24d739cf31133",
+        "columnId": "03hb16fu6htaf40azoyotgij7",
+        "orderType": 1
+      },
+      "30bc01f4c4db4d2f90702b6d": {
+        "id": "30bc01f4c4db4d2f90702b6d",
+        "indexId": "f65c39c443f24d739cf31133",
+        "columnId": "03hb16ii0m1cn2q2a2892zaan",
+        "orderType": 1
+      },
+      "1bfa7924e6f74c30876f1d9b": {
+        "id": "1bfa7924e6f74c30876f1d9b",
+        "indexId": "f84b02ea2bf44c558eccaea5",
+        "columnId": "03hb1k53hr9n2q6k1qy3mbe0h",
+        "orderType": 1
+      },
+      "2a6a8f4ea6ca43ecb369eebf": {
+        "id": "2a6a8f4ea6ca43ecb369eebf",
+        "indexId": "f84b02ea2bf44c558eccaea5",
+        "columnId": "03hb1lj6907lxmzrcf4plf21l",
+        "orderType": 1
+      },
+      "41f300952a12436cb1e7709d": {
+        "id": "41f300952a12436cb1e7709d",
+        "indexId": "f84b02ea2bf44c558eccaea5",
+        "columnId": "03hb1k7h136v6nuyg8p7fh0tj",
+        "orderType": 1
+      },
+      "63a8b2fce74a43999106f332": {
+        "id": "63a8b2fce74a43999106f332",
+        "indexId": "f84b02ea2bf44c558eccaea5",
+        "columnId": "03hb19gog0pazbwmhtoopgxih",
+        "orderType": 1
+      },
+      "1a98890497f94e1b89493dfb": {
+        "id": "1a98890497f94e1b89493dfb",
+        "indexId": "f92120734db64e82ae362660",
+        "columnId": "03hb1bg0koniifmf1bk55kh14",
+        "orderType": 1
+      },
+      "f3162e0f462545baa05c672f": {
+        "id": "f3162e0f462545baa05c672f",
+        "indexId": "f92120734db64e82ae362660",
+        "columnId": "03hb1j0j0orzb9v03juxle2iy",
+        "orderType": 1
+      },
+      "3dc637b689104dd39d8cb1ce": {
+        "id": "3dc637b689104dd39d8cb1ce",
+        "indexId": "fc1eb71c8e1e453c990ce966",
+        "columnId": "953b9d00c54941609e415734",
+        "orderType": 1
+      },
+      "9f13fe4f40bc4ddaa46d4764": {
+        "id": "9f13fe4f40bc4ddaa46d4764",
+        "indexId": "fc1eb71c8e1e453c990ce966",
+        "columnId": "863e8cb0bd554a1ebc2f0a72",
+        "orderType": 1
+      },
+      "579bf28303c344bcab1bdfd9": {
+        "id": "579bf28303c344bcab1bdfd9",
+        "indexId": "fe947ebda82845c386154951",
+        "columnId": "bc51cb2e82d04625b6b86923",
+        "orderType": 1
+      },
+      "bbc38d1e33a74035b9d7dfe4": {
+        "id": "bbc38d1e33a74035b9d7dfe4",
+        "indexId": "fe947ebda82845c386154951",
+        "columnId": "edfa6d622d2a4ca986470131",
+        "orderType": 1
+      },
+      "e3a6b37c9aae4159a6d36a68": {
+        "id": "e3a6b37c9aae4159a6d36a68",
+        "indexId": "fe947ebda82845c386154951",
+        "columnId": "8ab0b6931eea41a4bb0d0c39",
+        "orderType": 1
+      },
+      "f62e7898e1d14aa19a7983e8": {
+        "id": "f62e7898e1d14aa19a7983e8",
+        "indexId": "fe947ebda82845c386154951",
+        "columnId": "b059e4b3d18146a28bb83246",
+        "orderType": 1
+      }
+    }
+  }
+}
