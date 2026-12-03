@@ -1,6 +1,6 @@
 // src/components/Sub_OrderPayment/OrderPayment.jsx
 import { useState } from 'react';
-import '../styles/order.css';
+import '../styles/order.scss';
 import product1 from '../../assets/images/product1.png';
 import product2 from '../../assets/images/product2.png';
 
@@ -31,7 +31,7 @@ function OrderPayment() {
 
   return (
     <main>
-    <section className="order">
+    <section className="order section_wrap">
       {/* 주문결제 입력 및 요약 영역 */}
       <h2>주문 / 결제</h2>
       <div className="order_inner">
@@ -367,6 +367,42 @@ function OrderPayment() {
           </div>
 
         </div>
+
+        {/* 약관 동의 */}
+        <section className="agree">
+
+          <div className="agree_row">
+            <p>구매 조건 확인 및 결제 대행 서비스 약관 동의</p>
+            <button type="button">보기</button>
+          </div>
+
+          <div className="agree_row">
+            <p>쿠팡풀필먼트서비스(유)의 개인정보 제3자 제공 동의</p>
+            <button type="button">보기</button>
+          </div>
+
+          <div className="agree_row">
+            <p>개인정보 제3자 제공 동의</p>
+            <button type="button">보기</button>
+          </div>
+
+          <div className="agree_row">
+            <p>개인정보 수집 및 이용 안내</p>
+            <button type="button">보기</button>
+          </div>
+
+          <p className="agree_notice">
+            오픈마켓 상품의 경우, 쿠팡(주)는 통신판매중개자로서
+            상품 정보 및 거래에 대한 책임을 지지 않습니다.
+          </p>
+
+        </section>
+
+        <p className="agree_final">
+          위 주문 내용을 확인하였으며, 회원 본인은 개인 정보 이용 및
+          제공(해외 직구의 경우 국외제공) 및 결제에 동의합니다.
+        </p>
+        
 
         {/* 주문하기 버튼 */}
         <button type="button" className="order_btn">

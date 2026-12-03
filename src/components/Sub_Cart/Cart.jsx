@@ -106,7 +106,7 @@ function Cart() {
 
 
   return (
-    <section className="cart">
+    <section className="cart section_wrap">
 
       {/* =================================
           04. 왼쪽 장바구니 영역

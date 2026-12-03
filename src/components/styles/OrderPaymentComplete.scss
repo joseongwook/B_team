@@ -29,71 +29,60 @@
 
 // ==========================
 
-.fa-calendar-days {
-  color: #0073E9;
-  font-size: 16px;
-  margin-left: 5px;
-}
+.order_complete {
+  width: 1600px;
+  max-width: 100%;
+  margin: $auto;
+  padding: 100px 20px;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: $fontSuit;
+  color: $colorCh;
 
-// ======================================
-// 주문 상품 목록
-// ======================================
+  // 주문 완료 이미지
+  img {
+    display: block;
+    width: 60px;
+    height: auto;
+    margin: 0 auto 25px;
+  }
 
-.order_list {
-  width: 100%;
-  background-color: $colorWh;
+  // 주문 완료 안내 문구
+  p {
+    margin-bottom: 40px;
 
-  // 개별 상품
-  .order_item {
-    display: flex;
-    gap: 20px;
-    padding: 25px;
-    color: $colorCh;
+    font: {
+      size: $fs22;
+      weight: $fw600;
+    }
+  }
 
-    // 마지막 상품을 제외한 구분선
-    &:not(:last-child) {
-      border-bottom: 1px dashed $colorGr;
+  // 버튼 공통 서식
+    button {
+    display: block;
+    width: 400px;
+    height: 45px;
+    margin: 0 auto;
+    border: 1px solid $colorBl;
+    border-radius: 7px;
+    box-sizing: border-box;
+    cursor: pointer;
+
+    font: {
+      family: $fontSuit;
+      size: $fs16;
+      weight: $fw600;
     }
 
-    // 상품 이미지
-    .order_img {
-      display: block;
-      flex-shrink: 0;
-      width: 120px;
-      height: 120px;
-      object-fit: cover;
-      border-radius: 5px;
+    &:first-of-type {
+      background-color: $colorWh;
+      color: $colorBl;
+      margin-bottom: 15px;
     }
 
-    // 상품 정보
-    .order_info {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-
-      // 상품명
-      .order_name {
-        max-width: 320px;
-        margin: 0;
-
-        font: {
-          family: $fontSuit;
-          size: $fs18;
-          weight: $fw600;
-        }
-      }
-
-      // 상품 수량
-      .order_quantity {
-        margin: 0;
-
-        font: {
-          family: $fontSuit;
-          size: $fs16;
-          weight: $fw400;
-        }
-      }
+    &:last-of-type {
+      background-color: $colorBl;
+      color: $colorWh;
     }
   }
 }
-
