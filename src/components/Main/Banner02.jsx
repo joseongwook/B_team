@@ -1,0 +1,21 @@
+import React from 'react'
+import BannerCoral from '../images/main/main_banner_coral.jpg';
+import { Link } from 'react-router';
+function Banner02() {
+  return (
+    <>
+      <section className='banner_wrap blue'>
+        <h2 className='blind'>배너영역</h2>
+        <div className='img_box'>
+          <img src={BannerCoral} alt="배너이미지"/>
+          <div className='text_box'>
+            <p className='txt_p'>지금 가장 핫한 인기 상품 최대 70% 특가</p>
+            <span className='txt_span'>인기상품 특가 전체 보기 <i className='fa-solid fa-chevron-right right_arrow'></i></span>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+
+export default Banner02
