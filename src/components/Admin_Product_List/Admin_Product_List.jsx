@@ -1,13 +1,16 @@
 import React from 'react';
-import '../styles/admin_product.scss';
-
+import '../styles/admin_product_list.scss';
+import product1 from '../images/my_page/product1.svg';
+import AdminProductStatusUpdate from './Admin_Product_Status_Update';
 function AdminProductList(props) {
+    let adminupdate = true;
     return (
         <>
+            { adminupdate && <AdminProductStatusUpdate/> }
             <div className="admin_product_list_title">
                 <div className="admin_product_list_title_left">
                     <h2>상품목록</h2>
-                    <p>상품의 판매·카테고리·가격·재고·노출 상태를 조회하고 필요한 상품을 수정합니다.</p>
+                    <p>상품의 판매&middot;카테고리&middot;가격&middot;재고&middot;노출 상태를 조회하고 필요한 상품을 수정합니다.</p>
                 </div>
                 <div className="admin_product_list_title_right">
                     <input type="button" value="상품등록" className="admin_product_list_title_btn"/>
@@ -107,13 +110,37 @@ function AdminProductList(props) {
                         <p>총 24,568개 상품</p>
                     </div>
                     <div className="admin_product_list_items_search">
-
+                        <input type="text" placeholder="상품명, 상품번호, 카테고리명으로 검색"/>
+                        <select name="search_sort" id="search_sort">
+                            <option value="">최근상품순</option>
+                            <option value="name_asc">상품명 오름차순</option>
+                            <option value="name_desc">상품명 내림차순</option>
+                            <option value="price_asc">낮은 가격 순</option>
+                            <option value="price_desc">높은 가격 순</option>
+                        </select>
+                        <button>검색</button>
                     </div>
                     <div className="admin_product_list_items_buttons">
-
+                        <div>
+                            <span className="admin_square"/>4건 선택됨
+                        </div>
+                        <div>
+                            <button>일괄 상태 변경</button>
+                            <button>선택 상품 삭제</button>
+                        </div>
                     </div>
                     <div className="admin_product_list_items_table">
                         <table>
+                            <caption>상품 목록</caption>
+                            <colgroup>
+                                <col style={{ width: '5%' }} />
+                                <col style={{ width: '20%' }} />
+                                <col style={{ width: '30%' }} />
+                                <col style={{ width: '10%' }} />
+                                <col style={{ width: '10%' }} />
+                                <col style={{ width: '10%' }} />
+                                <col style={{ width: '15%' }} />
+                            </colgroup>
                             <thead>
                                 <tr>
                                     <th><input type="checkbox"/></th>
@@ -128,7 +155,15 @@ function AdminProductList(props) {
                             <tbody>
                                 <tr>
                                     <th><input type="checkbox"/></th>
-                                    <td><div><img src="product_image.jpg" alt="상품 이미지"/></div><div>상품명</div></td>
+                                    <td className="product_title">
+                                        <div className="admin_product_list_items_table_img">
+                                            <img src={product1} alt="상품 이미지"/>
+                                        </div>
+                                        <div className="admin_product_list_items_table_info">
+                                            <p>상품명</p>
+                                            <span>설명</span>
+                                        </div>
+                                    </td>
                                     <td>카테고리명</td>
                                     <td>10,000원</td>
                                     <td>100</td>
@@ -137,7 +172,15 @@ function AdminProductList(props) {
                                 </tr>
                                 <tr>
                                     <th><input type="checkbox"/></th>
-                                    <td><div><img src="product_image.jpg" alt="상품 이미지"/></div><div>상품명</div></td>
+                                    <td className="product_title">
+                                        <div className="admin_product_list_items_table_img">
+                                            <img src="product_image.jpg" alt="상품 이미지"/>
+                                        </div>
+                                        <div className="admin_product_list_items_table_info">
+                                            <p>상품명</p>
+                                            <span>설명</span>
+                                        </div>
+                                    </td>
                                     <td>카테고리명</td>
                                     <td>10,000원</td>
                                     <td>100</td>
@@ -146,7 +189,15 @@ function AdminProductList(props) {
                                 </tr>
                                 <tr>
                                     <th><input type="checkbox"/></th>
-                                    <td><div><img src="product_image.jpg" alt="상품 이미지"/></div><div>상품명</div></td>
+                                    <td className="product_title">
+                                        <div className="admin_product_list_items_table_img">
+                                            <img src="product_image.jpg" alt="상품 이미지"/>
+                                        </div>
+                                        <div className="admin_product_list_items_table_info">
+                                            <p>상품명</p>
+                                            <span>설명</span>
+                                        </div>
+                                    </td>
                                     <td>카테고리명</td>
                                     <td>10,000원</td>
                                     <td>100</td>
@@ -155,7 +206,15 @@ function AdminProductList(props) {
                                 </tr>
                                 <tr>
                                     <th><input type="checkbox"/></th>
-                                    <td><div><img src="product_image.jpg" alt="상품 이미지"/></div><div>상품명</div></td>
+                                    <td className="product_title">
+                                        <div className="admin_product_list_items_table_img">
+                                            <img src="product_image.jpg" alt="상품 이미지"/>
+                                        </div>
+                                        <div className="admin_product_list_items_table_info">
+                                            <p>상품명</p>
+                                            <span>설명</span>
+                                        </div>
+                                    </td>
                                     <td>카테고리명</td>
                                     <td>10,000원</td>
                                     <td>100</td>
@@ -164,7 +223,15 @@ function AdminProductList(props) {
                                 </tr>
                                 <tr>
                                     <th><input type="checkbox"/></th>
-                                    <td><div><img src="product_image.jpg" alt="상품 이미지"/></div><div>상품명</div></td>
+                                    <td className="product_title">
+                                        <div className="admin_product_list_items_table_img">
+                                            <img src="product_image.jpg" alt="상품 이미지"/>
+                                        </div>
+                                        <div className="admin_product_list_items_table_info">
+                                            <p>상품명</p>
+                                            <span>설명</span>
+                                        </div>
+                                    </td>
                                     <td>카테고리명</td>
                                     <td>10,000원</td>
                                     <td>100</td>
@@ -178,7 +245,19 @@ function AdminProductList(props) {
                                 <span>총13개상품</span>
                             </div>
                             <div className="admin_product_list_items_table_bottom_right">
-                                <button>이전</button> 1 2 3 4 5 6 7 8 9 <button>다음</button>
+                                <ul>
+                                    <li><button>이전</button></li>
+                                    <li><button>1</button></li>
+                                    <li><button>2</button></li>
+                                    <li><button>3</button></li>
+                                    <li><button>4</button></li>
+                                    <li><button>5</button></li>
+                                    <li><button>6</button></li>
+                                    <li><button>7</button></li>
+                                    <li><button>8</button></li>
+                                    <li><button>9</button></li>
+                                    <li><button>다음</button></li>
+                                </ul>
                             </div>
                         </div>
                     </div>

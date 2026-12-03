@@ -1,0 +1,32 @@
+@charset "UTF-8";
+@use '../../assets/styles/variables' as *;
+
+.admin_product_regist_title{display:flex;justify-content:space-between;width:1600px;margin-top: 31px;margin-left: 34px;
+  .admin_product_regist_title_right{
+    input[type=button]{
+      width:120px;height:47px;border-radius: 4px;font-size:15px;font-weight: $fw600; cursor: pointer;box-sizing: border-box;
+      background:$colorCh;color:$colorWh;border:1px solid $colorCh;
+      &:hover{background:$colorWh;color:$colorCh;border:1px solid $colorCh;}
+    }
+  }
+}
+.admin_product_regist_flow{width:1600px;margin-top: 17px;margin-left: 34px;background:$colorWh;padding:12px 0;height:84px;border-radius: 8px;
+  ul{
+    display:flex;justify-content:space-between;align-items: center;
+    li{
+      width:200px;height:64px;text-align: center;line-height: 64px;font-size:18px;font-weight: bold;
+      .flow_round{
+        display:inline-block;width:42px;height:42px;line-height:42px;border-radius: 50%;color:$colorWh;margin-right: 10px;
+      }
+      .ch{
+        background:$colorCh;
+      }
+      .gr{
+        background:$colorGr;
+      }
+    }
+    li.middel-line{
+      height:1px;display:inline-block;background:$colorGr;right:70px;top:32px;z-index: 1;
+    }
+  }
+}
