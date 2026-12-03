@@ -1,0 +1,103 @@
+@charset "UTF-8";
+/* 폰트 변수 */
+/* 색상 */
+/* 폰트 사이즈 */
+/* margin-top */
+/* margin-bottom */
+/* 폰트 굵기 */
+/* 컨텐츠 사이즈 */
+/* 중앙정렬 */
+/* line-height */
+/* text align */
+/* button style */
+.button {
+  display: flex;
+  margin: 0 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border: 1px solid #d9dce2;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.button:hover {
+  background-color: #222222;
+  color: #FFFFFF;
+}
+
+.admin_product_regist_title {
+  display: flex;
+  justify-content: space-between;
+  width: 1600px;
+  margin-top: 31px;
+  margin-left: 34px;
+}
+.admin_product_regist_title .admin_product_regist_title_right input[type=button] {
+  width: 120px;
+  height: 47px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+  background: #434656;
+  color: #FFFFFF;
+  border: 1px solid #434656;
+}
+.admin_product_regist_title .admin_product_regist_title_right input[type=button]:hover {
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+}
+
+.admin_product_regist_flow {
+  width: 1600px;
+  margin-top: 17px;
+  margin-left: 34px;
+  background: #FFFFFF;
+  padding: 12px 0;
+  height: 84px;
+  border-radius: 8px;
+}
+.admin_product_regist_flow ul {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.admin_product_regist_flow ul li {
+  width: 200px;
+  height: 64px;
+  text-align: center;
+  line-height: 64px;
+  font-size: 18px;
+  font-weight: bold;
+}
+.admin_product_regist_flow ul li .flow_round {
+  display: inline-block;
+  width: 42px;
+  height: 42px;
+  line-height: 42px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  margin-right: 10px;
+}
+.admin_product_regist_flow ul li .ch {
+  background: #434656;
+}
+.admin_product_regist_flow ul li .gr {
+  background: #A7AABC;
+}
+.admin_product_regist_flow ul li.middel-line {
+  height: 1px;
+  display: inline-block;
+  background: #A7AABC;
+  right: 70px;
+  top: 32px;
+  z-index: 1;
+}/*# sourceMappingURL=admin_product_regist.css.map */

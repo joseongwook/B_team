@@ -659,4 +659,40 @@ main {
 }
 .contents07 .title_wrap .txt_p {
   color: #A7AABC;
+}
+.contents07 .service_wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.contents07 .service_wrap .service_box {
+  width: 24%;
+  background: #FFFFFF;
+  padding: 40px 16px 20px;
+  border-radius: 14px;
+}
+.contents07 .service_wrap .service_box .img_box {
+  width: 100%;
+  max-width: 55px;
+  margin-bottom: 5%;
+}
+.contents07 .service_wrap .service_box .text_box .txt_p {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #222222;
+  line-height: 1.3;
+  margin-bottom: 10%;
+}
+.contents07 .service_wrap .service_box .text_box .txt_p .txt_span {
+  display: block;
+  font-weight: 400;
+  font-size: 1.125rem;
+  margin-top: 5%;
+  line-height: 1.5;
+}
+.contents07 .service_wrap .service_box .text_box .more_btn {
+  max-width: 150px;
+  padding: 12px 20px;
+  margin: 0;
+  border-radius: 8px;
 }/*# sourceMappingURL=main.css.map */

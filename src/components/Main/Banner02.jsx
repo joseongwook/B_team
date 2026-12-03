@@ -1,6 +1,5 @@
 import React from 'react'
 import BannerCoral from '../images/main/main_banner_coral.jpg';
-import { Link } from 'react-router';
 function Banner02() {
   return (
     <>

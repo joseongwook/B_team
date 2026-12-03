@@ -645,9 +645,47 @@ main{background:#F6F8FF;}
   padding: 120px 60px 200px;
   .title_wrap {
     margin-bottom: 50px;
-
     .txt_p {
       color: $colorGr;
     }
   }
+  .service_wrap{
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    .service_box{
+      width: 24%;
+      background:$colorWh;
+      padding: 40px 16px 20px;
+      border-radius: 14px;
+      .img_box{
+        width:100%;
+        max-width: 55px;
+        margin-bottom: $mb5;
+      }
+      .text_box{
+        .txt_p{
+          font-size: $fs30;
+          font-weight: $fw700;
+          color: $colorBk;
+          line-height: $lh_13;
+          margin-bottom: $mb10;
+          .txt_span{
+            display: block;
+            font-weight: $fw400;
+            font-size: $fs18;
+            margin-top: $mt5;
+            line-height: $lh_15;
+          }
+        }
+        .more_btn{
+          max-width: 150px;
+          padding: 12px 20px;
+          margin: 0;
+          border-radius:8px;
+        }
+      }
+    }
+  }
+
 }

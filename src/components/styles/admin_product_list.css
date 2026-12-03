@@ -1,0 +1,568 @@
+@charset "UTF-8";
+/* 폰트 변수 */
+/* 색상 */
+/* 폰트 사이즈 */
+/* margin-top */
+/* margin-bottom */
+/* 폰트 굵기 */
+/* 컨텐츠 사이즈 */
+/* 중앙정렬 */
+/* line-height */
+/* text align */
+/* button style */
+.button {
+  display: flex;
+  margin: 0 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border: 1px solid #d9dce2;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.button:hover {
+  background-color: #222222;
+  color: #FFFFFF;
+}
+
+.admin_product_list_title {
+  display: flex;
+  justify-content: space-between;
+  width: 1600px;
+  margin-top: 31px;
+  margin-left: 34px;
+}
+.admin_product_list_title .admin_product_list_title_right input[type=button] {
+  width: 120px;
+  height: 47px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+  background: #434656;
+  color: #FFFFFF;
+  border: 1px solid #434656;
+}
+.admin_product_list_title .admin_product_list_title_right input[type=button]:hover {
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+}
+
+.admin_product_status {
+  width: 1600px;
+  margin-top: 13px;
+  margin-left: 34px;
+}
+.admin_product_status ul {
+  display: flex;
+  justify-content: space-between;
+}
+.admin_product_status ul li {
+  border-radius: 8px;
+  background: #FAFBFF;
+  width: 377px;
+  height: 124px;
+}
+.admin_product_status ul li .admin_product_status_item_title {
+  padding-top: 16px;
+  padding-left: 16px;
+  font-size: 17px;
+  margin-bottom: 20px;
+}
+.admin_product_status ul li .admin_product_status_item_title .admin_status_square {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  line-height: 12px;
+  margin-right: 10px;
+  border-radius: 50%;
+}
+.admin_product_status ul li .admin_product_status_item_title .red {
+  background: #f00;
+}
+.admin_product_status ul li .admin_product_status_item_title .yellow {
+  background: #ff0;
+}
+.admin_product_status ul li .admin_product_status_item_title .green {
+  background: #0f0;
+}
+.admin_product_status ul li .admin_product_status_item_title .gray {
+  background: #ccc;
+}
+.admin_product_status ul li .admin_product_status_item_count {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 16px;
+}
+.admin_product_status ul li .admin_product_status_item_count span {
+  display: inline-block;
+  font-weight: 600;
+  text-align: right;
+  font-size: 30px;
+}
+
+.admin_product_list {
+  display: flex;
+  justify-content: space-between;
+  width: 1600px;
+  margin-top: 17px;
+  margin-left: 34px;
+  height: 520px;
+}
+.admin_product_list .admin_product_list_filter {
+  width: 280px;
+  background: #FAFBFF;
+  border-radius: 8px;
+  padding: 16px;
+}
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_title h3 {
+  font-weight: 600;
+  font-size: 22px;
+}
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_title button {
+  font-size: 14px;
+}
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li {
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  box-shadow: 0 2px 0 0 #E6F4F1;
+}
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li h4 {
+  font-size: 17px;
+  font-weight: Bold;
+}
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li ul {
+  margin: 10px 0;
+}
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li ul li {
+  display: flex;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li ul li input[type=checkbox] {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  background-color: #fff;
+  border: 1px solid #A7AABC;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li ul li label {
+  line-height: 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li select {
+  width: 100%;
+  height: 47px;
+  border: 1px solid #A7AABC;
+  font-size: 15px;
+  font-weight: 600;
+  padding-left: 10px;
+}
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul .price_title h4 {
+  font-size: 17px;
+  font-weight: Bold;
+}
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul .price_content {
+  display: flex;
+  justify-content: space-between;
+}
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul .price_content input[type=text] {
+  width: 120px;
+  height: 47px;
+  border: 1px solid #A7AABC;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 4px;
+  padding-left: 10px;
+}
+.admin_product_list .admin_product_list_items {
+  background: #FAFBFF;
+  width: 1280px;
+  border-radius: 8px;
+}
+.admin_product_list .admin_product_list_filter_button {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+.admin_product_list .admin_product_list_filter_button button {
+  width: 120px;
+  height: 47px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.admin_product_list .admin_product_list_filter_button button:nth-child(1) {
+  background: #FFFFFF;
+  color: #0073E9;
+  border: 1px solid #0073E9;
+  box-sizing: border-box;
+}
+.admin_product_list .admin_product_list_filter_button button:nth-child(1):hover {
+  background: #0073E9;
+  color: #FFFFFF;
+  border: 1px solid #0073E9;
+}
+.admin_product_list .admin_product_list_filter_button button:nth-child(2) {
+  border: 1px solid #434656;
+  background: #434656;
+  color: #FFFFFF;
+}
+.admin_product_list .admin_product_list_filter_button button:nth-child(2):hover {
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+}
+.admin_product_list .admin_product_list_items {
+  padding: 16px;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_title {
+  margin-bottom: 15px;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_search {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_search input[type=text] {
+  width: 734px;
+  height: 47px;
+  border: 1px solid #A7AABC;
+  font-size: 15px;
+  font-weight: 600;
+  padding-left: 10px;
+  border-radius: 4px;
+  box-sizing: border-box;
+  margin-right: 10px;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_search select {
+  width: 218px;
+  height: 47px;
+  border: 1px solid #A7AABC;
+  font-size: 15px;
+  font-weight: 600;
+  padding-left: 10px;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_search button {
+  width: 243px;
+  height: 47px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+  border: 1px solid #434656;
+  background: #434656;
+  color: #FFFFFF;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_search button:hover {
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_buttons {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  background: #E6F4F1;
+  padding: 0 10px;
+  border-radius: 4px;
+  height: 42px;
+  align-items: center;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_buttons div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_buttons div .admin_square {
+  display: inline-block;
+  border: 1px solid #222222;
+  width: 14px;
+  height: 14px;
+  margin-right: 10px;
+  color: #434656;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_buttons div button {
+  width: 120px;
+  height: 33px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+  box-sizing: border-box;
+  line-height: 100%;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_buttons div button:hover {
+  background: #434656;
+  color: #FFFFFF;
+  border: 1px solid #434656;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table table {
+  width: 100%;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table table caption {
+  display: none;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table table thead {
+  background: #E6F4F1;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table table tbody {
+  background: #FFFFFF;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table table th {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  height: 45px;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table table td {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  height: 45px;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table table td.product_title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table table td.product_title .admin_product_list_items_table_img {
+  width: 30px;
+  height: 30px;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table table td.product_title .admin_product_list_items_table_img img {
+  border: 1px solid #A7AABC;
+  width: 100%;
+  height: 100%;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table table td.product_title .admin_product_list_items_table_info {
+  display: flex;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table table td.product_title .admin_product_list_items_table_info p {
+  font-size: 15px;
+  font-weight: 600;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table table td.product_title .admin_product_list_items_table_info span {
+  font-size: 13px;
+  font-weight: 400;
+  color: #A7AABC;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table_bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table_bottom ul {
+  display: flex;
+  gap: 10px;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table_bottom ul li {
+  width: 30px;
+  height: 30px;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_table_bottom ul li button {
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: #434656;
+}
+
+.product_status_update {
+  width: 735px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #FFFFFF;
+  padding: 33px 34px 33px 34px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+.product_status_update .product_status_update_title h2 {
+  font-size: 27px;
+}
+.product_status_update .product_status_update_title span {
+  font-size: 17px;
+}
+.product_status_update .product_status_update_list {
+  margin-top: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #A7AABC;
+}
+.product_status_update .product_status_update_list h3 {
+  font-size: 17px;
+  font-weight: bold;
+}
+.product_status_update .product_status_update_list ul {
+  gap: 10px;
+  margin-top: 10px;
+}
+.product_status_update .product_status_update_list ul li {
+  display: inline-block;
+  width: 120px;
+  height: 40px;
+  border: 1px solid #434656;
+  border-radius: 50px;
+  background: #eeeeee;
+  color: #434656;
+  cursor: pointer;
+  margin-right: 10px;
+}
+.product_status_update .product_status_update_list ul li span {
+  display: block;
+  padding: 0 10px;
+  line-height: 40px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-align: center;
+}
+.product_status_update .product_status_update_list ul li:hover {
+  background: #434656;
+  color: #FFFFFF;
+  border: 1px solid #434656;
+}
+.product_status_update .product_status_update_form {
+  margin-top: 10px;
+}
+.product_status_update .product_status_update_form input[type=radio] {
+  display: none;
+}
+.product_status_update .product_status_update_form input[type=radio]:checked + label {
+  background: #434656;
+  color: #FFFFFF;
+  border: 1px solid #434656;
+}
+.product_status_update .product_status_update_form label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid #434656;
+  background: #FFFFFF;
+  color: #434656;
+  border-radius: 4px;
+}
+.product_status_update .product_status_update_form label:hover {
+  background: #A7AABC;
+  color: #FFFFFF;
+  border: 1px solid #A7AABC;
+}
+.product_status_update .product_status_update_form .product_status_update_form_group {
+  margin-top: 20px;
+}
+.product_status_update .product_status_update_form .product_status_update_form_group h3 {
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 24px;
+}
+.product_status_update .product_status_update_form .product_status_update_form_group p {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 24px;
+}
+.product_status_update .product_status_update_form .product_status_update_form_group ul {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.product_status_update .product_status_update_form .product_status_update_form_group ul li {
+  width: 207px;
+  height: 54px;
+}
+.product_status_update .product_status_update_form .product_status_update_form_group textarea {
+  width: 100%;
+  height: 70px;
+  border: 1px solid #434656;
+  border-radius: 4px;
+  padding: 10px;
+  font-size: 15px;
+  font-weight: 400;
+  resize: none;
+  box-sizing: border-box;
+}
+.product_status_update .product_status_update_info {
+  height: 47px;
+  padding-left: 10px;
+  border-radius: 4px;
+  line-height: 47px;
+  background: #E6F4F1;
+}
+.product_status_update .product_status_update_info span {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 24px;
+}
+.product_status_update .product_status_update_footer {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.product_status_update .product_status_update_footer .btn {
+  width: 120px;
+  height: 40px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+  border-radius: 4px;
+}
+.product_status_update .product_status_update_footer .btn_cancel {
+  border: 1px solid #434656;
+  background: #FFFFFF;
+  color: #434656;
+}
+.product_status_update .product_status_update_footer .btn_cancel:hover {
+  background: #434656;
+  color: #FFFFFF;
+  border: 1px solid #434656;
+}
+.product_status_update .product_status_update_footer .btn_save {
+  border: 1px solid #434656;
+  background: #434656;
+  color: #FFFFFF;
+}
+.product_status_update .product_status_update_footer .btn_save:hover {
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+}/*# sourceMappingURL=admin_product_list.css.map */

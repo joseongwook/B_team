@@ -45,10 +45,10 @@
 
 .admin_board_content {
   padding-left: 34px;
+  margin-top: 12px;
 }
 .admin_board_content .admin_board_content_banner {
   width: 100%;
-  height: 200px;
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -96,7 +96,6 @@
   width: 100%;
   height: 100%;
   list-style: none;
-  padding-left: 0;
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -144,11 +143,11 @@
   padding-left: 14px;
   width: 100%;
   height: 310px;
+  margin-top: 12px;
 }
 .admin_board_content .admin_board_content_bottom .admin_board_content_management {
   width: 1012px;
   height: 310px;
-  margin-top: 12px;
   background-color: #FAFBFF;
   border-radius: 8px;
   padding: 20px;
@@ -186,7 +185,6 @@
 .admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav {
   width: 548px;
   height: 310px;
-  margin-top: 12px;
   margin-right: 15px;
   background-color: #FAFBFF;
   border-radius: 8px;

@@ -1,6 +1,5 @@
 import React from 'react'
 import BannerBlue from '../images/main/main_banner_blue.jpg';
-import { Link } from 'react-router';
 function Banner01() {
   return (
     <>
