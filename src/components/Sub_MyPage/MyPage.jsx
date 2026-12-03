@@ -2,7 +2,12 @@
 import wow from '../../assets/images/coupang_wow.svg';
 import travel from '../../assets/images/coupang_travel.svg';
 import play from '../../assets/images/coupang_play.svg';
-
+import product1 from '../images/my_page/product1.svg';
+import product2 from '../images/my_page/product2.svg';
+import product3 from '../images/my_page/product3.svg';
+import product4 from '../images/my_page/product4.svg';
+import product5 from '../images/my_page/product5.svg';
+import '../styles/MyPage.scss';
 
 function MyPage() {
 
