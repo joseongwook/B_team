@@ -5,7 +5,8 @@
 
 /* section 공통 */
 .section_wrap {padding:100px 0;}
-.section_title{font-size: $fs40; color: $colorCh; line-height: $lh_15;}
+
+/* 제목 서식 숨기기(마크업 설정때문) */
 .blind{border: 0;clip: rect(0 0 0 0); clip-path: inset(50%);width: 1px;height: 1px;margin: -1px;overflow: hidden;padding: 0;position: absolute;white-space: nowrap;}
 
 /* 메인 배경색 영역 */
@@ -21,7 +22,11 @@ main{background:#F6F8FF;}
   .title_wrap {
     margin-bottom: $margin-bottom;
     text-align: $align;
-
+    .section_title{
+      font-size: $fs40; 
+      color: $colorCh; 
+      line-height: $lh_15;
+    }
     .txt_p {
       color: $colorGr;
     }
