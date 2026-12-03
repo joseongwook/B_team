@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import logo from '../../assets/images/logo.svg';
-import '../styles/Login.css';
+import '../styles/Login.scss';
 import loginQr from '../../assets/images/login_qr.png';
 
 function Login() {
