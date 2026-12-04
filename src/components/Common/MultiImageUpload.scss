@@ -1,0 +1,376 @@
+.multi-image-upload {
+  --upload-primary: #0074e9;
+  --upload-border: #cdd2da;
+  --upload-bg: #f8f9fb;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  box-sizing: border-box;
+
+  // 이미지 업로드 전체 영역
+  .multi-upload-area {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+
+    background: var(--upload-bg);
+    border: 1px dashed var(--upload-border);
+    border-radius: 8px;
+
+    overflow: auto;
+    transition: all 0.2s ease;
+
+    &:hover,
+    &.dragging {
+      border-color: var(--upload-primary);
+      background: #f0f7ff;
+    }
+
+    &.has-images {
+      border-style: solid;
+    }
+
+    &.dragging {
+      outline: 2px solid #dcecff;
+    }
+  }
+
+
+  // 이미지가 없을 때
+  .multi-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+
+    box-sizing: border-box;
+    border: none;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+
+
+  // 이미지 없음 아이콘
+  .multi-upload-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+    margin-bottom: 5px;
+
+    background: #e9edf3;
+    border-radius: 50%;
+    color: #8995a5;
+
+    transition: all 0.2s ease;
+  }
+
+  .multi-placeholder:hover {
+    .multi-upload-icon {
+      background: #dcecff;
+      color: var(--upload-primary);
+    }
+  }
+
+  .placeholder-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #505967;
+  }
+
+  .placeholder-message {
+    font-size: 13px;
+    font-weight: 500;
+    color: #737d8c;
+  }
+
+  .placeholder-guide,
+  .placeholder-info {
+    font-size: 11px;
+    color: #929baa;
+    line-height: 1.5;
+  }
+
+
+  // 이미지 미리보기 목록
+  .multi-preview-list {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    padding: 12px;
+  }
+
+
+  // 개별 이미지 영역
+  .multi-preview-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    width: var(--preview-width);
+    flex-shrink: 0;
+  }
+
+  .multi-preview-image {
+    position: relative;
+
+    width: 100%;
+    height: var(--preview-height);
+
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+
+  // 이미지 순서 번호
+  .image-number {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    z-index: 1;
+
+    padding: 4px 7px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+
+  // 개별 삭제 버튼
+  .image-remove {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+
+    font-size: 19px;
+    cursor: pointer;
+
+    &:hover {
+      background: #e53935;
+    }
+  }
+
+
+  // 파일명
+  .image-filename {
+    display: block;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #777;
+    font-size: 11px;
+  }
+
+
+  // 순서 변경 버튼
+  .image-order {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+
+    button {
+      flex: 1;
+      height: 24px;
+      padding: 0;
+
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+
+      font-size: 20px;
+      line-height: 1;
+      color: #555;
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        color: var(--upload-primary);
+        border-color: var(--upload-primary);
+        background: #f0f7ff;
+      }
+
+      &:disabled {
+        background: #f3f4f6;
+        color: #ccc;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+
+  // 이미지 추가 영역
+  .multi-add-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    width: var(--preview-width);
+    height: var(--preview-height);
+    flex-shrink: 0;
+
+    border: 1px dashed var(--upload-border);
+    border-radius: 6px;
+    background: #fff;
+    color: #8995a5;
+
+    font-size: 12px;
+    cursor: pointer;
+
+    .add-icon {
+      font-size: 30px;
+      font-weight: 300;
+    }
+
+    &:hover {
+      border-color: var(--upload-primary);
+      background: #f0f7ff;
+      color: var(--upload-primary);
+    }
+  }
+
+
+  // 하단 영역
+  .multi-upload-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .upload-count {
+    font-size: 12px;
+    color: #888;
+
+    strong {
+      color: var(--upload-primary);
+    }
+  }
+
+  .multi-upload-buttons {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+
+  // 공통 하단 버튼
+  .select-file-button,
+  .remove-all-button {
+    min-width: 100px;
+    height: 34px;
+    padding: 0 12px;
+
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    color: #444;
+    cursor: pointer;
+
+    &:disabled {
+      background: #f3f4f6;
+      color: #aaa;
+      cursor: not-allowed;
+    }
+  }
+
+  .select-file-button:hover:not(:disabled) {
+    border-color: var(--upload-primary);
+    background: #f0f7ff;
+    color: var(--upload-primary);
+  }
+
+  .remove-all-button:hover:not(:disabled) {
+    border-color: #e53935;
+    background: #fff5f5;
+    color: #e53935;
+  }
+
+
+  // 하단 안내 문구
+  .multi-upload-guide {
+    font-size: 11px;
+    color: #929baa;
+    line-height: 1.5;
+  }
+
+
+  // 오류 메시지
+  .multi-upload-error {
+    padding: 8px 10px;
+    border-radius: 4px;
+    background: #fff5f5;
+    color: #e53935;
+
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--upload-primary);
+    outline-offset: -2px;
+  }
+
+
+  // 비활성화
+  &.disabled {
+    opacity: 0.5;
+
+    button {
+      cursor: not-allowed;
+    }
+
+    .multi-upload-area:hover {
+      background: var(--upload-bg);
+      border-color: var(--upload-border);
+    }
+  }
+}

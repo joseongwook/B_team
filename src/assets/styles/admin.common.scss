@@ -104,7 +104,6 @@
   .adminAside{
     width:256px;
     height:100%;
-
     .menuTitle{
       text-align: center;
       font-size: $fs16;
@@ -142,7 +141,6 @@
   }
   .adminMain{
     width: calc(100% - 256px);
-    height:783px;
     background-color: $colorPm;
     border-bottom: 1px solid $colorGr;
     padding:0;margin:0;

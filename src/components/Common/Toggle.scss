@@ -1,0 +1,78 @@
+@charset "UTF-8";
+
+.toggle-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+
+  // 이미지와 글씨가 왼쪽
+  &.left {
+    flex-direction: row-reverse;
+  }
+
+  // 이미지와 글씨가 오른쪽
+  &.right {
+    flex-direction: row;
+  }
+
+  // 이미지 및 텍스트
+  .toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+
+    img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+  }
+
+  // 토글 버튼
+  .toggle {
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 56px;
+    height: 34px;
+    margin: 0;
+    border: none;
+    border-radius: 20px;
+    background-color: #d5dae2;
+    cursor: pointer;
+    transition: background-color 0.3s;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: #7c8088;
+      transition: all 0.3s;
+    }
+
+    &:checked {
+      background-color: #5599e8;
+
+      &::before {
+        transform: translateX(22px);
+        background-color: #fff;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #5599e8;
+      outline-offset: 3px;
+    }
+  }
+}

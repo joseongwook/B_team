@@ -12,9 +12,9 @@ function AdminProductStatusUpdate(props) {
                 <div className="product_status_update_list">
                     <h3>선택 상품</h3>
                     <ul>
-                        <li><span>상품 dkdkdkdkdk213dkdkk</span></li>
-                        <li><span>상품 2123123123123123123123</span></li>
-                        <li><span>상품 3</span></li>
+                        <li><span>상품</span></li>
+                        <li><span>상품</span></li>
+                        <li><span>상품</span></li>
                     </ul>
                 </div>
                 <div className="product_status_update_form">

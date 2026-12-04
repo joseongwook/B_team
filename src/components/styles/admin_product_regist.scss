@@ -1,6 +1,9 @@
 @charset "UTF-8";
 @use '../../assets/styles/variables' as *;
 
+.required{
+  color:red !important;
+}
 .admin_product_regist_title{display:flex;justify-content:space-between;width:1600px;margin-top: 31px;margin-left: 34px;
   .admin_product_regist_title_right{
     input[type=button]{
@@ -27,6 +30,72 @@
     }
     li.middel-line{
       height:1px;display:inline-block;background:$colorGr;right:70px;top:32px;z-index: 1;
+    }
+  }
+}
+.admin_product_regist_content{width:1600px;
+  .admin_product_regist_content_top{width:100%;display:flex;justify-content:space-between;
+    .admin_product_regist_content_top_left {
+      .admin_product_regist_content_top_left_base {
+        width: 1020px;
+        margin-top: 20px;
+        margin-left: 34px;
+        background: $colorWh;
+        padding: 20px;
+        border-radius: 8px;
+        .admin_product_regist_content_top_left_base_title {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          .admin_product_regist_content_top_left_base_title_left {
+            h3 {
+              font-size: 22px;
+              font-weight: $fw600;
+            }
+
+            p {
+              font-size: 15px;
+              font-weight: $fw400;
+            }
+          }
+          .admin_product_regist_content_top_left_base_title_right {
+            img {
+              display: inline;
+              width: 20px;
+              height: 20px;
+              cursor: pointer;
+            }
+          }
+        }
+        .admin_product_regist_content_top_left_base_form{
+          input[type=text]{ margin-top:5px;width:100%;height:52px;border:1px solid $colorGr;border-radius: 4px;padding-left: 10px;box-sizing: border-box;line-height: 52px; }
+          .form-group1{
+            background:$colorWh;margin-top: 15px;
+
+          }
+          .form-group2{
+            display:flex;justify-content:space-between;margin-top: 15px;
+            .form-group2-left{
+              input[type=text]{width:480px;height:52px;}
+            }
+            .form-group2-right{
+              input[type=text]{width:480px;height:52px;}
+            }
+          }
+          .form-group3{
+            display:flex;justify-content:space-between;margin-top: 15px;
+            .form-group3-left{
+              input[type=text]{width:310px;height:52px;}
+            }
+            .form-group3-center{
+              input[type=text]{width:310px;height:52px;}
+            }
+            .form-group3-right{
+              input[type=text]{width:310px;height:52px;}
+            }
+          }
+        }
+      }
     }
   }
 }
