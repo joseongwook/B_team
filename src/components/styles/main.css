@@ -37,12 +37,7 @@
   padding: 100px 0;
 }
 
-.section_title {
-  font-size: 2.5rem;
-  color: #434656;
-  line-height: 1.5;
-}
-
+/* 제목 서식 숨기기(마크업 설정때문) */
 .blind {
   border: 0;
   clip: rect(0 0 0 0);
@@ -126,6 +121,11 @@ main {
   margin-bottom: 50px;
   text-align: center;
 }
+.contents01 .title_wrap .section_title {
+  font-size: 2.5rem;
+  color: #434656;
+  line-height: 1.5;
+}
 .contents01 .title_wrap .txt_p {
   color: #A7AABC;
 }
@@ -141,6 +141,11 @@ main {
 .contents02 .content_wrap .title_wrap {
   margin-bottom: 50px;
   text-align: center;
+}
+.contents02 .content_wrap .title_wrap .section_title {
+  font-size: 2.5rem;
+  color: #434656;
+  line-height: 1.5;
 }
 .contents02 .content_wrap .title_wrap .txt_p {
   color: #A7AABC;
@@ -399,6 +404,11 @@ main {
   margin-bottom: 50px;
   text-align: center;
 }
+.contents04 .title_wrap .section_title {
+  font-size: 2.5rem;
+  color: #434656;
+  line-height: 1.5;
+}
 .contents04 .title_wrap .txt_p {
   color: #A7AABC;
 }
@@ -449,6 +459,11 @@ main {
 .contents05 .title_wrap {
   margin-bottom: 50px;
   text-align: center;
+}
+.contents05 .title_wrap .section_title {
+  font-size: 2.5rem;
+  color: #434656;
+  line-height: 1.5;
 }
 .contents05 .title_wrap .txt_p {
   color: #A7AABC;
@@ -594,6 +609,11 @@ main {
 .contents06 .title_wrap {
   margin-bottom: 50px;
   text-align: center;
+}
+.contents06 .title_wrap .section_title {
+  font-size: 2.5rem;
+  color: #434656;
+  line-height: 1.5;
 }
 .contents06 .title_wrap .txt_p {
   color: #A7AABC;

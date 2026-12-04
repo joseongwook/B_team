@@ -1,5 +1,9 @@
 // src/components/Sub_MyPage/MyPage.jsx
 import wow from '../../assets/images/coupang_wow.svg';
+
+// 배송 로고
+import rocket from '../../assets/images/rocket.svg';
+
 import travel from '../../assets/images/coupang_travel.svg';
 import play from '../../assets/images/coupang_play.svg';
 import product1 from '../images/my_page/product1.svg';
@@ -7,6 +11,11 @@ import product2 from '../images/my_page/product2.svg';
 import product3 from '../images/my_page/product3.svg';
 import product4 from '../images/my_page/product4.svg';
 import product5 from '../images/my_page/product5.svg';
+import product6 from '../images/my_page/product6.svg';
+import product7 from '../images/my_page/product7.svg';
+import product8 from '../images/my_page/product8.svg';
+import product9 from '../images/my_page/product9.svg';
+import product10 from '../images/my_page/product10.svg';
 import icon1 from '../../assets/images/mypage_menu_icon_1.svg';
 import icon2 from '../../assets/images/mypage_menu_icon_2.svg';
 import icon3 from '../../assets/images/mypage_menu_icon_3.svg';
@@ -16,6 +25,7 @@ import icon6 from '../../assets/images/mypage_menu_icon_6.svg';
 import icon7 from '../../assets/images/mypage_menu_icon_7.svg';
 import smile from '../../assets/images/icon_smile.svg';
 import cash from '../../assets/images/icon_cash.svg';
+import star from '../../assets/images/star.svg';
 import '../styles/MyPage.scss';
 
 function MyPage() {
@@ -120,6 +130,7 @@ function MyPage() {
             </ul>
           </div>
 
+
           <section className="my_products">
 
             {/* 01. 최근 주문 */}
@@ -135,12 +146,88 @@ function MyPage() {
                     <p>2026.10.31 구매</p>
                     <p>배송 중</p>
                   </div>
-                  <img src={product1} alt='하기스 밴드형 기저귀' />
-                  <p>수량 1개</p>
-                  <p>23200 원</p>
+                  <div className="product_img">
+                    <img
+                      src={product1}
+                      alt="하기스 밴드형 기저귀"
+                      className="product_photo"
+                    />
+                    <img
+                      src={rocket}
+                      alt="로켓배송 뱃지"
+                      className="rocket_badge"
+                    />
+                  </div>
+                  <h5>하기스 네이처메이드 밴드형 기저귀 남녀공용 4단계</h5>
+                  <p className="quantity">수량 1개</p>
+                  <p className="price"><strong>23,200</strong>원</p>
+                </div>
+                <div className="product">
+                  <div className="status_top">
+                    <p>2026.09.15 구매</p>
+                    <p>배송 완료</p>
+                  </div>
+                  <div className="product_img">
+                    <img
+                      src={product2}
+                      alt="유메르 코넬리 블라우스(6colors)"
+                      className="product_photo"
+                    />
+                    <img
+                      src={rocket}
+                      alt="로켓배송 뱃지"
+                      className="rocket_badge"
+                    />
+                  </div>
+                  <h5>유메르 코넬리 블라우스(6colors)</h5>
+                  <p className="quantity">수량 1개</p>
+                  <p className="price"><strong>57,200</strong>원</p>
+                </div>
+                <div className="product">
+                  <div className="status_top">
+                    <p>2026.07.23 구매</p>
+                    <p>배송 완료</p>
+                  </div>
+                  <div className="product_img">
+                    <img
+                      src={product3}
+                      alt="프론트로우 캐시미어 니트 가디건"
+                      className="product_photo"
+                    />
+                    <img
+                      src={rocket}
+                      alt="로켓배송 뱃지"
+                      className="rocket_badge"
+                    />
+                  </div>
+                  <h5>프론트로우<br/>[Premium] Cashmere Knit Cardigan_8color</h5>
+                  <p className="quantity">수량 1개</p>
+                  <p className="price"><strong>88,600</strong>원</p>
+                </div>
+                <div className="product">
+                  <div className="status_top">
+                    <p>2026.02.09 구매</p>
+                    <p>배송 완료</p>
+                  </div>
+                  <div className="product_img">
+                    <img
+                      src={product4}
+                      alt="온앤온 퍼카라 레더 하프 구스 다운"
+                      className="product_photo"
+                    />
+                    <img
+                      src={rocket}
+                      alt="로켓배송 뱃지"
+                      className="rocket_badge"
+                    />
+                  </div>
+                  <h5>온앤온<br/>퍼카라 레더 하프 구스 다운 NEP6XMA10_10</h5>
+                  <p className="quantity">수량 1개</p>
+                  <p className="price"><strong>92,100</strong>원</p>
                 </div>
               </section>
             </article>
+
 
             <div className="products_bottom">
 
@@ -151,9 +238,31 @@ function MyPage() {
                   <button type="button" value='자주 구매한 상품 전체보기'>전체보기</button>
                 </div>
                 <section className="frequent_products_wrap">
+                <div className="product">
+                  <div className="status_top">
+                    <p>2026.10.31 구매</p>
+                    <p>배송 중</p>
+                  </div>
+                  <div className="product_img">
+                    <img
+                      src={product1}
+                      alt="하기스 밴드형 기저귀"
+                      className="product_photo"
+                    />
+                    <img
+                      src={rocket}
+                      alt="로켓배송 뱃지"
+                      className="rocket_badge"
+                    />
+                  </div>
+                  <h5>하기스 네이처메이드 밴드형 기저귀 남녀공용 4단계</h5>
+                  <p className="quantity">수량 1개</p>
+                  <p className="price"><strong>23,200</strong>원</p>
+                </div>
 
                 </section>
               </article>
+
 
               {/* 03. 맞춤 추천 상품 */}
               <article className="recommended_products">
@@ -162,6 +271,93 @@ function MyPage() {
                   <button type="button" value='추천 상품 전체보기'>전체보기</button>
                 </div>
                 <section className="recommended_products_wrap">
+                <div className="product">
+                  <div className="product_img">
+                    <img
+                      src={product6}
+                      alt="샤드라마 클라우드 시어링 퍼 코트 베이지"
+                      className="product_photo"
+                    />
+                    <img
+                      src={rocket}
+                      alt="로켓배송 뱃지"
+                      className="rocket_badge"
+                    />
+                    <span className="discount">
+                      40%
+                    </span>
+                  </div>
+                  <h5>샤드라마 CLOUD SEARING FUR COAT [BEIGE]</h5>
+                  <div className="product_meta">
+                    <div className="review">
+                      <img
+                        src={star}
+                        alt="별점"
+                        className="rating"
+                      />
+                      <p>4.1(2,511)</p>
+                    </div>
+                    <p className="price"><strong>50,307</strong>원</p>
+                  </div>
+                </div>
+                <div className="product">
+                  <div className="product_img">
+                    <img
+                      src={product7}
+                      alt="로브로브 스너그 하이넥 퍼 자켓 미스티 베이지"
+                      className="product_photo"
+                    />
+                    <img
+                      src={rocket}
+                      alt="로켓배송 뱃지"
+                      className="rocket_badge"
+                    />
+                    <span className="discount">
+                      48%
+                    </span>
+                  </div>
+                  <h5>로브로브 스너그 하이넥 퍼 자켓_MISTY BEIGE</h5>
+                  <div className="product_meta">
+                    <div className="review">
+                      <img
+                        src={star}
+                        alt="별점"
+                        className="rating"
+                      />
+                      <p>4.5(2,111)</p>
+                    </div>
+                    <p className="price"><strong>132,387</strong>원</p>
+                  </div>
+                </div>
+                <div className="product">
+                  <div className="product_img">
+                    <img
+                      src={product8}
+                      alt="마르벳 볼레로 퍼 자켓 아이보리, 블랙"
+                      className="product_photo"
+                    />
+                    <img
+                      src={rocket}
+                      alt="로켓배송 뱃지"
+                      className="rocket_badge"
+                    />
+                    <span className="discount">
+                      10%
+                    </span>
+                  </div>
+                  <h5>마르벳 Bolero Fur Jacket_아이보리, 블랙</h5>
+                  <div className="product_meta">
+                    <div className="review">
+                      <img
+                        src={star}
+                        alt="별점"
+                        className="rating"
+                      />
+                      <p>3.4(1,531)</p>
+                    </div>
+                    <p className="price"><strong>105,720</strong>원</p>
+                  </div>
+                </div>
 
                 </section>
               </article>
