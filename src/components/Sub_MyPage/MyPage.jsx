@@ -71,6 +71,7 @@ function MyPage() {
           price: 44700
         }
       ];
+      console.log(products);
   return (
     <div className='wrapper section_wrap'>
       <div className="mypage_wrap">

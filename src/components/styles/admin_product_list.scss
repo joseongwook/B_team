@@ -1,6 +1,8 @@
 @charset "UTF-8";
 @use '../../assets/styles/variables' as *;
-
+body{
+  overflow-y: hidden;
+}
 .admin_product_list_title{display:flex;justify-content:space-between;width:1600px;margin-top: 31px;margin-left: 34px;
   .admin_product_list_title_right{
     input[type=button]{
@@ -39,7 +41,7 @@
           padding-bottom: 10px;
           box-shadow: 0 2px 0 0 $colorPm;
           h4{font-size:17px;font-weight: Bold;}
-          ul{margin:10px 0;
+          ul.admin_product_list_filter_content_li_ul{margin:10px 0;
             li{display: flex;margin-bottom: 10px;gap: 10px;
               input[type="checkbox"]{flex-shrink: 0;width: 20px;height: 20px;background-color: #fff;border: 1px solid $colorGr;border-radius: 8px;cursor: pointer;}
               label{line-height: 20px;font-size:15px;font-weight: $fw600;}

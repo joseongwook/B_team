@@ -3,8 +3,8 @@ import {Routes, Route} from "react-router";
 import AdminNav from './Admin_Nav'
 import AdminLogin from '../components/Admin_Login/Admin_Login'
 import AdminDashBoard from '../components/Admin_DashBoard/Admin_DashBoard'
-import AdminProductList from '../components/Admin_Product_List/Admin_Product_List'
-import AdminProductRegist from '../components/Admin_Product_List/Admin_Product_Regist'
+import AdminProductList from '../components/Admin_Product/Admin_Product_List'
+import AdminProductRegist from '../components/Admin_Product/Admin_Product_Regist'
 import Notfound from "../components/Sub_Notfound/Notfound";
 
 function Admin_Main() {

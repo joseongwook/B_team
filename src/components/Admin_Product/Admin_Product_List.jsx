@@ -1,9 +1,22 @@
-import React from 'react';
+import React,{useState} from 'react';
 import '../styles/admin_product_list.scss';
 import product1 from '../images/my_page/product1.svg';
 import AdminProductStatusUpdate from './Admin_Product_Status_Update';
+import ComboBox from "../Common/ComboBox";
+
 function AdminProductList(props) {
     let adminupdate = true;
+
+    const [category, setCategory] = useState("");
+
+    const categoryOptions = [
+        { value: "패션", label: "패션" },
+        { value: "뷰티", label: "뷰티" },
+        { value: "식품", label: "식품" },
+        { value: "주방", label: "주방" },
+        { value: "가전기기", label: "가전기기" },
+        { value: "유아동", label: "유아동" }
+    ];
     return (
         <>
             { adminupdate && <AdminProductStatusUpdate/> }
@@ -62,7 +75,7 @@ function AdminProductList(props) {
                         <ul>
                             <li className="admin_product_list_filter_content_li">
                                 <h4>상품상태</h4>
-                                <ul>
+                                <ul className="admin_product_list_filter_content_li_ul">
                                     <li>
                                         <input type="checkbox" id="all" name="product_status" value="all"/>
                                         <label htmlFor="all">전체 상태</label>
@@ -83,12 +96,14 @@ function AdminProductList(props) {
                             </li>
                             <li className="admin_product_list_filter_content_li">
                                 <h4>카테고리</h4>
-                                <select name="category" id="category">
-                                    <option value="">전체 카테고리</option>
-                                    <option value="category1">카테고리 1</option>
-                                    <option value="category2">카테고리 2</option>
-                                    <option value="category3">카테고리 3</option>
-                                </select>
+                                <ComboBox
+                                    label="카테고리 선택"
+                                    name="category"
+                                    options={categoryOptions}
+                                    value={category}
+                                    onChange={setCategory}
+                                    width="200px"
+                                />
                             </li>
                             <li className="admin_product_list_filter_content_li">
                                 <div className="price_title"><h4>가격범위</h4></div>
