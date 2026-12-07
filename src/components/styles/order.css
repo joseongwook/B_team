@@ -74,9 +74,7 @@
   cursor: pointer;
 }
 .order input[type=radio] {
-  -webkit-appearance: none;
-     -moz-appearance: none;
-          appearance: none;
+  appearance: none;
   display: inline-block;
   position: relative;
   width: 20px;
@@ -109,9 +107,7 @@
   font-weight: 600;
 }
 .order input[type=checkbox] {
-  -webkit-appearance: none;
-     -moz-appearance: none;
-          appearance: none;
+  appearance: none;
   position: relative;
   width: 20px;
   height: 20px;
@@ -272,8 +268,7 @@
   flex-shrink: 0;
   width: 100px;
   height: 100px;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
   border-radius: 5px;
 }
 .order .order_inner .order_L .delivery .order_list .order_item .order_info {
@@ -297,8 +292,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  -moz-column-gap: 10px;
-       column-gap: 10px;
+  column-gap: 10px;
   margin-top: 45px;
 }
 .order .order_inner .order_L .payment h3 {
@@ -548,4 +542,6 @@
 }
 .order .order_inner .order_R .order_btn:hover {
   background-color: #005fc5;
-}/*# sourceMappingURL=order.css.map */
+}
+
+/*# sourceMappingURL=order.css.map */

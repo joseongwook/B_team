@@ -1,8 +1,6 @@
 @charset "UTF-8";
 @use '../../assets/styles/variables' as *;
-// body{
-//   overflow-y: hidden;
-// }
+
 .admin_product_list_title{display:flex;justify-content:space-between;width:1600px;margin-top: 31px;margin-left: 34px;
   .admin_product_list_title_right{
     input[type=button]{
