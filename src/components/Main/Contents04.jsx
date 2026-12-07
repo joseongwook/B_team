@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import {Swiper, SwiperSlide} from 'swiper/react'
 import {Pagination, Navigation, Autoplay, Scrollbar} from 'swiper/modules'
 import 'swiper/css';
@@ -11,7 +11,13 @@ import Promothion04 from '../images/main/main_promothion_img04.jpg';
 import Promothion05 from '../images/main/main_promothion_img05.jpg';
 import Promothion06 from '../images/main/main_promothion_img06.jpg';
 
+import Promotionslidearrowright from '../images/main/main_slide_arrow_right01.png'
+import Promotionslidearrowleft from '../images/main/main_slide_arrow_left01.png'
+
 function Contents04() {
+  const prevRef = useRef(null);
+  const nextRef = useRef(null);
+
   return (
     <>
       <section className='section_wrap contents04'>
@@ -24,11 +30,25 @@ function Contents04() {
             modules={[Navigation, Pagination, Scrollbar, Autoplay]}
             spaceBetween={30} //슬라이드간격
             slidesPerView={2} //보여지는 슬라이드 개수
+            slidesPerGroup={2}
             loop={true}
-            navigation //네비게이션메뉴
+            navigation={{
+              prevEl: prevRef.current,
+              nextEl: nextRef.current,
+            }}
+            onSwiper={(swiper) => {
+              setTimeout(() => {
+                if (swiper.params && swiper.params.navigation) {
+                  swiper.params.navigation.prevEl = prevRef.current;
+                  swiper.params.navigation.nextEl = nextRef.current;
+                  swiper.navigation.destroy();
+                  swiper.navigation.init();
+                  swiper.navigation.update();
+                }
+              });
+            }}
             autoplay={{ delay: 3000 }} //자동슬라이드시간
             pagination={{ type: 'bullets', clickable: true}}
-            scrollbar={{ draggable: true }} //터치스크롤 가능 여부
             className='promothion_slide' //슬라이드서식 적용하고 싶으면 작성하기
           >
             <SwiperSlide>
@@ -104,6 +124,10 @@ function Contents04() {
               </div>
             </SwiperSlide>
           </Swiper>
+          <div className="promotion_btn_wrap">
+            <div ref={prevRef} className="slide_prev"><img src={Promotionslidearrowleft} alt="이전버튼"/></div>
+            <div ref={nextRef} className="slide_next"><img src={Promotionslidearrowright} alt="다음버튼"/></div>
+          </div>
         </article>
         <div className='button more_btn'>기획전 전체 보기 <i className='fa-solid fa-chevron-right right_arrow'></i></div>
       </section>

@@ -68,7 +68,6 @@ function Contents05() {
               navigation //네비게이션메뉴
               autoplay={{ delay: 3000 }} //자동슬라이드시간
               pagination={{ type: 'fraction' }}
-              scrollbar={{ draggable: true }} //터치스크롤 가능 여부
               className='contents_slide05' //슬라이드서식 적용하고 싶으면 작성하기
             >
               <SwiperSlide>

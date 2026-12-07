@@ -3,7 +3,9 @@ import React from 'react'
 function Hobby() {
   return (
     <>
-      Hobby
+      <section className='section_wrap hobby_page'>
+        <h2>취미</h2>
+      </section>
     </>
   )
 }

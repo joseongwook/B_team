@@ -5,7 +5,6 @@
 
 /* section 공통 */
 .section_wrap {padding:100px 0;}
-
 /* 제목 서식 숨기기(마크업 설정때문) */
 .blind{border: 0;clip: rect(0 0 0 0); clip-path: inset(50%);width: 1px;height: 1px;margin: -1px;overflow: hidden;padding: 0;position: absolute;white-space: nowrap;}
 
@@ -17,12 +16,17 @@ main{background:#F6F8FF;}
   font-style: $fs14;
 }
 
+/* 메인 슬라이드 커스텀 */
 .main_slide .swiper-button-next svg,
-.main_slide .swiper-button-prev svg {display: none !important;}
+.main_slide .swiper-button-prev svg,
+.promothion_slide .swiper-button-next svg,
+.promothion_slide .swiper-button-prev svg{display: none !important;}
+
 .main_slide .swiper-button-next::after,
-.main_slide .swiper-button-prev::after {display: none !important;content: '' !important;}
-.main_slide .swiper-button-next {background: url('../images/main/main_slide_arrow_right.png') no-repeat center;background-size: 90% auto; background-position: center;}
-.main_slide .swiper-button-prev {background: url('../images/main/main_slide_arrow_left.png') no-repeat center;background-size: 90% auto; background-position: center;}
+.main_slide .swiper-button-prev::after,
+.promothion_slide .swiper-button-next::after,
+.promothion_slide .swiper-button-prev::after{display: none !important;content: '' !important;}
+
 .main_slide_btn_wrap {
   width: 100%;
   display: flex;
@@ -36,6 +40,36 @@ main{background:#F6F8FF;}
       max-width: 60px;
   }
 }
+.promotion_btn_wrap{
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  position: absolute;
+  top: 45%;
+  z-index: 1000;
+  .slide_prev,
+  .slide_next {
+      cursor: pointer;
+  }
+  .slide_prev{
+    position: absolute;
+    left: -2%;
+    top:50%;
+    transform: translateY(-50%);
+    img{
+      max-width: 60px;
+    }
+  }
+  .slide_next{
+    position: absolute;
+    right: -2%;
+    top:50%;
+    transform: translateY(-50%);
+    img{
+      max-width: 60px;
+    }
+  }
+}
 
 /* 섹션 타이틀 공통 */
 @mixin Title($align: $txt_center, $margin-bottom: 50px) {
@@ -43,8 +77,8 @@ main{background:#F6F8FF;}
     margin-bottom: $margin-bottom;
     text-align: $align;
     .section_title{
-      font-size: $fs40; 
-      color: $colorCh; 
+      font-size: $fs40;
+      color: $colorCh;
       line-height: $lh_15;
     }
     .txt_p {
@@ -61,27 +95,6 @@ main{background:#F6F8FF;}
   .main_slide {
     position: relative;
     padding-bottom: 30px;
-
-    .swiper-button-next svg,
-    .swiper-button-prev svg {
-      display: none !important;
-    }
-    .swiper-button-next::after,
-    .swiper-button-prev::after {
-      display: none !important;
-      content: '' !important;
-    }
-    .swiper-button-next {
-      background: url('../images/main/main_slide_arrow_right.png') no-repeat center;
-      background-size: 90% auto;
-      background-position: center;
-    }
-    .swiper-button-prev {
-      background: url('../images/main/main_slide_arrow_left.png') no-repeat center;
-      background-size: 90% auto;
-      background-position: center;
-    }
-
     .swiper-slide {
       position: relative;
       border-radius: 14px;
@@ -298,7 +311,6 @@ main{background:#F6F8FF;}
           }
         }
       }
-
       .swiper-pagination-bullet {
           width: 12px;
           height: 12px;
@@ -622,9 +634,10 @@ main{background:#F6F8FF;}
   .content_slide_wrap{
     width: $inner;
     margin: $auto 100px;
+    position: relative;
 
     .promothion_slide{
-
+      padding-bottom: 60px;
       .swiper-slide{
         overflow: hidden;
         border-radius: 20px;
@@ -659,6 +672,21 @@ main{background:#F6F8FF;}
           padding: 20px 10px;
           margin: 0;
         }
+      }
+      .swiper-pagination-bullet {
+          width: 12px;
+          height: 12px;
+          background: $colorGr;
+          border: 1px solid $colorGr;
+          opacity: .5;
+      }
+      .swiper-pagination-bullet-active {
+          width: 45px;
+          transition: width .5s;
+          border-radius: 12px;
+          background: $colorGr;
+          opacity: 1;
+          border: 1px solid transparent;
       }
     }
   }
@@ -878,6 +906,11 @@ main{background:#F6F8FF;}
   background: $colorPm;
   padding: 120px 60px 200px;
   .title_wrap {
+    .section_title{
+      color: $colorCh;
+      line-height: $lh_15;
+      font-size: $fs40;
+    }
     margin-bottom: 50px;
     .txt_p {
       color: $colorGr;

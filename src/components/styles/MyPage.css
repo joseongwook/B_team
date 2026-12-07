@@ -51,6 +51,7 @@
   background-color: #FAFBFF;
 }
 .wrapper .mypage_wrap {
+  width: -moz-fit-content;
   width: fit-content;
   margin: 0 auto;
 }
@@ -257,6 +258,4 @@
   border-radius: 10px;
   border: 1px solid #E6F4F1;
   margin-top: 7px;
-}
-
-/*# sourceMappingURL=MyPage.css.map */
+}/*# sourceMappingURL=MyPage.css.map */
