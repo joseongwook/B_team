@@ -62,9 +62,9 @@
   justify-content: center;
 }
 .signUp > img {
-  display: block;
   align-self: center;
   margin: 0 auto;
+  max-width: 266px;
 }
 .signUp .signUp_top {
   width: 100%;
