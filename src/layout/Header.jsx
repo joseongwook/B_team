@@ -15,9 +15,9 @@ function Header() {
         <ul className="lnb_list">
           <li><Link to='/login'>LOGIN</Link></li>
           <li className='line'></li>
-          <li><Link to='signup'>JOIN</Link></li>
+          <li><Link to='/signup'>JOIN</Link></li>
           <li className='line'></li>
-          <li><Link to='business'>BUSINESS</Link></li>
+          <li><Link to='/business'>BUSINESS</Link></li>
           <li className='line'></li>
           <li><Link to='/sub/cscenter'>HELP</Link></li>
         </ul>
