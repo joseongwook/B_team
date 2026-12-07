@@ -1,3 +1,4 @@
+@charset 'utf-8';
 .wrap {
   width: 1200px;
   margin: 0 auto;
@@ -6,4 +7,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+
+  img{
+    max-width: 256px;
+  }
 }/*# sourceMappingURL=notfound.css.map */

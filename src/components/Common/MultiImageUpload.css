@@ -1,0 +1,278 @@
+.multi-image-upload {
+  --upload-primary: #0074e9;
+  --upload-border: #cdd2da;
+  --upload-bg: #f8f9fb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.multi-image-upload .multi-upload-area {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--upload-bg);
+  border: 1px dashed var(--upload-border);
+  border-radius: 8px;
+  overflow: auto;
+  transition: all 0.2s ease;
+}
+.multi-image-upload .multi-upload-area:hover, .multi-image-upload .multi-upload-area.dragging {
+  border-color: var(--upload-primary);
+  background: #f0f7ff;
+}
+.multi-image-upload .multi-upload-area.has-images {
+  border-style: solid;
+}
+.multi-image-upload .multi-upload-area.dragging {
+  outline: 2px solid #dcecff;
+}
+.multi-image-upload .multi-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.multi-image-upload .multi-upload-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 5px;
+  background: #e9edf3;
+  border-radius: 50%;
+  color: #8995a5;
+  transition: all 0.2s ease;
+}
+.multi-image-upload .multi-placeholder:hover .multi-upload-icon {
+  background: #dcecff;
+  color: var(--upload-primary);
+}
+.multi-image-upload .placeholder-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #505967;
+}
+.multi-image-upload .placeholder-message {
+  font-size: 13px;
+  font-weight: 500;
+  color: #737d8c;
+}
+.multi-image-upload .placeholder-guide,
+.multi-image-upload .placeholder-info {
+  font-size: 11px;
+  color: #929baa;
+  line-height: 1.5;
+}
+.multi-image-upload .multi-preview-list {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+}
+.multi-image-upload .multi-preview-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: var(--preview-width);
+  flex-shrink: 0;
+}
+.multi-image-upload .multi-preview-image {
+  position: relative;
+  width: 100%;
+  height: var(--preview-height);
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.multi-image-upload .multi-preview-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.multi-image-upload .image-number {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 1;
+  padding: 4px 7px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.multi-image-upload .image-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 19px;
+  cursor: pointer;
+}
+.multi-image-upload .image-remove:hover {
+  background: #e53935;
+}
+.multi-image-upload .image-filename {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #777;
+  font-size: 11px;
+}
+.multi-image-upload .image-order {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.multi-image-upload .image-order button {
+  flex: 1;
+  height: 24px;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 20px;
+  line-height: 1;
+  color: #555;
+  cursor: pointer;
+}
+.multi-image-upload .image-order button:hover:not(:disabled) {
+  color: var(--upload-primary);
+  border-color: var(--upload-primary);
+  background: #f0f7ff;
+}
+.multi-image-upload .image-order button:disabled {
+  background: #f3f4f6;
+  color: #ccc;
+  cursor: not-allowed;
+}
+.multi-image-upload .multi-add-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: var(--preview-width);
+  height: var(--preview-height);
+  flex-shrink: 0;
+  border: 1px dashed var(--upload-border);
+  border-radius: 6px;
+  background: #fff;
+  color: #8995a5;
+  font-size: 12px;
+  cursor: pointer;
+}
+.multi-image-upload .multi-add-button .add-icon {
+  font-size: 30px;
+  font-weight: 300;
+}
+.multi-image-upload .multi-add-button:hover {
+  border-color: var(--upload-primary);
+  background: #f0f7ff;
+  color: var(--upload-primary);
+}
+.multi-image-upload .multi-upload-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.multi-image-upload .upload-count {
+  font-size: 12px;
+  color: #888;
+}
+.multi-image-upload .upload-count strong {
+  color: var(--upload-primary);
+}
+.multi-image-upload .multi-upload-buttons {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.multi-image-upload .select-file-button,
+.multi-image-upload .remove-all-button {
+  min-width: 100px;
+  height: 34px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: #444;
+  cursor: pointer;
+}
+.multi-image-upload .select-file-button:disabled,
+.multi-image-upload .remove-all-button:disabled {
+  background: #f3f4f6;
+  color: #aaa;
+  cursor: not-allowed;
+}
+.multi-image-upload .select-file-button:hover:not(:disabled) {
+  border-color: var(--upload-primary);
+  background: #f0f7ff;
+  color: var(--upload-primary);
+}
+.multi-image-upload .remove-all-button:hover:not(:disabled) {
+  border-color: #e53935;
+  background: #fff5f5;
+  color: #e53935;
+}
+.multi-image-upload .multi-upload-guide {
+  font-size: 11px;
+  color: #929baa;
+  line-height: 1.5;
+}
+.multi-image-upload .multi-upload-error {
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #fff5f5;
+  color: #e53935;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.multi-image-upload button:focus-visible {
+  outline: 2px solid var(--upload-primary);
+  outline-offset: -2px;
+}
+.multi-image-upload.disabled {
+  opacity: 0.5;
+}
+.multi-image-upload.disabled button {
+  cursor: not-allowed;
+}
+.multi-image-upload.disabled .multi-upload-area:hover {
+  background: var(--upload-bg);
+  border-color: var(--upload-border);
+}/*# sourceMappingURL=MultiImageUpload.css.map */

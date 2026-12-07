@@ -145,15 +145,15 @@
   font-size: 17px;
   font-weight: Bold;
 }
-.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li ul {
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li ul.admin_product_list_filter_content_li_ul {
   margin: 10px 0;
 }
-.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li ul li {
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li ul.admin_product_list_filter_content_li_ul li {
   display: flex;
   margin-bottom: 10px;
   gap: 10px;
 }
-.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li ul li input[type=checkbox] {
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li ul.admin_product_list_filter_content_li_ul li input[type=checkbox] {
   flex-shrink: 0;
   width: 20px;
   height: 20px;
@@ -162,7 +162,7 @@
   border-radius: 8px;
   cursor: pointer;
 }
-.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li ul li label {
+.admin_product_list .admin_product_list_filter .admin_product_list_filter_content ul li.admin_product_list_filter_content_li ul.admin_product_list_filter_content_li_ul li label {
   line-height: 20px;
   font-size: 15px;
   font-weight: 600;
