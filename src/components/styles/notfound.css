@@ -6,6 +6,9 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-} 
+}
+.wrap img {
+  max-width: 256px;
+}
 
 /*# sourceMappingURL=notfound.css.map */
