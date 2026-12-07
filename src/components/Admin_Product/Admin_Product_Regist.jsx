@@ -4,15 +4,17 @@ import Roket from '../../assets/images/orange_rocket.svg';
 import Toggle from "../Common/Toggle";
 import ImageUpload from "../Common/ImageUpload";
 import MultiImageUpload from "../Common/MultiImageUpload";
-import ComboBox from "../Common/ComboBox";
+import CategorySelect from "../Common/CategorySelect";
+import categoryData from "./category.json";
 
 function AdminProductRegist() {
     const [isActive, setIsActive] = useState(false);
-    const [baseImage, setBaseImage] = useState(null);
+    const [thumnailImage, setThumnailImage] = useState(null);
+    const [mainImage, setMainImage] = useState(null);
+    const [subImage, setSubImage] = useState(null);
     const [detailImages, setDetailImages] = useState([]);
-    const category ={
+    const [category, setCategory] = useState([]);
 
-    }
     return (
         <>
             <section className="admin_product_regist_title">
@@ -67,39 +69,60 @@ function AdminProductRegist() {
                                     </div>
                                 </div>
                                 <div className="form-group3">
-                                    <div className="form-group3-left">
-                                        <p>1Depth 카테고리<span className="required">*</span></p>
-                                        <input type="text" placeholder="1Depth카테고리를 선택하세요."/>
-                                    </div>
-                                    <div className="form-group3-center">
-                                        <p>2Depth 카테고리<span className="required">*</span></p>
-                                        <input type="text" placeholder="상품번호를 입력하세요."/>
-                                    </div>
-                                    <div className="form-group3-right">
-                                        <p>3Depth 카테고리 <span className="required">*</span></p>
-                                        <input type="text" placeholder="상품번호를 입력하세요."/>
-                                    </div>
+                                    <CategorySelect
+                                        categories={categoryData}
+                                        value={category}
+                                        onChange={setCategory}
+                                        depth={3}
+                                        labels={["대분류","중분류","소분류"]}
+                                        titles={["1Depth 카테고리","2Depth 카테고리","3Depth 카테고리"]}
+                                        width="310px"
+                                        height="52px"
+                                        gap="25px"
+                                    />
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div className="admin_product_regist_content_top_right">
-                        <ImageUpload label="THUMB IMG" width="151px" height="156px" value={baseImage} onChange={setBaseImage}/>
+                        <div className="admin_product_regist_content_top_right_top">
+                            <div className="admin_product_regist_content_top_right_title">
+                                <h3>이미지 등록</h3>
+                                <p>썸네일&middot;대표이미지&middot;상세이미지</p>
+                            </div>
+                            <div className="admin_product_regist_content_top_right_img">
+                                <div className="admin_product_regist_content_top_right_main">
+                                    <ImageUpload label="THUMB IMG" width="151px" height="156px" value={thumnailImage} onChange={setThumnailImage}/>
+                                </div>
+                                <div className="admin_product_regist_content_top_right_main">
+                                    <ImageUpload label="THUMB IMG" width="151px" height="156px" value={mainImage} onChange={setMainImage}/>
+                                </div>
+                                <div className="admin_product_regist_content_top_right_main">
+                                    <ImageUpload label="THUMB IMG" width="151px" height="156px" value={subImage} onChange={setSubImage}/>
+                                </div>
+                            </div>
+                            <div className="admin_product_regist_content_top_right_detail">
+                                <MultiImageUpload
+                                    name="detailImages"
+                                    label="DETAIL IMG"
+                                    width="100%"
+                                    height="250px"
+                                    previewWidth="140px"
+                                    previewHeight="180px"
+                                    value={detailImages}
+                                    onChange={setDetailImages}
+                                    maxCount={10}
+                                    maxSize={10}
+                                />
+                            </div>
+                        </div>
+                    </div>
+                    <div className="admin_product_regist_content_top_right_center">
+
                     </div>
                 </div>
                 <div className="admin_product_regist_content_bottom">
-                    <MultiImageUpload
-                        name="detailImages"
-                        label="DETAIL IMG"
-                        width="100%"
-                        height="250px"
-                        previewWidth="140px"
-                        previewHeight="180px"
-                        value={detailImages}
-                        onChange={setDetailImages}
-                        maxCount={10}
-                        maxSize={10}
-                    />
+
                 </div>
             </section>
 

@@ -1,0 +1,64 @@
+.toggle-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.toggle-wrap.left {
+  flex-direction: row-reverse;
+}
+.toggle-wrap.right {
+  flex-direction: row;
+}
+.toggle-wrap .toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.toggle-wrap .toggle-label img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.toggle-wrap .toggle {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 56px;
+  height: 34px;
+  margin: 0;
+  border: none;
+  border-radius: 20px;
+  background-color: #d5dae2;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.toggle-wrap .toggle::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: #7c8088;
+  transition: all 0.3s;
+}
+.toggle-wrap .toggle:checked {
+  background-color: #5599e8;
+}
+.toggle-wrap .toggle:checked::before {
+  transform: translateX(22px);
+  background-color: #fff;
+}
+.toggle-wrap .toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.toggle-wrap .toggle:focus-visible {
+  outline: 2px solid #5599e8;
+  outline-offset: 3px;
+}
+
+/*# sourceMappingURL=Toggle.css.map */
