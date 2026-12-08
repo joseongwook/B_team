@@ -62,7 +62,7 @@ function MainSlide() {
           prevEl: '.main_slide_btn_wrap .slide_prev',
           nextEl: '.main_slide_btn_wrap .slide_next',
         }}
-        autoplay={{ delay: 3000, disableOnInteraction: false }} //자동슬라이드시간
+        autoplay={{ delay: 2500, disableOnInteraction: false }} //자동슬라이드시간
         pagination={{
           type: 'fraction',
           el: '.main_slide_btn_wrap .pagination_box',

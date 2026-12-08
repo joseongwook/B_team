@@ -59,14 +59,14 @@ function Contents02() {
           </div>
           <div className='tab_wrap'>
             <ul className='tab_list'>
-              <li className='tab_item beauty on'>뷰티</li>
+              <li className='tab_item beauty active'>뷰티</li>
               <li className='tab_item food'>식품</li>
               <li className='tab_item kitchen'>주방</li>
-              <li className='tab_item degital'>가전</li>
+              <li className='tab_item digital'>가전</li>
               <li className='tab_item babyproduct'>유아용품</li>
             </ul>
           </div>
-          <div className='tab_content on'>
+          <div className='tab_content active'>
             <ul className='product_list'>
               <li className='product_list_item'>
                 <div className='img_box'>

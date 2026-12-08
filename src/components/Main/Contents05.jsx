@@ -71,129 +71,13 @@ function Contents05() {
                 prevEl: '.contents05 .contents05_btn_wrap .slide_prev',
                 nextEl: '.contents05 .contents05_btn_wrap .slide_next',
               }}
-              autoplay={{ delay: 3000 }} //자동슬라이드시간
+              autoplay={{ delay: 4500 }} //자동슬라이드시간
               pagination={{ 
                 type: 'fraction',
                 el: '.best_product_btn_wrap .pagination_box',
               }}
               className='contents_slide05' //슬라이드서식 적용하고 싶으면 작성하기
             >
-              <SwiperSlide>
-                <div className='best_product_list_item'>
-                  <div className='img_box'>
-                    <span className='rocket_badge'><img src={RoketDelivery} alt='로켓프레시'/></span>
-                    <img src={BestFashion01} alt='패션이미지'/>
-                    <strong className='discount_badge'>24<span className='percent'>%</span></strong>
-                  </div>
-                  <div className='text_box'>
-                    <div className='info_box top'>
-                        <p className='txt_p'>데일리 캔버스 크로스 메신저백<br/>(차콜 그레이)</p>
-                        <span className='price cost'>34,900 원</span>
-                    </div>
-                    <div className='info_box bottom'>
-                        <div className='txt_p'>
-                          <img src={iconStar} alt='별점아이콘'/>
-                          <span className='rating_score'>3.5</span>
-                          <span className='review_count'>(210)</span>
-                        </div>
-                        <div className='price_info'>
-                          <strong className='price discount'>34,900 <span className='price_won'>원</span></strong>
-                        </div>
-                    </div>
-                  </div>
-                  <button className='button cart_btn'>
-                    <img src={CartIcon} alt='카트아이콘'/>담기
-                  </button>
-                </div>
-              </SwiperSlide>
-              
-              <SwiperSlide>
-                <div className='best_product_list_item'>
-                  <div className='img_box'>
-                    <span className='rocket_badge'><img src={RoketDelivery} alt='로켓프레시'/></span>
-                    <img src={BestFashion02} alt='패션이미지'/>
-                    <strong className='discount_badge'>35<span className='percent'>%</span></strong>
-                  </div>
-                  <div className='text_box'>
-                    <div className='info_box top'>
-                        <p className='txt_p'>프리미엄 울 블렌드 카디건<br/>(다크 네이비)</p>
-                        <span className='price cost'>65,800 원</span>
-                    </div>
-                    <div className='info_box bottom'>
-                        <div className='txt_p'>
-                          <img src={iconStar} alt='별점아이콘'/>
-                          <span className='rating_score'>4.6</span>
-                          <span className='review_count'>(3,120)</span>
-                        </div>
-                        <div className='price_info'>
-                          <strong className='price discount'>42,800 <span className='price_won'>원</span></strong>
-                        </div>
-                    </div>
-                  </div>
-                  <button className='button cart_btn'>
-                    <img src={CartIcon} alt='카트아이콘'/>담기
-                  </button>
-                </div>
-              </SwiperSlide>
-
-              <SwiperSlide>
-                <div className='best_product_list_item'>
-                  <div className='img_box'>
-                    <span className='rocket_badge'><img src={RoketDelivery} alt='로켓프레시'/></span>
-                    <img src={BestFashion03} alt='패션이미지'/>
-                    <strong className='discount_badge'>18<span className='percent'>%</span></strong>
-                  </div>
-                  <div className='text_box'>
-                    <div className='info_box top'>
-                        <p className='txt_p'>소프트 캐시미어 라이크 니트<br/>(오트밀 브라운)</p>
-                        <span className='price cost'>36,500 원</span>
-                    </div>
-                    <div className='info_box bottom'>
-                        <div className='txt_p'>
-                          <img src={iconStar} alt='별점아이콘'/>
-                          <span className='rating_score'>4.9</span>
-                          <span className='review_count'>(6,210)</span>
-                        </div>
-                        <div className='price_info'>
-                          <strong className='price discount'>29,900 <span className='price_won'>원</span></strong>
-                        </div>
-                    </div>
-                  </div>
-                  <button className='button cart_btn'>
-                    <img src={CartIcon} alt='카트아이콘'/>담기
-                  </button>
-                </div>
-              </SwiperSlide>
-
-              <SwiperSlide>
-                <div className='best_product_list_item'>
-                  <div className='img_box'>
-                    <span className='rocket_badge'><img src={RoketDelivery} alt='로켓프레시'/></span>
-                    <img src={BestFashion04} alt='패션이미지'/>
-                    <strong className='discount_badge'>20<span className='percent'>%</span></strong>
-                  </div>
-                  <div className='text_box'>
-                    <div className='info_box top'>
-                        <p className='txt_p'>코지 릴렉스 핏 코튼 스웨트셔츠<br/>(아이보리)</p>
-                        <span className='price cost'>41,000 원</span>
-                    </div>
-                    <div className='info_box bottom'>
-                        <div className='txt_p'>
-                          <img src={iconStar} alt='별점아이콘'/>
-                          <span className='rating_score'>4.7</span>
-                          <span className='review_count'>(210)</span>
-                        </div>
-                        <div className='price_info'>
-                          <strong className='price discount'>32,900 <span className='price_won'>원</span></strong>
-                        </div>
-                    </div>
-                  </div>
-                  <button className='button cart_btn'>
-                    <img src={CartIcon} alt='카트아이콘'/>담기
-                  </button>
-                </div>
-              </SwiperSlide>
-
               <SwiperSlide>
                 <div className='best_product_list_item'>
                   <div className='img_box'>

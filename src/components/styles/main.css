@@ -80,8 +80,9 @@ main {
 .best_product_btn_wrap {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   width: 100%;
-  max-width: 100px;
+  max-width: 150px;
   right: 0;
   position: absolute;
   z-index: 1000;
@@ -89,6 +90,10 @@ main {
 .best_product_btn_wrap .slide_prev,
 .best_product_btn_wrap .slide_next {
   cursor: pointer;
+}
+.best_product_btn_wrap .slide_prev img,
+.best_product_btn_wrap .slide_next img {
+  max-width: 14px;
 }
 
 /* 섹션 타이틀 공통 */
@@ -360,11 +365,11 @@ main {
   font-weight: 600;
   margin-bottom: 10px;
 }
-.contents02 .content_wrap .tab_wrap .tab_list .tab_item.on {
+.contents02 .content_wrap .tab_wrap .tab_list .tab_item.active {
   color: #0073E9;
   font-weight: 700;
 }
-.contents02 .content_wrap .tab_wrap .tab_list .tab_item.on::after {
+.contents02 .content_wrap .tab_wrap .tab_list .tab_item.active::after {
   content: "";
   position: absolute;
   left: 0;
@@ -376,7 +381,7 @@ main {
 .contents02 .content_wrap .tab_content {
   display: none;
 }
-.contents02 .content_wrap .tab_content.on {
+.contents02 .content_wrap .tab_content.active {
   display: block;
 }
 .contents02 .content_wrap .tab_content .product_list {
