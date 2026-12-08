@@ -31,14 +31,18 @@ main{background:#F6F8FF;}
 .best_product_btn_wrap{
   display: flex;
   justify-content: space-between;
+  align-items: center;
   width: 100%;
-  max-width: 100px;
+  max-width: 150px;
   right: 0;
   position: absolute;
   z-index: 1000;
   .slide_prev,
   .slide_next {
       cursor: pointer;
+      img{
+        max-width: 14px;
+      }
   }
 }
 
@@ -335,7 +339,7 @@ main{background:#F6F8FF;}
           font-weight: $fw600;
           margin-bottom: 10px;
 
-          &.on {
+          &.active {
             color: $colorBl;
             font-weight: 700;
 
@@ -354,7 +358,7 @@ main{background:#F6F8FF;}
     }
     .tab_content{
       display: none;
-      &.on{
+      &.active{
         display:block;
       }
       .product_list{
