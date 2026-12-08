@@ -23,10 +23,11 @@ import icon4 from '../../assets/images/mypage_menu_icon_4.svg';
 import icon5 from '../../assets/images/mypage_menu_icon_5.svg';
 import icon6 from '../../assets/images/mypage_menu_icon_6.svg';
 import icon7 from '../../assets/images/mypage_menu_icon_7.svg';
+import cart from '../../assets/images/mypage_cart_icon.svg';
 import smile from '../../assets/images/icon_smile.svg';
 import cash from '../../assets/images/icon_cash.svg';
 import star from '../../assets/images/star.svg';
-import '../styles/MyPage.scss';
+import '../styles/mypage.scss';
 
 function MyPage() {
 
@@ -99,7 +100,7 @@ function MyPage() {
         {
           id: 2,
           image: product9,
-          count: 2,
+          count: 1,
           brand: '디마레',
           name: '시그니처 캐시미어 니트 후드집업',
           originalPrice: 200000,
@@ -110,7 +111,7 @@ function MyPage() {
         {
           id: 3,
           image: product10,
-          count: 1,
+          count: 2,
           name: '풀무원 토이쿠키 만들기 숲속 동물들 생일파티 (냉동)',
           originalPrice: 8900,
           price: 8400,
@@ -370,7 +371,7 @@ function MyPage() {
                           className="cart_btn"
                           aria-label="장바구니 담기"
                         >
-                          <i className="fa-solid fa-cart-plus"></i>
+                          <img src={cart} alt='장바구니 담기' />
                         </button>
 
                       </div>

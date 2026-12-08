@@ -84,7 +84,8 @@
 .header .logo_area img {
   display: block;
   width: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .header .all_menu_wrap {
   display: flex;
@@ -170,6 +171,4 @@ footer {
 }
 .footer_copy_area .footer_copy {
   line-height: 1.4;
-}
-
-/*# sourceMappingURL=common.css.map */
+}/*# sourceMappingURL=common.css.map */

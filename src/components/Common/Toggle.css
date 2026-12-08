@@ -19,10 +19,13 @@
 .toggle-wrap .toggle-label img {
   width: 24px;
   height: 24px;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .toggle-wrap .toggle {
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   position: relative;
   flex-shrink: 0;
   width: 56px;
@@ -59,6 +62,4 @@
 .toggle-wrap .toggle:focus-visible {
   outline: 2px solid #5599e8;
   outline-offset: 3px;
-}
-
-/*# sourceMappingURL=Toggle.css.map */
+}/*# sourceMappingURL=Toggle.css.map */

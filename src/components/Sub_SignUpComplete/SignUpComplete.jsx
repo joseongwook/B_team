@@ -1,5 +1,5 @@
 import userCheck from '../../assets/images/user-check.svg';
-import '../styles/SignUpComplete.css';
+import '../styles/signupcomplete.css';
 
 function SignUpComplete() {
   return (
