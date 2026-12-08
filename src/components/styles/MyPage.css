@@ -305,7 +305,6 @@
   gap: 15px;
   width: 100%;
   min-height: 140px;
-  padding: 10px 0;
   box-sizing: border-box;
 }
 .mypage_R .my_products .products_bottom .frequent_products .frequent_products_wrap .frequent_item:not(:last-child) {
@@ -334,7 +333,7 @@
   flex-direction: column;
   justify-content: space-between;
   flex: 1;
-  min-width: 0;
+  min-width: 230px;
 }
 .mypage_R .my_products .products_bottom .frequent_products .frequent_products_wrap .frequent_item .product_info .purchase_count {
   margin: 0 0 3px;
