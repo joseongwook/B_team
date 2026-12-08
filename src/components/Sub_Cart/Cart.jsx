@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import '../styles/Cart.css';
+import '../styles/cart.css';
 
 // 배송 로고
 import rocket from '../../assets/images/rocket.svg';

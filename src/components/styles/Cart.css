@@ -67,7 +67,8 @@
   display: block;
   width: 100px;
   height: auto;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   filter: saturate(0);
 }
 .delivery_tab .rocket_btn span {
@@ -104,7 +105,9 @@
   color: #434656;
 }
 .cart input[type=checkbox] {
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   position: relative;
   flex-shrink: 0;
   width: 20px;
@@ -204,7 +207,8 @@
   flex-shrink: 0;
   width: 180px;
   height: 180px;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   border-radius: 8px;
 }
 .cart .cart_list .cart_item .product_info {
@@ -271,7 +275,9 @@
   font-weight: 600;
 }
 .cart .cart_list .cart_item .delete_btn {
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   position: relative;
   flex-shrink: 0;
   width: 30px;
@@ -388,6 +394,4 @@
   border: 1px solid #0073E9;
   color: #0073E9;
   background-color: #FFFFFF;
-}
-
-/*# sourceMappingURL=Cart.css.map */
+}/*# sourceMappingURL=Cart.css.map */

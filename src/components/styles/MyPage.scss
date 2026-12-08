@@ -215,7 +215,7 @@
     // ----------------------------------------
 
     .recent_orders {
-      margin-bottom: 20px;
+      margin-bottom: 30px;
 
       h3 {
         margin-bottom: 15px;
@@ -344,7 +344,7 @@
     .products_bottom {
       display: flex;
       gap: 25px;
-      padding-top: 20px;
+      padding-top: 30px;
       border-top: 1px solid $colorGr;
 
 
@@ -354,6 +354,7 @@
 
       .frequent_products {
         width: 500px;
+
 
         // 제목 영역
         .frequent_products_top {
@@ -371,42 +372,48 @@
         // 상품 목록
         .frequent_products_wrap {
 
-          height: 400px;
           margin-top: 7px;
           padding: 20px;
           box-sizing: border-box;
           background-color: $colorWh;
           border: 1px solid $colorPm;
           border-radius: 10px;
-          display: flex;
-          flex-direction: column;
-          gap: 15px;
+          display: grid;
+          grid-template-columns: 1fr;
+          grid-auto-rows: 1fr;
+          gap: 20px;
 
           .frequent_item {
-            display: flex;
-            align-items: stretch;
-            gap: 15px;
-            width: 100%;
+          display: flex;
+          align-items: stretch;
+          gap: 15px;
+          width: 100%;
+          min-height: 140px;
+          padding: 10px 0;
+          box-sizing: border-box;
+
+          &:not(:last-child) {
+            padding-bottom: 15px;
+            border-bottom: 1px solid $colorPm;
+          }
+
+          .product_img {
+            flex-shrink: 0;
+            position: relative;
+            width: 140px;
+            height: 140px;
+            border: 1px solid $colorGr;
+            border-radius: 5px;
+            overflow: hidden;
             box-sizing: border-box;
 
-            // 01. 상품 이미지
-            .product_img {
-              flex-shrink: 0;
-              position: relative;
-              width: 120px;
-              height: 120px;
-              border: 1px solid $colorGr;
-              border-radius: 3px;
-              overflow: hidden;
-              box-sizing: border-box;
-
-              img {
-                display: block;
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
-              }
+            img {
+              display: block;
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
             }
+          }
 
             // 02. 상품 정보
             .product_info {
@@ -538,6 +545,11 @@
                 color: $colorBl;
                 font-size: 25px;
                 cursor: pointer;
+
+                img{
+                  width: 60%;
+                  transform: translateY(5%);
+                }
 
                 &:hover {
                   border-color: $colorBl;
