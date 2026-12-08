@@ -4,6 +4,15 @@
 .required{
   color:red !important;
 }
+.titleH3 {
+  font-size: 22px;
+  font-weight: $fw600;
+}
+
+.titleP {
+  font-size: 15px;
+  font-weight: $fw400;
+}
 .admin_product_regist_title{display:flex;justify-content:space-between;width:1600px;margin-top: 31px;margin-left: 34px;
   .admin_product_regist_title_right{
     input[type=button]{
@@ -37,47 +46,20 @@
   width: 1600px;
   margin-top: 20px;
   margin-left: 34px;
-
+  margin-bottom: 100px;
   .admin_product_regist_content_top {
     width: 100%;
     display: flex;
     justify-content: space-between;
 
     .admin_product_regist_content_top_left {
-      .admin_product_regist_content_top_left_base {
-        width: 1020px;
-        background: $colorWh;
-        padding: 20px;
-        border-radius: 8px;
-
-        .admin_product_regist_content_top_left_base_title {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-
-          .admin_product_regist_content_top_left_base_title_left {
-            h3 {
-              font-size: 22px;
-              font-weight: $fw600;
-            }
-
-            p {
-              font-size: 15px;
-              font-weight: $fw400;
-            }
-          }
-
-          .admin_product_regist_content_top_left_base_title_right {
-            img {
-              display: inline;
-              width: 20px;
-              height: 20px;
-              cursor: pointer;
-            }
+      .base {width: 1020px;background: $colorWh;padding: 20px;border-radius: 8px;
+        .base_title {display: flex;justify-content: space-between;align-items: center;
+          .base_title_right {
+            img {display: inline;width: 20px;height: 20px;cursor: pointer;}
           }
         }
-
-        .admin_product_regist_content_top_left_base_form {
+        .base_form {
           input[type=text] {
             margin-top: 5px;
             width: 100%;
@@ -88,68 +70,130 @@
             box-sizing: border-box;
             line-height: 52px;
           }
-
-          .form-group1 {
-            background: $colorWh;
-            margin-top: 15px;
-          }
-
-          .form-group2 {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 15px;
-
+          .form-group1 {background: $colorWh;margin-top: 15px;}
+          .form-group2 {display: flex;justify-content: space-between;margin-top: 15px;
             .form-group2-left {
-              input[type=text] {
-                width: 480px;
-                height: 52px;
-              }
+              input[type=text] {width: 480px;height: 52px;}
             }
-
             .form-group2-right {
-              input[type=text] {
-                width: 480px;
-                height: 52px;
+              input[type=text] {width: 480px;height: 52px;
               }
             }
           }
+          .form-group3 {margin-top: 15px;}
+        }
+      }
+      .salesInfo{
+        width: 1020px;
+        background: $colorWh;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 15px;
+        .salesInfo_form{
+          input[type=text] {
+            margin-top: 5px;
+            width: 100%;
+            height: 52px;
+            border: 1px solid $colorGr;
+            border-radius: 4px;
+            padding-left: 10px;
+            box-sizing: border-box;
+            line-height: 52px;
+          }
+          .form-group1 {display: flex;justify-content: space-between;margin-top: 15px;
+            .form-group1-left,.form-group1-center,.form-group1-right{width:310px;}
+          }
+          .form-group2 {display: flex;justify-content: space-between;margin-top: 15px;
+            .form-group2-left {
+              input[type=text] {width: 480px;height: 52px;}
+            }
+            .form-group2-right {
+              input[type=text] {width: 480px;height: 52px;}
+            }
+          }
+          .form-group3 {margin-top: 15px;}
+        }
+      }
+    }
+    .sale,{
+      display: flex;justify-content: space-between;
+      .normalSale,.flashSale{
+        width: 500px;
+        background: $colorWh;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 15px;
+        .normalSale_title,.flashSale_title{display: flex;justify-content: space-between;align-items: center;}
+        .normalSale_form,.flashSale_form{
+          input[type=text] {
+            margin-top: 5px;
+            width: 100%;
+            height: 52px;
+            border: 1px solid $colorGr;
+            border-radius: 4px;
+            padding-left: 10px;
+            box-sizing: border-box;
+            line-height: 52px;
+          }
+          .form-group1,.form-group2 {display: flex;justify-content: space-between;margin-top: 15px;
+            .form-group1-left,.form-group1-right,.form-group2-left,.form-group2-right{width:210px;}
+          }
+          .form-group3 {margin-top: 15px;}
+        }
+      }
+    }
+    .categoryFilter{width: 1020px;background: $colorWh;padding: 20px;border-radius: 8px;margin-top: 15px;
+      input[type=text] {
+        margin-top: 5px;
+        width: 100%;
+        height: 52px;
+        border: 1px solid $colorGr;
+        border-radius: 4px;
+        padding-left: 10px;
+        box-sizing: border-box;
+        line-height: 52px;
+      }
+      .categoryFilter_form{
+        margin-top: 16px;
+        .form-group1 {width:980px;margin-top: 15px;}
+        .form-group2 {margin-top: 15px;
+          .categoryFilter_selected {
+            margin-bottom: 12px;
+            color: $colorCh;
+            font-weight: $fw600;
+          }
+          .categoryFilter_empty {
+            color: #777;
+          }
+          .categoryFilter_fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px 20px;
+          }
+          .categoryFilter_field {
+            min-width: 0;
 
-          .form-group3 {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 15px;
-
-            .form-group3-left {
-              input[type=text] {
-                width: 310px;
-                height: 52px;
-              }
+            label {
+              display: block;
+              margin-bottom: 4px;
             }
 
-            .form-group3-center {
-              input[type=text] {
-                width: 310px;
-                height: 52px;
-              }
-            }
-
-            .form-group3-right {
-              input[type=text] {
-                width: 310px;
-                height: 52px;
-              }
+            input[type=text],
+            input[type=number] {
+              margin-top: 0;
             }
           }
         }
       }
     }
 
+
     .admin_product_regist_content_top_right {
       .admin_product_regist_content_top_right_top {
         margin-left: 24px;
         width: 560px;
         background-color: $colorIb;
-        padding: 16px 20px 0 20px;
+        padding: 16px 20px 10px 20px;
         border-radius: 8px;
 
         .admin_product_regist_content_top_right_title {
@@ -173,6 +217,62 @@
         .admin_product_regist_content_top_right_detail {
           margin-top: 15px;
         }
+      }
+
+      .livePreview {
+        margin-top: 15px;
+        margin-left: 24px;
+        width: 560px;
+        background-color: $colorIb;
+        padding: 16px 20px 10px 20px;
+        border-radius: 8px;
+        padding-bottom: 20px;
+        .livePreview_detail {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-top: 15px;
+          .livePreview_detail_img {width: 180px;height: 180px;position: relative;
+            .thumnailImg {width: 100%;height: 100%;position: absolute;top: 0;left: 0;}
+            .roketImg{position: absolute;top: 0;left: 0;width:70px;background: $colorWh;padding: 5px;}
+            .dis{
+              position: absolute;
+              right: 5px;
+              bottom: 5px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 1rem;
+              font-weight: 700;
+              color: #FFFFFF;
+              background: #FF6E8C;
+              border-radius: 50%;
+              padding: 10px;
+              height: 40px;
+              width: 40px;
+              .per{
+                font-size: 0.7rem;
+              }
+            }
+          }
+          .livePreview_detail_info {
+
+          }
+        }
+      }
+    }
+  }
+  .option{
+    width:100%;
+    background: $colorWh;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+    .option_form{
+      margin-top: 16px;
+      .form-group1 {width:980px;margin-top: 15px;}
+      .form-group2 {margin-top: 15px;
+        .option_selected {}
       }
     }
   }
