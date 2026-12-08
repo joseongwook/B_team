@@ -108,6 +108,8 @@
 
 .admin_product_regist_content {
   width: 1600px;
+  margin-top: 20px;
+  margin-left: 34px;
 }
 .admin_product_regist_content .admin_product_regist_content_top {
   width: 100%;
@@ -116,8 +118,6 @@
 }
 .admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_left .admin_product_regist_content_top_left_base {
   width: 1020px;
-  margin-top: 20px;
-  margin-left: 34px;
   background: #FFFFFF;
   padding: 20px;
   border-radius: 8px;
@@ -184,4 +184,29 @@
 .admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_left .admin_product_regist_content_top_left_base .admin_product_regist_content_top_left_base_form .form-group3 .form-group3-right input[type=text] {
   width: 310px;
   height: 52px;
-}/*# sourceMappingURL=admin_product_regist.css.map */
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .admin_product_regist_content_top_right_top {
+  margin-left: 24px;
+  width: 560px;
+  background-color: #FAFBFF;
+  padding: 16px 20px 0 20px;
+  border-radius: 8px;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .admin_product_regist_content_top_right_top .admin_product_regist_content_top_right_title h3 {
+  font-size: 22px;
+  margin: 0;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .admin_product_regist_content_top_right_top .admin_product_regist_content_top_right_title p {
+  font-size: 15px;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .admin_product_regist_content_top_right_top .admin_product_regist_content_top_right_img {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .admin_product_regist_content_top_right_top .admin_product_regist_content_top_right_detail {
+  margin-top: 15px;
+}
+
+/*# sourceMappingURL=admin_product_regist.css.map */

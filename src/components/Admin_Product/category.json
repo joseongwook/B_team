@@ -1,0 +1,1487 @@
+[
+  {
+    "category_id": 1,
+    "category_name": "패션",
+    "high_category": null
+  },
+  {
+    "category_id": 2,
+    "category_name": "리빙",
+    "high_category": null
+  },
+  {
+    "category_id": 3,
+    "category_name": "식품",
+    "high_category": null
+  },
+  {
+    "category_id": 4,
+    "category_name": "디지털",
+    "high_category": null
+  },
+  {
+    "category_id": 5,
+    "category_name": "모빌리티",
+    "high_category": null
+  },
+  {
+    "category_id": 6,
+    "category_name": "취미",
+    "high_category": null
+  },
+  {
+    "category_id": 7,
+    "category_name": "패밀리",
+    "high_category": null
+  },
+  {
+    "category_id": 8,
+    "category_name": "여성의류",
+    "high_category": 1
+  },
+  {
+    "category_id": 9,
+    "category_name": "남성의류",
+    "high_category": 1
+  },
+  {
+    "category_id": 10,
+    "category_name": "신발",
+    "high_category": 1
+  },
+  {
+    "category_id": 11,
+    "category_name": "가방·지갑",
+    "high_category": 1
+  },
+  {
+    "category_id": 12,
+    "category_name": "패션잡화",
+    "high_category": 1
+  },
+  {
+    "category_id": 13,
+    "category_name": "뷰티",
+    "high_category": 1
+  },
+  {
+    "category_id": 14,
+    "category_name": "가구",
+    "high_category": 2
+  },
+  {
+    "category_id": 15,
+    "category_name": "침구·패브릭",
+    "high_category": 2
+  },
+  {
+    "category_id": 16,
+    "category_name": "주방용품",
+    "high_category": 2
+  },
+  {
+    "category_id": 17,
+    "category_name": "생활용품",
+    "high_category": 2
+  },
+  {
+    "category_id": 18,
+    "category_name": "홈인테리어",
+    "high_category": 2
+  },
+  {
+    "category_id": 19,
+    "category_name": "수납·정리",
+    "high_category": 2
+  },
+  {
+    "category_id": 20,
+    "category_name": "신선식품",
+    "high_category": 3
+  },
+  {
+    "category_id": 21,
+    "category_name": "가공식품",
+    "high_category": 3
+  },
+  {
+    "category_id": 22,
+    "category_name": "간편식·냉동식품",
+    "high_category": 3
+  },
+  {
+    "category_id": 23,
+    "category_name": "간식·베이커리",
+    "high_category": 3
+  },
+  {
+    "category_id": 24,
+    "category_name": "음료·커피",
+    "high_category": 3
+  },
+  {
+    "category_id": 25,
+    "category_name": "건강식품",
+    "high_category": 3
+  },
+  {
+    "category_id": 26,
+    "category_name": "컴퓨터·노트북",
+    "high_category": 4
+  },
+  {
+    "category_id": 27,
+    "category_name": "모바일·태블릿",
+    "high_category": 4
+  },
+  {
+    "category_id": 28,
+    "category_name": "PC주변기기",
+    "high_category": 4
+  },
+  {
+    "category_id": 29,
+    "category_name": "영상·음향",
+    "high_category": 4
+  },
+  {
+    "category_id": 30,
+    "category_name": "생활가전",
+    "high_category": 4
+  },
+  {
+    "category_id": 31,
+    "category_name": "주방가전",
+    "high_category": 4
+  },
+  {
+    "category_id": 32,
+    "category_name": "카메라",
+    "high_category": 4
+  },
+  {
+    "category_id": 33,
+    "category_name": "자동차용품",
+    "high_category": 5
+  },
+  {
+    "category_id": 34,
+    "category_name": "세차·관리",
+    "high_category": 5
+  },
+  {
+    "category_id": 35,
+    "category_name": "자동차 부품·소모품",
+    "high_category": 5
+  },
+  {
+    "category_id": 36,
+    "category_name": "자전거",
+    "high_category": 5
+  },
+  {
+    "category_id": 37,
+    "category_name": "개인형 이동장치",
+    "high_category": 5
+  },
+  {
+    "category_id": 38,
+    "category_name": "오토바이용품",
+    "high_category": 5
+  },
+  {
+    "category_id": 39,
+    "category_name": "스포츠·헬스",
+    "high_category": 6
+  },
+  {
+    "category_id": 40,
+    "category_name": "캠핑·아웃도어",
+    "high_category": 6
+  },
+  {
+    "category_id": 41,
+    "category_name": "게임·완구 취미",
+    "high_category": 6
+  },
+  {
+    "category_id": 42,
+    "category_name": "문구·DIY",
+    "high_category": 6
+  },
+  {
+    "category_id": 43,
+    "category_name": "도서·음반",
+    "high_category": 6
+  },
+  {
+    "category_id": 44,
+    "category_name": "악기·음악",
+    "high_category": 6
+  },
+  {
+    "category_id": 45,
+    "category_name": "원예·낚시",
+    "high_category": 6
+  },
+  {
+    "category_id": 46,
+    "category_name": "출산·수유",
+    "high_category": 7
+  },
+  {
+    "category_id": 47,
+    "category_name": "기저귀·유아위생",
+    "high_category": 7
+  },
+  {
+    "category_id": 48,
+    "category_name": "분유·이유식",
+    "high_category": 7
+  },
+  {
+    "category_id": 49,
+    "category_name": "유아동 패션",
+    "high_category": 7
+  },
+  {
+    "category_id": 50,
+    "category_name": "육아용품",
+    "high_category": 7
+  },
+  {
+    "category_id": 51,
+    "category_name": "유아동 완구·교육",
+    "high_category": 7
+  },
+  {
+    "category_id": 52,
+    "category_name": "반려동물",
+    "high_category": 7
+  },
+  {
+    "category_id": 53,
+    "category_name": "가족 건강·케어",
+    "high_category": 7
+  },
+  {
+    "category_id": 54,
+    "category_name": "티셔츠",
+    "high_category": 8
+  },
+  {
+    "category_id": 55,
+    "category_name": "블라우스·셔츠",
+    "high_category": 8
+  },
+  {
+    "category_id": 56,
+    "category_name": "니트·가디건",
+    "high_category": 8
+  },
+  {
+    "category_id": 57,
+    "category_name": "원피스",
+    "high_category": 8
+  },
+  {
+    "category_id": 58,
+    "category_name": "스커트",
+    "high_category": 8
+  },
+  {
+    "category_id": 59,
+    "category_name": "팬츠",
+    "high_category": 8
+  },
+  {
+    "category_id": 60,
+    "category_name": "아우터",
+    "high_category": 8
+  },
+  {
+    "category_id": 61,
+    "category_name": "언더웨어·홈웨어",
+    "high_category": 8
+  },
+  {
+    "category_id": 62,
+    "category_name": "티셔츠",
+    "high_category": 9
+  },
+  {
+    "category_id": 63,
+    "category_name": "셔츠",
+    "high_category": 9
+  },
+  {
+    "category_id": 64,
+    "category_name": "니트·가디건",
+    "high_category": 9
+  },
+  {
+    "category_id": 65,
+    "category_name": "팬츠",
+    "high_category": 9
+  },
+  {
+    "category_id": 66,
+    "category_name": "정장",
+    "high_category": 9
+  },
+  {
+    "category_id": 67,
+    "category_name": "아우터",
+    "high_category": 9
+  },
+  {
+    "category_id": 68,
+    "category_name": "언더웨어·홈웨어",
+    "high_category": 9
+  },
+  {
+    "category_id": 69,
+    "category_name": "운동화",
+    "high_category": 10
+  },
+  {
+    "category_id": 70,
+    "category_name": "구두",
+    "high_category": 10
+  },
+  {
+    "category_id": 71,
+    "category_name": "샌들·슬리퍼",
+    "high_category": 10
+  },
+  {
+    "category_id": 72,
+    "category_name": "부츠",
+    "high_category": 10
+  },
+  {
+    "category_id": 73,
+    "category_name": "기능성 신발",
+    "high_category": 10
+  },
+  {
+    "category_id": 74,
+    "category_name": "숄더백·토트백",
+    "high_category": 11
+  },
+  {
+    "category_id": 75,
+    "category_name": "백팩",
+    "high_category": 11
+  },
+  {
+    "category_id": 76,
+    "category_name": "크로스백",
+    "high_category": 11
+  },
+  {
+    "category_id": 77,
+    "category_name": "지갑",
+    "high_category": 11
+  },
+  {
+    "category_id": 78,
+    "category_name": "여행가방",
+    "high_category": 11
+  },
+  {
+    "category_id": 79,
+    "category_name": "모자",
+    "high_category": 12
+  },
+  {
+    "category_id": 80,
+    "category_name": "벨트",
+    "high_category": 12
+  },
+  {
+    "category_id": 81,
+    "category_name": "양말",
+    "high_category": 12
+  },
+  {
+    "category_id": 82,
+    "category_name": "안경·선글라스",
+    "high_category": 12
+  },
+  {
+    "category_id": 83,
+    "category_name": "스카프·머플러",
+    "high_category": 12
+  },
+  {
+    "category_id": 84,
+    "category_name": "시계",
+    "high_category": 12
+  },
+  {
+    "category_id": 85,
+    "category_name": "주얼리",
+    "high_category": 12
+  },
+  {
+    "category_id": 86,
+    "category_name": "스킨케어",
+    "high_category": 13
+  },
+  {
+    "category_id": 87,
+    "category_name": "메이크업",
+    "high_category": 13
+  },
+  {
+    "category_id": 88,
+    "category_name": "헤어케어",
+    "high_category": 13
+  },
+  {
+    "category_id": 89,
+    "category_name": "바디케어",
+    "high_category": 13
+  },
+  {
+    "category_id": 90,
+    "category_name": "향수",
+    "high_category": 13
+  },
+  {
+    "category_id": 91,
+    "category_name": "뷰티소품",
+    "high_category": 13
+  },
+  {
+    "category_id": 92,
+    "category_name": "침대·매트리스",
+    "high_category": 14
+  },
+  {
+    "category_id": 93,
+    "category_name": "소파",
+    "high_category": 14
+  },
+  {
+    "category_id": 94,
+    "category_name": "책상·의자",
+    "high_category": 14
+  },
+  {
+    "category_id": 95,
+    "category_name": "테이블",
+    "high_category": 14
+  },
+  {
+    "category_id": 96,
+    "category_name": "수납가구",
+    "high_category": 14
+  },
+  {
+    "category_id": 97,
+    "category_name": "옷장",
+    "high_category": 14
+  },
+  {
+    "category_id": 98,
+    "category_name": "이불",
+    "high_category": 15
+  },
+  {
+    "category_id": 99,
+    "category_name": "베개",
+    "high_category": 15
+  },
+  {
+    "category_id": 100,
+    "category_name": "침구세트",
+    "high_category": 15
+  },
+  {
+    "category_id": 101,
+    "category_name": "커튼·블라인드",
+    "high_category": 15
+  },
+  {
+    "category_id": 102,
+    "category_name": "러그·카페트",
+    "high_category": 15
+  },
+  {
+    "category_id": 103,
+    "category_name": "쿠션",
+    "high_category": 15
+  },
+  {
+    "category_id": 104,
+    "category_name": "냄비·프라이팬",
+    "high_category": 16
+  },
+  {
+    "category_id": 105,
+    "category_name": "식기·커트러리",
+    "high_category": 16
+  },
+  {
+    "category_id": 106,
+    "category_name": "조리도구",
+    "high_category": 16
+  },
+  {
+    "category_id": 107,
+    "category_name": "밀폐용기",
+    "high_category": 16
+  },
+  {
+    "category_id": 108,
+    "category_name": "컵·텀블러",
+    "high_category": 16
+  },
+  {
+    "category_id": 109,
+    "category_name": "주방수납",
+    "high_category": 16
+  },
+  {
+    "category_id": 110,
+    "category_name": "세제",
+    "high_category": 17
+  },
+  {
+    "category_id": 111,
+    "category_name": "화장지·물티슈",
+    "high_category": 17
+  },
+  {
+    "category_id": 112,
+    "category_name": "욕실용품",
+    "high_category": 17
+  },
+  {
+    "category_id": 113,
+    "category_name": "청소용품",
+    "high_category": 17
+  },
+  {
+    "category_id": 114,
+    "category_name": "세탁용품",
+    "high_category": 17
+  },
+  {
+    "category_id": 115,
+    "category_name": "위생용품",
+    "high_category": 17
+  },
+  {
+    "category_id": 116,
+    "category_name": "조명",
+    "high_category": 18
+  },
+  {
+    "category_id": 117,
+    "category_name": "시계",
+    "high_category": 18
+  },
+  {
+    "category_id": 118,
+    "category_name": "액자·포스터",
+    "high_category": 18
+  },
+  {
+    "category_id": 119,
+    "category_name": "디퓨저·캔들",
+    "high_category": 18
+  },
+  {
+    "category_id": 120,
+    "category_name": "인테리어소품",
+    "high_category": 18
+  },
+  {
+    "category_id": 121,
+    "category_name": "리빙박스",
+    "high_category": 19
+  },
+  {
+    "category_id": 122,
+    "category_name": "행거·옷걸이",
+    "high_category": 19
+  },
+  {
+    "category_id": 123,
+    "category_name": "수납선반",
+    "high_category": 19
+  },
+  {
+    "category_id": 124,
+    "category_name": "정리함",
+    "high_category": 19
+  },
+  {
+    "category_id": 125,
+    "category_name": "압축팩",
+    "high_category": 19
+  },
+  {
+    "category_id": 126,
+    "category_name": "과일",
+    "high_category": 20
+  },
+  {
+    "category_id": 127,
+    "category_name": "채소",
+    "high_category": 20
+  },
+  {
+    "category_id": 128,
+    "category_name": "쌀·잡곡",
+    "high_category": 20
+  },
+  {
+    "category_id": 129,
+    "category_name": "정육·계란",
+    "high_category": 20
+  },
+  {
+    "category_id": 130,
+    "category_name": "수산물",
+    "high_category": 20
+  },
+  {
+    "category_id": 131,
+    "category_name": "유제품",
+    "high_category": 20
+  },
+  {
+    "category_id": 132,
+    "category_name": "라면·면류",
+    "high_category": 21
+  },
+  {
+    "category_id": 133,
+    "category_name": "통조림",
+    "high_category": 21
+  },
+  {
+    "category_id": 134,
+    "category_name": "즉석밥·죽",
+    "high_category": 21
+  },
+  {
+    "category_id": 135,
+    "category_name": "소스·조미료",
+    "high_category": 21
+  },
+  {
+    "category_id": 136,
+    "category_name": "햄·소시지",
+    "high_category": 21
+  },
+  {
+    "category_id": 137,
+    "category_name": "밀키트",
+    "high_category": 22
+  },
+  {
+    "category_id": 138,
+    "category_name": "냉동만두",
+    "high_category": 22
+  },
+  {
+    "category_id": 139,
+    "category_name": "냉동피자",
+    "high_category": 22
+  },
+  {
+    "category_id": 140,
+    "category_name": "도시락",
+    "high_category": 22
+  },
+  {
+    "category_id": 141,
+    "category_name": "국·탕·찌개",
+    "high_category": 22
+  },
+  {
+    "category_id": 142,
+    "category_name": "과자",
+    "high_category": 23
+  },
+  {
+    "category_id": 143,
+    "category_name": "초콜릿·사탕",
+    "high_category": 23
+  },
+  {
+    "category_id": 144,
+    "category_name": "빵·케이크",
+    "high_category": 23
+  },
+  {
+    "category_id": 145,
+    "category_name": "떡",
+    "high_category": 23
+  },
+  {
+    "category_id": 146,
+    "category_name": "견과류",
+    "high_category": 23
+  },
+  {
+    "category_id": 147,
+    "category_name": "생수",
+    "high_category": 24
+  },
+  {
+    "category_id": 148,
+    "category_name": "탄산음료",
+    "high_category": 24
+  },
+  {
+    "category_id": 149,
+    "category_name": "주스",
+    "high_category": 24
+  },
+  {
+    "category_id": 150,
+    "category_name": "커피",
+    "high_category": 24
+  },
+  {
+    "category_id": 151,
+    "category_name": "차",
+    "high_category": 24
+  },
+  {
+    "category_id": 152,
+    "category_name": "두유",
+    "high_category": 24
+  },
+  {
+    "category_id": 153,
+    "category_name": "비타민·미네랄",
+    "high_category": 25
+  },
+  {
+    "category_id": 154,
+    "category_name": "유산균",
+    "high_category": 25
+  },
+  {
+    "category_id": 155,
+    "category_name": "홍삼",
+    "high_category": 25
+  },
+  {
+    "category_id": 156,
+    "category_name": "단백질식품",
+    "high_category": 25
+  },
+  {
+    "category_id": 157,
+    "category_name": "건강즙",
+    "high_category": 25
+  },
+  {
+    "category_id": 158,
+    "category_name": "데스크톱",
+    "high_category": 26
+  },
+  {
+    "category_id": 159,
+    "category_name": "노트북",
+    "high_category": 26
+  },
+  {
+    "category_id": 160,
+    "category_name": "모니터",
+    "high_category": 26
+  },
+  {
+    "category_id": 161,
+    "category_name": "컴퓨터부품",
+    "high_category": 26
+  },
+  {
+    "category_id": 162,
+    "category_name": "저장장치",
+    "high_category": 26
+  },
+  {
+    "category_id": 163,
+    "category_name": "스마트폰",
+    "high_category": 27
+  },
+  {
+    "category_id": 164,
+    "category_name": "태블릿",
+    "high_category": 27
+  },
+  {
+    "category_id": 165,
+    "category_name": "스마트워치",
+    "high_category": 27
+  },
+  {
+    "category_id": 166,
+    "category_name": "케이스·보호필름",
+    "high_category": 27
+  },
+  {
+    "category_id": 167,
+    "category_name": "충전기·케이블",
+    "high_category": 27
+  },
+  {
+    "category_id": 168,
+    "category_name": "키보드",
+    "high_category": 28
+  },
+  {
+    "category_id": 169,
+    "category_name": "마우스",
+    "high_category": 28
+  },
+  {
+    "category_id": 170,
+    "category_name": "프린터·스캐너",
+    "high_category": 28
+  },
+  {
+    "category_id": 171,
+    "category_name": "공유기",
+    "high_category": 28
+  },
+  {
+    "category_id": 172,
+    "category_name": "웹캠",
+    "high_category": 28
+  },
+  {
+    "category_id": 173,
+    "category_name": "허브·어댑터",
+    "high_category": 28
+  },
+  {
+    "category_id": 174,
+    "category_name": "TV",
+    "high_category": 29
+  },
+  {
+    "category_id": 175,
+    "category_name": "빔프로젝터",
+    "high_category": 29
+  },
+  {
+    "category_id": 176,
+    "category_name": "이어폰·헤드폰",
+    "high_category": 29
+  },
+  {
+    "category_id": 177,
+    "category_name": "스피커",
+    "high_category": 29
+  },
+  {
+    "category_id": 178,
+    "category_name": "사운드바",
+    "high_category": 29
+  },
+  {
+    "category_id": 179,
+    "category_name": "청소기",
+    "high_category": 30
+  },
+  {
+    "category_id": 180,
+    "category_name": "세탁기·건조기",
+    "high_category": 30
+  },
+  {
+    "category_id": 181,
+    "category_name": "공기청정기",
+    "high_category": 30
+  },
+  {
+    "category_id": 182,
+    "category_name": "냉난방기",
+    "high_category": 30
+  },
+  {
+    "category_id": 183,
+    "category_name": "다리미",
+    "high_category": 30
+  },
+  {
+    "category_id": 184,
+    "category_name": "냉장고",
+    "high_category": 31
+  },
+  {
+    "category_id": 185,
+    "category_name": "전자레인지",
+    "high_category": 31
+  },
+  {
+    "category_id": 186,
+    "category_name": "전기밥솥",
+    "high_category": 31
+  },
+  {
+    "category_id": 187,
+    "category_name": "에어프라이어",
+    "high_category": 31
+  },
+  {
+    "category_id": 188,
+    "category_name": "커피머신",
+    "high_category": 31
+  },
+  {
+    "category_id": 189,
+    "category_name": "믹서기",
+    "high_category": 31
+  },
+  {
+    "category_id": 190,
+    "category_name": "디지털카메라",
+    "high_category": 32
+  },
+  {
+    "category_id": 191,
+    "category_name": "렌즈",
+    "high_category": 32
+  },
+  {
+    "category_id": 192,
+    "category_name": "액션캠",
+    "high_category": 32
+  },
+  {
+    "category_id": 193,
+    "category_name": "삼각대",
+    "high_category": 32
+  },
+  {
+    "category_id": 194,
+    "category_name": "카메라용품",
+    "high_category": 32
+  },
+  {
+    "category_id": 195,
+    "category_name": "차량용 거치대",
+    "high_category": 33
+  },
+  {
+    "category_id": 196,
+    "category_name": "차량용 충전기",
+    "high_category": 33
+  },
+  {
+    "category_id": 197,
+    "category_name": "차량용 방향제",
+    "high_category": 33
+  },
+  {
+    "category_id": 198,
+    "category_name": "시트·쿠션",
+    "high_category": 33
+  },
+  {
+    "category_id": 199,
+    "category_name": "차량수납용품",
+    "high_category": 33
+  },
+  {
+    "category_id": 200,
+    "category_name": "세차용품",
+    "high_category": 34
+  },
+  {
+    "category_id": 201,
+    "category_name": "왁스·코팅제",
+    "high_category": 34
+  },
+  {
+    "category_id": 202,
+    "category_name": "차량용 청소기",
+    "high_category": 34
+  },
+  {
+    "category_id": 203,
+    "category_name": "워셔액",
+    "high_category": 34
+  },
+  {
+    "category_id": 204,
+    "category_name": "관리도구",
+    "high_category": 34
+  },
+  {
+    "category_id": 205,
+    "category_name": "와이퍼",
+    "high_category": 35
+  },
+  {
+    "category_id": 206,
+    "category_name": "엔진오일",
+    "high_category": 35
+  },
+  {
+    "category_id": 207,
+    "category_name": "필터",
+    "high_category": 35
+  },
+  {
+    "category_id": 208,
+    "category_name": "배터리",
+    "high_category": 35
+  },
+  {
+    "category_id": 209,
+    "category_name": "타이어·휠",
+    "high_category": 35
+  },
+  {
+    "category_id": 210,
+    "category_name": "일반자전거",
+    "high_category": 36
+  },
+  {
+    "category_id": 211,
+    "category_name": "전기자전거",
+    "high_category": 36
+  },
+  {
+    "category_id": 212,
+    "category_name": "자전거 부품",
+    "high_category": 36
+  },
+  {
+    "category_id": 213,
+    "category_name": "헬멧·보호장비",
+    "high_category": 36
+  },
+  {
+    "category_id": 214,
+    "category_name": "자전거 액세서리",
+    "high_category": 36
+  },
+  {
+    "category_id": 215,
+    "category_name": "전동킥보드",
+    "high_category": 37
+  },
+  {
+    "category_id": 216,
+    "category_name": "전동스쿠터",
+    "high_category": 37
+  },
+  {
+    "category_id": 217,
+    "category_name": "충전용품",
+    "high_category": 37
+  },
+  {
+    "category_id": 218,
+    "category_name": "보호장비",
+    "high_category": 37
+  },
+  {
+    "category_id": 219,
+    "category_name": "헬멧",
+    "high_category": 38
+  },
+  {
+    "category_id": 220,
+    "category_name": "라이딩의류",
+    "high_category": 38
+  },
+  {
+    "category_id": 221,
+    "category_name": "장갑",
+    "high_category": 38
+  },
+  {
+    "category_id": 222,
+    "category_name": "보관·정비용품",
+    "high_category": 38
+  },
+  {
+    "category_id": 223,
+    "category_name": "헬스용품",
+    "high_category": 39
+  },
+  {
+    "category_id": 224,
+    "category_name": "요가·필라테스",
+    "high_category": 39
+  },
+  {
+    "category_id": 225,
+    "category_name": "축구·농구",
+    "high_category": 39
+  },
+  {
+    "category_id": 226,
+    "category_name": "골프",
+    "high_category": 39
+  },
+  {
+    "category_id": 227,
+    "category_name": "라켓스포츠",
+    "high_category": 39
+  },
+  {
+    "category_id": 228,
+    "category_name": "수영용품",
+    "high_category": 39
+  },
+  {
+    "category_id": 229,
+    "category_name": "텐트·타프",
+    "high_category": 40
+  },
+  {
+    "category_id": 230,
+    "category_name": "침낭·매트",
+    "high_category": 40
+  },
+  {
+    "category_id": 231,
+    "category_name": "캠핑가구",
+    "high_category": 40
+  },
+  {
+    "category_id": 232,
+    "category_name": "캠핑조리용품",
+    "high_category": 40
+  },
+  {
+    "category_id": 233,
+    "category_name": "랜턴",
+    "high_category": 40
+  },
+  {
+    "category_id": 234,
+    "category_name": "등산용품",
+    "high_category": 40
+  },
+  {
+    "category_id": 235,
+    "category_name": "게임기",
+    "high_category": 41
+  },
+  {
+    "category_id": 236,
+    "category_name": "게임타이틀",
+    "high_category": 41
+  },
+  {
+    "category_id": 237,
+    "category_name": "게임액세서리",
+    "high_category": 41
+  },
+  {
+    "category_id": 238,
+    "category_name": "보드게임",
+    "high_category": 41
+  },
+  {
+    "category_id": 239,
+    "category_name": "퍼즐",
+    "high_category": 41
+  },
+  {
+    "category_id": 240,
+    "category_name": "프라모델·피규어",
+    "high_category": 41
+  },
+  {
+    "category_id": 241,
+    "category_name": "필기구",
+    "high_category": 42
+  },
+  {
+    "category_id": 242,
+    "category_name": "노트·다이어리",
+    "high_category": 42
+  },
+  {
+    "category_id": 243,
+    "category_name": "미술용품",
+    "high_category": 42
+  },
+  {
+    "category_id": 244,
+    "category_name": "공예용품",
+    "high_category": 42
+  },
+  {
+    "category_id": 245,
+    "category_name": "DIY키트",
+    "high_category": 42
+  },
+  {
+    "category_id": 246,
+    "category_name": "소설·에세이",
+    "high_category": 43
+  },
+  {
+    "category_id": 247,
+    "category_name": "자기계발",
+    "high_category": 43
+  },
+  {
+    "category_id": 248,
+    "category_name": "실용·취미도서",
+    "high_category": 43
+  },
+  {
+    "category_id": 249,
+    "category_name": "만화",
+    "high_category": 43
+  },
+  {
+    "category_id": 250,
+    "category_name": "음반",
+    "high_category": 43
+  },
+  {
+    "category_id": 251,
+    "category_name": "기타",
+    "high_category": 44
+  },
+  {
+    "category_id": 252,
+    "category_name": "건반악기",
+    "high_category": 44
+  },
+  {
+    "category_id": 253,
+    "category_name": "타악기",
+    "high_category": 44
+  },
+  {
+    "category_id": 254,
+    "category_name": "관악기",
+    "high_category": 44
+  },
+  {
+    "category_id": 255,
+    "category_name": "악기용품",
+    "high_category": 44
+  },
+  {
+    "category_id": 256,
+    "category_name": "식물·화분",
+    "high_category": 45
+  },
+  {
+    "category_id": 257,
+    "category_name": "원예도구",
+    "high_category": 45
+  },
+  {
+    "category_id": 258,
+    "category_name": "낚싯대",
+    "high_category": 45
+  },
+  {
+    "category_id": 259,
+    "category_name": "릴",
+    "high_category": 45
+  },
+  {
+    "category_id": 260,
+    "category_name": "낚시소품",
+    "high_category": 45
+  },
+  {
+    "category_id": 261,
+    "category_name": "젖병·젖꼭지",
+    "high_category": 46
+  },
+  {
+    "category_id": 262,
+    "category_name": "수유용품",
+    "high_category": 46
+  },
+  {
+    "category_id": 263,
+    "category_name": "출산준비용품",
+    "high_category": 46
+  },
+  {
+    "category_id": 264,
+    "category_name": "임산부용품",
+    "high_category": 46
+  },
+  {
+    "category_id": 265,
+    "category_name": "기저귀",
+    "high_category": 47
+  },
+  {
+    "category_id": 266,
+    "category_name": "유아물티슈",
+    "high_category": 47
+  },
+  {
+    "category_id": 267,
+    "category_name": "유아세제",
+    "high_category": 47
+  },
+  {
+    "category_id": 268,
+    "category_name": "유아목욕용품",
+    "high_category": 47
+  },
+  {
+    "category_id": 269,
+    "category_name": "유아스킨케어",
+    "high_category": 47
+  },
+  {
+    "category_id": 270,
+    "category_name": "분유",
+    "high_category": 48
+  },
+  {
+    "category_id": 271,
+    "category_name": "이유식",
+    "high_category": 48
+  },
+  {
+    "category_id": 272,
+    "category_name": "유아간식",
+    "high_category": 48
+  },
+  {
+    "category_id": 273,
+    "category_name": "유아음료",
+    "high_category": 48
+  },
+  {
+    "category_id": 274,
+    "category_name": "유아식기",
+    "high_category": 48
+  },
+  {
+    "category_id": 275,
+    "category_name": "유아의류",
+    "high_category": 49
+  },
+  {
+    "category_id": 276,
+    "category_name": "아동의류",
+    "high_category": 49
+  },
+  {
+    "category_id": 277,
+    "category_name": "유아동 신발",
+    "high_category": 49
+  },
+  {
+    "category_id": 278,
+    "category_name": "유아동 잡화",
+    "high_category": 49
+  },
+  {
+    "category_id": 279,
+    "category_name": "유모차",
+    "high_category": 50
+  },
+  {
+    "category_id": 280,
+    "category_name": "카시트",
+    "high_category": 50
+  },
+  {
+    "category_id": 281,
+    "category_name": "아기띠",
+    "high_category": 50
+  },
+  {
+    "category_id": 282,
+    "category_name": "유아가구",
+    "high_category": 50
+  },
+  {
+    "category_id": 283,
+    "category_name": "유아안전용품",
+    "high_category": 50
+  },
+  {
+    "category_id": 284,
+    "category_name": "신생아완구",
+    "high_category": 51
+  },
+  {
+    "category_id": 285,
+    "category_name": "블록",
+    "high_category": 51
+  },
+  {
+    "category_id": 286,
+    "category_name": "역할놀이",
+    "high_category": 51
+  },
+  {
+    "category_id": 287,
+    "category_name": "교육완구",
+    "high_category": 51
+  },
+  {
+    "category_id": 288,
+    "category_name": "유아동 도서",
+    "high_category": 51
+  },
+  {
+    "category_id": 289,
+    "category_name": "강아지 사료·간식",
+    "high_category": 52
+  },
+  {
+    "category_id": 290,
+    "category_name": "고양이 사료·간식",
+    "high_category": 52
+  },
+  {
+    "category_id": 291,
+    "category_name": "배변·위생용품",
+    "high_category": 52
+  },
+  {
+    "category_id": 292,
+    "category_name": "반려동물 장난감",
+    "high_category": 52
+  },
+  {
+    "category_id": 293,
+    "category_name": "외출·생활용품",
+    "high_category": 52
+  },
+  {
+    "category_id": 294,
+    "category_name": "건강측정용품",
+    "high_category": 53
+  },
+  {
+    "category_id": 295,
+    "category_name": "구강관리용품",
+    "high_category": 53
+  },
+  {
+    "category_id": 296,
+    "category_name": "실버케어용품",
+    "high_category": 53
+  },
+  {
+    "category_id": 297,
+    "category_name": "생활보조용품",
+    "high_category": 53
+  }
+]

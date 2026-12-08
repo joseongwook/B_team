@@ -1,0 +1,9 @@
+.category-select {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/*# sourceMappingURL=CategorySelect.css.map */

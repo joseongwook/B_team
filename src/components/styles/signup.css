@@ -122,9 +122,7 @@
   line-height: 1.5;
 }
 .signUp .agreement label input[type=checkbox] {
-  -webkit-appearance: none;
-     -moz-appearance: none;
-          appearance: none;
+  appearance: none;
   position: relative;
   display: block;
   flex-shrink: 0;
@@ -214,4 +212,6 @@
   font-family: "SUIT Variable";
   font-size: 1.25rem;
   font-weight: 500;
-}/*# sourceMappingURL=signup.css.map */
+}
+
+/*# sourceMappingURL=signup.css.map */

@@ -19,11 +19,13 @@ const [selectedOption, setSelectedOption] = useState(null);
     value={selectedOption}
     onChange={setSelectedOption}
     width="{넓이}"
+    height="{높이}"
 />
 */
 
 const ComboBox = (
     {
+        title,
         label,
         name,
         options = [],
@@ -31,6 +33,7 @@ const ComboBox = (
         onChange,
         placeholder = "선택해주세요",
         width = "100%",
+        height = "42px",
         disabled = false
     }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -61,10 +64,10 @@ const ComboBox = (
     }, []);
 
     return (
-        <div className="combo-box" ref={comboRef} style={{ width }} onKeyDown={(e) => {if (e.key === "Escape") setIsOpen(false);}}>
-            {label && (<span className="combo-label">{label}</span>)}
+        <div className="combo-box" ref={comboRef} style={{ width}} onKeyDown={(e) => {if (e.key === "Escape") setIsOpen(false);}}>
+            {title && (<span className="combo-label">{title}</span>)}
             {name && (<input type="hidden" name={name} value={value ?? ""} disabled={disabled}/>)}
-            <button type="button" className={`combo-select ${isOpen ? "active" : ""}`} onClick={() => setIsOpen(prev => !prev)} disabled={disabled} aria-expanded={isOpen} aria-label={label || placeholder}>
+            <button type="button" style={{ height }} className={`combo-select ${isOpen ? "active" : ""}`} onClick={() => setIsOpen(prev => !prev)} disabled={disabled} aria-expanded={isOpen} aria-label={label || placeholder}>
                 <span className="combo-value">{selected ? selected.label : placeholder}</span>
                 <span className="combo-arrow" />
             </button>
