@@ -65,9 +65,9 @@
   padding-bottom: 30px;
 }
 .login > img {
-  display: block;
   align-self: center;
   margin: 0 auto;
+  max-width: 266px;
 }
 .login .login_tab {
   display: flex;
