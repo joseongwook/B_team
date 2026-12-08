@@ -13,6 +13,8 @@ import BestFashion02 from '../images/main/best_prd_img02.jpg';
 import BestFashion03 from '../images/main/best_prd_img03.jpg';
 import BestFashion04 from '../images/main/best_prd_img04.jpg';
 
+import slideArrowRight02 from '../images/main/main_slide_arrow_right02.png'
+import slideArrowLeft02 from '../images/main/main_slide_arrow_left02.png'
 
 function Contents05() {
   return (
@@ -65,9 +67,15 @@ function Contents05() {
               spaceBetween={32} //슬라이드간격
               slidesPerView={3.2} //보여지는 슬라이드 개수
               loop={true}
-              navigation //네비게이션메뉴
+              navigation={{
+                prevEl: '.contents05 .contents05_btn_wrap .slide_prev',
+                nextEl: '.contents05 .contents05_btn_wrap .slide_next',
+              }}
               autoplay={{ delay: 3000 }} //자동슬라이드시간
-              pagination={{ type: 'fraction' }}
+              pagination={{ 
+                type: 'fraction',
+                el: '.best_product_btn_wrap .pagination_box',
+              }}
               className='contents_slide05' //슬라이드서식 적용하고 싶으면 작성하기
             >
               <SwiperSlide>
@@ -302,6 +310,11 @@ function Contents05() {
                 </div>
               </SwiperSlide>
             </Swiper>
+            <div className="best_product_btn_wrap">
+              <div className="slide_prev"><img src={slideArrowLeft02} alt="이전버튼"/></div>
+              <div className="pagination_box"></div>
+              <div className="slide_next"><img src={slideArrowRight02} alt="다음버튼"/></div>
+            </div>
           </div>
         </article>
       </section>

@@ -164,6 +164,9 @@ footer {
 .footer_area.bottom {
   justify-content: space-between;
 }
+.footer_area.bottom .footer_logo_area img {
+  opacity: 0.6;
+}
 
 .footer_copy_area .footer_desc {
   line-height: 1.4;

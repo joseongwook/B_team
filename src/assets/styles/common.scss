@@ -133,6 +133,12 @@ footer {
 }
 .footer_area.bottom {
 	justify-content: space-between;
+	
+	.footer_logo_area {
+			img {
+			opacity: 0.6;
+		}
+	}
 }
 .footer_copy_area {
 	.footer_desc {

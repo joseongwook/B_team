@@ -11,12 +11,10 @@ import Promothion04 from '../images/main/main_promothion_img04.jpg';
 import Promothion05 from '../images/main/main_promothion_img05.jpg';
 import Promothion06 from '../images/main/main_promothion_img06.jpg';
 
-import Promotionslidearrowright from '../images/main/main_slide_arrow_right01.png'
-import Promotionslidearrowleft from '../images/main/main_slide_arrow_left01.png'
+import slideArrowRight01 from '../images/main/main_slide_arrow_right01.png'
+import slideArrowLeft01 from '../images/main/main_slide_arrow_left01.png'
 
 function Contents04() {
-  const prevRef = useRef(null);
-  const nextRef = useRef(null);
 
   return (
     <>
@@ -27,29 +25,18 @@ function Contents04() {
         </article>
         <article className='content_slide_wrap'>
           <Swiper
-            modules={[Navigation, Pagination, Scrollbar, Autoplay]}
-            spaceBetween={30} //슬라이드간격
-            slidesPerView={2} //보여지는 슬라이드 개수
-            slidesPerGroup={2}
-            loop={true}
-            navigation={{
-              prevEl: prevRef.current,
-              nextEl: nextRef.current,
-            }}
-            onSwiper={(swiper) => {
-              setTimeout(() => {
-                if (swiper.params && swiper.params.navigation) {
-                  swiper.params.navigation.prevEl = prevRef.current;
-                  swiper.params.navigation.nextEl = nextRef.current;
-                  swiper.navigation.destroy();
-                  swiper.navigation.init();
-                  swiper.navigation.update();
-                }
-              });
-            }}
-            autoplay={{ delay: 3000 }} //자동슬라이드시간
-            pagination={{ type: 'bullets', clickable: true}}
-            className='promothion_slide' //슬라이드서식 적용하고 싶으면 작성하기
+          modules={[Navigation, Pagination, Scrollbar, Autoplay]}
+          spaceBetween={30}
+          slidesPerView={2}
+          slidesPerGroup={2}
+          loop={true}
+          navigation={{
+            prevEl: '.contents04 .promotion_btn_wrap .slide_prev',
+            nextEl: '.contents04 .promotion_btn_wrap .slide_next',
+          }}
+          autoplay={{ delay: 3000 }}
+          pagination={{ type: 'bullets', clickable: true }}
+          className='promothion_slide'
           >
             <SwiperSlide>
               <img src={Promothion01} alt="슬라이드01"/>
@@ -125,8 +112,8 @@ function Contents04() {
             </SwiperSlide>
           </Swiper>
           <div className="promotion_btn_wrap">
-            <div ref={prevRef} className="slide_prev"><img src={Promotionslidearrowleft} alt="이전버튼"/></div>
-            <div ref={nextRef} className="slide_next"><img src={Promotionslidearrowright} alt="다음버튼"/></div>
+            <div className="slide_prev"><img src={slideArrowLeft01} alt="이전버튼"/></div>
+            <div className="slide_next"><img src={slideArrowRight01} alt="다음버튼"/></div>
           </div>
         </article>
         <div className='button more_btn'>기획전 전체 보기 <i className='fa-solid fa-chevron-right right_arrow'></i></div>
