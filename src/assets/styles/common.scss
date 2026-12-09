@@ -28,39 +28,52 @@
 .header {
 	padding: 15px 3.5% 10px;
 	border-bottom: 1px solid $colorGr;
+
 	.lnb_area {
 		.lnb_list {
 			display: flex;
+			align-items: center;
 			gap: 20px;
 			justify-content: flex-end;
-			.className{
-				width:1px;
-				height:12px;
+
+			.line {
+				width: 1px;
+				height: 12px;
 				background: $colorGr;
 			}
 		}
 	}
+
 	.logo_area {
 		width: 160px;
 		height: 39px;
 		margin: $mt1 0;
+
 		img {
 			display: block;
 			width: 100%;
 			object-fit: cover;
 		}
 	}
+
 	.all_menu_wrap {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 	}
+
 	.all_menu_area {
 		display: flex;
+		align-items: center;
 		gap: 60px;
+		flex: 1;
+
 		.all_menu {
 			display: flex;
+			align-items: center;
 			gap: 10px;
+			flex-shrink: 0;
+
 			img {
 				display: block;
 				width: 100%;
@@ -68,23 +81,121 @@
 			}
 		}
 	}
-	.gnb_list_wrap {
-		.gnb_list {
-			display: flex;
-			gap: 60px;
+
+.gnb_list_wrap {
+	flex: 1;
+	max-width: 960px;
+
+	.gnb_list {
+		display: flex;
+		align-items: center;
+
+		li {
+			flex: 1;
+			min-width: 0;
+			text-align: center;
+			white-space: nowrap;
 		}
 	}
+
+	.gnb_mega_menu_wrap {
+		position: fixed;
+		left: 0;
+		top: 210px;
+		width: 100%;
+		z-index: 9999;
+
+		.gnb_mega_inner {
+			padding: 30px 3.5% 50px;
+			background: $colorWh;
+			box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+			height: 40vh;
+
+			.gnb_mega_content{
+				position: relative;
+			}
+		}
+
+		.gnb_mega_wrap {
+			display: flex;
+			align-items: flex-start;
+			margin-left: 144px;
+			max-width: 960px;
+		}
+
+		.gnb_sub_item {
+			flex: 1;
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 12px;
+
+			li {
+				text-align: center;
+				white-space: nowrap;
+
+				a {
+					font-size: $fs14;
+					font-weight: $fw400;
+					color: $colorCh;
+					text-decoration: none;
+
+					&:hover {
+						color: $colorBl;
+						text-decoration: underline;
+						text-underline-offset: 4px;
+					}
+				}
+			}
+		}
+			.gnb_mega_banner {
+				position: absolute;
+				top: 0;
+				right: 0;
+				width: 340px;
+				max-width: 100%;
+
+				.gnb_promo_swiper {
+					width: 100%;
+					border-radius: 8px;
+					overflow: hidden;
+
+					.swiper-slide {
+						a {
+							display: block;
+							width: 100%;
+							height: 100%;
+
+							img {
+								display: block;
+								width: 100%;
+								height: 180px; // 배너 높이 통일 (원하는 비율로 조절)
+								object-fit: cover;
+							}
+						}
+					}
+				}
+			}
+	}
+}
+
+
+
 	.search_area {
 		border: 1px solid $colorGr;
 		border-radius: 24px;
 		padding: 5px 20px;
 	}
+
 	.search_box {
 		button {
 			vertical-align: -4px;
 		}
 	}
 }
+
+
 
 
 /* 하단 푸터 영역 */
