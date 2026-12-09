@@ -9,6 +9,7 @@ import Contents04 from '../components/Main/Contents04';
 import Contents05 from '../components/Main/Contents05';
 import Contents06 from '../components/Main/Contents06';
 import Contents07 from '../components/Main/Contents07';
+
 function Main() {
   return (
     <>
