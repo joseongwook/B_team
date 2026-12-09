@@ -28,7 +28,6 @@
   position: relative;
   width: 480px;
   max-width: 100%;
-  min-height: 100vh;
   margin: $auto;
   box-sizing: border-box;
   text-align: $txt_center;
@@ -38,8 +37,8 @@
   justify-content: flex-start;
 
   // 화면 높이에 따른 상단 여백
-  padding-top: max(30px, calc((100vh - 600px) / 2));
-  padding-bottom: 30px;
+  padding-top:100px;
+  padding-bottom: 100px;
 
   // 쿠팡 로고
   > img {
@@ -55,7 +54,7 @@
   .login_tab {
     display: flex;
     width: 100%;
-    margin: 20px 0;
+    margin: 40px 0;
 
     .login_btn {
       flex: 1;
@@ -302,6 +301,7 @@
     border-top: 1px solid $colorGr;
     padding: 0;
     margin: 0;
+    margin-top: 20px;
 
     legend {
       padding: 0 10px;
