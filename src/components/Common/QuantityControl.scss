@@ -1,0 +1,103 @@
+.quantity-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  // 수량 라벨
+  .quantity-label {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  // 수량 증감 전체 영역
+  .quantity-box {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    &.disabled {
+      opacity: 0.5;
+    }
+  }
+
+  // 현재 수량
+  .quantity-value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 100%;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+
+  // 수량 증감 버튼
+  .quantity-btn {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+
+    transition: background-color 0.15s;
+
+    &:hover:not(:disabled) {
+      background-color: rgba(0, 0, 0, 0.06);
+    }
+
+    &:active:not(:disabled) {
+      background-color: rgba(0, 0, 0, 0.12);
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #0074e9;
+      outline-offset: -2px;
+    }
+
+    // 가로선
+    span {
+      position: relative;
+      display: block;
+      width: 11px;
+      height: 1.5px;
+      background-color: currentColor;
+      border-radius: 1px;
+    }
+
+    // + 버튼 세로선
+    &.plus span::after {
+      content: "";
+      position: absolute;
+
+      top: 50%;
+      left: 50%;
+
+      width: 1.5px;
+      height: 11px;
+
+      background-color: currentColor;
+      border-radius: 1px;
+
+      transform: translate(-50%, -50%);
+    }
+  }
+}

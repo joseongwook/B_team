@@ -27,7 +27,7 @@ import cart from '../../assets/images/mypage_cart_icon.svg';
 import smile from '../../assets/images/icon_smile.svg';
 import cash from '../../assets/images/icon_cash.svg';
 import star from '../../assets/images/star.svg';
-import '../styles/mypage.scss';
+import '../styles/MyPage.scss';
 
 function MyPage() {
 

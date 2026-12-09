@@ -6,6 +6,7 @@ import Toggle from "../Common/Toggle";
 import ImageUpload from "../Common/ImageUpload";
 import MultiImageUpload from "../Common/MultiImageUpload";
 import CategorySelect from "../Common/CategorySelect";
+import QuantityControl from "../Common/QuantityControl";
 import categoryData from "./category.json";
 
 const CATEGORY_FILTERS = {
@@ -36,9 +37,7 @@ const parsePrice = value => {
 };
 
 const calculateDiscount = (originalPrice, sellingPrice) => (
-    originalPrice > 0 && sellingPrice > 0
-        ? ((1 - sellingPrice / originalPrice) * 100)
-        : "0"
+    originalPrice > 0 && sellingPrice > 0 ? ((1 - sellingPrice / originalPrice) * 100) : "0"
 );
 
 function AdminProductRegist() {
@@ -49,6 +48,8 @@ function AdminProductRegist() {
     const [sellingPrice, setSellingPrice] = useState("");
     const [normalSellingPrice, setNormalSellingPrice] = useState("");
     const [flashSellingPrice, setFlashSellingPrice] = useState("");
+
+    const [isTest, setIsTest] = useState(0);
 
     const sellingDiscount = calculateDiscount(parsePrice(originalPrice), parsePrice(sellingPrice));
     const normalSellingDiscount = calculateDiscount(parsePrice(originalPrice), parsePrice(normalSellingPrice));
@@ -61,6 +62,8 @@ function AdminProductRegist() {
     const [detailImages, setDetailImages] = useState([]);
     const [category, setCategory] = useState([]);
     const [categoryFilterValues, setCategoryFilterValues] = useState({});
+
+    const [quantity, setQuantity] = useState(1);
 
     //Live Preview(미리보기)
     useEffect(() => {
@@ -103,6 +106,16 @@ function AdminProductRegist() {
                 </div>
                 <div className="admin_product_regist_title_right">
                     <input type="button" value="상품등록" className="admin_product_regist_title_btn"/>
+                    <QuantityControl
+                        value={quantity}
+                        onChange={setQuantity}
+                        width="120px"
+                        height="36px"
+                        backgroundColor="#f5f5f5"
+                        color="#333333"
+                        border="1px solid #dddddd"
+                        borderRadius="5px"
+                        fontSize="14px" />
                 </div>
             </section>
             <section className="admin_product_regist_flow">
@@ -357,7 +370,7 @@ function AdminProductRegist() {
                                 <div className="livePreview_detail_img">
                                     {thumbnailPreview && <img src={thumbnailPreview} alt="상품 썸네일 미리보기" className="thumnailImg"/>}
                                     {(isActive&&thumbnailPreview) && <img src={Roket} alt="" className="roketImg"/>}
-                                    {(isFlashSaleActive && flashSellingDiscount !== 0)?<strong className="dis">{flashSellingPrice}<span className="per">%</span></strong>:((isNormalSaleActive && normalSellingDiscount !== 0)?<strong className="dis">{normalSellingDiscount}<span className="per">%</span></strong>:(sellingDiscount !== 0?<strong className="dis">{sellingDiscount}<span className="per">%</span></strong>:""))}
+                                    {(isFlashSaleActive && flashSellingDiscount !== 0)?<strong className="dis">{flashSellingDiscount}<span className="per">%</span></strong>:((isNormalSaleActive && normalSellingDiscount !== 0)?<strong className="dis">{normalSellingDiscount}<span className="per">%</span></strong>:(sellingDiscount !== 0?<strong className="dis">{sellingDiscount}<span className="per">%</span></strong>:""))}
                                 </div>
                                 <div className="livePreview_info">
                                     <p>{(isFlashSaleActive && flashSellingDiscount !== 0) || (isNormalSaleActive && normalSellingDiscount !== 0) || sellingDiscount !== 0 ? <span>{originalPrice}</span> : ""}</p>
