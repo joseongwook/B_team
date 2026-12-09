@@ -1,7 +1,7 @@
 import React from 'react';
 import '../styles/admin_product_list.scss';
 
-function AdminProductStatusUpdate(props) {
+function AdminProductStatusUpdate({onClose}) {
     return (
         <div className="product_status_update">
             <div className="product_status_update_title">
@@ -64,7 +64,7 @@ function AdminProductStatusUpdate(props) {
                 <span>상태 변경 시 상품 운영 이력에 기록되고 고객 화면에 반영됩니다.</span>
             </div>
             <div className="product_status_update_footer">
-                <button type="button" className="btn btn_cancel">취소</button><button type="button" className="btn btn_save">변경 적용</button>
+                <button type="button" className="btn btn_cancel" onClick={onClose}>취소</button><button type="button" className="btn btn_save">변경 적용</button>
             </div>
         </div>
     );

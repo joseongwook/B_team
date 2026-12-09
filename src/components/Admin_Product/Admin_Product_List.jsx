@@ -5,7 +5,7 @@ import AdminProductStatusUpdate from './Admin_Product_Status_Update';
 import ComboBox from "../Common/ComboBox";
 
 function AdminProductList(props) {
-    let adminupdate = true;
+    const [adminupdate, setAdminupdate] = useState(true);
 
     const [category, setCategory] = useState("");
 
@@ -19,7 +19,7 @@ function AdminProductList(props) {
     ];
     return (
         <>
-            { adminupdate && <AdminProductStatusUpdate/> }
+            {adminupdate && <AdminProductStatusUpdate onClose={() => setAdminupdate(false)}/>}
             <div className="admin_product_list_title">
                 <div className="admin_product_list_title_left">
                     <h2>상품목록</h2>
@@ -251,7 +251,7 @@ function AdminProductList(props) {
                                     <td>10,000원</td>
                                     <td>100</td>
                                     <td>판매중</td>
-                                    <td><button>관리</button></td>
+                                    <td><button onClick={() => setAdminupdate(true)}>관리</button></td>
                                 </tr>
                             </tbody>
                         </table>
