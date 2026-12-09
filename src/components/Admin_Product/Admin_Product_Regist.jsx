@@ -1,29 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import "../styles/admin_product_regist.scss";
+import "./Admin_Product_Notice.scss";
 import RoketG from '../../assets/images/orange_rocket.svg';
 import Roket from '../../assets/images/rocket.svg';
+import RoketF from '../../assets/images/rocket_fresh.svg';
 import Toggle from "../Common/Toggle";
 import ImageUpload from "../Common/ImageUpload";
 import MultiImageUpload from "../Common/MultiImageUpload";
 import CategorySelect from "../Common/CategorySelect";
-import QuantityControl from "../Common/QuantityControl";
+import ProductNotice from "./Admin_Product_Notice";
+
 import categoryData from "./category.json";
 
 const CATEGORY_FILTERS = {
-    패션: ["소재", "색상", "사이즈"],
+    패션: ["소재", "색상", "사이즈","성별"],
     리빙: ["소재", "색상", "크기/규격"],
     식품: ["원산지", "보관방법", "중량 (kg)"],
-    디지털: ["브랜드", "모델명", "색상"],
-    모빌리티: ["브랜드", "적용 차종/모델", "규격"],
+    디지털: ["모델명", "색상"],
+    모빌리티: ["적용 차종/모델", "규격"],
     취미: ["소재", "색상", "규격"],
     패밀리: ["대상 연령", "소재", "크기"],
 };
 
 const getCategoryFilterFields = (leafCategory, rootCategory) => {
-    if (leafCategory.category_name.includes("언더웨어")) {
-        return ["소재", "색상", "사이즈", "성별"];
-    }
-
     if (leafCategory.category_name === "과일") {
         return ["원산지", "당도 (°Bx)", "중량 (kg)", "크기/규격"];
     }
@@ -37,19 +36,20 @@ const parsePrice = value => {
 };
 
 const calculateDiscount = (originalPrice, sellingPrice) => (
-    originalPrice > 0 && sellingPrice > 0 ? ((1 - sellingPrice / originalPrice) * 100) : "0"
+    originalPrice > 0 && sellingPrice > 0 ? Math.round((1 - sellingPrice / originalPrice) * 100) : 0
 );
 
 function AdminProductRegist() {
     const [isActive, setIsActive] = useState(false);
     const [isNormalSaleActive, setIsNormalSaleActive] = useState(false);
     const [isFlashSaleActive, setIsFlashSaleActive] = useState(false);
+
+    const [productName, setProductName] = useState("");
+
     const [originalPrice, setOriginalPrice] = useState("");
     const [sellingPrice, setSellingPrice] = useState("");
     const [normalSellingPrice, setNormalSellingPrice] = useState("");
     const [flashSellingPrice, setFlashSellingPrice] = useState("");
-
-    const [isTest, setIsTest] = useState(0);
 
     const sellingDiscount = calculateDiscount(parsePrice(originalPrice), parsePrice(sellingPrice));
     const normalSellingDiscount = calculateDiscount(parsePrice(originalPrice), parsePrice(normalSellingPrice));
@@ -57,13 +57,20 @@ function AdminProductRegist() {
 
     const [thumnailImage, setThumnailImage] = useState(null);
     const [thumbnailPreview, setThumbnailPreview] = useState("");
-    const [mainImage, setMainImage] = useState(null);
-    const [subImage, setSubImage] = useState(null);
+    const [mainImage, setMainImage] = useState([]);
+    const [subImage, setSubImage] = useState([]);
     const [detailImages, setDetailImages] = useState([]);
     const [category, setCategory] = useState([]);
     const [categoryFilterValues, setCategoryFilterValues] = useState({});
 
-    const [quantity, setQuantity] = useState(1);
+    const [productNotice, setProductNotice] = useState([{
+            id: "initial-1",
+            title: "",
+            content: "",},]);
+
+    const handleSubmit = () => {
+        console.log(productNotice);
+    };
 
     //Live Preview(미리보기)
     useEffect(() => {
@@ -106,16 +113,6 @@ function AdminProductRegist() {
                 </div>
                 <div className="admin_product_regist_title_right">
                     <input type="button" value="상품등록" className="admin_product_regist_title_btn"/>
-                    <QuantityControl
-                        value={quantity}
-                        onChange={setQuantity}
-                        width="120px"
-                        height="36px"
-                        backgroundColor="#f5f5f5"
-                        color="#333333"
-                        border="1px solid #dddddd"
-                        borderRadius="5px"
-                        fontSize="14px" />
                 </div>
             </section>
             <section className="admin_product_regist_flow">
@@ -148,7 +145,7 @@ function AdminProductRegist() {
                             <div className="base_form">
                                 <div className="form-group1">
                                     <p>상품명 <span className="required">*</span></p>
-                                    <input type="text" placeholder="상품명을 입력하세요." className="product_name"/>
+                                    <input type="text" name="product_name" placeholder="상품명을 입력하세요." className="product_name" value={productName} onChange={e => setProductName(e.target.value)}/>
                                 </div>
                                 <div className="form-group2">
                                     <div className="form-group2-left">
@@ -343,7 +340,15 @@ function AdminProductRegist() {
                                     <ImageUpload label="THUMB IMG" width="151px" height="156px" value={mainImage} onChange={setMainImage}/>
                                 </div>
                                 <div className="admin_product_regist_content_top_right_main">
-                                    <ImageUpload label="THUMB IMG" width="151px" height="156px" value={subImage} onChange={setSubImage}/>
+                                    <MultiImageUpload
+                                        name="subImage"
+                                        label="SUB IMG"
+                                        width="151px"
+                                        height="156px"
+                                        value={subImage}
+                                        onChange={setSubImage}
+                                        compact
+                                    />
                                 </div>
                             </div>
                             <div className="admin_product_regist_content_top_right_detail">
@@ -369,18 +374,46 @@ function AdminProductRegist() {
                             <div className="livePreview_detail">
                                 <div className="livePreview_detail_img">
                                     {thumbnailPreview && <img src={thumbnailPreview} alt="상품 썸네일 미리보기" className="thumnailImg"/>}
-                                    {(isActive&&thumbnailPreview) && <img src={Roket} alt="" className="roketImg"/>}
+                                    {(isActive && thumbnailPreview && category[0] !== 3) && <img src={Roket} alt="" className="roketImg"/>}
+                                    {(isActive && thumbnailPreview && category[0] === 3) && <img src={RoketF} alt="" className="roketImg"/>}
                                     {(isFlashSaleActive && flashSellingDiscount !== 0)?<strong className="dis">{flashSellingDiscount}<span className="per">%</span></strong>:((isNormalSaleActive && normalSellingDiscount !== 0)?<strong className="dis">{normalSellingDiscount}<span className="per">%</span></strong>:(sellingDiscount !== 0?<strong className="dis">{sellingDiscount}<span className="per">%</span></strong>:""))}
                                 </div>
                                 <div className="livePreview_info">
-                                    <p>{(isFlashSaleActive && flashSellingDiscount !== 0) || (isNormalSaleActive && normalSellingDiscount !== 0) || sellingDiscount !== 0 ? <span>{originalPrice}</span> : ""}</p>
-                                    <p>{(isFlashSaleActive && flashSellingDiscount !== 0)?<span>{flashSellingDiscount}%</span>:((isNormalSaleActive && normalSellingDiscount !== 0)?<span>{normalSellingDiscount}%</span>:(sellingDiscount !== 0?<span>{sellingDiscount}%</span>:""))}</p>
-                                    <p>{(isFlashSaleActive && flashSellingDiscount !== 0)?<span>{flashSellingPrice}</span>:((isNormalSaleActive && normalSellingDiscount !== 0)?<span>{normalSellingPrice}</span>:(sellingDiscount !== 0?<span>{sellingPrice}</span>:""))}</p>
+                                    <ul>
+                                        <li className="livePreview_info_title"><span>{productName}</span></li>
+                                        <li>{(isFlashSaleActive && flashSellingDiscount !== 0) || (isNormalSaleActive && normalSellingDiscount !== 0) || sellingDiscount !== 0 ? <span className="livePreview_info_originalPrice">{originalPrice}원</span> : ""}</li>
+                                        <li>{(isFlashSaleActive && flashSellingDiscount !== 0)?<span className="discount">{flashSellingDiscount}%</span>:((isNormalSaleActive && normalSellingDiscount !== 0)?<span className="discount">{normalSellingDiscount}%</span>:(sellingDiscount !== 0?<span className="discount">{sellingDiscount}%</span>:""))}
+                                            <strong>{isFlashSaleActive? <span className="price">{flashSellingPrice}</span>:(isNormalSaleActive?<span className="price">{normalSellingPrice}</span>:<span className="price">{sellingPrice}</span>)}
+                                                {(sellingPrice || normalSellingPrice || flashSellingPrice) && "원"}
+                                            </strong>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </article>
+                        <article className="Confirmation">
+                            <div className="Confirmation_title">
+                                <h3 className="titleH3">등록전 확인사항</h3>
+                                <p className="titleP">필수 항목을 검토한 뒤 저장합니다.</p>
+                            </div>
+                            <div className="Confirmation_item">
+                                <div className="Confirmation_item_list">
+                                    <ul>
+                                        <li><input type="checkbox"/> 상품명&middot;상품번호&middot;카테고리</li>
+                                        <li><input type="checkbox"/> 정가&middot;판매가&middot;재고</li>
+                                        <li><input type="checkbox"/> 배송출발지&middot;교환/반품주소</li>
+                                        <li><input type="checkbox"/> 브랜드/제조사</li>
+                                        <li><input type="checkbox"/> 대표&middot;상세이미지</li>
+                                        <li><input type="checkbox"/> 판매&middot;노출상태</li>
+                                    </ul>
+                                </div>
+                                <div className="Confirmation_item_btn">
+                                    <input type="button" value="임시저장" className="Confirmation_item_btn_save"/>
+                                    <input type="button" value="상품등록" className="Confirmation_item_btn_regist"/>
                                 </div>
                             </div>
                         </article>
                     </div>
-
                 </div>
                 <div className="admin_product_regist_content_bottom">
                     <article className="option">
@@ -388,11 +421,66 @@ function AdminProductRegist() {
                             <h3 className="titleH3">06 옵션</h3>
                             <p className="titleP">상품정보 옵션을 추가 구성합니다.</p>
                         </div>
+                        <div className="option_btn_div">
+                            <input type="button" value="옵션삭제" className="option_btn"/>
+                            <input type="button" value="옵션추가" className="option_btn"/>
+                        </div>
+                        <div>
+
+                        </div>
+                    </article>
+                    <article className="productNotice">
+                        <div className="productNotice_title">
+                            <h3 className="titleH3">07 상품정보 및 고시 등록</h3>
+                            <p className="titleP">상품의 주요 정보 및 고시 항목을 확인합니다.</p>
+                        </div>
+                        <div className="AdminProductNotice_form">
+                            <ProductNotice
+                                value={productNotice}
+                                onChange={setProductNotice}
+                                width="100%"
+                                height="45px"
+                                backgroundColor="#ffffff"
+                                titlePlaceholder="항목명"
+                                contentPlaceholder="상품정보를 입력해주세요."
+                            />
+                        </div>
+                    </article>
+                    <article className="status">
+                        <div className="status_title">
+                            <h3 className="titleH3">08 상품 판매 &middot; 노출 상태</h3>
+                            <p className="titleP">등록 직후 판매·노출 여부를 정합니다.</p>
+                        </div>
+                        <div className="status_content">
+                            <div className="form-group">
+                                <div className="form-group-left">
+                                    <p>판매상태 <span className="required">*</span></p>
+                                    <div className="status_div">
+                                        <input type="radio" name="status" id="status1" />
+                                        <label htmlFor="status1" className="status_btn">판매중</label>
+                                        <input type="radio" name="status" id="status2" />
+                                        <label htmlFor="status2" className="status_btn">판매중지</label>
+                                        <input type="radio" name="status" id="status3" />
+                                        <label htmlFor="status3" className="status_btn">품절</label>
+                                    </div>
+                                </div>
+                                <div className="form-group-right">
+                                    <p>노출 여부 <span className="required">*</span></p>
+                                    <div className="view_div">
+                                        <input type="radio" name="view" id="view1" />
+                                        <label htmlFor="view1" className="view_btn">노출</label>
+                                        <input type="radio" name="view" id="view2" />
+                                        <label htmlFor="view2" className="view_btn">숨김</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="status_bottom">
+                            <span>운영 정책 : 판매 상태와 고객 노출 상태는 별도로 지정하며, 관리자 이력이 기록됩니다.</span>
+                        </div>
                     </article>
                 </div>
             </section>
-
-
         </>
     );
 }

@@ -67,7 +67,8 @@ const MultiImageUpload = (
       maxCount = 10,
       maxSize = 10,
       objectFit = "contain",
-      disabled = false
+      disabled = false,
+      compact = false
     }) => {
 
     const inputRef = useRef(null);
@@ -194,7 +195,7 @@ const MultiImageUpload = (
 
 
     return (
-        <div className={`multi-image-upload ${disabled ? "disabled" : ""}`} style={{width,"--preview-width": typeof previewWidth === "number"? `${previewWidth}px`: previewWidth,"--preview-height": typeof previewHeight === "number"? `${previewHeight}px`: previewHeight}}>
+        <div className={`multi-image-upload ${compact ? "compact" : ""} ${disabled ? "disabled" : ""}`} style={{width,"--preview-width": typeof previewWidth === "number"? `${previewWidth}px`: previewWidth,"--preview-height": typeof previewHeight === "number"? `${previewHeight}px`: previewHeight}}>
 
             {/* 실제 파일 선택 input */}
             <input type="file" ref={inputRef} name={name} accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden disabled={disabled || isFull} onChange={handleFileChange}/>
@@ -216,7 +217,32 @@ const MultiImageUpload = (
                 onDrop={handleDrop}>
 
                 {/* 등록된 이미지가 없을 경우 */}
-                {value.length === 0 ? (
+                {compact ? (
+                    <div className="compact-preview-list">
+                        {value.map((file, index) => (
+                            <div className="compact-preview-item" key={`${file instanceof File ? file.name : file}-${index}`}>
+                                <ImagePreview file={file} objectFit={objectFit}/>
+                                {!disabled && (
+                                    <button
+                                        type="button"
+                                        className="image-remove"
+                                        aria-label={`${index + 1}번 이미지 삭제`}
+                                        onClick={() => handleRemove(index)}
+                                    >
+                                        ×
+                                    </button>
+                                )}
+                            </div>
+                        ))}
+                        {value.length === 0 && (
+                            <button type="button" className="multi-placeholder" onClick={openFileDialog} disabled={disabled || isFull}>
+                                <strong className="placeholder-title">{label}</strong>
+                                <span className="placeholder-message">등록된 이미지 없음</span>
+                                <span className="placeholder-guide">클릭하여 이미지를 등록하세요</span>
+                            </button>
+                        )}
+                    </div>
+                ) : value.length === 0 ? (
                     <button type="button" className="multi-placeholder" onClick={openFileDialog} disabled={disabled || isFull}>
                         <div className="multi-upload-icon">
                             <svg
