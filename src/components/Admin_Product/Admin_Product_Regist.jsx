@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import "../styles/admin_product_regist.scss";
-import "./Admin_Product_Notice.scss";
 import RoketG from '../../assets/images/orange_rocket.svg';
 import Roket from '../../assets/images/rocket.svg';
 import RoketF from '../../assets/images/rocket_fresh.svg';
@@ -9,6 +8,7 @@ import ImageUpload from "../Common/ImageUpload";
 import MultiImageUpload from "../Common/MultiImageUpload";
 import CategorySelect from "../Common/CategorySelect";
 import ProductNotice from "./Admin_Product_Notice";
+import AdminProductOption from "./Admin_Product_Option";
 
 import categoryData from "./category.json";
 
@@ -68,9 +68,9 @@ function AdminProductRegist() {
             title: "",
             content: "",},]);
 
-    const handleSubmit = () => {
-        console.log(productNotice);
-    };
+    // const handleSubmit = () => {
+    //     console.log(productNotice);
+    // };
 
     //Live Preview(미리보기)
     useEffect(() => {
@@ -105,7 +105,8 @@ function AdminProductRegist() {
         : [];
 
     return (
-        <>
+        <div className="admin_product_regist">
+            <AdminProductOption/>
             <section className="admin_product_regist_title">
                 <div className="admin_product_regist_title_left">
                     <h2>상품등록</h2>
@@ -340,30 +341,11 @@ function AdminProductRegist() {
                                     <ImageUpload label="THUMB IMG" width="151px" height="156px" value={mainImage} onChange={setMainImage}/>
                                 </div>
                                 <div className="admin_product_regist_content_top_right_main">
-                                    <MultiImageUpload
-                                        name="subImage"
-                                        label="SUB IMG"
-                                        width="151px"
-                                        height="156px"
-                                        value={subImage}
-                                        onChange={setSubImage}
-                                        compact
-                                    />
+                                    <MultiImageUpload name="subImage" label="SUB IMG" width="151px" height="156px" value={subImage} onChange={setSubImage} compact/>
                                 </div>
                             </div>
                             <div className="admin_product_regist_content_top_right_detail">
-                                <MultiImageUpload
-                                    name="detailImages"
-                                    label="DETAIL IMG"
-                                    width="100%"
-                                    height="250px"
-                                    previewWidth="140px"
-                                    previewHeight="180px"
-                                    value={detailImages}
-                                    onChange={setDetailImages}
-                                    maxCount={10}
-                                    maxSize={10}
-                                />
+                                <MultiImageUpload name="detailImages" label="DETAIL IMG" width="100%" height="250px" previewWidth="140px" previewHeight="180px" value={detailImages} onChange={setDetailImages} maxCount={10} maxSize={10}/>
                             </div>
                         </article>
                         <article className="livePreview">
@@ -481,7 +463,7 @@ function AdminProductRegist() {
                     </article>
                 </div>
             </section>
-        </>
+        </div>
     );
 }
 
