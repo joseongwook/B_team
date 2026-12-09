@@ -339,18 +339,23 @@ main{background:#F6F8FF;}
           font-weight: $fw600;
           margin-bottom: 10px;
 
+          &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -18px; 
+            width: 0;
+            height: 8px;
+            background-color: $colorBl;
+            transition: width 0.3s ease;
+          }
+
           &.active {
             color: $colorBl;
             font-weight: 700;
 
             &::after {
-              content: '';
-              position: absolute;
-              left: 0;
-              right: 0;
-              bottom: -18px;
-              height: 8px;
-              background-color: $colorBl;
+              width: 100%;
             }
           }
         }
@@ -673,7 +678,7 @@ main{background:#F6F8FF;}
       width: 100%;
       position: absolute;
       top: 45%;
-      z-index: 1000;
+      z-index: 55;
       .slide_prev,
       .slide_next {
           cursor: pointer;
@@ -717,13 +722,16 @@ main{background:#F6F8FF;}
     position: relative;
     display: flex;
     justify-content: space-between;
-    .left{
+
+    .category_tab {
       width: 24%;
-      .category_tab_list{
+
+      .category_tab_list {
         background: $colorBl;
         padding: 15px 0px;
         border-radius: 20px;
-        .category_tab_menu{
+
+        .category_tab_menu {
           height: 55px;
           line-height: 55px;
           display: flex;
@@ -734,49 +742,66 @@ main{background:#F6F8FF;}
           color: $colorWh;
           margin-bottom: 20px;
           cursor: pointer;
-          &.active{
-            color: $colorBl;
-            font-weight: 700;
-            background: $colorWh;
-          }
-          &:last-child{
-            margin-bottom: 0;;
-          }
-          > a{
+
+          > a {
             display: block;
             height: 100%;
+            color: inherit;
           }
-          > span{
+
+          > span {
             font-size: $fs14;
             font-weight: $fw400;
             display: none;
-            &.on{
+
+            &.on {
               display: block;
             }
+          }
+
+          &.active {
+            color: $colorBl;
+            font-weight: 700;
+            background: $colorWh;
+
+            > a {
+              color: $colorBl;
+              font-size: $fs14;
+            }
+          }
+
+          &:last-child {
+            margin-bottom: 0;
           }
         }
       }
     }
-    .right{
+
+    .category_tab_content {
       width: 72%;
-      .contents_slide05{
+
+      .contents_slide05 {
         padding-bottom: 60px;
-        .best_product_list_item{
-          .img_box{
+
+        .best_product_list_item {
+          .img_box {
             position: relative;
-            margin-bottom: $mb10;
-            .rocket_badge{
+            margin-bottom: 10%;
+
+            .rocket_badge {
               position: absolute;
               left: 0px;
               top: 0px;
               display: inline-block;
               padding: 8px 18px;
               background-color: $colorWh;
-              img{
+
+              img {
                 max-width: 99px;
               }
             }
-            .discount_badge{
+
+            .discount_badge {
               position: absolute;
               right: 12px;
               bottom: 12px;
@@ -788,56 +813,63 @@ main{background:#F6F8FF;}
               color: $colorWh;
               background: $colorPk;
               border-radius: 50%;
-              padding:10px;
+              padding: 10px;
               height: 70px;
               width: 70px;
 
-              .percent{
+              .percent {
                 font-size: $fs20;
               }
             }
           }
-          .text_box{
-            margin-bottom: 26%;
-            .info_box{
+
+          .text_box {
+            margin-bottom: 30%;
+
+            .info_box {
               display: flex;
               justify-content: space-between;
               align-items: flex-end;
-              .txt_p{
+
+              .txt_p {
                 font-size: $fs16;
                 color: $colorCh;
               }
-              .price.cost{
+
+              .price.cost {
                 font-size: $fs18;
                 color: $colorGr;
                 text-decoration: line-through;
                 font-weight: $fw400;
               }
-              &.bottom{
-                .discount{
+
+              &.bottom {
+                .discount {
                   font-size: $fs24;
                   color: $colorRed;
                   line-height: $lh_12;
 
-                  .price_won{
+                  .price_won {
                     font-size: $fs18;
                     font-weight: $fw600;
                   }
                 }
-                .txt_p{
-                  display:flex;
+
+                .txt_p {
+                  display: flex;
                   justify-content: center;
                   align-items: center;
                   gap: 5px;
                   font-size: $fs14;
 
-                  .review_count{
+                  .review_count {
                     color: $colorGr;
                   }
                 }
               }
             }
           }
+
           .cart_btn {
             margin-top: 15px;
             width: 100%;
@@ -850,21 +882,35 @@ main{background:#F6F8FF;}
             &:hover {
               background-color: #222;
               color: #fff;
+
               img {
-                filter: brightness(0) invert(1)!important;
+                filter: brightness(0) invert(1) !important;
               }
             }
           }
         }
       }
+
+      .best_product_btn_wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .slide_prev,
+        .slide_next {
+          cursor: pointer;
+        }
+      }
+
       .pagination_box.swiper-pagination-fraction.swiper-pagination-horizontal {
-          max-width: 60px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 5px;
+        max-width: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
       }
     }
+
   }
 }
 /* Contents06 */
@@ -976,3 +1022,4 @@ main{background:#F6F8FF;}
     }
   }
 }
+

@@ -5,6 +5,7 @@ import Blog from "../assets/images/footer_icon_blog.svg";
 import Facebook from "../assets/images/footer_icon_facebook.svg";
 import Insta from "../assets/images/footer_icon_insta.svg";
 import Footerlogo from "../assets/images/footer_logo.svg";
+import Quickbar from './Quickbar';
 function Footer() {
   return (
     /* 공통 헤더 영역 */
@@ -89,6 +90,7 @@ function Footer() {
           </p>
         </div>
       </div>
+      <Quickbar/>
     </footer>
   );
 }
