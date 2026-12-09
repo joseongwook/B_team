@@ -262,6 +262,60 @@
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
+.multi-image-upload.compact .compact-preview-list {
+  display: flex;
+  align-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+.multi-image-upload.compact .placeholder-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #505967;
+  letter-spacing: 0.5px;
+}
+.multi-image-upload.compact .placeholder-message {
+  font-size: 12px;
+  font-weight: 500;
+  color: #737d8c;
+}
+.multi-image-upload.compact .placeholder-guide,
+.multi-image-upload.compact .placeholder-info {
+  font-size: 10px;
+  color: #929baa;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.multi-image-upload.compact .compact-preview-item {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+}
+.multi-image-upload.compact .compact-preview-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.multi-image-upload.compact .multi-upload-footer {
+  justify-content: stretch;
+}
+.multi-image-upload.compact .upload-count,
+.multi-image-upload.compact .remove-all-button,
+.multi-image-upload.compact .multi-upload-guide {
+  display: none;
+}
+.multi-image-upload.compact .multi-upload-buttons,
+.multi-image-upload.compact .select-file-button {
+  width: 100%;
+  min-width: 0;
+}
 .multi-image-upload button:focus-visible {
   outline: 2px solid var(--upload-primary);
   outline-offset: -2px;

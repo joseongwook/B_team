@@ -1,0 +1,92 @@
+.AdminProductNotice {
+  box-sizing: border-box;
+}
+.AdminProductNotice .productNotice_form ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.AdminProductNotice .productNotice_form ul li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.AdminProductNotice .productNotice_form .productNotice_form_title {
+  flex: 1;
+  min-width: 0;
+}
+.AdminProductNotice .productNotice_form .productNotice_form_content {
+  flex: 3;
+  min-width: 0;
+}
+.AdminProductNotice .productNotice_form .productNotice_form_title input,
+.AdminProductNotice .productNotice_form .productNotice_form_content input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--input-height, 40px);
+  padding: 0 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background-color: var(--input-bg, #ffffff);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.AdminProductNotice .productNotice_form .productNotice_form_title input::-moz-placeholder, .AdminProductNotice .productNotice_form .productNotice_form_content input::-moz-placeholder {
+  color: #aaaaaa;
+}
+.AdminProductNotice .productNotice_form .productNotice_form_title input::placeholder,
+.AdminProductNotice .productNotice_form .productNotice_form_content input::placeholder {
+  color: #aaaaaa;
+}
+.AdminProductNotice .productNotice_form .productNotice_form_title input:focus,
+.AdminProductNotice .productNotice_form .productNotice_form_content input:focus {
+  border-color: #346aff;
+}
+.AdminProductNotice .productNotice_form .productNotice_form_delete {
+  flex-shrink: 0;
+}
+.AdminProductNotice .productNotice_form .productNotice_form_delete button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--input-height, 40px);
+  height: var(--input-height, 40px);
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #777777;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.AdminProductNotice .productNotice_form .productNotice_form_delete button:hover {
+  color: #e53935;
+  border-color: #e53935;
+  background-color: #fff5f5;
+}
+.AdminProductNotice .productNotice_insert {
+  margin-top: 12px;
+}
+.AdminProductNotice .productNotice_insert button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--input-height, 40px);
+  border: 1px dashed #bdbdbd;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #555555;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.AdminProductNotice .productNotice_insert button:hover {
+  color: #346aff;
+  border-color: #346aff;
+  background-color: #f5f8ff;
+}/*# sourceMappingURL=Admin_Product_Notice.css.map */

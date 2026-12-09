@@ -144,16 +144,6 @@
   height: 20px;
   cursor: pointer;
 }
-.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_left .base .base_form input[type=text] {
-  margin-top: 5px;
-  width: 100%;
-  height: 52px;
-  border: 1px solid #A7AABC;
-  border-radius: 4px;
-  padding-left: 10px;
-  box-sizing: border-box;
-  line-height: 52px;
-}
 .admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_left .base .base_form .form-group1 {
   background: #FFFFFF;
   margin-top: 15px;
@@ -338,10 +328,11 @@
 .admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .livePreview .livePreview_detail {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   margin-top: 15px;
+  align-items: flex-end;
 }
 .admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .livePreview .livePreview_detail .livePreview_detail_img {
+  flex: 0 0 180px;
   width: 180px;
   height: 180px;
   position: relative;
@@ -380,12 +371,146 @@
 .admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .livePreview .livePreview_detail .livePreview_detail_img .dis .per {
   font-size: 0.7rem;
 }
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .livePreview .livePreview_detail .livePreview_info {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  position: relative;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .livePreview .livePreview_detail .livePreview_info ul {
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  right: 0;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .livePreview .livePreview_detail .livePreview_info ul .livePreview_info_title {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1rem;
+  color: #434656;
+  overflow-wrap: anywhere;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .livePreview .livePreview_detail .livePreview_info ul .livePreview_info_originalPrice {
+  font-size: 1rem;
+  line-height: 1rem;
+  text-decoration: line-through;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .livePreview .livePreview_detail .livePreview_info ul .discount {
+  font-size: 1rem;
+  line-height: 1rem;
+  margin-right: 10px;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .livePreview .livePreview_detail .livePreview_info ul strong {
+  line-height: 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #DD0000;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .livePreview .livePreview_detail .livePreview_info ul strong .price {
+  font-size: 1.5rem;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .Confirmation {
+  margin-top: 15px;
+  margin-left: 24px;
+  width: 560px;
+  height: auto;
+  background-color: #FAFBFF;
+  padding: 16px 20px 10px 20px;
+  border-radius: 8px;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .Confirmation .Confirmation_item {
+  margin-top: 15px;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .Confirmation .Confirmation_item ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .Confirmation .Confirmation_item ul input[type=checkbox] {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  background-color: #fff;
+  border: 1px solid #A7AABC;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .Confirmation .Confirmation_item .Confirmation_item_title {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1rem;
+  color: #434656;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .Confirmation .Confirmation_item .Confirmation_item_btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .Confirmation .Confirmation_item .Confirmation_item_btn .Confirmation_item_btn_save {
+  width: 250px;
+  height: 47px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+  box-sizing: border-box;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .Confirmation .Confirmation_item .Confirmation_item_btn .Confirmation_item_btn_save:hover {
+  background: #434656;
+  color: #FFFFFF;
+  border: 1px solid #434656;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .Confirmation .Confirmation_item .Confirmation_item_btn .Confirmation_item_btn_regist {
+  width: 250px;
+  height: 47px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #434656;
+  color: #FFFFFF;
+  border: 1px solid #434656;
+  box-sizing: border-box;
+}
+.admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .Confirmation .Confirmation_item .Confirmation_item_btn .Confirmation_item_btn_regist:hover {
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+}
 .admin_product_regist_content .option {
   width: 100%;
   background: #FFFFFF;
   padding: 20px;
   border-radius: 8px;
   margin-top: 15px;
+}
+.admin_product_regist_content .option .option_btn_div {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  gap: 10px;
+}
+.admin_product_regist_content .option .option_btn_div .option_btn {
+  width: 140px;
+  height: 40px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+  box-sizing: border-box;
+}
+.admin_product_regist_content .option .option_btn_div .option_btn:hover {
+  background: #434656;
+  color: #FFFFFF;
+  border: 1px solid #434656;
 }
 .admin_product_regist_content .option .option_form {
   margin-top: 16px;
@@ -396,4 +521,91 @@
 }
 .admin_product_regist_content .option .option_form .form-group2 {
   margin-top: 15px;
+}
+.admin_product_regist_content .productNotice {
+  width: 100%;
+  background: #FFFFFF;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+.admin_product_regist_content .status {
+  width: 100%;
+  background: #FFFFFF;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+.admin_product_regist_content .status .status_content .form-group {
+  width: 100%;
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+.admin_product_regist_content .status .status_content .form-group .form-group-left, .admin_product_regist_content .status .status_content .form-group .form-group-right {
+  width: 480px;
+}
+.admin_product_regist_content .status .status_content .form-group .form-group-left .status_div, .admin_product_regist_content .status .status_content .form-group .form-group-left .view_div, .admin_product_regist_content .status .status_content .form-group .form-group-right .status_div, .admin_product_regist_content .status .status_content .form-group .form-group-right .view_div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.admin_product_regist_content .status .status_content .form-group .form-group-left .status_div input[type=radio], .admin_product_regist_content .status .status_content .form-group .form-group-left .view_div input[type=radio], .admin_product_regist_content .status .status_content .form-group .form-group-right .status_div input[type=radio], .admin_product_regist_content .status .status_content .form-group .form-group-right .view_div input[type=radio] {
+  display: none;
+}
+.admin_product_regist_content .status .status_content .form-group .form-group-left .status_div input[type=radio]:checked + label, .admin_product_regist_content .status .status_content .form-group .form-group-left .view_div input[type=radio]:checked + label, .admin_product_regist_content .status .status_content .form-group .form-group-right .status_div input[type=radio]:checked + label, .admin_product_regist_content .status .status_content .form-group .form-group-right .view_div input[type=radio]:checked + label {
+  background: #434656;
+  color: #FFFFFF;
+  border: 1px solid #434656;
+}
+.admin_product_regist_content .status .status_content .form-group .form-group-left .status_div .status_btn, .admin_product_regist_content .status .status_content .form-group .form-group-left .status_div .view_btn, .admin_product_regist_content .status .status_content .form-group .form-group-left .view_div .status_btn, .admin_product_regist_content .status .status_content .form-group .form-group-left .view_div .view_btn, .admin_product_regist_content .status .status_content .form-group .form-group-right .status_div .status_btn, .admin_product_regist_content .status .status_content .form-group .form-group-right .status_div .view_btn, .admin_product_regist_content .status .status_content .form-group .form-group-right .view_div .status_btn, .admin_product_regist_content .status .status_content .form-group .form-group-right .view_div .view_btn {
+  width: 250px;
+  height: 47px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+  box-sizing: border-box;
+  line-height: 47px;
+  text-align: center;
+  margin-right: 10px;
+}
+.admin_product_regist_content .status .status_content .form-group .form-group-left .status_div .status_btn:hover, .admin_product_regist_content .status .status_content .form-group .form-group-left .status_div .view_btn:hover, .admin_product_regist_content .status .status_content .form-group .form-group-left .view_div .status_btn:hover, .admin_product_regist_content .status .status_content .form-group .form-group-left .view_div .view_btn:hover, .admin_product_regist_content .status .status_content .form-group .form-group-right .status_div .status_btn:hover, .admin_product_regist_content .status .status_content .form-group .form-group-right .status_div .view_btn:hover, .admin_product_regist_content .status .status_content .form-group .form-group-right .view_div .status_btn:hover, .admin_product_regist_content .status .status_content .form-group .form-group-right .view_div .view_btn:hover {
+  background: #A7AABC;
+  color: #FFFFFF;
+  border: 1px solid #A7AABC;
+}
+.admin_product_regist_content .status .status_content .form-group .form-group-left .status_div .view_btn, .admin_product_regist_content .status .status_content .form-group .form-group-left .view_div .view_btn, .admin_product_regist_content .status .status_content .form-group .form-group-right .status_div .view_btn, .admin_product_regist_content .status .status_content .form-group .form-group-right .view_div .view_btn {
+  width: 250px;
+  height: 47px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+  box-sizing: border-box;
+  line-height: 47px;
+  text-align: center;
+  margin-right: 10px;
+}
+.admin_product_regist_content .status .status_content .form-group .form-group-left .status_div .view_btn:hover, .admin_product_regist_content .status .status_content .form-group .form-group-left .view_div .view_btn:hover, .admin_product_regist_content .status .status_content .form-group .form-group-right .status_div .view_btn:hover, .admin_product_regist_content .status .status_content .form-group .form-group-right .view_div .view_btn:hover {
+  background: #A7AABC;
+  color: #FFFFFF;
+  border: 1px solid #A7AABC;
+}
+.admin_product_regist_content .status .status_bottom {
+  margin-top: 15px;
+  background: #E6F4F1;
+  border-radius: 8px;
+  line-height: 47px;
+}
+.admin_product_regist_content .status .status_bottom span {
+  font-size: 15px;
+  font-weight: 600;
+  margin-left: 10px;
 }/*# sourceMappingURL=admin_product_regist.css.map */
