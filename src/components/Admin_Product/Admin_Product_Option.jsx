@@ -1,8 +1,54 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faSearch} from "@fortawesome/free-solid-svg-icons";
+import ProductSelectTable from "../Common/ProductSelectTable";
 
 function AdminProductOption() {
+
+    const [products, setProducts] = useState([
+        {
+            product_id: 100001,
+            product_name: "베이직 라운드 티셔츠",
+            brand_name: "무신사 스탠다드",
+            thumb_image: "/images/products/product01.jpg",
+            category_name: "패션 · 여성의류 · 티셔츠",
+            stock: 120
+        },
+        {
+            product_id: 100002,
+            product_name: "오버핏 옥스포드 셔츠",
+            brand_name: "유니클로",
+            thumb_image: "/images/products/product02.jpg",
+            category_name: "패션 · 남성의류 · 셔츠",
+            stock: 85
+        },
+        {
+            product_id: 100003,
+            product_name: "데일리 와이드 팬츠",
+            brand_name: "스파오",
+            thumb_image: null,
+            category_name: "패션 · 여성의류 · 팬츠",
+            stock: 50
+        },
+        {
+            product_id: 100004,
+            product_name: "데일리 와이드 팬츠",
+            brand_name: "스파오",
+            thumb_image: null,
+            category_name: "패션 · 여성의류 · 팬츠",
+            stock: 50
+        },
+        {
+            product_id: 100005,
+            product_name: "데일리 와이드 팬츠",
+            brand_name: "스파오",
+            thumb_image: null,
+            category_name: "패션 · 여성의류 · 팬츠",
+            stock: 50
+        }
+    ]);
+    const [selectedProducts, setSelectedProducts] = useState([]);
+
     return (
         <div className="product_option">
             <div className="product_option_title">
@@ -18,67 +64,29 @@ function AdminProductOption() {
             </div>
             <div className="product_option_item">
                 <div className="product_option_item_group">
+                    <div className="product_list">
+                        <ProductSelectTable data={products}   maxVisibleRows={3}/>
+                    </div>
+                    <div className="product_option_add">
+                        <input type="button" value="옵션추가" className="product_option_add_btn"/>
+                    </div>
+                </div>
 
+                <div className="product_option_ins_group">
+                    <div className="product_option_ins_title">
+                        <p>추가된 옵션</p>
+                        <input type="button" value="선택된 항목 삭제"/>
+                    </div>
+                    <div className="product_option_ins_group_item">
+                        <ProductSelectTable data={products} maxVisibleRows={3}/>
+                    </div>
+                    <div className="product_option_save">
+                        <input type="button" className="product_option_cancel_btn" value="취소"/><input type="button" className="product_option_save_btn" value="등록"/>
+                    </div>
                 </div>
             </div>
-            <div className="product_option_list">
-            <h3>선택 상품</h3>
-            <ul>
-            <li><span>상품</span></li>
-            <li><span>상품</span></li>
-            <li><span>상품</span></li>
-            </ul>
-            </div>
-            <div className="product_status_update_form">
-            <div className="product_status_update_form_group">
-            <h3>변경상태</h3>
-            <p>변경할 판매 상태를 선택하세요.</p>
-            <ul>
-            <li>
-            <input type="radio" name="sale" id="sale_1" />
-            <label htmlFor="sale_1" className="radio_btn">변경 안함</label>
-            </li>
-            <li>
-            <input type="radio" name="sale" id="sale_2" />
-            <label htmlFor="sale_2" className="radio_btn">판매중</label>
-            </li>
-            <li>
-            <input type="radio" name="sale" id="sale_3" />
-            <label htmlFor="sale_3" className="radio_btn">판매중지</label>
-            </li>
-            </ul>
-            </div>
-            <div className="product_status_update_form_group">
-            <h3>변경 고객 노출</h3>
-            <p>변경할 고객 노출 상태를 선택하세요.</p>
-            <ul>
-            <li>
-            <input type="radio" name="exposure" id="exposure_1" />
-            <label htmlFor="exposure_1" className="radio_btn">변경 안함</label>
-            </li>
-            <li>
-            <input type="radio" name="exposure" id="exposure_2" />
-            <label htmlFor="exposure_2" className="radio_btn">노출</label>
-            </li>
-            <li>
-            <input type="radio" name="exposure" id="exposure_3" />
-            <label htmlFor="exposure_3" className="radio_btn">숨김</label>
-            </li>
-            </ul>
-            </div>
-            <div className="product_status_update_form_group">
-            <h3>변경사유</h3>
-            <textarea name="reason" id="reason" cols="30" rows="5" placeholder="예) 판매중지, 품절처리, 임시노출중단 등"></textarea>
-            </div>
-            </div>
-            <div className="product_status_update_info">
-            <span>상태 변경 시 상품 운영 이력에 기록되고 고객 화면에 반영됩니다.</span>
-            </div>
-            <div className="product_status_update_footer">
-
-</div>
-</div>
-);
+        </div>
+    );
 }
 
 export default AdminProductOption;

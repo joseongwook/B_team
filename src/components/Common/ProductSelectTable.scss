@@ -1,0 +1,494 @@
+.product-select-table {
+
+  // 기본 색상 변수
+  --table-primary: #0074e9;
+  --table-border: #e0e0e0;
+  --table-header: #f5f6f8;
+  --table-background: #ffffff;
+  --table-selected: #edf5ff;
+  --table-hover: #f8fafc;
+
+
+  // 기본 크기 변수
+  --row-height: 70px;
+  --header-height: 44px;
+  --image-height: 50px;
+  --product-font-size: 14px;
+  --brand-font-size: 12px;
+  --visible-rows: 3;
+
+
+  // 이미지와 텍스트 크기를 고려한 최소 행 높이
+  --effective-row-height: max(
+          var(--row-height),
+          calc(var(--image-height) + 17px),
+          calc(
+                  var(--product-font-size) * 1.4 +
+                  var(--brand-font-size) * 1.4 +
+                  21px
+          ),
+          33px
+  );
+
+
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  background-color: var(--table-background);
+
+  // 기본 가로 스크롤
+  overflow-x: auto;
+
+
+  // ========================================
+  // 최대 표시 상품 개수 초과 시 스크롤
+  // ========================================
+  &.scrollable {
+
+    max-height: calc(
+            var(--header-height) +
+            var(--effective-row-height) * var(--visible-rows) +
+            1px
+    );
+
+    overflow-y: auto;
+
+    // 외부 페이지 스크롤 방지
+    overscroll-behavior-y: contain;
+
+    // 스크롤바로 인한 레이아웃 변경 최소화
+    scrollbar-gutter: stable;
+
+  }
+
+
+  // ========================================
+  // 테이블 기본 설정
+  // ========================================
+  table {
+
+    width: 100%;
+    table-layout: fixed;
+
+    // sticky 헤더의 테두리 표시를 위해 separate 사용
+    border-collapse: separate;
+    border-spacing: 0;
+
+    font-size: 13px;
+    color: #333333;
+
+    background-color: var(--table-background);
+    border-top: 1px solid var(--table-border);
+
+
+    // 접근성용 테이블 제목
+    caption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+
+    // 공통 셀 스타일
+    th,
+    td {
+
+      padding: 8px 12px;
+
+      box-sizing: border-box;
+
+      border-bottom: 1px solid var(--table-border);
+
+      text-align: center;
+      vertical-align: middle;
+
+      overflow-wrap: anywhere;
+
+    }
+
+
+    // ========================================
+    // 테이블 헤더
+    // ========================================
+    thead {
+
+      background-color: var(--table-header);
+
+      th {
+
+        // 스크롤 시 상단 고정
+        position: sticky;
+        top: 0;
+        z-index: 10;
+
+        height: var(--header-height);
+
+        background-color: var(--table-header);
+
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 18px;
+        color: #444444;
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+      }
+
+    }
+
+
+    // ========================================
+    // 테이블 데이터 영역
+    // ========================================
+    tbody {
+
+      tr {
+
+        transition: background-color 0.15s ease;
+
+
+        // 마우스 오버
+        &:hover {
+          background-color: var(--table-hover);
+        }
+
+
+        // 체크박스 선택된 행
+        &.selected {
+          background-color: var(--table-selected);
+        }
+
+      }
+
+
+      td {
+        height: var(--effective-row-height);
+      }
+
+
+      // 카테고리 컬럼
+      td[data-column="category_name"] {
+
+        color: #777777;
+        font-size: 13px;
+        line-height: 1.5;
+
+      }
+
+    }
+
+
+    // 체크박스 컬럼
+    .checkbox-cell {
+
+      padding-left: 2px;
+      padding-right: 2px;
+
+      text-align: center;
+
+    }
+
+  }
+
+
+  // ========================================
+  // 일반 텍스트 출력
+  // ========================================
+  .table-cell-text {
+
+    display: block;
+    width: 100%;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+  }
+
+
+  // ========================================
+  // 체크박스 디자인
+  // ========================================
+  input[type="checkbox"] {
+
+    width: 16px;
+    height: 16px;
+
+    margin: 0;
+
+    accent-color: var(--table-primary);
+    vertical-align: middle;
+
+    cursor: pointer;
+
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+
+    &:focus-visible {
+      outline: 2px solid var(--table-primary);
+      outline-offset: 2px;
+    }
+
+  }
+
+
+  // ========================================
+  // 상품 이미지 + 상품명 + 브랜드명 영역
+  // ========================================
+  .product-info {
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    text-align: left;
+
+  }
+
+
+  // ========================================
+  // 상품 이미지
+  // ========================================
+  .product-image {
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    border: 1px solid var(--table-border);
+    border-radius: 4px;
+
+    background-color: #f5f6f7;
+
+    box-sizing: border-box;
+
+
+    img {
+
+      display: block;
+
+      width: 100%;
+      height: 100%;
+
+    }
+
+  }
+
+
+  // ========================================
+  // 상품 이미지가 없을 경우
+  // ========================================
+  .product-no-image {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 3px;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: #f5f6f7;
+    color: #9ca3af;
+
+
+    svg {
+      flex-shrink: 0;
+    }
+
+
+    span {
+
+      font-size: 8px;
+      font-weight: 500;
+
+      white-space: nowrap;
+
+    }
+
+  }
+
+
+  // ========================================
+  // 상품명 및 브랜드명 영역
+  // ========================================
+  .product-text {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 4px;
+
+    flex: 1;
+    min-width: 0;
+
+  }
+
+
+  // ========================================
+  // 상품명
+  // ========================================
+  .product-name {
+
+    display: block;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    color: #333333;
+
+    font-weight: 600;
+    line-height: 1.4;
+
+
+    // 상품명 클릭 가능할 경우
+    &.clickable {
+
+      width: 100%;
+      padding: 0;
+
+      border: none;
+      background-color: transparent;
+
+      font-family: inherit;
+      text-align: left;
+
+      cursor: pointer;
+
+
+      &:hover {
+
+        color: var(--table-primary);
+        text-decoration: underline;
+
+      }
+
+
+      &:focus-visible {
+
+        outline: 2px solid var(--table-primary);
+        outline-offset: -2px;
+
+      }
+
+    }
+
+  }
+
+
+  // ========================================
+  // 브랜드명
+  // ========================================
+  .product-brand {
+
+    display: block;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    color: #888888;
+
+    font-weight: 400;
+    line-height: 1.4;
+
+  }
+
+
+  // ========================================
+  // 재고 수량
+  // ========================================
+  .product-stock {
+
+    display: block;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    color: #333333;
+
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+
+  }
+
+
+  // ========================================
+  // 데이터가 없을 경우
+  // ========================================
+  .empty-data {
+
+    height: 120px;
+
+    text-align: center;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    color: #999999;
+    background-color: var(--table-background);
+
+  }
+
+
+  // ========================================
+  // 스크롤바 디자인
+  // ========================================
+  scrollbar-width: thin;
+  scrollbar-color: #c5c9ce transparent;
+
+
+  &::-webkit-scrollbar {
+
+    width: 6px;
+    height: 6px;
+
+  }
+
+
+  &::-webkit-scrollbar-track {
+
+    background-color: #f5f5f5;
+
+  }
+
+
+  &::-webkit-scrollbar-thumb {
+
+    background-color: #c5c9ce;
+    border-radius: 10px;
+
+
+    &:hover {
+      background-color: #9299a2;
+    }
+
+  }
+
+
+  &::-webkit-scrollbar-corner {
+    background-color: transparent;
+  }
+
+}

@@ -5,10 +5,9 @@ import AdminProductStatusUpdate from './Admin_Product_Status_Update';
 import ComboBox from "../Common/ComboBox";
 
 function AdminProductList(props) {
+
     const [adminupdate, setAdminupdate] = useState(true);
-
     const [category, setCategory] = useState("");
-
     const categoryOptions = [
         { value: "패션", label: "패션" },
         { value: "뷰티", label: "뷰티" },
