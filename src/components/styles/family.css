@@ -53,7 +53,7 @@ section {
 }
 section .family_top {
   background-color: #FFFFFF;
-  border-radius: 10px;
+  border-radius: 20px;
   height: 650px;
   margin: 0 auto;
   display: flex;
@@ -154,8 +154,8 @@ section .family_top .slide_control button.active {
 }
 section .family_bottom {
   background-color: #FFFFFF;
-  margin-top: 40px;
-  border-radius: 10px;
+  margin-top: 30px;
+  border-radius: 20px;
   padding: 30px;
 }
 section .family_bottom .category_tab {
