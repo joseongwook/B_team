@@ -329,4 +329,6 @@
 .multi-image-upload.disabled .multi-upload-area:hover {
   background: var(--upload-bg);
   border-color: var(--upload-border);
-}/*# sourceMappingURL=MultiImageUpload.css.map */
+}
+
+/*# sourceMappingURL=MultiImageUpload.css.map */

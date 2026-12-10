@@ -13,6 +13,7 @@
   font-size: 15px;
   font-weight: $fw400;
 }
+<<<<<<< HEAD
 
 // input[type=text] {
 //   margin-top: 5px;
@@ -24,6 +25,124 @@
 //   box-sizing: border-box;
 //   line-height: 52px;
 // }
+=======
+.admin_product_regist {
+  input[type=text] {
+    margin-top: 5px;
+    width: 100%;
+    height: 52px;
+    border: 1px solid $colorGr;
+    border-radius: 4px;
+    padding-left: 10px;
+    box-sizing: border-box;
+    line-height: 52px;
+  }
+}
+.AdminProductNotice {
+  box-sizing: border-box;
+
+  .productNotice_form {
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+
+      li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+    }
+
+    .productNotice_form_title {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .productNotice_form_content {
+      flex: 3;
+      min-width: 0;
+    }
+
+    .productNotice_form_title,
+    .productNotice_form_content {
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        height: var(--input-height, 40px);
+        padding: 0 12px;
+        border: 1px solid #d9d9d9;
+        border-radius: 4px;
+        background-color: var(--input-bg, #ffffff);
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+
+        &::placeholder {
+          color: #aaaaaa;
+        }
+
+        &:focus {
+          border-color: #346aff;
+        }
+      }
+    }
+
+    .productNotice_form_delete {
+      flex-shrink: 0;
+
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--input-height, 40px);
+        height: var(--input-height, 40px);
+        border: 1px solid #d9d9d9;
+        border-radius: 4px;
+        background-color: #ffffff;
+        color: #777777;
+        font-size: 22px;
+        cursor: pointer;
+        transition: 0.2s;
+
+        &:hover {
+          color: #e53935;
+          border-color: #e53935;
+          background-color: #fff5f5;
+        }
+      }
+    }
+  }
+
+  .productNotice_insert {
+    margin-top: 12px;
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: var(--input-height, 40px);
+      border: 1px dashed #bdbdbd;
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: #555555;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+
+      &:hover {
+        color: #346aff;
+        border-color: #346aff;
+        background-color: #f5f8ff;
+      }
+    }
+  }
+}
+>>>>>>> main
 
 .admin_product_regist_title{display:flex;justify-content:space-between;width:1600px;margin-top: 31px;margin-left: 34px;
   .admin_product_regist_title_right{
@@ -434,6 +553,58 @@
         font-size: 15px;
         font-weight: $fw600;
         margin-left: 10px;
+      }
+    }
+  }
+}
+
+.product_option {
+  width: 735px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: $colorWh;
+  padding: 33px 34px 33px 34px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  .product_option_search{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid $colorGr;
+    border-top: 1px solid $colorGr;
+    margin-top: 15px;
+    .product_option_search_title {
+      width:200px;
+    }
+    .product_option_search_input{
+      width: 500px;
+      height: 57px;
+      position: relative;
+      input[type=text] {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 47px;
+        border: 1px solid #A7AABC;
+        border-radius: 4px;
+        padding-left: 10px;
+        box-sizing: border-box;
+        line-height: 47px;
+        margin:5px 0;
+      }
+      .product_option_search_icon{
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 20px;
+        width: 20px;
+        height: 20px;
+        color: $colorGr;
+        text-align: center;
       }
     }
   }

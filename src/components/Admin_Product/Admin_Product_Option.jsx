@@ -1,14 +1,25 @@
 import React from 'react';
+import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
+import {faSearch} from "@fortawesome/free-solid-svg-icons";
 
-function AdminProductOption(value, index,onChange) {
+function AdminProductOption() {
     return (
         <div className="product_option">
             <div className="product_option_title">
                 <h2>옵션</h2>
                 <p>등록하려는 옵션을 추가해 주세요.</p>
             </div>
-            <div className="product_option_content">
+            <div className="product_option_search">
+                <div className="product_option_search_title">상품권 / 상품번호 <span className="required">*</span></div>
+                <div className="product_option_search_input">
+                    <input type="text"/>
+                    <FontAwesomeIcon icon={faSearch} className="product_option_search_icon"/>
+                </div>
+            </div>
+            <div className="product_option_item">
+                <div className="product_option_item_group">
 
+                </div>
             </div>
             <div className="product_option_list">
             <h3>선택 상품</h3>
@@ -64,7 +75,7 @@ function AdminProductOption(value, index,onChange) {
             <span>상태 변경 시 상품 운영 이력에 기록되고 고객 화면에 반영됩니다.</span>
             </div>
             <div className="product_status_update_footer">
-            <button type="button" className="btn btn_cancel" onClick={onClose}>취소</button><button type="button" className="btn btn_save">변경 적용</button>
+
 </div>
 </div>
 );
