@@ -28,39 +28,52 @@
 .header {
 	padding: 15px 3.5% 10px;
 	border-bottom: 1px solid $colorGr;
+
 	.lnb_area {
 		.lnb_list {
 			display: flex;
+			align-items: center;
 			gap: 20px;
 			justify-content: flex-end;
-			.className{
-				width:1px;
-				height:12px;
+
+			.line {
+				width: 1px;
+				height: 12px;
 				background: $colorGr;
 			}
 		}
 	}
+
 	.logo_area {
 		width: 160px;
 		height: 39px;
 		margin: $mt1 0;
+
 		img {
 			display: block;
 			width: 100%;
 			object-fit: cover;
 		}
 	}
+
 	.all_menu_wrap {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 	}
+
 	.all_menu_area {
 		display: flex;
+		align-items: center;
 		gap: 60px;
+		flex: 1;
+
 		.all_menu {
 			display: flex;
+			align-items: center;
 			gap: 10px;
+			flex-shrink: 0;
+
 			img {
 				display: block;
 				width: 100%;
@@ -68,23 +81,121 @@
 			}
 		}
 	}
-	.gnb_list_wrap {
-		.gnb_list {
-			display: flex;
-			gap: 60px;
+
+.gnb_list_wrap {
+	flex: 1;
+	max-width: 960px;
+
+	.gnb_list {
+		display: flex;
+		align-items: center;
+
+		li {
+			flex: 1;
+			min-width: 0;
+			text-align: center;
+			white-space: nowrap;
 		}
 	}
+
+	.gnb_mega_menu_wrap {
+		position: fixed;
+		left: 0;
+		top: 210px;
+		width: 100%;
+		z-index: 9999;
+
+		.gnb_mega_inner {
+			padding: 30px 3.5% 50px;
+			background: $colorWh;
+			box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+			height: 40vh;
+
+			.gnb_mega_content{
+				position: relative;
+			}
+		}
+
+		.gnb_mega_wrap {
+			display: flex;
+			align-items: flex-start;
+			margin-left: 144px;
+			max-width: 960px;
+		}
+
+		.gnb_sub_item {
+			flex: 1;
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 12px;
+
+			li {
+				text-align: center;
+				white-space: nowrap;
+
+				a {
+					font-size: $fs14;
+					font-weight: $fw400;
+					color: $colorCh;
+					text-decoration: none;
+
+					&:hover {
+						color: $colorBl;
+						text-decoration: underline;
+						text-underline-offset: 4px;
+					}
+				}
+			}
+		}
+			.gnb_mega_banner {
+				position: absolute;
+				top: 0;
+				right: 0;
+				width: 340px;
+				max-width: 100%;
+
+				.gnb_promo_swiper {
+					width: 100%;
+					border-radius: 8px;
+					overflow: hidden;
+
+					.swiper-slide {
+						a {
+							display: block;
+							width: 100%;
+							height: 100%;
+
+							img {
+								display: block;
+								width: 100%;
+								height: 180px; // 배너 높이 통일 (원하는 비율로 조절)
+								object-fit: cover;
+							}
+						}
+					}
+				}
+			}
+	}
+}
+
+
+
 	.search_area {
 		border: 1px solid $colorGr;
 		border-radius: 24px;
 		padding: 5px 20px;
 	}
+
 	.search_box {
 		button {
 			vertical-align: -4px;
 		}
 	}
 }
+
+
 
 
 /* 하단 푸터 영역 */
@@ -148,6 +259,188 @@ footer {
 	.footer_copy {
 		line-height: $lh_14;
 	}
+}
+
+/* Quickbar */
+.quick_menu_wrap {
+  position: fixed;
+  right: 12px;
+  top:50%;
+	transform: translateY(-50%);
+  z-index: 999;
+  width: 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .quick_menu_box {
+    background: $colorWh;
+    border: 1px solid #d9dee5;
+    border-radius: 10px;
+    padding: 10px 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+
+    .quick_tab_list {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 8px;
+
+      .quick_tab_item {
+        .quick_tab_btn {
+          background: none;
+          border: none;
+          padding: 0;
+          cursor: pointer;
+          font-size: 12px;
+          font-weight: $fw400;
+          color: $colorGr;
+          white-space: nowrap;
+        }
+
+        &.active {
+          .quick_tab_btn {
+            color: $colorBl;
+            font-weight: 700;
+          }
+        }
+      }
+    }
+
+    .quick_empty_box {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 4px;
+      margin-bottom: 8px;
+      background: #f9fafb;
+      border-radius: 8px;
+
+      .quick_empty_txt {
+        font-size: 12px;
+        color: $colorGr;
+        line-height: 1.35;
+        word-break: keep-all;
+      }
+    }
+
+    .quick_slide_area {
+      .quick_product_slide {
+        border-radius: 8px;
+        overflow: hidden;
+
+        .quick_img_box {
+          width: 100%;
+          height: 76px;
+          background: #f6f6f6;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+      }
+
+      .quick_control_wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 6px 0 8px;
+				cursor: pointer;
+
+        button {
+          background: none;
+          border: none;
+          padding: 0;
+          cursor: pointer;
+          color: $colorCh;
+          font-size: 12px;
+          line-height: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &:hover {
+            color: $colorBl;
+          }
+        }
+
+        .quick_toggle {
+          font-size: 10px;
+        }
+      }
+
+      .quick_info_box {
+        margin-bottom: 8px;
+
+        .quick_prd_title {
+          font-size: 12px;
+          color: $colorCh;
+          line-height: 1.3;
+          margin-bottom: 4px;
+          word-break: keep-all;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        .quick_prd_price {
+          display: block;
+          font-size: 14px;
+          font-weight: 700;
+          color: $colorCh;
+
+          .won {
+            font-size: 12px;
+            font-weight: $fw400;
+          }
+        }
+      }
+    }
+
+    .quick_cs_btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 34px;
+      border: 1px solid #cfd6df;
+      border-radius: 8px;
+      background: $colorWh;
+      color: $colorCh;
+      cursor: pointer;
+
+			&:hover{
+				border: 1px solid $colorBl;
+			}
+      .cs_icon {
+				img{
+					width:18px;
+				}
+      }
+    }
+  }
+
+  .quick_top_btn {
+    width: 100%;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: $colorBl;
+    color: $colorWh;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
 }
 
 
