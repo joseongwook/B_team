@@ -1,0 +1,347 @@
+@charset "UTF-8";
+/* font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+/* 폰트 변수 */
+/* 색상 */
+/* 폰트 사이즈 */
+/* margin-top */
+/* margin-bottom */
+/* 폰트 굵기 */
+/* 컨텐츠 사이즈 */
+/* 중앙정렬 */
+/* line-height */
+/* text align */
+/* button style */
+.button {
+  display: flex;
+  margin: 0 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border: 1px solid #d9dce2;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.button:hover {
+  background-color: #222222;
+  color: #FFFFFF;
+}
+
+@font-face {
+  font-family: "SUIT Variable";
+  src: url("../../assets/fonts/SUIT-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GmarketSans";
+  src: url("../../assets/fonts/GmarketSansMedium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+section {
+  margin: 0 auto;
+  width: 1600px;
+}
+section .family_top {
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  height: 650px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+section .family_top > h2, section .family_top > p {
+  width: 80%;
+  text-align: left;
+}
+section .family_top > h2 {
+  margin: 30px 0 10px;
+}
+section .family_top > p {
+  margin: 0 0 20px;
+}
+section .family_top .banner {
+  display: flex;
+  width: 80%;
+  height: 60%;
+  flex-shrink: 0;
+  background-color: #FFFFFF;
+  border: 1px solid #A7AABC;
+  border-radius: 15px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+section .family_top .banner .banner_L {
+  width: 60%;
+  min-width: 0;
+  padding: 0 60px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+section .family_top .banner .banner_L > p {
+  margin: 0;
+  color: #434656;
+  text-align: left;
+  font-family: "SUIT Variable";
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+section .family_top .banner .banner_L > p span {
+  display: block;
+}
+section .family_top .banner .banner_L > p span:first-of-type {
+  margin-top: 30px;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -1.5px;
+}
+section .family_top .banner .banner_L > p span:last-of-type {
+  margin-top: 30px;
+  color: #A7AABC;
+  font-family: "Poppins";
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.5px;
+}
+section .family_top .banner .banner_R {
+  width: 40%;
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 15px;
+}
+section .family_top .banner .banner_R img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+section .family_top .slide_control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 30px;
+}
+section .family_top .slide_control button {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: none;
+  border-radius: 50px;
+  background-color: #D5D7DC;
+  cursor: pointer;
+  transition: width 0.3s, background-color 0.3s;
+}
+section .family_top .slide_control button.active {
+  width: 78px;
+  background-color: #A7AABC;
+}
+section .family_bottom {
+  background-color: #FFFFFF;
+  margin-top: 40px;
+  border-radius: 10px;
+  padding: 30px;
+}
+section .family_bottom .category_tab {
+  display: flex;
+  width: 80%;
+  margin: 40px 0;
+}
+section .family_bottom .category_tab .category_btn {
+  flex: 1;
+  height: 40px;
+  background: transparent;
+  border: none;
+  box-sizing: border-box;
+  border-bottom: 4px solid #A7AABC;
+  color: #A7AABC;
+  cursor: pointer;
+  font-family: "SUIT Variable";
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+section .family_bottom .category_tab .category_btn.active {
+  color: #434656;
+  border-bottom-color: #434656;
+}
+section .family_bottom .bottom_main {
+  display: flex;
+  width: 100%;
+}
+section .family_bottom .bottom_main .bottom_L {
+  width: 15%;
+  margin-right: 20px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+section .family_bottom .bottom_main .bottom_L .filter {
+  position: sticky;
+  top: 10px;
+}
+section .family_bottom .bottom_main .bottom_L .filter p {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+section .family_bottom .bottom_main .bottom_L .filter .filter_box {
+  background-color: #FFFFFF;
+  border: 1px solid #A7AABC;
+  border-radius: 15px;
+  box-sizing: border-box;
+  padding: 20px;
+  min-height: 1200px;
+  margin-top: 30px;
+}
+section .family_bottom .bottom_main .bottom_L .filter .filter_box dl dt, section .family_bottom .bottom_main .bottom_L .filter .filter_box dl dd {
+  height: 70px;
+  line-height: 70px;
+  border-bottom: 1px solid #A7AABC;
+  font-weight: 700;
+}
+section .family_bottom .bottom_main .bottom_L .filter .filter_box dl dt {
+  font-size: 1.375rem;
+}
+section .family_bottom .bottom_main .bottom_L .filter .filter_box dl dd {
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+section .family_bottom .bottom_main .bottom_R {
+  flex: 1;
+  min-width: 0;
+}
+section .family_bottom .bottom_main .bottom_R .filter_btn {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+section .family_bottom .bottom_main .bottom_R .filter_btn button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 145px;
+  height: 50px;
+  padding: 0;
+  border-radius: 50px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+section .family_bottom .bottom_main .bottom_R .filter_btn button:first-child {
+  background-color: #FFFFFF;
+  border: 1px solid #E6F4F1;
+  font-weight: bold;
+}
+section .family_bottom .bottom_main .bottom_R .filter_btn button:last-child {
+  background-color: #E6F4F1;
+}
+section .family_bottom .bottom_main .bottom_R .filter_btn button img {
+  display: block;
+  height: 60%;
+  width: auto;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+section .family_bottom .bottom_main .bottom_R .category_content {
+  width: 100%;
+}
+section .product_list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 20px;
+  width: 100%;
+}
+section .product_list .product_card {
+  width: 100%;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+section .product_list .product_img {
+  position: relative;
+}
+section .product_list .product_img .rocket_badge {
+  position: absolute;
+  width: 130px;
+  padding: 10px 15px;
+  background-color: #FFFFFF;
+  top: 0px;
+}
+section .product_list .product_img .cart_btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #FFFFFF;
+  padding: 15px;
+  border-radius: 50px;
+}
+section .product_list .product_img .discount {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  line-height: 1;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background-color: #FF6E8C;
+  color: #FFFFFF;
+  font-size: 1.625rem;
+  font-weight: 600;
+}
+section .product_info {
+  padding-top: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+section .product_info .product_top {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+section .product_info .product_bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: auto;
+}
+section .product_info .product_bottom .rating {
+  display: flex;
+  height: 20px;
+}
+section .product_info .product_bottom .rating img {
+  margin-right: 5px;
+}
+section .product_info .product_bottom .price_wrap {
+  text-align: right;
+}
+section .product_info .product_bottom .price_wrap .original_price {
+  color: #A7AABC;
+  font-size: 1.25rem;
+}
+section .product_info .product_bottom .price_wrap .price {
+  color: #D00000;
+  font-size: 1.625rem;
+  font-weight: 500;
+}/*# sourceMappingURL=family.css.map */

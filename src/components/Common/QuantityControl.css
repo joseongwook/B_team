@@ -25,7 +25,9 @@
   height: 100%;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
 }
 .quantity-control .quantity-btn {
   position: relative;
@@ -73,6 +75,4 @@
   background-color: currentColor;
   border-radius: 1px;
   transform: translate(-50%, -50%);
-}
-
-/*# sourceMappingURL=QuantityControl.css.map */
+}/*# sourceMappingURL=QuantityControl.css.map */

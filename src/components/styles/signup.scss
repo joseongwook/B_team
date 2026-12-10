@@ -35,9 +35,8 @@
   position: relative;
   width: 480px;
   max-width: 100%;
-  min-height: 100vh;
   margin: $auto;
-  padding: 30px 0;
+  padding: 100px 0;
   box-sizing: border-box;
   text-align: $txt_center;
   font-family: $fontSuit;
@@ -65,6 +64,7 @@
   .signUp_top {
     width: 100%;
     text-align: center;
+    margin-top: 20px;
 
     // 회원정보 입력 안내
     p {
@@ -212,6 +212,7 @@
     // ----------------------------------
 
     .agree_all {
+      margin-top: 20px;
       margin-bottom: 20px;
 
       // 전체 동의 제목
@@ -286,6 +287,7 @@
       background: $colorBl;
       color: $colorWh;
       cursor: pointer;
+      margin-top: 20px;
 
       font: {
         family: $fontSuit;
