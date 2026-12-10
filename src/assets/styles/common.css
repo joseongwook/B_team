@@ -127,7 +127,6 @@
 .header .gnb_list_wrap .gnb_mega_menu_wrap {
   position: fixed;
   left: 0;
-  top: 210px;
   width: 100%;
   z-index: 9999;
 }
@@ -135,7 +134,7 @@
   padding: 30px 3.5% 50px;
   background: #FFFFFF;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-  height: 40vh;
+  height: 45vh;
 }
 .header .gnb_list_wrap .gnb_mega_menu_wrap .gnb_mega_inner .gnb_mega_content {
   position: relative;
@@ -194,12 +193,153 @@
      object-fit: cover;
 }
 .header .search_area {
+  position: relative;
   border: 1px solid #A7AABC;
   border-radius: 24px;
   padding: 5px 20px;
 }
-.header .search_box button {
+.header .search_area .search_box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.header .search_area .search_box .search_input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.875rem;
+  color: #434656;
+}
+.header .search_area .search_box button {
   vertical-align: -4px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.header .search_area .search_dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  width: 720px;
+  height: 30vh;
+  right: 0;
+  padding: 24px 28px 18px;
+  background: #FFFFFF;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  z-index: 9999;
+}
+.header .search_area .search_dropdown .search_dropdown_body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 36px;
+}
+.header .search_area .search_dropdown .recent_search_box {
+  flex: 1;
+  min-width: 0;
+}
+.header .search_area .search_dropdown .recent_search_box .recent_search_title {
+  margin-bottom: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #434656;
+}
+.header .search_area .search_dropdown .recent_search_box .recent_search_list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.header .search_area .search_dropdown .recent_search_box .recent_search_list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.header .search_area .search_dropdown .recent_search_box .recent_search_list li .recent_keyword_btn {
+  flex: 1;
+  text-align: left;
+  font-size: 0.875rem;
+  color: #8c8c8c;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.header .search_area .search_dropdown .recent_search_box .recent_search_list li .recent_keyword_btn:hover {
+  color: #434656;
+}
+.header .search_area .search_dropdown .recent_search_box .recent_search_list li .recent_delete_btn {
+  font-size: 15px;
+  line-height: 1;
+  color: #555;
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+.header .search_area .search_dropdown .recent_search_box .recent_search_list li .recent_delete_btn:hover {
+  color: #434656;
+}
+.header .search_area .search_dropdown .recent_search_box .recent_empty_text {
+  font-size: 0.875rem;
+  color: #999;
+}
+.header .search_area .search_dropdown .recommend_tag_box {
+  flex: 1.2;
+  padding-top: 28px;
+}
+.header .search_area .search_dropdown .recommend_tag_box .recommend_tag_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.header .search_area .search_dropdown .recommend_tag_box .recommend_tag_list li {
+  flex: 0 0 calc((100% - 20px) / 3);
+  min-width: 0;
+}
+.header .search_area .search_dropdown .recommend_tag_box .recommend_tag_list li .recommend_tag_btn {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #2f80ed;
+  background: #FFFFFF;
+  border: 1px solid #90c2ff;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.header .search_area .search_dropdown .recommend_tag_box .recommend_tag_list li .recommend_tag_btn:hover {
+  background: #f0f7ff;
+}
+.header .search_area .search_dropdown .search_dropdown_footer {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28px;
+  padding-top: 10px;
+}
+.header .search_area .search_dropdown .search_dropdown_footer .search_clear_all_btn,
+.header .search_area .search_dropdown .search_dropdown_footer .search_close_btn {
+  font-size: 0.875rem;
+  color: #777;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.header .search_area .search_dropdown .search_dropdown_footer .search_clear_all_btn:hover,
+.header .search_area .search_dropdown .search_dropdown_footer .search_close_btn:hover {
+  color: #434656;
 }
 
 /* 하단 푸터 영역 */
