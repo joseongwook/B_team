@@ -16,7 +16,7 @@ import MainReorderimg05 from '../images/main/main_reorder_img05.jpg';
 import MainReorderimg06 from '../images/main/main_reorder_img06.jpg';
 import MainReorderimg07 from '../images/main/main_reorder_img07.jpg';
 import MainReorderimg08 from '../images/main/main_reorder_img08.jpg';
-const TARGET_PATH = '/product_detail_baby';
+const TARGET_PATH = 'sub/product_detail_baby';
 
 function Contents01() {
   return (
