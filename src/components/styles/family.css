@@ -47,11 +47,11 @@
   font-style: normal;
   font-display: swap;
 }
-section {
+.family_page {
   margin: 0 auto;
   width: 1600px;
 }
-section .family_top {
+.family_page .family_top {
   background-color: #FFFFFF;
   border-radius: 10px;
   height: 650px;
@@ -60,17 +60,17 @@ section .family_top {
   flex-direction: column;
   align-items: center;
 }
-section .family_top > h2, section .family_top > p {
+.family_page .family_top > h2, .family_page .family_top > p {
   width: 80%;
   text-align: left;
 }
-section .family_top > h2 {
+.family_page .family_top > h2 {
   margin: 30px 0 10px;
 }
-section .family_top > p {
+.family_page .family_top > p {
   margin: 0 0 20px;
 }
-section .family_top .banner {
+.family_page .family_top .banner {
   display: flex;
   width: 80%;
   height: 60%;
@@ -81,7 +81,7 @@ section .family_top .banner {
   box-sizing: border-box;
   overflow: hidden;
 }
-section .family_top .banner .banner_L {
+.family_page .family_top .banner .banner_L {
   width: 60%;
   min-width: 0;
   padding: 0 60px;
@@ -90,7 +90,7 @@ section .family_top .banner .banner_L {
   flex-direction: column;
   justify-content: center;
 }
-section .family_top .banner .banner_L > p {
+.family_page .family_top .banner .banner_L > p {
   margin: 0;
   color: #434656;
   text-align: left;
@@ -98,17 +98,17 @@ section .family_top .banner .banner_L > p {
   font-size: 1.125rem;
   font-weight: 600;
 }
-section .family_top .banner .banner_L > p span {
+.family_page .family_top .banner .banner_L > p span {
   display: block;
 }
-section .family_top .banner .banner_L > p span:first-of-type {
+.family_page .family_top .banner .banner_L > p span:first-of-type {
   margin-top: 30px;
   font-size: 48px;
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: -1.5px;
 }
-section .family_top .banner .banner_L > p span:last-of-type {
+.family_page .family_top .banner .banner_L > p span:last-of-type {
   margin-top: 30px;
   color: #A7AABC;
   font-family: "Poppins";
@@ -117,28 +117,28 @@ section .family_top .banner .banner_L > p span:last-of-type {
   line-height: 1.5;
   letter-spacing: -0.5px;
 }
-section .family_top .banner .banner_R {
+.family_page .family_top .banner .banner_R {
   width: 40%;
   height: 100%;
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 15px;
 }
-section .family_top .banner .banner_R img {
+.family_page .family_top .banner .banner_R img {
   display: block;
   width: 100%;
   height: 100%;
   -o-object-fit: cover;
      object-fit: cover;
 }
-section .family_top .slide_control {
+.family_page .family_top .slide_control {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 7px;
   margin-top: 30px;
 }
-section .family_top .slide_control button {
+.family_page .family_top .slide_control button {
   width: 15px;
   height: 15px;
   padding: 0;
@@ -148,22 +148,22 @@ section .family_top .slide_control button {
   cursor: pointer;
   transition: width 0.3s, background-color 0.3s;
 }
-section .family_top .slide_control button.active {
+.family_page .family_top .slide_control button.active {
   width: 78px;
   background-color: #A7AABC;
 }
-section .family_bottom {
+.family_page .family_bottom {
   background-color: #FFFFFF;
   margin-top: 40px;
   border-radius: 10px;
   padding: 30px;
 }
-section .family_bottom .category_tab {
+.family_page .family_bottom .category_tab {
   display: flex;
   width: 80%;
   margin: 40px 0;
 }
-section .family_bottom .category_tab .category_btn {
+.family_page .family_bottom .category_tab .category_btn {
   flex: 1;
   height: 40px;
   background: transparent;
@@ -176,29 +176,29 @@ section .family_bottom .category_tab .category_btn {
   font-weight: 600;
   font-size: 1.125rem;
 }
-section .family_bottom .category_tab .category_btn.active {
+.family_page .family_bottom .category_tab .category_btn.active {
   color: #434656;
   border-bottom-color: #434656;
 }
-section .family_bottom .bottom_main {
+.family_page .family_bottom .bottom_main {
   display: flex;
   width: 100%;
 }
-section .family_bottom .bottom_main .bottom_L {
+.family_page .family_bottom .bottom_main .bottom_L {
   width: 15%;
   margin-right: 20px;
   flex-shrink: 0;
   align-self: stretch;
 }
-section .family_bottom .bottom_main .bottom_L .filter {
+.family_page .family_bottom .bottom_main .bottom_L .filter {
   position: sticky;
   top: 10px;
 }
-section .family_bottom .bottom_main .bottom_L .filter p {
+.family_page .family_bottom .bottom_main .bottom_L .filter p {
   font-size: 1.25rem;
   font-weight: 600;
 }
-section .family_bottom .bottom_main .bottom_L .filter .filter_box {
+.family_page .family_bottom .bottom_main .bottom_L .filter .filter_box {
   background-color: #FFFFFF;
   border: 1px solid #A7AABC;
   border-radius: 15px;
@@ -207,24 +207,24 @@ section .family_bottom .bottom_main .bottom_L .filter .filter_box {
   min-height: 1200px;
   margin-top: 30px;
 }
-section .family_bottom .bottom_main .bottom_L .filter .filter_box dl dt, section .family_bottom .bottom_main .bottom_L .filter .filter_box dl dd {
+.family_page .family_bottom .bottom_main .bottom_L .filter .filter_box dl dt, .family_page .family_bottom .bottom_main .bottom_L .filter .filter_box dl dd {
   height: 70px;
   line-height: 70px;
   border-bottom: 1px solid #A7AABC;
   font-weight: 700;
 }
-section .family_bottom .bottom_main .bottom_L .filter .filter_box dl dt {
+.family_page .family_bottom .bottom_main .bottom_L .filter .filter_box dl dt {
   font-size: 1.375rem;
 }
-section .family_bottom .bottom_main .bottom_L .filter .filter_box dl dd {
+.family_page .family_bottom .bottom_main .bottom_L .filter .filter_box dl dd {
   font-size: 1.125rem;
   cursor: pointer;
 }
-section .family_bottom .bottom_main .bottom_R {
+.family_page .family_bottom .bottom_main .bottom_R {
   flex: 1;
   min-width: 0;
 }
-section .family_bottom .bottom_main .bottom_R .filter_btn {
+.family_page .family_bottom .bottom_main .bottom_R .filter_btn {
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -232,7 +232,7 @@ section .family_bottom .bottom_main .bottom_R .filter_btn {
   width: 100%;
   margin-bottom: 20px;
 }
-section .family_bottom .bottom_main .bottom_R .filter_btn button {
+.family_page .family_bottom .bottom_main .bottom_R .filter_btn button {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -243,47 +243,47 @@ section .family_bottom .bottom_main .bottom_R .filter_btn button {
   box-sizing: border-box;
   cursor: pointer;
 }
-section .family_bottom .bottom_main .bottom_R .filter_btn button:first-child {
+.family_page .family_bottom .bottom_main .bottom_R .filter_btn button:first-child {
   background-color: #FFFFFF;
   border: 1px solid #E6F4F1;
   font-weight: bold;
 }
-section .family_bottom .bottom_main .bottom_R .filter_btn button:last-child {
+.family_page .family_bottom .bottom_main .bottom_R .filter_btn button:last-child {
   background-color: #E6F4F1;
 }
-section .family_bottom .bottom_main .bottom_R .filter_btn button img {
+.family_page .family_bottom .bottom_main .bottom_R .filter_btn button img {
   display: block;
   height: 60%;
   width: auto;
   -o-object-fit: contain;
      object-fit: contain;
 }
-section .family_bottom .bottom_main .bottom_R .category_content {
+.family_page .family_bottom .bottom_main .bottom_R .category_content {
   width: 100%;
 }
-section .product_list {
+.family_page .product_list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px 20px;
   width: 100%;
 }
-section .product_list .product_card {
+.family_page .product_list .product_card {
   width: 100%;
   min-height: 520px;
   display: flex;
   flex-direction: column;
 }
-section .product_list .product_img {
+.family_page .product_list .product_img {
   position: relative;
 }
-section .product_list .product_img .rocket_badge {
+.family_page .product_list .product_img .rocket_badge {
   position: absolute;
   width: 130px;
   padding: 10px 15px;
   background-color: #FFFFFF;
   top: 0px;
 }
-section .product_list .product_img .cart_btn {
+.family_page .product_list .product_img .cart_btn {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -291,7 +291,7 @@ section .product_list .product_img .cart_btn {
   padding: 15px;
   border-radius: 50px;
 }
-section .product_list .product_img .discount {
+.family_page .product_list .product_img .discount {
   position: absolute;
   width: 80px;
   height: 80px;
@@ -309,39 +309,43 @@ section .product_list .product_img .discount {
   font-size: 1.625rem;
   font-weight: 600;
 }
-section .product_info {
+.family_page .product_info {
   padding-top: 10px;
   position: relative;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
-section .product_info .product_top {
-  font-size: 1.125rem;
-  font-weight: 600;
+.family_page .product_info .product_top font {
+  size: 1.125rem;
+  weight: 600;
 }
-section .product_info .product_bottom {
+.family_page .product_info .product_bottom {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   margin-top: auto;
 }
-section .product_info .product_bottom .rating {
+.family_page .product_info .product_bottom .rating {
   display: flex;
   height: 20px;
 }
-section .product_info .product_bottom .rating img {
+.family_page .product_info .product_bottom .rating img {
   margin-right: 5px;
 }
-section .product_info .product_bottom .price_wrap {
+.family_page .product_info .product_bottom .price_wrap {
   text-align: right;
 }
-section .product_info .product_bottom .price_wrap .original_price {
+.family_page .product_info .product_bottom .price_wrap .original_price {
   color: #A7AABC;
-  font-size: 1.25rem;
 }
-section .product_info .product_bottom .price_wrap .price {
+.family_page .product_info .product_bottom .price_wrap .original_price font {
+  size: 1.25rem;
+}
+.family_page .product_info .product_bottom .price_wrap .price {
   color: #D00000;
-  font-size: 1.625rem;
-  font-weight: 500;
+}
+.family_page .product_info .product_bottom .price_wrap .price font {
+  size: 1.625rem;
+  weight: 500;
 }/*# sourceMappingURL=family.css.map */

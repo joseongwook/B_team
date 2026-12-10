@@ -18,7 +18,7 @@
   font-display: swap;
 }
 
-section{
+.family_page{
   margin: $auto;
   width: 1600px;
 
@@ -353,7 +353,7 @@ section{
     flex: 1;
 
     .product_top{
-      font:{
+      font{
         size:$fs18;
         weight:$fw600;
       }
@@ -378,14 +378,14 @@ section{
         text-align: right;
         .original_price{
           color: $colorGr;
-          font:{
+          font{
             size:$fs20;
           }
         }
 
         .price{
           color: $colorDr;
-          font:{
+          font{
             size:$fs26;
             weight:$fw500;
           }

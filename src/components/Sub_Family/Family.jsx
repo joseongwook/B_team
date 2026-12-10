@@ -268,290 +268,287 @@ function Family() {
   return (
     <>
       <main>
-      <section className="section_wrap family_page">
+        <section className="section_wrap family_page">
+          {/* 상단 */}
+          <div className="family_top">
+            <h2>패밀리</h2>
+            <a href="#none">패밀리 <span>&gt;</span> 유아용품 <span>&gt;</span> 기저귀</a>
 
-        {/* 상단 */}
+            {/* 메인 배너 */}
+            <div className="banner">
+              <div className="banner_L">
+                <p>
+                  브랜드가 아니다. 소비자다.
 
-        <div className="family_top">
+                  <span>
+                    노브랜드<br />
+                    팬티형 아기기저귀
+                  </span>
 
-          <h2>패밀리</h2>
-          <p>패밀리 &gt; 유아용품 &gt; 기저귀</p>
-
-          {/* 메인 배너 */}
-          <div className="banner">
-            <div className="banner_L">
-              <p>
-                브랜드가 아니다. 소비자다.
-
-                <span>
-                  노브랜드<br />
-                  팬티형 아기기저귀
-                </span>
-
-                <span>
-                  Baby pull up Diapers
-                </span>
-              </p>
-            </div>
-            
-            <div className="banner_R">
-            <img
-              src={product1}
-              alt="노브랜드 기저귀"
-            />
-            </div>
-          </div>
-
-          {/* 배너 페이지네이션 */}
-          <div className="slide_control">
-            {[0, 1, 2, 3].map((item) => (
-              <button
-                type="button"
-                key={item}
-                className={slide === item ? 'active' : ''}
-                onClick={() => setSlide(item)}
-                aria-label={`${item + 1}번 슬라이드`}
-                aria-pressed={slide === item}
+                  <span>
+                    Baby pull up Diapers
+                  </span>
+                </p>
+              </div>
+              
+              <div className="banner_R">
+              <img
+                src={product1}
+                alt="노브랜드 기저귀"
               />
-            ))}
-          </div>
+              </div>
+            </div>
 
-        </div>
-
-
-        {/* 하단 */}
-
-        <div className="family_bottom">
-
-          {/* 카테고리 탭 */}
-          <div className="category_tab">
-
-            {categories.map((item) => (
-              <button
-                type="button"
-                key={item.id}
-                className={`category_btn ${
-                  categoryTab === item.id ? 'active' : ''
-                }`}
-                onClick={() => setCategoryTab(item.id)}
-                aria-pressed={categoryTab === item.id}
-              >
-                {item.name}
-              </button>
-            ))}
+            {/* 배너 페이지네이션 */}
+            <div className="slide_control">
+              {[0, 1, 2, 3].map((item) => (
+                <button
+                  type="button"
+                  key={item}
+                  className={slide === item ? 'active' : ''}
+                  onClick={() => setSlide(item)}
+                  aria-label={`${item + 1}번 슬라이드`}
+                  aria-pressed={slide === item}
+                />
+              ))}
+            </div>
 
           </div>
 
-          <div className="bottom_main">
-            {/* 공통 - 필터 */}
-            <div className="bottom_L">
-              <div className="filter">
-                <p>필터</p>
-                <div className="filter_box">
-                  <dl>
-                    <dt>필터</dt>
-                    <dd>단계/크기</dd>
-                    <dd>형태</dd>
-                    <dd>가격</dd>
-                    <dd>브랜드</dd>
-                    <dd>성별</dd>
-                    <dd>계절</dd>
-                    <dd>색상</dd>
-                  </dl>
+
+          {/* 하단 */}
+
+          <div className="family_bottom">
+
+            {/* 카테고리 탭 */}
+            <div className="category_tab">
+
+              {categories.map((item) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  className={`category_btn ${
+                    categoryTab === item.id ? 'active' : ''
+                  }`}
+                  onClick={() => setCategoryTab(item.id)}
+                  aria-pressed={categoryTab === item.id}
+                >
+                  {item.name}
+                </button>
+              ))}
+
+            </div>
+
+            <div className="bottom_main">
+              {/* 공통 - 필터 */}
+              <div className="bottom_L">
+                <div className="filter">
+                  <p>필터</p>
+                  <div className="filter_box">
+                    <dl>
+                      <dt>필터</dt>
+                      <dd>단계/크기</dd>
+                      <dd>형태</dd>
+                      <dd>가격</dd>
+                      <dd>브랜드</dd>
+                      <dd>성별</dd>
+                      <dd>계절</dd>
+                      <dd>색상</dd>
+                    </dl>
+                  </div>
+
+                </div>
+              </div>
+
+              <div className="bottom_R">
+                {/* 공통 - 위쪽 버튼 */}
+                <div className="filter_btn">
+                  <button
+                    type="button"
+                    className="array_btn"
+                    aria-label="정렬기준"
+                  >
+                    추천순
+                  </button>
+                  <button
+                    type="button"
+                    className="array_btn"
+                    aria-label="정렬"
+                  >
+                    <img src={array} alt="정렬" />
+                  </button>
                 </div>
 
-              </div>
-            </div>
+                {/* 카테고리별 컨텐츠 */}
+                <div className="category_content">
 
-            <div className="bottom_R">
-              {/* 공통 - 위쪽 버튼 */}
-              <div className="filter_btn">
-                <button
-                  type="button"
-                  className="array_btn"
-                  aria-label="정렬기준"
-                >
-                  추천순
-                </button>
-                <button
-                  type="button"
-                  className="array_btn"
-                  aria-label="정렬"
-                >
-                  <img src={array} alt="정렬" />
-                </button>
-              </div>
+                  {/* 전체 */}
+                  {categoryTab === 1 && (
+                    <div className="category_all">
+                      <p>전체</p>
+                    </div>
+                  )}
 
-              {/* 카테고리별 컨텐츠 */}
-              <div className="category_content">
+                  {/* 기저귀 */}
+                  {categoryTab === 2 && (
+                    <div className="category_diaper">
 
-                {/* 전체 */}
-                {categoryTab === 1 && (
-                  <div className="category_all">
-                    <p>전체</p>
-                  </div>
-                )}
+                      <div className="product_list">
 
-                {/* 기저귀 */}
-                {categoryTab === 2 && (
-                  <div className="category_diaper">
+                        {diaperProducts.map((item) => (
+                          <div className="product_card" key={item.id}>
 
-                    <div className="product_list">
+                            {/* 상품 이미지 영역 */}
+                            <div className="product_img">
 
-                      {diaperProducts.map((item) => (
-                        <div className="product_card" key={item.id}>
-
-                          {/* 상품 이미지 영역 */}
-                          <div className="product_img">
-
-                            <img
-                              className="product_photo"
-                              src={item.image}
-                              alt={item.name}
-                            />
-
-                            {/* 로켓배송 배지 */}
-                            {item.rocket && (
                               <img
-                                className="rocket_badge"
-                                src={rocket}
-                                alt="로켓배송"
+                                className="product_photo"
+                                src={item.image}
+                                alt={item.name}
                               />
-                            )}
 
-                            {/* 장바구니 버튼 */}
-                            <button
-                              type="button"
-                              className="cart_btn"
-                              aria-label="장바구니 담기"
-                            >
-                              <img
-                                className="cart_badge"
-                                src={cart}
-                                alt="장바구니 담기"
-                              />
-                            </button>
-
-                            {/* 할인율 */}
-                            {item.discount > 0 && (
-                              <span className="discount">
-                                {item.discount}%
-                              </span>
-                            )}
-
-                          </div>
-
-
-                          {/* 상품 정보 영역 */}
-                          <div className="product_info">
-
-                            <div className="product_top">
-                              {/* 브랜드 */}
-                              {item.brand && (
-                                <p className="brand">
-                                  {item.brand}
-                                </p>
+                              {/* 로켓배송 배지 */}
+                              {item.rocket && (
+                                <img
+                                  className="rocket_badge"
+                                  src={rocket}
+                                  alt="로켓배송"
+                                />
                               )}
 
-                              {/* 상품명 */}
-                              <p className="product_name">
-                                {item.name}
-                              </p>
+                              {/* 장바구니 버튼 */}
+                              <button
+                                type="button"
+                                className="cart_btn"
+                                aria-label="장바구니 담기"
+                              >
+                                <img
+                                  className="cart_badge"
+                                  src={cart}
+                                  alt="장바구니 담기"
+                                />
+                              </button>
+
+                              {/* 할인율 */}
+                              {item.discount > 0 && (
+                                <span className="discount">
+                                  {item.discount}%
+                                </span>
+                              )}
+
                             </div>
 
 
-                            {/* 하단 별점 및 가격 */}
-                            <div className="product_bottom">
+                            {/* 상품 정보 영역 */}
+                            <div className="product_info">
 
-                              {/* 별점 및 리뷰 */}
-                              <div className="rating">
-                                <img
-                                className="rating_badge"
-                                src={star}
-                                alt="별점"
-                              />
+                              <div className="product_top">
+                                {/* 브랜드 */}
+                                {item.brand && (
+                                  <p className="brand">
+                                    {item.brand}
+                                  </p>
+                                )}
 
-                                <span>
-                                  {item.rating.toFixed(1)}
-                                </span>
-
-                                <span className="review">
-                                  ({item.review.toLocaleString()})
-                                </span>
+                                {/* 상품명 */}
+                                <p className="product_name">
+                                  {item.name}
+                                </p>
                               </div>
 
 
-                              {/* 가격 */}
-                              <div className="price_wrap">
+                              {/* 하단 별점 및 가격 */}
+                              <div className="product_bottom">
 
-                                {item.originalPrice > item.price && (
-                                  <del className="original_price">
-                                    {item.originalPrice.toLocaleString()}원
-                                  </del>
-                                )}
+                                {/* 별점 및 리뷰 */}
+                                <div className="rating">
+                                  <img
+                                  className="rating_badge"
+                                  src={star}
+                                  alt="별점"
+                                />
 
-                                <p className="price">
-                                  <strong>
-                                    {item.price.toLocaleString()}
-                                  </strong>
-                                  원
-                                </p>
+                                  <span>
+                                    {item.rating.toFixed(1)}
+                                  </span>
+
+                                  <span className="review">
+                                    ({item.review.toLocaleString()})
+                                  </span>
+                                </div>
+
+
+                                {/* 가격 */}
+                                <div className="price_wrap">
+
+                                  {item.originalPrice > item.price && (
+                                    <del className="original_price">
+                                      {item.originalPrice.toLocaleString()}원
+                                    </del>
+                                  )}
+
+                                  <p className="price">
+                                    <strong>
+                                      {item.price.toLocaleString()}
+                                    </strong>
+                                    원
+                                  </p>
+
+                                </div>
 
                               </div>
 
                             </div>
 
                           </div>
+                        ))}
 
-                        </div>
-                      ))}
+                      </div>
 
                     </div>
+                  )}
 
-                  </div>
-                )}
+                  {/* 분유 */}
+                  {categoryTab === 3 && (
+                    <div className="category_formula">
+                      <p>분유</p>
+                    </div>
+                  )}
 
-                {/* 분유 */}
-                {categoryTab === 3 && (
-                  <div className="category_formula">
-                    <p>분유</p>
-                  </div>
-                )}
+                  {/* 아기 간식 */}
+                  {categoryTab === 4 && (
+                    <div className="category_snack">
+                      <p>아기 간식</p>
+                    </div>
+                  )}
 
-                {/* 아기 간식 */}
-                {categoryTab === 4 && (
-                  <div className="category_snack">
-                    <p>아기 간식</p>
-                  </div>
-                )}
+                  {/* 유아 식기 / 이유 용품 */}
+                  {categoryTab === 5 && (
+                    <div className="category_tableware">
+                      <p>유아 식기 / 이유 용품</p>
+                    </div>
+                  )}
 
-                {/* 유아 식기 / 이유 용품 */}
-                {categoryTab === 5 && (
-                  <div className="category_tableware">
-                    <p>유아 식기 / 이유 용품</p>
-                  </div>
-                )}
+                  {/* 유아 장난감 */}
+                  {categoryTab === 6 && (
+                    <div className="category_toy">
+                      <p>유아 장난감</p>
+                    </div>
+                  )}
 
-                {/* 유아 장난감 */}
-                {categoryTab === 6 && (
-                  <div className="category_toy">
-                    <p>유아 장난감</p>
-                  </div>
-                )}
-
-                {/* 유모차 */}
-                {categoryTab === 7 && (
-                  <div className="category_stroller">
-                    <p>유모차</p>
-                  </div>
-                )}
+                  {/* 유모차 */}
+                  {categoryTab === 7 && (
+                    <div className="category_stroller">
+                      <p>유모차</p>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
+
           </div>
 
-        </div>
-
-      </section>
+        </section>
       </main>
     </>
   );

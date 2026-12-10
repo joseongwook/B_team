@@ -93,6 +93,9 @@
   outline: none;
   transition: border-color 0.2s;
 }
+.AdminProductNotice .productNotice_form .productNotice_form_title input::-moz-placeholder, .AdminProductNotice .productNotice_form .productNotice_form_content input::-moz-placeholder {
+  color: #aaaaaa;
+}
 .AdminProductNotice .productNotice_form .productNotice_form_title input::placeholder,
 .AdminProductNotice .productNotice_form .productNotice_form_content input::placeholder {
   color: #aaaaaa;
@@ -144,31 +147,6 @@
   color: #346aff;
   border-color: #346aff;
   background-color: #f5f8ff;
-}
-
-.admin_product_regist_title {
-  display: flex;
-  justify-content: space-between;
-  width: 1600px;
-  margin-top: 31px;
-  margin-left: 34px;
-}
-.admin_product_regist_title .admin_product_regist_title_right input[type=button] {
-  width: 120px;
-  height: 47px;
-  border-radius: 4px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  box-sizing: border-box;
-  background: #434656;
-  color: #FFFFFF;
-  border: 1px solid #434656;
-}
-.admin_product_regist_title .admin_product_regist_title_right input[type=button]:hover {
-  background: #FFFFFF;
-  color: #434656;
-  border: 1px solid #434656;
 }
 
 .admin_product_regist_flow {
@@ -761,6 +739,4 @@
   height: 20px;
   color: #A7AABC;
   text-align: center;
-}
-
-/*# sourceMappingURL=admin_product_regist.css.map */
+}/*# sourceMappingURL=admin_product_regist.css.map */
