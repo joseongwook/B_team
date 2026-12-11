@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import '../styles/detail_family.css';
 
 import img01 from '../../assets/images/product_detail_family01.jpg';
@@ -7,9 +7,13 @@ import img03 from '../../assets/images/product_detail_family03.jpg';
 import img04 from '../../assets/images/product_detail_family04.jpg';
 import img05 from '../../assets/images/product_detail_family05.jpg';
 import detail from '../../assets/images/product_detail_family.svg';
+import rocket from '../../assets/images/rocket.svg';
 import recommend_A from '../../assets/images/product_detail_family_A.jpg';
 import recommend_B from '../../assets/images/product_detail_family_B.jpg';
 import recommend_C from '../../assets/images/product_detail_family_C.jpg';
+import discount from '../../assets/images/discount.svg';
+import location from '../../assets/images/location.svg';
+import QuantityControl from '../Common/QuantityControl';
 
 function ProductDetailBaby() {
 
@@ -31,6 +35,52 @@ function ProductDetailBaby() {
       block: 'start'
     });
   };
+
+  // 스크롤 위치에 따라 활성화된 탭 변경
+  useEffect(() => {
+
+    const handleScroll = () => {
+
+      const sections = [
+        { tab: 1, ref: detailRef },
+        { tab: 2, ref: infoRef },
+        { tab: 3, ref: reviewRef },
+        { tab: 4, ref: inquiryRef }
+      ];
+
+      let currentTab = 1;
+
+      sections.forEach(section => {
+
+        if (section.ref.current) {
+
+          const top = section.ref.current
+            .getBoundingClientRect().top;
+
+          if (top <= 100) {
+            currentTab = section.tab;
+          }
+
+        }
+
+      });
+
+      setDetailTab(currentTab);
+
+    };
+
+    // 스크롤 이벤트 등록
+    window.addEventListener('scroll', handleScroll);
+
+    // 최초 실행
+    handleScroll();
+
+    // 컴포넌트가 사라질 때 이벤트 제거
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+
+  }, []);
 
   // 상품 이미지 배열
   const productImages = [
@@ -81,7 +131,7 @@ function ProductDetailBaby() {
   ];
 
   //함께 구매하면 좋은 상품
-  const recommend = [
+    const recommend = [
     {
       id: 1,
       img: recommend_A,
@@ -102,6 +152,20 @@ function ProductDetailBaby() {
     }
   ];
 
+  // 옵션 목록
+  const option = [
+    '3단계',
+    '4단계',
+    '5단계'
+  ];
+
+  // 현재 선택된 옵션
+  const [selectedOption, setSelectedOption] = useState('4단계');
+
+  // 옵션 변경
+  const toggleOption = (item) => {
+    setSelectedOption(item);
+  };
 
   return (
     <>
@@ -309,18 +373,38 @@ function ProductDetailBaby() {
 
               <h3>함께 구매하면 좋은 상품</h3>
 
-              <div className="recommand_list">
+              <div className="recommend_list">
 
                 {recommend.map(item => (
                   <div className="recommend_item" key={item.id}>
 
-                    <img src={item.img} alt={item.title} />
+                    {/* 상품 이미지 영역 */}
+                    <div className="recommend_img">
 
-                    <h4>{item.title}</h4>
+                      <img
+                        className="product_photo"
+                        src={item.img}
+                        alt={item.title}
+                      />
 
-                    <p>
-                      <strong>{item.price.toLocaleString()}</strong>원
-                    </p>
+                      <img
+                        className="rocket_badge"
+                        src={rocket}
+                        alt="로켓배송"
+                      />
+
+                    </div>
+
+                    {/* 상품 정보 영역 */}
+                    <div className="recommend_info">
+
+                      <h4>{item.title}</h4>
+
+                      <p className="recommend_price">
+                        <strong>{item.price.toLocaleString()}</strong> 원
+                      </p>
+
+                    </div>
 
                   </div>
                 ))}
@@ -335,7 +419,151 @@ function ProductDetailBaby() {
               className="detail_content product_inquiry"
               ref={inquiryRef}
             >
-              <h3>교환 반품</h3>
+              <h3>교환 및 반품 안내</h3>
+
+              <table className="return_table">
+
+                <colgroup>
+                  <col style={{ width: '24%' }} />
+                  <col style={{ width: '76%' }} />
+                </colgroup>
+
+                <tbody>
+
+                  {/* 교환 및 반품 신청기간 */}
+                  <tr>
+                    <th scope="row">교환/반품 신청기간</th>
+
+                    <td>
+                      <p>
+                        교환/반품 신청은 배송완료 후 7일 이내에 가능합니다.
+                      </p>
+                      <p>
+                        상품이 표기/광고내용과 다르거나 계약내용과 다른 경우
+                        상품을 받으신 날부터 3개월 이내,
+                      </p>
+                      <p>
+                        또는 사실을 알게 된 날(알 수 있었던 날)부터
+                        30일 이내에 신청 가능합니다.
+                      </p>
+                    </td>
+                  </tr>
+
+
+                  {/* 교환 및 반품 배송비 */}
+                  <tr>
+                    <th scope="row">교환/반품 회수(배송)비용</th>
+
+                    <td>
+                      <p>
+                        상품의 불량/하자 또는 표시광고 및 계약 내용과 다른 경우
+                        해당 상품의 회수(배송)비용은 무료이나,
+                        고객님의 단순변심 및 사이즈/색상 불만에 관련된
+                        교환/반품의 경우 택배비는 고객님 부담입니다.
+                      </p>
+
+                      <p>
+                        ※ 구매 시 선택한 옵션과 수량 또는 프로모션 적용 여부에 따라
+                        반품/교환 배송비가 변경될 수 있습니다.
+                        자세한 반품/교환 배송비는 마이페이지에서
+                        반품/교환 시 확인 가능합니다.
+                      </p>
+
+                      <div className="return_price">
+                        <p>
+                          반품 배송비: 3,000원
+                          (최초 배송비가 무료인 경우, 6,000원 부과)
+                        </p>
+                        <p>교환 배송비: 6,000원</p>
+                      </div>
+
+                      <p>
+                        제주/도서산간 지역은 추가 운임이 발생할 수 있습니다.
+                      </p>
+
+                      <p>
+                        단, 반품/교환 비용은 상품 및 반품/교환 사유에 따라
+                        변경될 수 있으므로 반품/교환 신청 화면에서
+                        확인 부탁드립니다.
+                      </p>
+                    </td>
+                  </tr>
+
+
+                  {/* 교환 및 반품 불가 안내 */}
+                  <tr>
+                    <th scope="row">교환/반품 불가 안내</th>
+
+                    <td>
+                      <strong>
+                        전자상거래 등에서 소비자보호에 관한 법률에 따라
+                        다음의 경우 청약철회 등을 할 수 없습니다.
+                      </strong>
+
+                      <ul className="return_notice">
+                        <li>
+                          고객님이 상품 포장을 개봉하여 사용 또는 설치 완료되어
+                          상품의 가치가 현저히 감소한 경우
+                          <p>(단, 내용 확인을 위한 포장 개봉의 경우는 예외)</p>
+                        </li>
+
+                        <li>
+                          고객님의 단순변심으로 인한 교환/반품 신청이
+                          상품 수령한 날로부터 7일이 경과한 경우
+                        </li>
+
+                        <li>
+                          신선식품(냉장/냉동 포함)을 단순변심/주문착오로
+                          교환/반품 신청하는 경우
+                        </li>
+
+                        <li>
+                          고객님의 사용 또는 일부 소비에 의해
+                          상품의 가치가 현저히 감소한 경우
+                        </li>
+
+                        <li>
+                          시간이 지나 다시 판매하기 곤란할 정도로
+                          재화 등의 가치가 현저히 감소한 경우
+                        </li>
+
+                        <li>
+                          복제가 가능한 재화 등의 포장을 훼손한 경우
+                          (DVD, CD, 도서 등 복제 가능한 상품)
+                        </li>
+
+                        <li>
+                          고객님의 요청에 따라 개별적으로 주문제작되는 상품으로
+                          재판매가 불가능한 경우
+                          (이니셜 표시상품, 사이즈 맞춤상품 등)
+                        </li>
+
+                        <li>
+                          기타, 상품의 교환, 환불 및 상품 결함 등의 보상은
+                          소비자분쟁해결기준(공정거래위원회 고시)에 의함
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+
+                </tbody>
+              </table>
+
+
+              {/* 하단 참고사항 */}
+              <div className="return_caption">
+                <p>
+                  ※ 자세한 내용은 <strong>고객센터</strong>로 문의 부탁드립니다.
+                  (A/S 문의는 제조사로 먼저 문의 시 빠르게 처리 가능합니다.)
+                </p>
+
+                <p>
+                  ※ 전자상거래 등에서의 소비자 보호에 관한 법률에 의한
+                  반품규정이 판매자가 상품상세 페이지 등에서 개별적으로
+                  고지 또는 지정한 반품조건보다 우선합니다.
+                </p>
+              </div>
+
             </div>
 
           </div>
@@ -343,8 +571,103 @@ function ProductDetailBaby() {
 
           {/* ========== 오른쪽 영역 ========== */}
           <div className="detail_R">
-            <p>노브랜드</p>
-            <h2>아기 기저귀 4단계 특대형 28매</h2>
+
+            <section className="R_top">
+
+              <div className="R_icon">
+                <img src={rocket} alt="로켓 배송" />
+
+                <div className="discount">
+                  <img src={discount} alt="할인 특가" />
+                  <p>할인 특가</p>
+                </div>
+              </div>
+
+              <p>노브랜드</p>
+              <h2>아기 기저귀 4단계 특대형 28매</h2>
+
+              <p>
+                <span>★★★★★ </span>
+                4.9 1,284개 후기
+              </p>
+
+            </section>
+
+
+            <section className="R_bottom">
+
+              <p>28% 할인</p>
+              <span>8,380원</span>
+
+              {/* 배송 안내 */}
+              <div className="delivery_info">
+
+                <img
+                  src={location}
+                  alt=""
+                  className="location_icon"
+                />
+
+                <div className="delivery_text">
+                  <p>서울시 관악구</p>
+                  <p>오늘 23시 59분 전에 주문하면 내일 도착해요!</p>
+                </div>
+
+              </div>
+
+
+              {/* 상품 필수정보 */}
+              <h3 className="R_info_title">상품 필수정보</h3>
+
+              <div className="R_info">
+
+                <div className="R_info_L">
+                  <p>권장 체중</p>
+                  <p>소재ㆍ성분</p>
+                  <p>제조ㆍ안전</p>
+                </div>
+
+                <div className="R_info_R">
+                  <p>15~20kg 미만</p>
+                  <p>상세정보 확인</p>
+                  <p>표시사항 확인</p>
+                </div>
+
+              </div>
+
+
+              {/* 옵션 선택 */}
+              <div className="option_wrap">
+                <h3>옵션 선택</h3>
+
+                <ul className="option_list">
+                  {option.map(item => (
+                    <li key={item}>
+                      <button
+                        type="button"
+                        className={`option_btn ${selectedOption === item ? 'active' : ''}`}
+                        onClick={() => toggleOption(item)}
+                        aria-pressed={selectedOption === item}
+                      >
+                        {item}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              
+              <div className="quantity_wrap">
+                <span><p>수량</p><QuantityControl /></span><p>8,380원</p>
+              </div>
+
+              <div className="R_btn_wrap">
+                <button type="button" className="R_cart_btn">장바구니</button>
+                <button type="button" className="R_buy_btn">바로 구매</button>
+              </div>
+
+              </section>
+
+
           </div>
 
         </div>
