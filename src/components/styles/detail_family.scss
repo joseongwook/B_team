@@ -1,0 +1,330 @@
+@charset "utf-8";
+@use '../../assets/styles/variables' as *;
+
+.detail_wrap{
+  display: flex;
+  margin: $auto;
+  width: 100%;
+  max-width: 1600px;
+  gap: 55px;
+  padding-top: 70px;
+
+  .detail_L{
+    width: 945px;
+    padding: 30px;
+    background-color: $colorWh;
+    border: 1px solid $colorPm;
+    border-radius: 15px;
+    box-sizing: border-box;
+
+    .img_wrap {
+      width: 100%;
+
+      // 메인 이미지
+      .main_img {
+        width: 100%;
+        max-height: 490px;
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: $colorWh;
+
+        img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+
+          &.first_img{
+            transform: translateY(-10%);
+          }
+        }
+      }
+
+      // 하단 썸네일 영역
+      .thumbnail_wrap {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 20px 0 40px;
+
+        .thumbnail_btn {
+          width: 20%;
+          height: 100px;
+          padding: 0;
+          box-sizing: border-box;
+          border: 2px solid transparent;
+          border-radius: 10px;
+          overflow: hidden;
+          background-color: $colorWh;
+          cursor: pointer;
+          opacity: 0.5;
+
+          transition: opacity .2s, border-color .2s;
+
+          img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+
+          // 마우스를 올렸을 때
+          &:hover {
+            opacity: 1;
+          }
+
+          // 선택된 이미지
+          &.active {
+            opacity: 1;
+            border-color: $colorPm;
+          }
+        }
+      }
+    }
+
+    .detail_tab {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: $colorWh;
+
+      display: flex;
+
+      .tab_btn {
+        flex: 1;
+        font-size: $fs18;
+        font-weight: $fw700;
+        border-bottom: 5px solid $colorPm;
+        line-height: 50px;
+
+        &.active {
+          color: $colorBl;
+          border-bottom-color: $colorBl;
+        }
+      }
+    }
+
+    .detail_content {
+      scroll-margin-top: 80px;
+      padding: 30px 0;
+
+      img{
+        margin-top: 30px;
+      }
+    }
+      
+    .product_info{
+      width: 100%;
+      padding-top: 30px;
+      border-top: 1px solid $colorGr;
+
+
+      section{
+        width: 100%;
+        display: flex;
+        line-height: 50px;
+        .info_L{
+          font-weight: $fw700;
+          width: 25%;
+        }
+        .info_R{
+          width: 75%;
+        }
+      }
+
+      h2{
+        font-size: $fs20;
+        padding-bottom: 3px;
+        border-bottom: 5px solid $colorCh;
+        box-sizing: border-box;
+        width: 90px;
+        text-align: center;
+        margin: 50px 0px 10px 0px;
+      }
+
+      h2 + p {
+        font-size: $fs14;
+        color: $colorGr;
+        margin: 10px 0 20px;
+        text-indent: 7px;
+      }
+
+      .product_spec {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        color: $colorCh;
+        font-size: $fs18;
+        margin: 30px 0;
+
+        th, td {
+          padding: 20px 15px;
+          text-align: left;
+          vertical-align: middle;
+          border-right: 1px solid $colorGr;
+          border-bottom: 1px solid $colorGr;
+
+          // 가장 오른쪽 테두리 제거
+          &:last-child {
+            border-right: none;
+          }
+        }
+
+        th {
+          font-weight: $fw700;
+        }
+
+        td {
+          font-weight: $fw400;
+        }
+
+        // 가장 아래쪽 테두리 제거
+        tr:last-child {
+          th, td {
+            border-bottom: none;
+          }
+        }
+      }
+    }
+
+    .review_keyword {
+      display: flex;
+      gap: 15px;
+
+      li {
+        flex: 1;
+        min-width: 0;
+
+        .review_btn {
+          width: 100%;
+          height: 42px;
+          padding: 0;
+          box-sizing: border-box;
+          text-align: center;
+          background-color: $colorWh;
+          border: 2px solid $colorGr;
+          border-radius: 50px;
+          font-weight: $fw700;
+          color: $colorCh;
+          cursor: pointer;
+
+          &.active {
+            border-color: $colorBl;
+            background-color: rgba(0, 117, 233, 0.2);
+            color: $colorBl;
+          }
+        }
+      }
+    }
+
+    .review_title {
+
+      // REVIEW
+      > span {
+        font-size: $fs16;
+        font-weight: $fw600;
+        color: $colorBl;
+      }
+
+      // 구매 후기
+      > p:nth-of-type(1) {
+        font-size: $fs26;
+        font-weight: $fw700;
+        margin-top: 10px;
+      }
+
+      // 별점
+      > p:nth-of-type(2) {
+        font-size: $fs18;
+        font-weight: $fw600;
+        line-height: $lh_2;
+
+        span {
+          color: $colorBl;
+        }
+      }
+
+      // 리뷰 키워드 필터
+      > p:nth-of-type(3) {
+        font-size: $fs16;
+        font-weight: $fw700;
+        color: $colorGr;
+        margin: 30px 0px 10px 0px;
+      }
+    }
+
+    .review_list{
+      border-bottom: 1px solid $colorGr;
+      padding-bottom: 30px;
+      .total_view{
+        text-align: right;
+        padding-right: 5px;
+
+        button{
+          text-decoration: underline;
+          display: inline;
+        }
+      }
+      .review_item{
+        border: 1px solid $colorGr;
+        border-radius: 15px;
+        box-sizing: border-box;
+        padding: 20px;
+        margin-bottom: 25px;
+
+        .review_title_wrap{
+          display: flex;
+          font-size: $fs16;
+          margin-bottom: 10px;
+
+          .review_star{
+            margin-right: 5px;
+            color: $colorBl;
+          }
+        }
+      }
+    }
+
+    .product_recommend {
+      .recommand_list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+
+        .recommand_item {
+          min-width: 0;
+
+          img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 10px;
+          }
+
+          h4 {
+            font-size: $fs16;
+            margin: 10px 0;
+          }
+
+          p {
+            font-size: $fs20;
+            text-align: right;
+          }
+        }
+      }
+    }
+  }
+
+  .detail_R{
+    width: 475px;
+    padding: 30px;
+    background-color: $colorWh;
+    border: 1px solid $colorPm;
+    border-radius: 15px;
+    position: sticky;
+    align-self: flex-start;
+    top: 30px;
+    box-sizing: border-box;
+  }
+}
