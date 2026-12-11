@@ -5,32 +5,9 @@
 
 
 // ======================================
-// 01. FONT
-// ======================================
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-
-@font-face {
-  font-family: 'SUIT Variable';
-  src: url('../../assets/fonts/SUIT-Variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'GmarketSans';
-  src: url('../../assets/fonts/GmarketSansMedium.otf') format('opentype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-
-// ======================================
 // 02. 배송 종류 탭
 // ======================================
-
+.blind{border: 0;clip: rect(0 0 0 0); clip-path: inset(50%);width: 1px;height: 1px;margin: -1px;overflow: hidden;padding: 0;position: absolute;white-space: nowrap;}
 .delivery_tab {
   display: flex;
   align-items: center;

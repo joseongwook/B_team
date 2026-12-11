@@ -1,5 +1,5 @@
 // src/components/Sub_OrderPaymentComplete/OrderPaymentComplete.jsx
-import '../styles/OrderPaymentComplete.scss';
+import '../styles/orderpaymentcomplete.scss';
 import rocket from '../../assets/images/order_rocket.svg';
 
 function OrderPaymentComplete() {
