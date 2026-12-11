@@ -121,8 +121,8 @@
 }
 .family_page .family_bottom {
   background-color: #FFFFFF;
-  margin-top: 40px;
-  border-radius: 10px;
+  margin-top: 30px;
+  border-radius: 20px;
   padding: 30px;
 }
 .family_page .family_bottom .category_tab {
@@ -224,7 +224,7 @@
   width: 100%;
   margin-bottom: 20px;
 }
-.family_page .family_bottom .bottom_main .bottom_R .filter_btn button {
+.family_page .family_bottom .bottom_main .bottom_R .filter_btn .select_btn {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -233,26 +233,37 @@
   padding: 0;
   border-radius: 50px;
   box-sizing: border-box;
-  cursor: pointer;
-}
-.family_page .family_bottom .bottom_main .bottom_R .filter_btn button:first-child {
   background-color: #FFFFFF;
   border: 1px solid #E6F4F1;
   font-weight: bold;
+  cursor: pointer;
 }
-.family_page .family_bottom .bottom_main .bottom_R .filter_btn button:last-child {
-  background: #F4F7FA;
-}
-.family_page .family_bottom .bottom_main .bottom_R .filter_btn button.active {
-  border: 1px solid #434656;
-  background: #434656;
-}
-.family_page .family_bottom .bottom_main .bottom_R .filter_btn button img {
-  display: block;
-  height: 60%;
+.family_page .family_bottom .bottom_main .bottom_R .filter_btn button.layout_btn {
   width: auto;
-  -o-object-fit: contain;
-     object-fit: contain;
+  height: auto;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  opacity: 0.35;
+  transition: opacity 0.2s ease;
+}
+.family_page .family_bottom .bottom_main .bottom_R .filter_btn button.layout_btn.active, .family_page .family_bottom .bottom_main .bottom_R .filter_btn button.layout_btn:hover {
+  background: transparent;
+  border: none;
+  opacity: 1;
+}
+.family_page .family_bottom .bottom_main .bottom_R .filter_btn button.layout_btn img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  filter: brightness(0);
+}
+@media (max-width: 767px) {
+  .family_page .family_bottom .bottom_main .bottom_R .filter_btn .layout_btn {
+    display: none;
+  }
 }
 .family_page .family_bottom .bottom_main .bottom_R .category_content {
   width: 100%;

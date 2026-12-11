@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Banner01 from '../images/product_list/product_category_banner01.png';
-import array from '../images/product_list/array.svg';
+import View2 from '../../assets/images/view2.svg';
+import View3 from '../../assets/images/view3.svg';
 import rocket from '../images/product_list/rocket.svg';
 import cart from '../images/product_list/productlist_cart_icon.svg';
 import star from '../images/product_list/star.svg';
@@ -16,6 +17,9 @@ import { DIAPER_ITEMS } from '../data/FamilyData';
 function Family() {
   // 카테고리 탭 (기본값: 2 - 기저귀/물티슈)
   const [categoryTab, setCategoryTab] = useState(2);
+
+  // PC 상품 열 개수 (기본값: 4열, 선택 가능: 3열 / 4열)
+  const [columnCount, setColumnCount] = useState(4);
 
   const tabRef = useRef(null);
   const dragStateRef = useRef({
@@ -83,13 +87,6 @@ function Family() {
       return;
     }
     setCategoryTab(id);
-  };
-
-  // 기본 4열 -> 클릭 시 3열 전환
-  const [isThreeColumn, setIsThreeColumn] = useState(false);
-
-  const handleLayoutToggle = () => {
-    setIsThreeColumn((prev) => !prev);
   };
 
   const categories = [
@@ -256,12 +253,21 @@ function Family() {
                   </button>
                   <button
                     type="button"
-                    className={`layout_btn ${isThreeColumn ? 'active' : ''}`}
-                    onClick={handleLayoutToggle}
-                    aria-pressed={isThreeColumn}
-                    aria-label="3열 보기 전환"
+                    className={`layout_btn ${columnCount === 3 ? 'active' : ''}`}
+                    onClick={() => setColumnCount(3)}
+                    aria-pressed={columnCount === 3}
+                    aria-label="3열 보기"
                   >
-                    <img src={array} alt="정렬" />
+                    <img src={View2} alt="3열 보기" />
+                  </button>
+                  <button
+                    type="button"
+                    className={`layout_btn ${columnCount === 4 ? 'active' : ''}`}
+                    onClick={() => setColumnCount(4)}
+                    aria-pressed={columnCount === 4}
+                    aria-label="4열 보기"
+                  >
+                    <img src={View3} alt="4열 보기" />
                   </button>
                 </div>
 
@@ -278,7 +284,7 @@ function Family() {
                   {/* 기저귀 */}
                   {categoryTab === 2 && (
                     <div className="category_diaper">
-                      <ul className={`product_list ${isThreeColumn ? 'column3' : ''}`}>
+                      <ul className={`product_list column${columnCount}`}>
                         {DIAPER_ITEMS.map((item) => (
                           <li key={item.id} className="product_list_item">
                             <div className="img_box">
