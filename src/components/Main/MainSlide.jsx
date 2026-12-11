@@ -1,7 +1,7 @@
 import React,{useRef, useState} from 'react'
 import '../styles/main.css'
 import {Swiper, SwiperSlide} from 'swiper/react'
-import {Pagination, Navigation, Autoplay} from 'swiper/modules'
+import {Pagination, Navigation, Autoplay, Scrollbar} from 'swiper/modules'
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -50,7 +50,7 @@ function MainSlide() {
       <h2 className="section_title blind">메인슬라이드</h2>
 
       <Swiper
-        modules={[Navigation, Pagination, Autoplay]}
+        modules={[Navigation, Pagination, Autoplay, Scrollbar]}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
         }}
@@ -63,6 +63,7 @@ function MainSlide() {
           nextEl: '.main_slide_btn_wrap .slide_next',
         }}
         autoplay={{ delay: 2500, disableOnInteraction: false }} //자동슬라이드시간
+        scrollbar={{ draggable: true }}
         pagination={{
           type: 'fraction',
           el: '.main_slide_btn_wrap .pagination_box',
