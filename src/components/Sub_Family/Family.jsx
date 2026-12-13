@@ -11,6 +11,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 import '../styles/family.css';
+import ProductFilter from '../Sub_ProductList/ProductFilter';
 
 import { DIAPER_ITEMS } from '../data/FamilyData';
 
@@ -20,6 +21,9 @@ function Family() {
 
   // PC 상품 열 개수 (기본값: 4열, 선택 가능: 3열 / 4열)
   const [columnCount, setColumnCount] = useState(4);
+
+  // 왼쪽 필터에서 선택된 세부 옵션 목록
+  const [selectedFilters, setSelectedFilters] = useState([]);
 
   const tabRef = useRef(null);
   const dragStateRef = useRef({
@@ -87,32 +91,57 @@ function Family() {
       return;
     }
     setCategoryTab(id);
+    setSelectedFilters([]);
+  };
+
+  // 필터 세부 옵션 선택/해제 토글
+  const handleToggleFilter = (filterItem) => {
+    setSelectedFilters((prev) => {
+      if (filterItem.id === 'price-range') {
+        const withoutPrice = prev.filter((item) => item.id !== 'price-range');
+        return [...withoutPrice, filterItem];
+      }
+
+      const exists = prev.some((item) => item.id === filterItem.id);
+      if (exists) {
+        return prev.filter((item) => item.id !== filterItem.id);
+      }
+      return [...prev, filterItem];
+    });
+  };
+
+  // 상단 칩 X 버튼 클릭 시 개별 해제
+  const handleRemoveFilter = (id) => {
+    setSelectedFilters((prev) => prev.filter((item) => item.id !== id));
   };
 
   const categories = [
-    { id: 1, name: '전체' },
-    { id: 2, name: '기저귀/물티슈' },
-    { id: 3, name: '스킨케어/목욕/위생용품' },
-    { id: 4, name: '수유/이유용품/식기' },
-    { id: 5, name: '유모차/카시트/출산용품' },
-    { id: 6, name: '매트/실내용품/가구' },
-    { id: 7, name: '신생아/유아패션' },
-    { id: 8, name: '아동/주니어패션' },
-    { id: 9, name: '신발/가방/지갑' },
-    { id: 10, name: '모자/장갑/기타잡화' },
-    { id: 11, name: '블록/작동완구' },
-    { id: 12, name: '승용/스포츠/물놀이완구' },
-    { id: 13, name: '학습/교육완구' },
-    { id: 14, name: '유아장난감' },
-    { id: 15, name: '역할놀이/인형/피규어' }
+    { id: 1, name: '전체', breadcrumb: '전체' },
+    { id: 2, name: '기저귀/물티슈', breadcrumb: '기저귀/물티슈' },
+    { id: 3, name: '스킨케어/목욕/위생용품', breadcrumb: '스킨케어/목욕/위생용품' },
+    { id: 4, name: '수유/이유용품/식기', breadcrumb: '수유/이유용품/식기' },
+    { id: 5, name: '유모차/카시트/출산용품', breadcrumb: '유모차/카시트/출산용품' },
+    { id: 6, name: '매트/실내용품/가구', breadcrumb: '매트/실내용품/가구' },
+    { id: 7, name: '신생아/유아패션', breadcrumb: '신생아/유아패션' },
+    { id: 8, name: '아동/주니어패션', breadcrumb: '아동/주니어패션' },
+    { id: 9, name: '신발/가방/지갑', breadcrumb: '신발/가방/지갑' },
+    { id: 10, name: '모자/장갑/기타잡화', breadcrumb: '모자/장갑/기타잡화' },
+    { id: 11, name: '블록/작동완구', breadcrumb: '블록/작동완구' },
+    { id: 12, name: '승용/스포츠/물놀이완구', breadcrumb: '승용/스포츠/물놀이완구' },
+    { id: 13, name: '학습/교육완구', breadcrumb: '학습/교육완구' },
+    { id: 14, name: '유아장난감', breadcrumb: '유아장난감' },
+    { id: 15, name: '역할놀이/인형/피규어', breadcrumb: '역할놀이/인형/피규어' }
   ];
+
+  const currentCategory =
+    categories.find((item) => item.id === categoryTab) || categories[0];
 
   return (
     <>
       <main>
         <section className="section_wrap family_page">
           {/* 상단 */}
-          <article className='family_top'>
+          <article className='family_wrap top'>
             <div className='title_wrap'>
               <h2 className='section_title'>패밀리</h2>
               <div className='category_path_box'>
@@ -122,7 +151,9 @@ function Family() {
                     <li className='list_item path_arrow'><i className='fa-solid fa-chevron-right right_arrow'></i></li>
                     <li className='list_item'><a href="#none" title="">유아용품</a></li>
                     <li className='list_item path_arrow'><i className='fa-solid fa-chevron-right right_arrow'></i></li>
-                    <li className='list_item on'><a href="#none" title="">기저귀</a></li>
+                    <li className='list_item on'>
+                      <a href="#none" title="">{currentCategory.breadcrumb}</a>
+                    </li>
                   </ul>
                 </div>
               </div>
@@ -193,7 +224,7 @@ function Family() {
           </article>
 
           {/* 하단 */}
-          <div className="family_bottom">
+          <article className="family_wrap bottom">
 
             {/* 카테고리 탭 */}
             <div
@@ -224,64 +255,72 @@ function Family() {
 
             <div className="bottom_main">
               {/* 공통 - 필터 */}
-              <div className="bottom_L">
-                <div className="filter">
-                  <p>필터</p>
-                  <div className="filter_box">
-                    <dl>
-                      <dt>필터</dt>
-                      <dd>단계/크기</dd>
-                      <dd>형태</dd>
-                      <dd>가격</dd>
-                      <dd>브랜드</dd>
-                      <dd>성별</dd>
-                      <dd>계절</dd>
-                      <dd>색상</dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
+              <ProductFilter
+                category="family"
+                categoryTab={categoryTab}
+                selectedFilters={selectedFilters}
+                onToggleFilter={handleToggleFilter}
+              />
 
               <div className="bottom_R">
-                {/* 공통 - 위쪽 버튼 */}
+                {/* 공통 - 선택된 필터 칩 + 위쪽 버튼 */}
                 <div className="filter_btn">
-                  <button
-                    type="button"
-                    className="select_btn"
-                  >
-                    추천순
-                  </button>
-                  <button
-                    type="button"
-                    className={`layout_btn ${columnCount === 3 ? 'active' : ''}`}
-                    onClick={() => setColumnCount(3)}
-                    aria-pressed={columnCount === 3}
-                    aria-label="3열 보기"
-                  >
-                    <img src={View2} alt="3열 보기" />
-                  </button>
-                  <button
-                    type="button"
-                    className={`layout_btn ${columnCount === 4 ? 'active' : ''}`}
-                    onClick={() => setColumnCount(4)}
-                    aria-pressed={columnCount === 4}
-                    aria-label="4열 보기"
-                  >
-                    <img src={View3} alt="4열 보기" />
-                  </button>
+                  {selectedFilters.length > 0 && (
+                    <div className="selected_filter_list">
+                      {selectedFilters.map((item) => (
+                        <span key={item.id} className="selected_filter_chip">
+                          {item.label}
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveFilter(item.id)}
+                            aria-label={`${item.label} 해제`}
+                          >
+                            ×
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="sort_layout_btns">
+                    <button
+                      type="button"
+                      className="select_btn"
+                    >
+                      추천순
+                    </button>
+                    <button
+                      type="button"
+                      className={`layout_btn ${columnCount === 3 ? 'active' : ''}`}
+                      onClick={() => setColumnCount(3)}
+                      aria-pressed={columnCount === 3}
+                      aria-label="3열 보기"
+                    >
+                      <img src={View2} alt="3열 보기" />
+                    </button>
+                    <button
+                      type="button"
+                      className={`layout_btn ${columnCount === 4 ? 'active' : ''}`}
+                      onClick={() => setColumnCount(4)}
+                      aria-pressed={columnCount === 4}
+                      aria-label="4열 보기"
+                    >
+                      <img src={View3} alt="4열 보기" />
+                    </button>
+                  </div>
                 </div>
 
                 {/* 카테고리별 컨텐츠 */}
                 <div className="category_content">
 
-                  {/* 전체 */}
+                  {/* 1. 전체 */}
                   {categoryTab === 1 && (
                     <div className="category_all">
                       <p>전체</p>
                     </div>
                   )}
 
-                  {/* 기저귀 */}
+                  {/* 2. 기저귀/물티슈 */}
                   {categoryTab === 2 && (
                     <div className="category_diaper">
                       <ul className={`product_list column${columnCount}`}>
@@ -347,45 +386,101 @@ function Family() {
                     </div>
                   )}
 
-                  {/* 분유 */}
+                  {/* 3. 스킨케어/목욕/위생용품 */}
                   {categoryTab === 3 && (
-                    <div className="category_formula">
-                      <p>분유</p>
+                    <div className="category_skincare">
+                      <p>스킨케어/목욕/위생용품</p>
                     </div>
                   )}
 
-                  {/* 아기 간식 */}
+                  {/* 4. 수유/이유용품/식기 */}
                   {categoryTab === 4 && (
-                    <div className="category_snack">
-                      <p>아기 간식</p>
+                    <div className="category_feeding">
+                      <p>수유/이유용품/식기</p>
                     </div>
                   )}
 
-                  {/* 유아 식기 / 이유 용품 */}
+                  {/* 5. 유모차/카시트/출산용품 */}
                   {categoryTab === 5 && (
-                    <div className="category_tableware">
-                      <p>유아 식기 / 이유 용품</p>
-                    </div>
-                  )}
-
-                  {/* 유아 장난감 */}
-                  {categoryTab === 6 && (
-                    <div className="category_toy">
-                      <p>유아 장난감</p>
-                    </div>
-                  )}
-
-                  {/* 유모차 */}
-                  {categoryTab === 7 && (
                     <div className="category_stroller">
-                      <p>유모차</p>
+                      <p>유모차/카시트/출산용품</p>
+                    </div>
+                  )}
+
+                  {/* 6. 매트/실내용품/가구 */}
+                  {categoryTab === 6 && (
+                    <div className="category_furniture">
+                      <p>매트/실내용품/가구</p>
+                    </div>
+                  )}
+
+                  {/* 7. 신생아/유아패션 */}
+                  {categoryTab === 7 && (
+                    <div className="category_baby_fashion">
+                      <p>신생아/유아패션</p>
+                    </div>
+                  )}
+
+                  {/* 8. 아동/주니어패션 */}
+                  {categoryTab === 8 && (
+                    <div className="category_kids_fashion">
+                      <p>아동/주니어패션</p>
+                    </div>
+                  )}
+
+                  {/* 9. 신발/가방/지갑 */}
+                  {categoryTab === 9 && (
+                    <div className="category_shoes_bag">
+                      <p>신발/가방/지갑</p>
+                    </div>
+                  )}
+
+                  {/* 10. 모자/장갑/기타잡화 */}
+                  {categoryTab === 10 && (
+                    <div className="category_accessories">
+                      <p>모자/장갑/기타잡화</p>
+                    </div>
+                  )}
+
+                  {/* 11. 블록/작동완구 */}
+                  {categoryTab === 11 && (
+                    <div className="category_block_toy">
+                      <p>블록/작동완구</p>
+                    </div>
+                  )}
+
+                  {/* 12. 승용/스포츠/물놀이완구 */}
+                  {categoryTab === 12 && (
+                    <div className="category_ride_toy">
+                      <p>승용/스포츠/물놀이완구</p>
+                    </div>
+                  )}
+
+                  {/* 13. 학습/교육완구 */}
+                  {categoryTab === 13 && (
+                    <div className="category_edu_toy">
+                      <p>학습/교육완구</p>
+                    </div>
+                  )}
+
+                  {/* 14. 유아장난감 */}
+                  {categoryTab === 14 && (
+                    <div className="category_infant_toy">
+                      <p>유아장난감</p>
+                    </div>
+                  )}
+
+                  {/* 15. 역할놀이/인형/피규어 */}
+                  {categoryTab === 15 && (
+                    <div className="category_role_toy">
+                      <p>역할놀이/인형/피규어</p>
                     </div>
                   )}
                 </div>
               </div>
             </div>
 
-          </div>
+          </article>
         </section>
       </main>
     </>
