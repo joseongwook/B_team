@@ -3,6 +3,9 @@ import { useState } from 'react';
 import '../styles/order.scss';
 import product1 from '../../assets/images/product1.png';
 import product2 from '../../assets/images/product2.png';
+import DeliveryDate from '../Common/DeliveryDate';
+import { useNavigate } from 'react-router';
+
 
 
 function OrderPayment() {
@@ -28,6 +31,8 @@ function OrderPayment() {
         quantity: 1
       }
     ];
+
+    const navigate = useNavigate();
 
   return (
     <main>
@@ -56,41 +61,42 @@ function OrderPayment() {
             </span>
             
           </span>
-          <span className="delivery">
-            <h3>배송 1건 중 1</h3>
-            <div className="arrive">
-              <input type="radio" id="arrive_tomorrow" name="arrive" defaultChecked /><label htmlFor="arrive_tomorrow">내일(토) 11/7 도착 예정</label>
-              <input type="radio" id="arrive_other" name="arrive" /><label htmlFor="arrive_other">다른 도착일<i className="fa-regular fa-calendar-days"></i></label>
-            </div>
+          {/* 배송 정보 영역 */}
+          <div className="delivery">
+
+            {/* 배송 날짜 선택 컴포넌트 */}
+            <DeliveryDate />
+
+            {/* 상품 목록 */}
             <div className="order_list">
-            {products.map((product) => (
-              <div className="order_item" key={product.id}>
+              {products.map((product) => (
+                <div className="order_item" key={product.id}>
 
-                {/* 상품 이미지 */}
-                <img
-                  className="order_img"
-                  src={product.image}
-                  alt={product.name}
-                />
+                  {/* 상품 이미지 */}
+                  <img
+                    className="order_img"
+                    src={product.image}
+                    alt={product.name}
+                  />
 
-                {/* 상품 정보 */}
-                <div className="order_info">
+                  {/* 상품 정보 */}
+                  <div className="order_info">
+                    <p className="order_name">
+                      {product.name}
+                    </p>
 
-                  <p className="order_name">
-                    {product.name}
-                  </p>
-
-                  <p className="order_quantity">
-                    수량 : {product.quantity}개
-                  </p>
+                    <p className="order_quantity">
+                      수량 : {product.quantity}개
+                    </p>
+                  </div>
 
                 </div>
+              ))}
+            </div>
 
-              </div>
-            ))}
           </div>
-          </span>
-          <div className="payment">
+            
+        <div className="payment">
       <h3>결제 수단</h3>
 
         {/* ======================================
@@ -405,7 +411,11 @@ function OrderPayment() {
         
 
         {/* 주문하기 버튼 */}
-        <button type="button" className="order_btn">
+        <button
+          type="button"
+          className="order_btn"
+          onClick={() => navigate('/sub/order_payment_complete')}
+        >
           결제하기
         </button>
         </article>
