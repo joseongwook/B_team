@@ -112,6 +112,72 @@
         margin-top: 30px;
       }
     }
+
+    .product_detail {
+      width: 100%;
+
+      // 상세 이미지 영역
+      .detail_img_wrap {
+        position: relative;
+        width: 100%;
+        max-height: 800px;
+        overflow: hidden;
+
+        img {
+          display: block;
+          width: 100%;
+          height: auto;
+          margin: 0;
+        }
+
+        // 접힌 상태에서 하단 그라데이션
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          height: 150px;
+          background: linear-gradient(
+            to bottom,
+            transparent,
+            $colorWh
+          );
+          pointer-events: none;
+        }
+
+        // 상세 정보가 펼쳐진 상태
+        &.open {
+          max-height: none;
+
+          &::after {
+            display: none;
+          }
+        }
+      }
+
+      // 열기 / 닫기 버튼
+      .detail_btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        height: 55px;
+        margin-top: 20px;
+        border: 1px solid $colorBl;
+        border-radius: 10px;
+        background-color: $colorWh;
+        color: $colorBl;
+        font-size: $fs18;
+        font-weight: $fw700;
+        cursor: pointer;
+
+        &:hover {
+          background-color: rgba(0, 115, 233, 0.05);
+        }
+      }
+    }
       
     .product_info{
       width: 100%;
@@ -254,7 +320,7 @@
     }
 
     .review_list{
-      border-bottom: 1px solid $colorGr;
+      border-bottom: 1px solid $colorPm;
       padding-bottom: 30px;
       .total_view{
         text-align: right;
@@ -517,20 +583,42 @@
       padding-top: 20px;
       border-top: 1px solid $colorGr;
 
-      // 할인율
-      > p {
-        font-size: $fs18;
-        font-weight: $fw700;
-        color: $colorDr;
-      }
+      // 상품 가격 영역
+      .price_wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 20px;
 
-      // 상품 가격
-      > span {
-        display: block;
-        font-size: $fs30;
-        font-weight: $fw700;
-        color: $colorDr;
-        margin: 5px 0 20px;
+        // 할인율
+        .discount_rate {
+          font-size: $fs18;
+          font-weight: $fw700;
+          color: $colorPk;
+          margin: 0 0 8px;
+        }
+
+        // 할인 전 가격
+        .original_price {
+          font-size: $fs18;
+          font-weight: $fw400;
+          color: $colorGr;
+          text-decoration: line-through;
+        }
+
+        // 최종 판매 가격
+        .final_price {
+          font-size: $fs26;
+          font-weight: $fw700;
+          color: $colorDr;
+          line-height: 1.2;
+          margin: 0;
+
+          strong {
+            font-size: $fs40;
+            font-weight: $fw700;
+          }
+        }
       }
 
       // 배송 안내
