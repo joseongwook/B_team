@@ -58,7 +58,7 @@
       }
     }
   }
-  .admin_product_list_items{background:$colorIb;width:1280px;border-radius: 8px;}
+
   .admin_product_list_filter_button{
     display:flex;justify-content:space-between;margin-top: 15px;
     button{width:120px;height:47px;border-radius: 4px;font-size:15px;font-weight: $fw600; cursor: pointer;}
@@ -67,7 +67,7 @@
     button:nth-child(2){border:1px solid $colorCh;background:$colorCh;color:$colorWh;}
     button:nth-child(2):hover{background:$colorWh;color:$colorCh;border:1px solid $colorCh;}
   }
-  .admin_product_list_items{padding:16px;
+  .admin_product_list_items{padding:16px;background:$colorIb;width:1280px;border-radius: 8px;
     .admin_product_list_items_title{margin-bottom: 15px;}
     .admin_product_list_items_search{margin-bottom: 15px;display:flex;justify-content:space-between;
       input[type="text"]{width:734px;height:47px;border:1px solid $colorGr;font-size:15px;font-weight: $fw600;padding-left:10px;border-radius: 4px;box-sizing: border-box;margin-right: 10px;}

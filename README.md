@@ -9,7 +9,7 @@
 
 ### `npm install swiper` 스와이퍼 인스톨
 
-### `npm install react-router-dom` 리엑트라우터 인스톨
+### `npm install react-router` 리엑트라우터 인스톨
 
 ### `npm install @fortawesome/fontawesome-svg-core @fortawesome/react-fontawesome` 폰트어썸1
 ### `npm install @fortawesome/free-solid-svg-icons @fortawesome/free-regular-svg-icons @fortawesome/free-brands-svg-icons` 폰트어썸2

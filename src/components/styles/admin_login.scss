@@ -4,9 +4,10 @@
 @use '../../assets/styles/variables' as *;
 
 .LoginTitle{
-  margin-top: 100px;
+  margin: 100px auto 0 auto;
   font-size: $fs24;
   text-align: center;
+
 }
 .LoginInner{
   width: 480px;

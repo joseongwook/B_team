@@ -1,0 +1,197 @@
+@charset "UTF-8";
+
+/* 변수 선언 */
+@use '../../assets/styles/variables' as *;
+main.Login{
+  width:100%;
+}
+.admin_member_title{
+  padding-left: 24px;
+  padding-top: 31px;
+  display:flex;
+  justify-content:space-between;
+  .admin_member_title_left{
+    h2{
+      font-size: 32px;
+    }
+    p{
+      font-size: 17px;
+    }
+  }
+  .admin_member_title_right{
+    .admin_member_list_title_btn{
+      width:150px;
+      height:40px;
+      border-radius: 4px;
+      background-color: $colorWh;
+      color: $colorCh;
+      font-size: 14px;
+      font-weight: $fw600;
+      cursor: pointer;
+      border:1px solid $colorCh;
+      box-sizing: border-box;
+      &:hover{background-color: $colorCh;color: $colorWh;border:1px solid $colorCh;}
+    }
+  }
+}
+.square{
+  display:inline-block;
+  border: 1px solid $colorBk;
+  width:14px;
+  height:14px;
+  line-height:14px;
+  margin-right:10px;
+}
+.red{
+  background:#f00;
+}
+.yellow{
+  background:#ff0;
+}
+.green{
+  background:#0f0;
+}
+.gray{
+  background:#ccc;
+}
+
+
+.admin_member_priview {
+  margin: 15px auto;
+  width: 1600px;
+  height:124px;
+  ul {
+    width: 100%;
+    height: 100%;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    li {
+      width:375px;
+      height:100%;
+      font-size: 17px;
+      padding-top: 15px;
+      padding-left: 15px;
+      background-color: $colorIb;
+      border-radius: 8px;
+      .admin_member_priview_count{
+        font-weight: $fw600;
+        font-size: 30px;
+        line-height: 77px;
+        text-align: right;
+        padding-right: 30px;
+        padding-top: 10px;
+      }
+    }
+  }
+}
+.admin_member_list{display:flex;justify-content:space-between;width:1600px;margin-top: 17px;margin-left: 34px;height:520px;
+  .admin_member_list_filter{width:280px;background:$colorIb;border-radius: 8px;padding:16px;
+    .admin_member_list_filter_title{display:flex;justify-content:space-between;font-size:17px;margin-bottom: 15px;
+      h3{font-weight: $fw600;font-size:22px;}
+      button{font-size:14px;}
+    }
+    .admin_member_list_filter_content{
+      ul{
+        li.admin_member_list_filter_content_li{
+          margin-bottom: 10px;
+          padding-bottom: 10px;
+          box-shadow: 0 2px 0 0 $colorPm;
+          h4{font-size:17px;font-weight: Bold;}
+          ul.admin_member_list_filter_content_li_ul{margin:10px 0;
+            li{display: flex;margin-bottom: 10px;gap: 10px;
+              input[type="checkbox"]{flex-shrink: 0;width: 20px;height: 20px;background-color: #fff;border: 1px solid $colorGr;border-radius: 8px;cursor: pointer;}
+              label{line-height: 20px;font-size:15px;font-weight: $fw600;}
+            }
+          }
+          select{width:100%;height:47px;border:1px solid $colorGr;font-size:15px;font-weight: $fw600;padding-left:10px;}
+        }
+        .price_title{
+          h4{font-size:17px;font-weight: Bold;}
+        }
+        .price_content{display:flex;justify-content:space-between;
+          input[type="text"]{
+            width:120px;height:47px;border:1px solid $colorGr;font-size:15px;font-weight: $fw600;border-radius: 4px;padding-left: 10px;
+          }
+        }
+      }
+    }
+  }
+
+  .admin_member_list_filter_button{
+    display:flex;justify-content:space-between;margin-top: 15px;
+    button{width:120px;height:47px;border-radius: 4px;font-size:15px;font-weight: $fw600; cursor: pointer;}
+    button:nth-child(1){background:$colorWh;color:$colorBl;border:1px solid $colorBl;box-sizing: border-box;}
+    button:nth-child(1):hover{background:$colorBl;color:$colorWh;border:1px solid $colorBl;}
+    button:nth-child(2){border:1px solid $colorCh;background:$colorCh;color:$colorWh;}
+    button:nth-child(2):hover{background:$colorWh;color:$colorCh;border:1px solid $colorCh;}
+  }
+  .admin_member_list_items{padding:16px;background:$colorIb;width:1280px;border-radius: 8px;background:$colorIb;width:1280px;border-radius: 8px;
+    .admin_member_list_items_title{margin-bottom: 15px;}
+    .admin_member_list_items_search{margin-bottom: 15px;display:flex;justify-content:space-between;
+      input[type="text"]{width:734px;height:47px;border:1px solid $colorGr;font-size:15px;font-weight: $fw600;padding-left:10px;border-radius: 4px;box-sizing: border-box;margin-right: 10px;}
+      select{width:218px;height:47px;border:1px solid $colorGr;font-size:15px;font-weight: $fw600;padding-left:10px;}
+
+      button.member_search{width:243px;height:47px;border-radius: 4px;font-size:15px;font-weight: $fw600; cursor: pointer; box-sizing: border-box;border:1px solid $colorCh;background:$colorCh;color:$colorWh;
+        &:hover{background:$colorWh;color:$colorCh;border:1px solid $colorCh;background:$colorWh;color:$colorCh;border:1px solid $colorCh;}
+      }
+
+    }
+    .admin_member_list_items_buttons{margin-bottom: 15px;display:flex;justify-content:space-between;background: $colorPm;padding: 0 10px;border-radius: 4px;height:42px;align-items: center;
+      div{display:flex;gap: 10px;align-items: center;
+        .admin_square{
+          display:inline-block;
+          border: 1px solid $colorBk;
+          width:14px;
+          height:14px;
+          margin-right:10px;
+          color:$colorCh;
+        }
+        button{
+          width:120px;height:33px;border-radius: 4px;font-size:15px;font-weight: $fw600; cursor: pointer;background:$colorWh;color:$colorCh;border:1px solid $colorCh;box-sizing: border-box;line-height:100%;
+          &:hover{background:$colorCh;color:$colorWh;border:1px solid $colorCh;}
+        }
+      }
+    }
+    .admin_member_list_items_table{width:100%;border-collapse: collapse;
+      table{width:100%;
+        caption{display:none;}
+        thead{background:$colorPm;}
+        tbody{background:$colorWh;}
+        th{text-align: center;font-size:15px;font-weight: $fw600;height:45px;}
+        td{text-align: center;font-size:15px;font-weight: $fw600;height:45px;}
+        td.member_title{
+          display:flex;
+          gap: 10px;
+          align-items: center;
+          .admin_member_list_items_table_round{
+            .round{
+              width:30px;height:30px;
+              border-radius: 50%;
+              background-color: $colorCh;
+              color: $colorWh;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              font-size: 15px;
+              font-weight: $fw600;
+
+            }
+          }
+          .admin_member_list_items_table_info{display:flex;
+            p{font-size:15px;font-weight: $fw600;}
+            span{font-size:13px;font-weight: $fw400;color:$colorGr;}
+          }
+        }
+      }
+    }
+    .admin_member_list_items_table_bottom{display:flex;justify-content:space-between;margin-top: 15px;
+      ul{display:flex;gap: 10px;
+        li{width:30px;height:30px;
+          button{font-size:15px;font-weight: $fw600; cursor: pointer;border:none;background:none;color:$colorCh;}
+        }
+      }
+    }
+  }
+}

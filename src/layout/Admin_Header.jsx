@@ -3,6 +3,7 @@ import Logo from "../assets/images/logo.svg";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {faBell} from '@fortawesome/free-solid-svg-icons';
 function AdminHeader() {
+    const isLogin = false;
     return (
         <>
             <header className="admin_header">
@@ -11,14 +12,14 @@ function AdminHeader() {
                         <img src={Logo} alt="Logo"/>
                     </h1>
                 </div>
-                <div className="admin_member_info">
+                {isLogin&&<div className="admin_member_info">
                     <div className="bell"><FontAwesomeIcon icon={faBell}/><span className="bellNum">13</span></div>
                     <div className="AD"><span className="char">김</span></div>
                     <div className="admin_member">
                         <p>김민섭</p>
                         <span>관리자</span>
                     </div>
-                </div>
+                </div>}
             </header>
         </>
     );

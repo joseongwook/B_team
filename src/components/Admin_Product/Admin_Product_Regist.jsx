@@ -11,6 +11,8 @@ import ProductNotice from "./Admin_Product_Notice";
 import AdminProductOption from "./Admin_Product_Option";
 
 import categoryData from "./category.json";
+import ProductSelectTable from "../Common/ProductSelectTable";
+import AdminProductStatusUpdate from "./Admin_Product_Status_Update";
 
 const CATEGORY_FILTERS = {
     패션: ["소재", "색상", "사이즈","성별"],
@@ -40,9 +42,11 @@ const calculateDiscount = (originalPrice, sellingPrice) => (
 );
 
 function AdminProductRegist() {
+    const [adminoption, setAdminoption] = useState(false);
     const [isActive, setIsActive] = useState(false);
     const [isNormalSaleActive, setIsNormalSaleActive] = useState(false);
     const [isFlashSaleActive, setIsFlashSaleActive] = useState(false);
+
 
     const [productName, setProductName] = useState("");
 
@@ -67,7 +71,48 @@ function AdminProductRegist() {
             id: "initial-1",
             title: "",
             content: "",},]);
-
+    const [products1, setProducts1] = useState([
+        {
+            product_id: 100001,
+            product_name: "베이직 라운드 티셔츠",
+            brand_name: "무신사 스탠다드",
+            thumb_image: "/images/products/product01.jpg",
+            category_name: "패션 · 여성의류 · 티셔츠",
+            stock: 120
+        },
+        {
+            product_id: 100002,
+            product_name: "오버핏 옥스포드 셔츠",
+            brand_name: "유니클로",
+            thumb_image: "/images/products/product02.jpg",
+            category_name: "패션 · 남성의류 · 셔츠",
+            stock: 85
+        },
+        {
+            product_id: 100003,
+            product_name: "데일리 와이드 팬츠",
+            brand_name: "스파오",
+            thumb_image: null,
+            category_name: "패션 · 여성의류 · 팬츠",
+            stock: 50
+        },
+        {
+            product_id: 100004,
+            product_name: "데일리 와이드 팬츠",
+            brand_name: "스파오",
+            thumb_image: null,
+            category_name: "패션 · 여성의류 · 팬츠",
+            stock: 50
+        },
+        {
+            product_id: 100005,
+            product_name: "데일리 와이드 팬츠",
+            brand_name: "스파오",
+            thumb_image: null,
+            category_name: "패션 · 여성의류 · 팬츠",
+            stock: 50
+        }
+    ]);
     // const handleSubmit = () => {
     //     console.log(productNotice);
     // };
@@ -106,7 +151,8 @@ function AdminProductRegist() {
 
     return (
         <div className="admin_product_regist">
-            <AdminProductOption/>
+            {adminoption && <AdminProductOption onClose={() => setAdminoption(false)}/> }
+
             <section className="admin_product_regist_title">
                 <div className="admin_product_regist_title_left">
                     <h2>상품등록</h2>
@@ -338,7 +384,7 @@ function AdminProductRegist() {
                                     <ImageUpload label="THUMB IMG" width="151px" height="156px" value={thumnailImage} onChange={setThumnailImage}/>
                                 </div>
                                 <div className="admin_product_regist_content_top_right_main">
-                                    <ImageUpload label="THUMB IMG" width="151px" height="156px" value={mainImage} onChange={setMainImage}/>
+                                    <ImageUpload label="MAIN IMG" width="151px" height="156px" value={mainImage} onChange={setMainImage}/>
                                 </div>
                                 <div className="admin_product_regist_content_top_right_main">
                                     <MultiImageUpload name="subImage" label="SUB IMG" width="151px" height="156px" value={subImage} onChange={setSubImage} compact/>
@@ -405,10 +451,10 @@ function AdminProductRegist() {
                         </div>
                         <div className="option_btn_div">
                             <input type="button" value="옵션삭제" className="option_btn"/>
-                            <input type="button" value="옵션추가" className="option_btn"/>
+                            <input type="button" value="옵션추가" className="option_btn" onClick={()=> setAdminoption(true)}/>
                         </div>
-                        <div>
-
+                        <div className="option_form">
+                            <ProductSelectTable data={products1} maxVisibleRows={3}/>
                         </div>
                     </article>
                     <article className="productNotice">
