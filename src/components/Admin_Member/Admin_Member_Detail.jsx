@@ -1,110 +1,189 @@
 import React from 'react';
-import "../styles/admin_dashboard.scss";
+import "../styles/admin_member_detail.scss";
 import img from "../images/main/main_slide_img01.jpg";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {faAngleRight} from '@fortawesome/free-solid-svg-icons';
 function AdminMember() {
     return (
-        <>
-            <section className="admin_product_regist_title">
-                <div className="admin_product_regist_title_left">
+        <div className="admin_member_detail">
+            <section className="admin_member_detail_title">
+                <div className="admin_member_detail_title_left">
                     <h2>회원 상세정보</h2>
-                    <p>상품의 판매&middot;카테고리&middot;가격&middot;재고&middot;노출 상태를 조회하고 필요한 상품을 수정합니다.</p>
+                    <p>회원 기본정보&middot;주문&middot;문의&middot;리뷰&middot;관리 이력을 한 화면에서 확인합니다.</p>
                 </div>
-                <div className="admin_product_regist_title_right">
-                    <input type="button" value="상품등록" className="admin_product_regist_title_btn"/>
+                <div className="admin_member_detail_title_right">
+                    <input type="button" value="목록으로" className="btn list_btn"/>
+                    <input type="button" value="상태변경" className="btn status_btn"/>
                 </div>
             </section>
-            <div className="admin_board_content">
-                <div className="admin_board_content_banner">
-                    <div className="admin_board_content_banner_img">
-                        <img src={img} alt="test" />
+
+            <section className="admin_member_detail_content1">
+                <div className="admin_member_detail_content1_left">
+                    <div className="admin_member_detail_content_banner">
+                        <span>김</span>
                     </div>
-                    <div className="admin_board_content_banner_text">
-                        <h3>오늘 우선 처리할 업무</h3>
+                    <div className="admin_member_detail_content_info">
                         <ul>
                             <li>
-                                <span className="admin_board_content_left">품절 상품 확인</span>
-                                <span className="admin_board_content_right">건</span>
+                                <div className="admin_member_detail_content1_left_info_name">김민섭</div>
+                                <div className="admin_member_detail_content1_left_info_status">
+                                    <div className="radius gr">정상</div>
+                                    <div className="radius wh">골드</div>
+                                </div>
                             </li>
-                            <li>
-                                <span className="admin_board_content_left">재고 부족 상품 관리</span>
-                                <span className="admin_board_content_right">건</span>
-                            </li>
-                            <li>
-                                <span className="admin_board_content_left">승인 상품 검토</span>
-                                <span className="admin_board_content_right">건</span>
-                            </li>
+                            <li>회원번호</li>
+                            <li>이메일</li>
+                            <li>가입일 : ??? / 최근로그인 : ???</li>
                         </ul>
                     </div>
                 </div>
-                <div className="admin_board_content_product_status">
+                <div className="admin_member_detail_content1_right">
                     <ul>
                         <li>
-                            <div className="admin_board_status_title">
-                                <span className="admin_board_status_square green"/>
-                                <span className="admin_board_status_text">전체 상품</span>
-                            </div>
-                            <p className="admin_board_status_count">1,234개</p>
+                            <p>총주문</p>
+                            <span>???건</span>
                         </li>
                         <li>
-                            <div className="admin_board_status_title">
-                                <span className="admin_board_status_square yellow"/><span className="admin_board_status_text">판매중</span>
-                            </div>
-                            <p className="admin_board_status_count">987개</p>
+                            <p>누적결제</p>
+                            <span>???원</span>
                         </li>
                         <li>
-                            <div className="admin_board_status_title">
-                                <span className="admin_board_status_square red"/><span className="admin_board_status_text">판매중지</span>
-                            </div>
-                            <p className="admin_board_status_count">247개</p>
-                        </li>
-                        <li>
-                            <div className="admin_board_status_title">
-                                <span className="admin_board_status_square gray"/><span className="admin_board_status_text">판매거절</span>
-                            </div>
-                            <p className="admin_board_status_count">0개</p>
+                            <p>작성리뷰</p>
+                            <span>???건</span>
                         </li>
                     </ul>
                 </div>
-                <div className="admin_board_content_bottom">
-                    <div className="admin_board_content_management">
-                        <h3>상품 상태별 빠른 관리</h3>
-                        <p>상태를 선택하면 해당 상품 목록으로 이동합니다.</p>
-                        <ul>
-                            <li>
-                                <p className="admin_board_content_management_status">정상</p>
-                                <span className="admin_board_content_management_count">1203개</span>
-                                <button>목록보기</button>
-                            </li>
-                            <li>
-                                <p className="admin_board_content_management_status">품절</p>
-                                <span className="admin_board_content_management_count">247개</span>
-                                <button>목록보기</button>
-                            </li>
-                            <li><p className="admin_board_content_management_status">재고부족</p>
-                                <span className="admin_board_content_management_count">987개</span>
-                                <button>목록보기</button>
-                            </li>
-                            <li>
-                                <p className="admin_board_content_management_status">숨김</p>
-                                <span className="admin_board_content_management_count">247개</span>
-                                <button>목록보기</button>
-                            </li>
-                        </ul>
+            </section>
+            <section className="admin_member_detail_content2">
+                <div className="admin_member_detail_content2_left">
+                    <div className="admin_member_detail_content2_left_title">
+                        <h3>회원 기본정보</h3>
+                        <p>필수 가입 정보 및 등록 연락처</p>
                     </div>
-                    <div className="admin_board_content_quick_nav">
-                        <h3>바로가기</h3>
-                        <p>자주 사용하는 관리자 업무</p>
-                        <ul>
-                            <li><div className="text_box"><p className="admin_board_content_quick_nav_text">상품등록</p><span>회원정보/이미지입력</span></div><FontAwesomeIcon icon={faAngleRight} /></li>
-                            <li><div className="text_box"><p className="admin_board_content_quick_nav_text">상품목록</p><span>판매/노출상태 변경</span></div><FontAwesomeIcon icon={faAngleRight} /></li>
-                            <li><div className="text_box"><p className="admin_board_content_quick_nav_text">회원관리</p><span>회원조회/상태 변경</span></div><FontAwesomeIcon icon={faAngleRight} /></li>
-                        </ul>
+                    <div className="admin_member_detail_content2_left_contents">
+                        <div className="admin_member_detail_content2_left_item">
+                            <p>회원번호</p>
+                            <span>1234556</span>
+                        </div>
+                        <div className="admin_member_detail_content2_left_item">
+                            <p>회원명</p>
+                            <span>12345</span>
+                        </div>
+                        <div className="admin_member_detail_content2_left_item">
+                            <p>이메일</p>
+                            <span>TXT@TXT.TXT</span>
+                        </div>
+                        <div className="admin_member_detail_content2_left_item">
+                            <p>연락처</p>
+                            <span>010-2345-1234</span>
+                        </div>
+                        <div className="admin_member_detail_content2_left_item">
+                            <p>가입경로</p>
+                            <span>TXT</span>
+                        </div>
+                        <div className="admin_member_detail_content2_left_item">
+                            <p>개인정보 동의</p>
+                            <span>TXT</span>
+                        </div>
                     </div>
                 </div>
+                <div className="admin_member_detail_content2_right">
+                    <div className="admin_member_detail_content2_right_title">
+                        <h3>계정&middot;등급 관리</h3>
+                        <p>회원의 활동 권한 및 등급을 관리합니다.</p>
+                    </div>
+                    <div className="admin_member_detail_content2_right_contents">
+                        <ul>
+                            <li>
+                                <div><span>현재회원등급</span></div>
+                                <div className="radius gd">골드</div>
+                            </li>
+                            <li><span>계정상태</span><div className="radius gre">정상</div></li>
+                            <li><span>이용 제한 / 블랙리스트</span><div className="radius gre">정상</div></li>
+                        </ul>
+                    </div>
+                    <div className="admin_member_detail_content2_right_btn">
+                        <input type="button" value="등급변경" className="btn level_btn"/>
+                        <input type="button" value="이용제한&middot;블랙리스트" className="btn black_btn"/>
+                    </div>
+                </div>
+            </section>
+            <div className="admin_member_detail_content">
+                <section className="admin_member_detail_content3">
+                    <div className="admin_member_detail_content3_top">
+                        <div className="admin_member_detail_content3_top_title">
+                            <h3>최근&middot;주문내역</h3>
+                            <p>총 14건 &middot; 최근 주문순</p>
+                        </div>
+                        <div className="admin_member_detail_content3_top_item">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>주문번호</th>
+                                        <th>상품</th>
+                                        <th>결제금액</th>
+                                        <th>상태</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>111</td>
+                                        <td>222</td>
+                                        <td>333</td>
+                                        <td>444</td>
+                                    </tr>
+                                    <tr>
+                                        <td>111</td>
+                                        <td>222</td>
+                                        <td>333</td>
+                                        <td>444</td>
+                                    </tr>
+                                    <tr>
+                                        <td>111</td>
+                                        <td>222</td>
+                                        <td>333</td>
+                                        <td>444</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div className="admin_member_detail_content3_bottom">
+                        <div className="admin_member_detail_content3_bottom_title">
+                            <h3>리뷰 &middot; 상품 활동</h3>
+                            <p>최근 회원 활동을 확인하는 운영 참고 영역</p>
+                        </div>
+                        <div className="admin_member_detail_content3_bottom_item">
+                            <ul>
+                                <li><div className="radius review">리뷰작성</div><span>123</span></li>
+                                <li><div className="radius review">리뷰작성</div><span>123</span></li>
+                                <li><div className="radius qna">1:1문의</div><span>123</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section className="admin_member_detail_content4">
+                    <div className="admin_member_detail_content4_top">
+                        <div className="admin_member_detail_content4_top_title">
+                            <h3>배송지 &middot; 계정 보안</h3>
+                            <p>민감 정보는 최소한으로 노출합니다.</p>
+                        </div>
+                        <div className="admin_member_detail_content4_top__item">
+                            <ul>
+                                <li>
+                                    <p>기본배송지</p>
+                                    <span>경기도하남시하남구 하남동 하남로 111번지 11-1</span>
+                                </li>
+                                <li><span>최근 비밀번호 변경</span> : <span>1929.39.29</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div className="admin_member_detail_content4_center"></div>
+                    <div className="admin_member_detail_content4_bottom"></div>
+                </section>
             </div>
-        </>
+        </div>
     );
 }
 

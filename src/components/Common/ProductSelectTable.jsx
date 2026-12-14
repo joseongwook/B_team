@@ -45,56 +45,56 @@ const ProductImage = ({ image, alt, objectFit }) => {
 // 공통 상품 선택 테이블
 const ProductSelectTable = ({
 
-                                // 기본 설정
-                                name = "products",
-                                caption = "검색된옵션",
-                                data = [],
-                                columns = DEFAULT_COLUMNS,
-                                rowKey = "product_id",
+        // 기본 설정
+        name = "products",
+        caption = "검색된옵션",
+        data = [],
+        columns = DEFAULT_COLUMNS,
+        rowKey = "product_id",
 
-                                // 체크박스 설정
-                                selectedIds = [],
-                                onChange,
-                                disabled = false,
+        // 체크박스 설정
+        selectedIds = [],
+        onChange,
+        disabled = false,
 
-                                // 테이블 크기 및 디자인
-                                width = "100%",
-                                rowHeight = "70px",
-                                headerHeight = "44px",
-                                checkboxWidth = "5%",
+        // 테이블 크기 및 디자인
+        width = "100%",
+        rowHeight = "70px",
+        headerHeight = "44px",
+        checkboxWidth = "5%",
 
-                                // 최대 표시 상품 개수
-                                maxVisibleRows = 3,
+        // 최대 표시 상품 개수
+        maxVisibleRows = 3,
 
-                                // 테이블 색상 설정
-                                headerBackground = "#f5f6f8",
-                                backgroundColor = "#ffffff",
-                                selectedBackground = "#edf5ff",
-                                hoverBackground = "#f8fafc",
-                                borderColor = "#e0e0e0",
+        // 테이블 색상 설정
+        headerBackground = "#f5f6f8",
+        backgroundColor = "#ffffff",
+        selectedBackground = "#edf5ff",
+        hoverBackground = "#f8fafc",
+        borderColor = "#e0e0e0",
 
-                                // 상품 이미지 설정
-                                imageWidth = "50px",
-                                imageHeight = "50px",
-                                imageGap = "8px",
-                                objectFit = "cover",
+        // 상품 이미지 설정
+        imageWidth = "50px",
+        imageHeight = "50px",
+        imageGap = "8px",
+        objectFit = "cover",
 
-                                // 상품명 및 브랜드명 설정
-                                fontSize = "14px",
-                                brandFontSize = "12px",
+        // 상품명 및 브랜드명 설정
+        fontSize = "14px",
+        brandFontSize = "12px",
 
-                                // 상품 데이터 필드명
-                                imageKey = "thumb_image",
-                                productNameKey = "product_name",
-                                brandKey = "brand_name",
+        // 상품 데이터 필드명
+        imageKey = "thumb_image",
+        productNameKey = "product_name",
+        brandKey = "brand_name",
 
-                                // 상품명 클릭 이벤트
-                                onProductClick,
+        // 상품명 클릭 이벤트
+        onProductClick,
 
-                                // 데이터가 없을 경우 표시 문구
-                                emptyMessage = "등록된 상품이 없습니다."
+        // 데이터가 없을 경우 표시 문구
+        emptyMessage = "등록된 상품이 없습니다."
 
-                            }) => {
+    }) => {
     const allCheckRef = useRef(null);
 
     // 최대 표시 개수 초과 시 내부 스크롤 적용
@@ -168,27 +168,11 @@ const ProductSelectTable = ({
         const image = item[imageKey];
 
         return (
-            <div
-                className="product-info"
-                style={{ gap: imageGap }}
-            >
+            <div className="product-info" style={{ gap: imageGap }}>
 
                 {/* 상품 이미지 */}
-                <div
-                    className="product-image"
-                    style={{
-                        width: imageWidth,
-                        height: imageHeight
-                    }}
-                >
-
-                    <ProductImage
-                        key={image || "no-image"}
-                        image={image}
-                        alt={productName || "상품 이미지"}
-                        objectFit={objectFit}
-                    />
-
+                <div className="product-image" style={{width: imageWidth,height: imageHeight}}>
+                    <ProductImage key={image || "no-image"} image={image} alt={productName || "상품 이미지"} objectFit={objectFit}/>
                 </div>
 
 
@@ -197,36 +181,16 @@ const ProductSelectTable = ({
 
                     {/* 상품명 클릭 이벤트가 있을 경우 */}
                     {onProductClick ? (
-
-                        <button
-                            type="button"
-                            className="product-name clickable"
-                            style={{ fontSize }}
-                            title={productName}
-                            onClick={() => onProductClick(item)}
-                        >
-                            {productName || "-"}
-                        </button>
-
+                        <button type="button" className="product-name clickable" style={{ fontSize }} title={productName} onClick={() => onProductClick(item)}>{productName || "-"}</button>
                     ) : (
 
-                        <strong
-                            className="product-name"
-                            style={{ fontSize }}
-                            title={productName}
-                        >
-                            {productName || "-"}
-                        </strong>
+                        <strong className="product-name" style={{ fontSize }} title={productName}>{productName || "-"}</strong>
 
                     )}
 
 
                     {/* 브랜드명 */}
-                    <span
-                        className="product-brand"
-                        style={{ fontSize: brandFontSize }}
-                        title={brandName}
-                    >
+                    <span className="product-brand" style={{ fontSize: brandFontSize }}title={brandName}>
             {brandName || "브랜드 없음"}
           </span>
 
@@ -268,10 +232,7 @@ const ProductSelectTable = ({
 
         // 일반 데이터
         return (
-            <span
-                className="table-cell-text"
-                title={value == null ? "" : String(value)}
-            >
+            <span className="table-cell-text" title={value == null ? "" : String(value)}>
         {value ?? "-"}
       </span>
         );
@@ -280,10 +241,7 @@ const ProductSelectTable = ({
 
 
     return (
-        <div
-            className={`product-select-table ${
-                isScrollable ? "scrollable" : ""
-            }`}
+        <div className={`product-select-table ${isScrollable ? "scrollable" : ""}`}
             style={{
                 width,
 
@@ -303,41 +261,25 @@ const ProductSelectTable = ({
                 "--table-selected": selectedBackground,
                 "--table-hover": hoverBackground,
                 "--table-border": borderColor
-            }}
-        >
+            }}>
 
             {/* FormData 전체 상품 목록 */}
-            <input
-                type="hidden"
-                name={name}
-                value={JSON.stringify(data)}
-            />
+            <input type="hidden" name={name} value={JSON.stringify(data)}/>
 
 
             {/* FormData 선택된 상품 ID */}
-            <input
-                type="hidden"
-                name={`${name}SelectedIds`}
-                value={JSON.stringify(checkedIds)}
-            />
+            <input type="hidden" name={`${name}SelectedIds`} value={JSON.stringify(checkedIds)}/>
 
 
             {/* 테이블 시작 */}
             <table>
-
                 <caption>{caption}</caption>
-
-
                 {/* 테이블 컬럼 너비 */}
                 <colgroup>
-
                     <col style={{ width: checkboxWidth }} />
 
                     {columns.map(column => (
-                        <col
-                            key={column.key}
-                            style={{ width: column.width }}
-                        />
+                        <col key={column.key} style={{ width: column.width }}/>
                     ))}
 
                 </colgroup>
@@ -349,35 +291,20 @@ const ProductSelectTable = ({
 
                     {/* 전체 선택 체크박스 */}
                     <th scope="col" className="checkbox-cell">
-
-                        <input
-                            ref={allCheckRef}
-                            type="checkbox"
-                            checked={isAllChecked}
-                            disabled={disabled || data.length === 0}
-                            onChange={e =>
-                                handleAllCheck(e.target.checked)
-                            }
-                            aria-label="전체 상품 선택"
-                        />
-
+                        <input ref={allCheckRef} type="checkbox" checked={isAllChecked} disabled={disabled || data.length === 0} onChange={e => handleAllCheck(e.target.checked)} aria-label="전체 상품 선택"/>
                     </th>
 
 
                     {/* 컬럼 제목 */}
                     {columns.map(column => (
 
-                        <th
-                            key={column.key}
-                            scope="col"
-                            style={{
+                        <th key={column.key} scope="col" style={{
                                 textAlign:
                                     column.align ||
                                     (column.key === productNameKey
                                         ? "left"
                                         : "center")
-                            }}
-                        >
+                            }}>
                             {column.label}
                         </th>
 
@@ -391,48 +318,30 @@ const ProductSelectTable = ({
                 <tbody>
 
                 {data.length > 0 ? (
-
                     data.map(item => {
-
                         const id = item[rowKey];
                         const isChecked = selectedSet.has(id);
 
                         return (
-                            <tr
-                                key={id}
-                                className={isChecked ? "selected" : ""}
-                            >
+                            <tr key={id} className={isChecked ? "selected" : ""}>
 
                                 {/* 개별 체크박스 */}
                                 <td className="checkbox-cell">
-
-                                    <input
-                                        type="checkbox"
-                                        checked={isChecked}
-                                        disabled={disabled}
-                                        onChange={e =>
-                                            handleCheck(id, e.target.checked)
-                                        }
-                                        aria-label={`${id}번 상품 선택`}
-                                    />
-
+                                    <input type="checkbox" checked={isChecked} disabled={disabled} onChange={e =>handleCheck(id, e.target.checked)}aria-label={`${id}번 상품 선택`}/>
                                 </td>
 
 
                                 {/* 상품 데이터 */}
                                 {columns.map(column => (
 
-                                    <td
-                                        key={column.key}
-                                        data-column={column.key}
+                                    <td key={column.key} data-column={column.key}
                                         style={{
                                             textAlign:
                                                 column.align ||
                                                 (column.key === productNameKey
                                                     ? "left"
                                                     : "center")
-                                        }}
-                                    >
+                                        }}>
                                         {renderCell(column, item)}
                                     </td>
 

@@ -262,7 +262,8 @@
           "1fb1a59ab2a64a149e67ddb8",
           "365c7e9c44aa4650884b90b7",
           "a4d02b264f2e44b981b7df48",
-          "25134e3e5aea42ab9c18cf46"
+          "25134e3e5aea42ab9c18cf46",
+          "03hex5gysptxy6qpjpcaxek57"
         ],
         "ui": {
           "x": 950,
@@ -1146,6 +1147,14 @@
         "dataType": "CHAR(1)",
         "default": "'N'",
         "options": 8
+      },
+      "03hex5gysptxy6qpjpcaxek57": {
+        "id": "03hex5gysptxy6qpjpcaxek57",
+        "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
+        "name": "img_id",
+        "comment": "이미지번호",
+        "dataType": "TEXT",
+        "options": 0
       },
       "0e43dd092e3841a6846c2f27": {
         "id": "0e43dd092e3841a6846c2f27",
