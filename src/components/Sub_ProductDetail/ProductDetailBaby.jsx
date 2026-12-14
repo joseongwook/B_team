@@ -18,7 +18,10 @@ import QuantityControl from '../Common/QuantityControl';
 function ProductDetailBaby() {
 
   // 활성화된 탭 관리
-  const [detailTab, setDetailTab] = useState(1);
+const [detailTab, setDetailTab] = useState(1);
+
+// 상세 정보 열기 / 닫기 상태 관리
+const [isDetailOpen, setIsDetailOpen] = useState(false);
 
   // 각 콘텐츠의 DOM 요소 기억
   const detailRef = useRef(null);
@@ -254,13 +257,43 @@ function ProductDetailBaby() {
               className="detail_content product_detail"
               ref={detailRef}
             >
-              <img src={detail} alt="노브랜드 아기 기저귀 상세" />
+              {/* 상세 이미지 영역 */}
+              <div
+                id="product-detail-image"
+                className={`detail_img_wrap ${isDetailOpen ? 'open' : ''}`}
+              >
+                <img
+                  src={detail}
+                  alt="노브랜드 아기 기저귀 상세"
+                />
+              </div>
 
+              {/* 상세 정보 열기 / 닫기 버튼 */}
               <button
                 type="button"
                 className="detail_btn"
-                aria-label="상세 정보 닫기"
-              >상세 정보 닫기
+                aria-expanded={isDetailOpen}
+                aria-controls="product-detail-image"
+                onClick={() => {
+                  setIsDetailOpen(!isDetailOpen);
+
+                  // 상세 정보를 닫을 때 상단으로 이동
+                  if (isDetailOpen) {
+                    detailRef.current?.scrollIntoView({
+                      behavior: 'smooth',
+                      block: 'start'
+                    });
+                  }
+                }}
+              >
+                {isDetailOpen ? '상세 정보 닫기' : '상세 정보 열기'}
+
+                <i
+                  className={`fa-solid ${
+                    isDetailOpen ? 'fa-chevron-up' : 'fa-chevron-down'
+                  }`}
+                  aria-hidden="true"
+                />
               </button>
             </div>
 
@@ -596,8 +629,13 @@ function ProductDetailBaby() {
 
             <section className="R_bottom">
 
-              <p>28% 할인</p>
-              <span>8,380원</span>
+              <div className="price_wrap">
+                <p className="discount_rate">28% 할인</p>
+                <del className="original_price">11,000 원</del>
+                <p className="final_price">
+                  <strong>11,640</strong> 원
+                </p>
+              </div>
 
               {/* 배송 안내 */}
               <div className="delivery_info">
@@ -657,7 +695,7 @@ function ProductDetailBaby() {
               </div>
               
               <div className="quantity_wrap">
-                <span><p>수량</p><QuantityControl /></span><p>8,380원</p>
+                <span><p>수량</p><QuantityControl /></span><p>11,640원</p>
               </div>
 
               <div className="R_btn_wrap">

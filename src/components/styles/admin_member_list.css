@@ -1,0 +1,416 @@
+@charset "UTF-8";
+/* 변수 선언 */
+/* 폰트 변수 */
+/* 색상 */
+/* 폰트 사이즈 */
+/* margin-top */
+/* margin-bottom */
+/* 폰트 굵기 */
+/* 컨텐츠 사이즈 */
+/* 중앙정렬 */
+/* line-height */
+/* text align */
+/* button style */
+.button {
+  display: flex;
+  margin: 0 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border: 1px solid #d9dce2;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.button:hover {
+  background-color: #222222;
+  color: #FFFFFF;
+}
+
+main.Login {
+  width: 100%;
+}
+
+.admin_member_title {
+  padding-left: 24px;
+  padding-top: 31px;
+  display: flex;
+  justify-content: space-between;
+}
+.admin_member_title .admin_member_title_left h2 {
+  font-size: 32px;
+}
+.admin_member_title .admin_member_title_left p {
+  font-size: 17px;
+}
+.admin_member_title .admin_member_title_right .admin_member_list_title_btn {
+  width: 150px;
+  height: 40px;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  color: #434656;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #434656;
+  box-sizing: border-box;
+}
+.admin_member_title .admin_member_title_right .admin_member_list_title_btn:hover {
+  background-color: #434656;
+  color: #FFFFFF;
+  border: 1px solid #434656;
+}
+
+.square {
+  display: inline-block;
+  border: 1px solid #222222;
+  width: 14px;
+  height: 14px;
+  line-height: 14px;
+  margin-right: 10px;
+}
+
+.red {
+  background: #f00;
+}
+
+.yellow {
+  background: #ff0;
+}
+
+.green {
+  background: #0f0;
+}
+
+.gray {
+  background: #ccc;
+}
+
+.admin_member_priview {
+  margin: 15px auto;
+  width: 1600px;
+  height: 124px;
+}
+.admin_member_priview ul {
+  width: 100%;
+  height: 100%;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.admin_member_priview ul li {
+  width: 375px;
+  height: 100%;
+  font-size: 17px;
+  padding-top: 15px;
+  padding-left: 15px;
+  background-color: #FAFBFF;
+  border-radius: 8px;
+}
+.admin_member_priview ul li .admin_member_priview_count {
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 77px;
+  text-align: right;
+  padding-right: 30px;
+  padding-top: 10px;
+}
+
+.admin_member_list {
+  display: flex;
+  justify-content: space-between;
+  width: 1600px;
+  margin-top: 17px;
+  margin-left: 34px;
+  height: 520px;
+}
+.admin_member_list .admin_member_list_filter {
+  width: 280px;
+  background: #FAFBFF;
+  border-radius: 8px;
+  padding: 16px;
+}
+.admin_member_list .admin_member_list_filter .admin_member_list_filter_title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+.admin_member_list .admin_member_list_filter .admin_member_list_filter_title h3 {
+  font-weight: 600;
+  font-size: 22px;
+}
+.admin_member_list .admin_member_list_filter .admin_member_list_filter_title button {
+  font-size: 14px;
+}
+.admin_member_list .admin_member_list_filter .admin_member_list_filter_content ul li.admin_member_list_filter_content_li {
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  box-shadow: 0 2px 0 0 #E6F4F1;
+}
+.admin_member_list .admin_member_list_filter .admin_member_list_filter_content ul li.admin_member_list_filter_content_li h4 {
+  font-size: 17px;
+  font-weight: Bold;
+}
+.admin_member_list .admin_member_list_filter .admin_member_list_filter_content ul li.admin_member_list_filter_content_li ul.admin_member_list_filter_content_li_ul {
+  margin: 10px 0;
+}
+.admin_member_list .admin_member_list_filter .admin_member_list_filter_content ul li.admin_member_list_filter_content_li ul.admin_member_list_filter_content_li_ul li {
+  display: flex;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+.admin_member_list .admin_member_list_filter .admin_member_list_filter_content ul li.admin_member_list_filter_content_li ul.admin_member_list_filter_content_li_ul li input[type=checkbox] {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  background-color: #fff;
+  border: 1px solid #A7AABC;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.admin_member_list .admin_member_list_filter .admin_member_list_filter_content ul li.admin_member_list_filter_content_li ul.admin_member_list_filter_content_li_ul li label {
+  line-height: 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.admin_member_list .admin_member_list_filter .admin_member_list_filter_content ul li.admin_member_list_filter_content_li select {
+  width: 100%;
+  height: 47px;
+  border: 1px solid #A7AABC;
+  font-size: 15px;
+  font-weight: 600;
+  padding-left: 10px;
+}
+.admin_member_list .admin_member_list_filter .admin_member_list_filter_content ul .price_title h4 {
+  font-size: 17px;
+  font-weight: Bold;
+}
+.admin_member_list .admin_member_list_filter .admin_member_list_filter_content ul .price_content {
+  display: flex;
+  justify-content: space-between;
+}
+.admin_member_list .admin_member_list_filter .admin_member_list_filter_content ul .price_content input[type=text] {
+  width: 120px;
+  height: 47px;
+  border: 1px solid #A7AABC;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 4px;
+  padding-left: 10px;
+}
+.admin_member_list .admin_member_list_filter_button {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+.admin_member_list .admin_member_list_filter_button button {
+  width: 120px;
+  height: 47px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.admin_member_list .admin_member_list_filter_button button:nth-child(1) {
+  background: #FFFFFF;
+  color: #0073E9;
+  border: 1px solid #0073E9;
+  box-sizing: border-box;
+}
+.admin_member_list .admin_member_list_filter_button button:nth-child(1):hover {
+  background: #0073E9;
+  color: #FFFFFF;
+  border: 1px solid #0073E9;
+}
+.admin_member_list .admin_member_list_filter_button button:nth-child(2) {
+  border: 1px solid #434656;
+  background: #434656;
+  color: #FFFFFF;
+}
+.admin_member_list .admin_member_list_filter_button button:nth-child(2):hover {
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+}
+.admin_member_list .admin_member_list_items {
+  padding: 16px;
+  background: #FAFBFF;
+  width: 1280px;
+  border-radius: 8px;
+  background: #FAFBFF;
+  width: 1280px;
+  border-radius: 8px;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_title {
+  margin-bottom: 15px;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_search {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_search input[type=text] {
+  width: 734px;
+  height: 47px;
+  border: 1px solid #A7AABC;
+  font-size: 15px;
+  font-weight: 600;
+  padding-left: 10px;
+  border-radius: 4px;
+  box-sizing: border-box;
+  margin-right: 10px;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_search select {
+  width: 218px;
+  height: 47px;
+  border: 1px solid #A7AABC;
+  font-size: 15px;
+  font-weight: 600;
+  padding-left: 10px;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_search button.member_search {
+  width: 243px;
+  height: 47px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+  border: 1px solid #434656;
+  background: #434656;
+  color: #FFFFFF;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_search button.member_search:hover {
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_buttons {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  background: #E6F4F1;
+  padding: 0 10px;
+  border-radius: 4px;
+  height: 42px;
+  align-items: center;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_buttons div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_buttons div .admin_square {
+  display: inline-block;
+  border: 1px solid #222222;
+  width: 14px;
+  height: 14px;
+  margin-right: 10px;
+  color: #434656;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_buttons div button {
+  width: 120px;
+  height: 33px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #FFFFFF;
+  color: #434656;
+  border: 1px solid #434656;
+  box-sizing: border-box;
+  line-height: 100%;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_buttons div button:hover {
+  background: #434656;
+  color: #FFFFFF;
+  border: 1px solid #434656;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table table {
+  width: 100%;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table table caption {
+  display: none;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table table thead {
+  background: #E6F4F1;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table table tbody {
+  background: #FFFFFF;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table table th {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  height: 45px;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table table td {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  height: 45px;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table table td.member_title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table table td.member_title .admin_member_list_items_table_round .round {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #434656;
+  color: #FFFFFF;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table table td.member_title .admin_member_list_items_table_info {
+  display: flex;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table table td.member_title .admin_member_list_items_table_info p {
+  font-size: 15px;
+  font-weight: 600;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table table td.member_title .admin_member_list_items_table_info span {
+  font-size: 13px;
+  font-weight: 400;
+  color: #A7AABC;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table_bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table_bottom ul {
+  display: flex;
+  gap: 10px;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table_bottom ul li {
+  width: 30px;
+  height: 30px;
+}
+.admin_member_list .admin_member_list_items .admin_member_list_items_table_bottom ul li button {
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: #434656;
+}/*# sourceMappingURL=admin_member_list.css.map */
