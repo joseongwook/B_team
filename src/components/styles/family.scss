@@ -15,7 +15,7 @@
       margin: $auto;
 
       .section_title {
-        font-size: $fs40;
+        font-size: $fs30;
         color: $colorCh;
         line-height: $lh_15;
         margin-bottom: 10px;
@@ -201,6 +201,7 @@
           > p {
             font-size: $fs20;
             font-weight: $fw600;
+            margin-bottom: 50px;
           }
 
           .filter_box {
@@ -209,8 +210,6 @@
             border-radius: 15px;
             box-sizing: border-box;
             padding: 20px;
-            min-height: 1200px;
-            margin-top: 30px;
 
             dl {
               .blind,
@@ -270,7 +269,7 @@
                   border-bottom: none;
                   border-radius: 14px;
                   background-color: transparent;
-                  color: #222;
+                  color: $colorBk;
                   font-size: 18px;
                   font-weight: 600;
                   cursor: pointer;
@@ -278,14 +277,30 @@
 
                   &.active {
                     background-color: #eef7f4;
-                    color: #0075eb;
+                    color: $colorBl;
+                    .toggle_icon{
+                      color: $colorBl;
+                    }
                   }
 
                   .toggle_icon {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 18px;
+                    height: 18px;
+                    flex-shrink: 0;
                     font-size: 20px;
                     font-weight: 700;
                     line-height: 1;
-                    color: #0075eb;
+                    color: $colorBk;
+
+                    img,
+                    svg {
+                      display: block;
+                      width: 100%;
+                      height: 100%;
+                    }
                   }
                 }
 
@@ -454,7 +469,7 @@
           flex-wrap: wrap;
           gap: 10px;
           width: 100%;
-          margin-bottom: 20px;
+          margin-bottom: 32px;
 
           .selected_filter_list {
             display: flex;
@@ -465,22 +480,24 @@
             min-width: 0;
 
             .selected_filter_chip {
+              min-width: 100px;
               display: inline-flex;
               align-items: center;
+              justify-content: center;
               gap: 6px;
               padding: 6px 12px;
               border-radius: 999px;
-              border: 1px solid #d1d5db;
-              background-color: #f9fafb;
-              color: #222;
-              font-size: 13px;
+              border: 1px solid $colorGr;
+              background-color: $colorPm;
+              color: $colorBk;
+              font-size: 14px;
               font-weight: 500;
 
               button {
                 border: none;
                 background: transparent;
-                color: #6b7280;
-                font-size: 15px;
+                color: $colorBk;
+                font-size: 20px;
                 line-height: 1;
                 cursor: pointer;
                 padding: 0;
@@ -497,21 +514,76 @@
             align-items: center;
             gap: 10px;
             margin-left: auto;
-          }
 
-          .select_btn {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 145px;
-            height: 50px;
-            padding: 0;
-            border-radius: 50px;
-            box-sizing: border-box;
-            background-color: $colorWh;
-            border: 1px solid $colorPm;
-            font-weight: bold;
-            cursor: pointer;
+            .select_btn_wrap {
+              position: relative;
+
+              .select_btn {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 15px;
+                width: 145px;
+                height: 50px;
+                padding: 0;
+                border-radius: 50px;
+                box-sizing: border-box;
+                background-color: $colorWh;
+                border: 1px solid $colorGr;
+                font-weight: bold;
+                cursor: pointer;
+
+                .down_arrow {
+                  display: block;
+
+                  img {
+                    width: 14px;
+                    transition: transform 0.2s ease;
+                    transform: rotate(0deg);
+                  }
+                }
+              }
+              &.active .select_btn .down_arrow img {
+                transform: rotate(180deg);
+              }
+              .select_btn_choice_wrap {
+                padding: 10px 0;
+                overflow-y: auto;
+                z-index: 1;
+                position: absolute;
+                left: 0;
+                top: 100%;
+                width: 120px;
+                max-height: 120px;
+                background: #fff;
+                -webkit-box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.15);
+                box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.25);
+                border-radius: 10px;
+
+                .choice_list {
+                  .list_item {
+                    position: relative;
+
+                    a {
+                      display: block;
+                      font-size: $fs13;
+                      line-height: $lh_12;
+                      padding: 4px 4px 4px 14px;
+                      color: $colorGr;
+
+                      &:hover {
+                        background-color: #eeeeee;
+                      }
+                    }
+
+                    &.selected a {
+                      font-weight: 700;
+                      color: $colorCh;
+                    }
+                  }
+                }
+              }
+            }
           }
 
           button.layout_btn {
@@ -522,7 +594,7 @@
             border: none;
             border-radius: 0;
             cursor: pointer;
-            opacity: 0.35; // 비활성: 둘 다 보이되 연하게
+            opacity: 0.35;
             transition: opacity 0.2s ease;
 
             &.active,
@@ -554,18 +626,19 @@
     }
   }
 
-  // 기본 4열 / 클릭 시 3열 / 모바일 2열
+  // 기본 4열 / 클릭 시 3열
   .product_list {
     display: flex;
-    justify-content: flex-start;
+    justify-content: space-between;
     align-items: stretch;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 32px;
     margin-bottom: $mb7;
 
     .product_list_item {
-      flex: 0 0 calc((100% - 72px) / 4);
-      width: calc((100% - 72px) / 4);
+      margin-bottom: 2%;
+      flex: 0 0 calc((100% - 128px) / 4);
+      width: calc((100% - 128px) / 4);
 
       .img_box {
         position: relative;
@@ -678,22 +751,40 @@
 
     // .layout_btn 클릭 시 3열 전환
     &.column3 {
-      gap: 32px;
+      gap: 48px;
 
       .product_list_item {
-        flex: 0 0 calc((100% - 64px) / 3);
-        width: calc((100% - 64px) / 3);
+        flex: 0 0 calc((100% - 96px) / 3);
+        width: calc((100% - 96px) / 3);
       }
     }
+    &.column4 {
+      .product_list_item {
+        .text_box {
+          .info_box {
+            .txt_p {
+              font-size: $fs14; 
+            }
 
-    // 모바일 2열
-    @media (max-width: 767px) {
-      gap: 16px;
+            .price.cost {
+              font-size: $fs16;
+            }
 
-      .product_list_item,
-      &.column3 .product_list_item {
-        flex: 0 0 calc((100% - 16px) / 2);
-        width: calc((100% - 16px) / 2);
+            &.bottom {
+              .discount {
+                font-size: $fs20;
+
+                .price_won {
+                  font-size: $fs16;
+                }
+              }
+
+              .txt_p {
+                font-size: $fs13;
+              }
+            }
+          }
+        }
       }
     }
   }

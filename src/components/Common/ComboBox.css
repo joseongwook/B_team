@@ -11,6 +11,10 @@
   font-weight: 500;
   color: #333;
 }
+.combo-box .combo-control {
+  position: relative;
+  width: 100%;
+}
 .combo-box .combo-select {
   display: flex;
   align-items: center;
@@ -64,6 +68,7 @@
   right: 0;
   z-index: 100;
   margin: 0;
+  margin-top: 8px;
   padding: 0;
   max-height: 250px;
   overflow-y: auto;
@@ -72,6 +77,12 @@
   border: 1px solid #ddd;
   border-radius: 4px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+.combo-box .combo-options.open-up {
+  top: auto;
+  bottom: 100%;
+  margin-top: 0;
+  margin-bottom: 8px;
 }
 .combo-box .combo-options li button {
   width: 100%;

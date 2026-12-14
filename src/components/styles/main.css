@@ -744,6 +744,12 @@ main {
   margin-bottom: 20px;
   cursor: pointer;
 }
+.contents05 .best_category_wrap .category_tab .category_tab_list .category_tab_menu:hover {
+  color: #0073E9;
+  font-weight: 700;
+  background: #FFFFFF;
+  transition: 0.3s;
+}
 .contents05 .best_category_wrap .category_tab .category_tab_list .category_tab_menu > a {
   display: block;
   height: 100%;

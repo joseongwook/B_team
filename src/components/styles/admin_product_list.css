@@ -192,11 +192,6 @@
   border-radius: 4px;
   padding-left: 10px;
 }
-.admin_product_list .admin_product_list_items {
-  background: #FAFBFF;
-  width: 1280px;
-  border-radius: 8px;
-}
 .admin_product_list .admin_product_list_filter_button {
   display: flex;
   justify-content: space-between;
@@ -233,6 +228,9 @@
 }
 .admin_product_list .admin_product_list_items {
   padding: 16px;
+  background: #FAFBFF;
+  width: 1280px;
+  border-radius: 8px;
 }
 .admin_product_list .admin_product_list_items .admin_product_list_items_title {
   margin-bottom: 15px;

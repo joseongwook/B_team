@@ -4,6 +4,7 @@ import View2 from '../../assets/images/view2.svg';
 import View3 from '../../assets/images/view3.svg';
 import rocket from '../images/product_list/rocket.svg';
 import cart from '../images/product_list/productlist_cart_icon.svg';
+import Down from '../../assets/images/down_arrow_icon.svg';
 import star from '../images/product_list/star.svg';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay, Scrollbar, EffectFade } from 'swiper/modules';
@@ -15,17 +16,31 @@ import ProductFilter from '../Sub_ProductList/ProductFilter';
 
 import { DIAPER_ITEMS } from '../data/FamilyData';
 
+const SORT_OPTIONS = [
+  '추천순',
+  '낮은가격순',
+  '높은가격순',
+  '판매량순',
+  '할인율순',
+  '신상품순',
+];
+
 function Family() {
   // 카테고리 탭 (기본값: 2 - 기저귀/물티슈)
   const [categoryTab, setCategoryTab] = useState(2);
 
-  // PC 상품 열 개수 (기본값: 4열, 선택 가능: 3열 / 4열)
-  const [columnCount, setColumnCount] = useState(4);
+  // PC 상품 열 개수 (기본값: 3열, 선택 가능: 3열 / 4열)
+  const [columnCount, setColumnCount] = useState(3);
 
   // 왼쪽 필터에서 선택된 세부 옵션 목록
   const [selectedFilters, setSelectedFilters] = useState([]);
 
+  // 정렬 드롭다운 상태
+  const [sortOption, setSortOption] = useState('추천순');
+  const [isSortOpen, setIsSortOpen] = useState(false);
+
   const tabRef = useRef(null);
+  const sortWrapRef = useRef(null);
   const dragStateRef = useRef({
     isDragging: false,
     startX: 0,
@@ -56,6 +71,17 @@ function Family() {
     updateScrollMask();
     window.addEventListener('resize', updateScrollMask);
     return () => window.removeEventListener('resize', updateScrollMask);
+  }, []);
+
+  // 정렬 드롭다운 바깥 클릭 시 닫기
+  useEffect(() => {
+    const handleOutsideClick = (e) => {
+      if (sortWrapRef.current && !sortWrapRef.current.contains(e.target)) {
+        setIsSortOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, []);
 
   const handleMouseDown = (e) => {
@@ -113,6 +139,12 @@ function Family() {
   // 상단 칩 X 버튼 클릭 시 개별 해제
   const handleRemoveFilter = (id) => {
     setSelectedFilters((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleSelectSort = (e, option) => {
+    e.preventDefault();
+    setSortOption(option);
+    setIsSortOpen(false);
   };
 
   const categories = [
@@ -283,12 +315,41 @@ function Family() {
                   )}
 
                   <div className="sort_layout_btns">
-                    <button
-                      type="button"
-                      className="select_btn"
-                    >
-                      추천순
-                    </button>
+                    <div className={`select_btn_wrap ${isSortOpen ? 'active' : ''}`} ref={sortWrapRef}>
+                      <button
+                        type="button"
+                        className="select_btn"
+                        onClick={() => setIsSortOpen((prev) => !prev)}
+                        aria-expanded={isSortOpen}
+                      >
+                        {sortOption}
+                        <span className='down_arrow'>
+                          <img src={Down} alt="아래화살표 아이콘" />
+                        </span>
+                      </button>
+                      {isSortOpen && (
+                        <div className='select_btn_choice_wrap'>
+                          <ul className='choice_list'>
+                            {SORT_OPTIONS.map((option) => (
+                              <li
+                                key={option}
+                                className={`list_item ${
+                                  sortOption === option ? 'selected' : ''
+                                }`}
+                              >
+                                <a
+                                  href="#none"
+                                  title={option}
+                                  onClick={(e) => handleSelectSort(e, option)}
+                                >
+                                  {option}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
                     <button
                       type="button"
                       className={`layout_btn ${columnCount === 3 ? 'active' : ''}`}

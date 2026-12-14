@@ -742,6 +742,12 @@ main{background:#F6F8FF;}
           color: $colorWh;
           margin-bottom: 20px;
           cursor: pointer;
+          &:hover{
+            color: $colorBl;
+            font-weight: 700;
+            background: $colorWh;
+            transition: .3s;
+          }
 
           > a {
             display: block;
