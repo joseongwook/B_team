@@ -14,6 +14,7 @@
 ### `npm install @fortawesome/fontawesome-svg-core @fortawesome/react-fontawesome` 폰트어썸1
 ### `npm install @fortawesome/free-solid-svg-icons @fortawesome/free-regular-svg-icons @fortawesome/free-brands-svg-icons` 폰트어썸2
 
+### `npm install react-datepicker date-fns` 데이트피커(달력) 설치
 
 ### `npm start` 프론트실행
 

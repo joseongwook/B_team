@@ -12,7 +12,7 @@ import AdminProductOption from "./Admin_Product_Option";
 
 import categoryData from "./category.json";
 import ProductSelectTable from "../Common/ProductSelectTable";
-import AdminProductStatusUpdate from "./Admin_Product_Status_Update";
+
 
 const CATEGORY_FILTERS = {
     패션: ["소재", "색상", "사이즈","성별"],
@@ -205,17 +205,7 @@ function AdminProductRegist() {
                                     </div>
                                 </div>
                                 <div className="form-group3">
-                                    <CategorySelect
-                                        categories={categoryData}
-                                        value={category}
-                                        onChange={setCategory}
-                                        depth={3}
-                                        labels={["대분류","중분류","소분류"]}
-                                        titles={["1Depth 카테고리","2Depth 카테고리","3Depth 카테고리"]}
-                                        width="310px"
-                                        height="52px"
-                                        gap="25px"
-                                    />
+                                    <CategorySelect categories={categoryData} value={category} onChange={setCategory} depth={3} labels={["대분류","중분류","소분류"]} titles={["1Depth 카테고리","2Depth 카테고리","3Depth 카테고리"]} width="310px" height="52px" gap="25px"/>
                                 </div>
                             </div>
                         </article>
@@ -350,19 +340,7 @@ function AdminProductRegist() {
                                                 return (
                                                     <div className="categoryFilter_field" key={fieldKey}>
                                                         <label htmlFor={`categoryFilter_${fieldKey}`}>{field}</label>
-                                                        <input
-                                                            id={`categoryFilter_${fieldKey}`}
-                                                            name={`categoryFilter_${fieldKey}`}
-                                                            type={inputType}
-                                                            min={inputType === "number" ? "0" : undefined}
-                                                            step={field.includes("당도") ? "0.1" : "any"}
-                                                            placeholder={`${field} 입력`}
-                                                            value={categoryFilterValues[fieldKey] ?? ""}
-                                                            onChange={event => setCategoryFilterValues(current => ({
-                                                                ...current,
-                                                                [fieldKey]: event.target.value,
-                                                            }))}
-                                                        />
+                                                        <input id={`categoryFilter_${fieldKey}`} name={`categoryFilter_${fieldKey}`} type={inputType} min={inputType === "number" ? "0" : undefined} step={field.includes("당도") ? "0.1" : "any"} placeholder={`${field} 입력`} value={categoryFilterValues[fieldKey] ?? ""} onChange={event => setCategoryFilterValues(current => ({...current, [fieldKey]: event.target.value,}))}/>
                                                     </div>
                                                 );
                                             })}
@@ -381,10 +359,10 @@ function AdminProductRegist() {
                             </div>
                             <div className="admin_product_regist_content_top_right_img">
                                 <div className="admin_product_regist_content_top_right_main">
-                                    <ImageUpload label="THUMB IMG" width="151px" height="156px" value={thumnailImage} onChange={setThumnailImage}/>
+                                    <ImageUpload label="THUMB IMG" width="151px" height="156px" value={thumnailImage} onChange={setThumnailImage} inputImageLabel={"이미지 사이즈: 250 X 250 px"}/>
                                 </div>
                                 <div className="admin_product_regist_content_top_right_main">
-                                    <ImageUpload label="MAIN IMG" width="151px" height="156px" value={mainImage} onChange={setMainImage}/>
+                                    <ImageUpload label="MAIN IMG" width="151px" height="156px" value={mainImage} onChange={setMainImage} inputImageLabel={"이미지 사이즈: 250 X 250 px"}/>
                                 </div>
                                 <div className="admin_product_regist_content_top_right_main">
                                     <MultiImageUpload name="subImage" label="SUB IMG" width="151px" height="156px" value={subImage} onChange={setSubImage} compact/>
@@ -463,15 +441,7 @@ function AdminProductRegist() {
                             <p className="titleP">상품의 주요 정보 및 고시 항목을 확인합니다.</p>
                         </div>
                         <div className="AdminProductNotice_form">
-                            <ProductNotice
-                                value={productNotice}
-                                onChange={setProductNotice}
-                                width="100%"
-                                height="45px"
-                                backgroundColor="#ffffff"
-                                titlePlaceholder="항목명"
-                                contentPlaceholder="상품정보를 입력해주세요."
-                            />
+                            <ProductNotice value={productNotice} onChange={setProductNotice} width="100%" height="45px" backgroundColor="#ffffff" titlePlaceholder="항목명" contentPlaceholder="상품정보를 입력해주세요."/>
                         </div>
                     </article>
                     <article className="status">

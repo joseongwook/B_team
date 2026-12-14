@@ -11,14 +11,8 @@ const [isActive, setIsActive] = useState(false);
 const Toggle = ({ children, position = 'right', ...props }) => {
     return (
         <label className={`toggle-wrap ${position}`}>
-            <input
-                type="checkbox"
-                className="toggle"
-                {...props}
-            />
-            <span className="toggle-label">
-        {children}
-      </span>
+            <input type="checkbox" className="toggle" {...props}/>
+            <span className="toggle-label">{children}</span>
         </label>
     );
 };
