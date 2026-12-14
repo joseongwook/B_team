@@ -13,7 +13,6 @@
   font-size: 15px;
   font-weight: $fw400;
 }
-
 .admin_product_regist {
   input[type=text] {
     margin-top: 5px;
@@ -223,7 +222,7 @@
         }
       }
     }
-    .sale,{
+    .sale{
       display: flex;justify-content: space-between;
       .normalSale,.flashSale{
         width: 500px;
@@ -464,6 +463,7 @@
     border-radius: 8px;
     margin-top: 15px;
     .option_btn_div{
+
       display: flex;
       justify-content: left;
       align-items: center;
@@ -484,10 +484,6 @@
     }
     .option_form{
       margin-top: 16px;
-      .form-group1 {width:980px;margin-top: 15px;}
-      .form-group2 {margin-top: 15px;
-        .option_selected {}
-      }
     }
   }
 
@@ -556,6 +552,7 @@
   border-radius: 8px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
   z-index: 1000;
+  caption{display: none;}
   .product_option_search{
     display: flex;
     justify-content: space-between;
@@ -592,6 +589,86 @@
         height: 20px;
         color: $colorGr;
         text-align: center;
+      }
+    }
+  }
+  .product_option_item{
+    margin-top: 15px;
+    .product_option_item_group{
+      border-bottom: 1px solid $colorGr;
+      padding-bottom: 15px;
+      .product_option_add{
+        display: flex;
+        justify-content: right;
+        align-items: center;
+        .product_option_add_btn{
+          margin-top: 15px;
+          width: 150px;
+          height: 37px;
+          border-radius: 4px;
+          font-size: 15px;
+          font-weight: $fw600;
+          cursor: pointer;
+          background: $colorCh;
+          color: $colorWh;
+          border: 1px solid $colorCh;
+          box-sizing: border-box;
+          line-height: 37px;
+          text-align: center;
+          &:hover{background: $colorWh;color: $colorCh;border: 1px solid $colorCh;}
+        }
+      }
+    }
+
+  }
+  .product_option_ins_group{
+    margin-top: 15px;
+    .product_option_ins_group_title{
+      font-size: 15px;
+      font-weight: $fw600;
+      line-height: 15px;
+      color: $colorCh;
+    }
+    .product_option_ins_group_item{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .product_option_save {
+      display: flex;
+      justify-content: right;
+      align-items: center;
+      margin-top: 10px;
+      gap: 10px;
+      .product_option_save_btn{
+        width: 150px;
+        height: 37px;
+        border-radius: 4px;
+        font-size: 15px;
+        font-weight: $fw600;
+        cursor: pointer;
+        background: $colorCh;
+        color: $colorWh;
+        border: 1px solid $colorCh;
+        box-sizing: border-box;
+        line-height: 37px;
+        text-align: center;
+        &:hover{background: $colorWh;color: $colorCh;border: 1px solid $colorCh;}
+      }
+      .product_option_cancel_btn{
+        width: 150px;
+        height: 37px;
+        border-radius: 4px;
+        font-size: 15px;
+        font-weight: $fw600;
+        cursor: pointer;
+        background: $colorWh;
+        color: $colorCh;
+        border: 1px solid $colorCh;
+        box-sizing: border-box;
+        line-height: 37px;
+        text-align: center;
+        &:hover{background: $colorCh;color: $colorWh;border: 1px solid $colorCh;}
       }
     }
   }

@@ -34,7 +34,8 @@ const ComboBox = (
         placeholder = "선택해주세요",
         width = "100%",
         height = "42px",
-        disabled = false
+        disabled = false,
+        direction = "down"
     }) => {
     const [isOpen, setIsOpen] = useState(false);
     const comboRef = useRef(null);
@@ -67,17 +68,19 @@ const ComboBox = (
         <div className="combo-box" ref={comboRef} style={{ width}} onKeyDown={(e) => {if (e.key === "Escape") setIsOpen(false);}}>
             {title && (<span className="combo-label">{title}</span>)}
             {name && (<input type="hidden" name={name} value={value ?? ""} disabled={disabled}/>)}
-            <button type="button" style={{ height }} className={`combo-select ${isOpen ? "active" : ""}`} onClick={() => setIsOpen(prev => !prev)} disabled={disabled} aria-expanded={isOpen} aria-label={label || placeholder}>
-                <span className="combo-value">{selected ? selected.label : placeholder}</span>
-                <span className="combo-arrow" />
-            </button>
-            {isOpen && !disabled && (<ul className="combo-options">{
-                options.map(option => (
-                    <li key={option.value}>
-                        <button type="button" className={ option.value === value ? "selected" : ""} onClick={() => handleSelect(option)}>{option.label}</button>
-                    </li>
-                ))}
-            </ul>)}
+            <div className="combo-control">
+                <button type="button" style={{ height }} className={`combo-select ${isOpen ? "active" : ""}`} onClick={() => setIsOpen(prev => !prev)} disabled={disabled} aria-expanded={isOpen} aria-label={label || placeholder}>
+                    <span className="combo-value">{selected ? selected.label : placeholder}</span>
+                    <span className="combo-arrow" />
+                </button>
+                {isOpen && !disabled && (<ul className={`combo-options ${direction === "up" ? "open-up" : ""}`}>{
+                    options.map(option => (
+                        <li key={option.value}>
+                            <button type="button" className={ option.value === value ? "selected" : ""} onClick={() => handleSelect(option)}>{option.label}</button>
+                        </li>
+                    ))}
+                </ul>)}
+            </div>
         </div>
     );
 };

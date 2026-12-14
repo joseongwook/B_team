@@ -3,7 +3,7 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faSearch} from "@fortawesome/free-solid-svg-icons";
 import ProductSelectTable from "../Common/ProductSelectTable";
 
-function AdminProductOption() {
+function AdminProductOption({onClose}) {
 
     const [products, setProducts] = useState([
         {
@@ -81,7 +81,7 @@ function AdminProductOption() {
                         <ProductSelectTable data={products} maxVisibleRows={3}/>
                     </div>
                     <div className="product_option_save">
-                        <input type="button" className="product_option_cancel_btn" value="취소"/><input type="button" className="product_option_save_btn" value="등록"/>
+                        <input type="button" className="product_option_cancel_btn" onClick={onClose} value="취소"/><input type="button" className="product_option_save_btn" value="등록"/>
                     </div>
                 </div>
             </div>

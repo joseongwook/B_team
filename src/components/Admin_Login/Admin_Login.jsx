@@ -1,7 +1,6 @@
 import React, { useState,useRef } from 'react';
 import "../styles/admin_login.scss";
 function AdminLogin() {
-
     const [login, setLogin] = useState({
         id: '',
         password: '',
@@ -64,7 +63,7 @@ function AdminLogin() {
         }
     }
     return (
-        <>
+        <main className="Login">
             <div className="LoginTitle">
                 <h2>관리자페이지 - 로그인</h2>
             </div>
@@ -84,7 +83,7 @@ function AdminLogin() {
                     <p>계정 관련 문의는 시스템 관리자에게 문의해 주세요.</p>
                 </div>
             </div>
-        </>
+        </main>
     );
 }
 
