@@ -1,11 +1,12 @@
 // src/components/Sub_OrderPayment/OrderPayment.jsx
 import { useState } from 'react';
-import '../styles/order.scss';
+import '../styles/order.css';
 import product1 from '../../assets/images/product1.png';
 import product2 from '../../assets/images/product2.png';
 import DeliveryDate from '../Common/DeliveryDate';
 import { useNavigate } from 'react-router';
-
+import Add from './OrderPayment_add';
+import axios from 'axios';
 
 
 function OrderPayment() {
@@ -13,7 +14,32 @@ function OrderPayment() {
   const [payment, setPayment] = useState('money');
   const [otherPayment, setOtherPayment] = useState('transfer');
 
-    // ======================================
+  const [showModal, setShowModal] = useState(false);
+
+  // 선택된 배송지 관리
+  const [addressTab, setAddressTab] = useState('home');
+
+  // 배송지 데이터
+  const addressData = {
+    home: {
+      address: '서울특별시 마포구 하늘빛로 24, 해온아파트 103동 802호',
+      phone: '010-0000-1234',
+      request: '공동현관 비밀번호 0000입니다!',
+      isDefault: true
+    },
+
+    company: {
+      address: '서울특별시 강남구 별빛로 128, 드림타워 7층',
+      phone: '010-0000-5678',
+      request: '7층 안내 데스크에 맡겨주세요!',
+      isDefault: false
+    }
+  };
+
+  // 현재 선택된 배송지
+  const currentAddress = addressData[addressTab];
+
+
     // 01. 상품 데이터
     // ======================================
   
@@ -42,25 +68,89 @@ function OrderPayment() {
       <div className="order_inner">
         <article className="order_L">
           
-          <span className="address_top">
+          <div className="address_top">
             <h3>배송지</h3>
-            <button>집</button>
-            <button>회사</button>
-            <button><i className="fa-solid fa-plus"></i></button>
-          </span>
-          <span className="address_bottom">
-            <span className="badge">
-              <p>기본 배송지</p>
+
+            {/* 집 */}
+            <button
+              type="button"
+              className={addressTab === 'home' ? 'active' : ''}
+              onClick={() => setAddressTab('home')}
+              aria-pressed={addressTab === 'home'}
+            >
+              집
+            </button>
+
+            {/* 회사 */}
+            <button
+              type="button"
+              className={addressTab === 'company' ? 'active' : ''}
+              onClick={() => setAddressTab('company')}
+              aria-pressed={addressTab === 'company'}
+            >
+              회사
+            </button>
+
+            {/* 배송지 추가 */}
+            <button
+              type="button"
+              onClick={() => setShowModal(true)}
+            >
+              <i className="fa-solid fa-plus"></i>
+            </button>
+          </div>
+
+          {/* 배송지 추가 모달 */}
+          {showModal && (
+            <div className="modal">
+              <div className="modal_inner">
+
+                <Add />
+
+                <button
+                  type="button"
+                  onClick={() => setShowModal(false)}
+                  className="close_btn"
+                  aria-label="배송지 추가 창 닫기"
+                >
+                  <i className="fa-solid fa-xmark"></i>
+                </button>
+
+              </div>
+            </div>
+          )}
+
+          <div className="address_bottom">
+
+            <div className="badge">
+
+              {/* 기본 배송지일 때만 표시 */}
+              {currentAddress.isDefault && (
+                <p>기본 배송지</p>
+              )}
+
               <p>로켓 가능</p>
               <p>와우 가능</p>
-            </span>
-            <span className="address">
-              <p>서울특별시 마포구 하늘빛로 24, 해온아파트 103동 802호</p>
-              <p>010-0000-1234</p>
-              <p><strong>배송 요청사항 : </strong>공동현관 비밀번호 0000입니다!</p>
-            </span>
-            
-          </span>
+
+            </div>
+
+            <div className="address">
+
+              {/* 주소 */}
+              <p>{currentAddress.address}</p>
+
+              {/* 전화번호 */}
+              <p>{currentAddress.phone}</p>
+
+              {/* 배송 요청사항 */}
+              <p>
+                <strong>배송 요청사항 : </strong>
+                {currentAddress.request}
+              </p>
+
+            </div>
+
+          </div>
           {/* 배송 정보 영역 */}
           <div className="delivery">
 
@@ -99,7 +189,7 @@ function OrderPayment() {
         <div className="payment">
       <h3>결제 수단</h3>
 
-        {/* ======================================
+        {/* 
             01. 결제 수단 선택
         ====================================== */}
 
