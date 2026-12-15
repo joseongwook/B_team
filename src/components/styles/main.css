@@ -329,7 +329,7 @@ main {
   background: #FFFFFF;
 }
 .contents02 .content_wrap {
-  width: 1600px;
+  max-width: 1600px;
   margin: 0 auto;
 }
 .contents02 .content_wrap .title_wrap {
@@ -609,7 +609,7 @@ main {
   color: #A7AABC;
 }
 .contents04 .content_slide_wrap {
-  width: 1600px;
+  max-width: 1600px;
   margin: 0 auto 100px;
   position: relative;
 }
@@ -718,7 +718,7 @@ main {
   color: #A7AABC;
 }
 .contents05 .best_category_wrap {
-  width: 1600px;
+  max-width: 1600px;
   margin: 0 auto;
   position: relative;
   display: flex;
@@ -743,6 +743,12 @@ main {
   color: #FFFFFF;
   margin-bottom: 20px;
   cursor: pointer;
+}
+.contents05 .best_category_wrap .category_tab .category_tab_list .category_tab_menu:hover {
+  color: #0073E9;
+  font-weight: 700;
+  background: #FFFFFF;
+  transition: 0.3s;
 }
 .contents05 .best_category_wrap .category_tab .category_tab_list .category_tab_menu > a {
   display: block;
@@ -894,7 +900,7 @@ main {
 .contents06 .join_coupang_wrap {
   display: flex;
   justify-content: space-between;
-  width: 1600px;
+  max-width: 1600px;
   margin: 0 auto;
 }
 .contents06 .join_coupang_wrap .join_member {
@@ -993,4 +999,6 @@ main {
   padding: 12px 20px;
   margin: 0;
   border-radius: 8px;
-}/*# sourceMappingURL=main.css.map */
+}
+
+/* 반응형 media query *//*# sourceMappingURL=main.css.map */

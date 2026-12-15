@@ -1,0 +1,46 @@
+@charset "UTF-8";
+/* 변수 선언 */
+/* 폰트 변수 */
+/* 색상 */
+/* 폰트 사이즈 */
+/* margin-top */
+/* margin-bottom */
+/* 폰트 굵기 */
+/* 컨텐츠 사이즈 */
+/* 중앙정렬 */
+/* line-height */
+/* text align */
+/* button style */
+.button {
+  display: flex;
+  margin: 0 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border: 1px solid #d9dce2;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.button:hover {
+  background-color: #222222;
+  color: #FFFFFF;
+}
+
+.membership .title_wrap {
+  margin-bottom: 50px;
+  text-align: center;
+}
+.membership .title_wrap .section_title {
+  font-size: 2.5rem;
+  color: #434656;
+  line-height: 1.5;
+}
+.membership .title_wrap .txt_p {
+  color: #A7AABC;
+}/*# sourceMappingURL=membership.css.map */

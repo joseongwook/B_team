@@ -1,0 +1,18 @@
+@charset 'uff-8';
+/* 변수 선언 */
+@use '../../assets/styles/variables' as *;
+
+.best_sale{
+  .title_wrap {
+    margin-bottom: 50px;
+    text-align: $txt_center;
+    .section_title{
+      font-size: $fs40;
+      color: $colorCh;
+      line-height: $lh_15;
+    }
+    .txt_p {
+      color: $colorGr;
+    }
+  }
+}

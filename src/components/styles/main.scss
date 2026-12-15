@@ -314,7 +314,7 @@ main{background:#F6F8FF;}
 .contents02{
   background: $colorWh;
   .content_wrap {
-    width: $inner;
+    max-width: $inner;
     margin: $auto;
     @include Title();
 
@@ -615,7 +615,7 @@ main{background:#F6F8FF;}
   @include Title();
 
   .content_slide_wrap{
-    width: $inner;
+    max-width: $inner;
     margin: $auto 100px;
     position: relative;
 
@@ -717,7 +717,7 @@ main{background:#F6F8FF;}
 .contents05{
   @include Title();
   .best_category_wrap{
-    width: $inner;
+    max-width: $inner;
     margin: $auto;
     position: relative;
     display: flex;
@@ -742,6 +742,12 @@ main{background:#F6F8FF;}
           color: $colorWh;
           margin-bottom: 20px;
           cursor: pointer;
+          &:hover{
+            color: $colorBl;
+            font-weight: 700;
+            background: $colorWh;
+            transition: .3s;
+          }
 
           > a {
             display: block;
@@ -919,7 +925,7 @@ main{background:#F6F8FF;}
   .join_coupang_wrap{
     display: flex;
     justify-content: space-between;
-    width: $inner;
+    max-width: $inner;
     margin:$auto;
     .join_member{
       width: 49%;
@@ -1024,3 +1030,7 @@ main{background:#F6F8FF;}
 }
 
 
+/* 반응형 media query */
+@media screen and (max-width: 1660px){
+  $inner:90%;
+}

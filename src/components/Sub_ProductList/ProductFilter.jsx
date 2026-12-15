@@ -167,7 +167,7 @@ function ProductFilter({
     categoryConfig.default;
 
   // 기본으로 '가격' 항목이 열린 상태로 시작
-  const [openFilterName, setOpenFilterName] = useState('가격');
+  const [openFilterName, setOpenFilterName] = useState('');
 
   // 숫자 상태로 관리 (슬라이더와 입력칸 양방향 동기화)
   const [minVal, setMinVal] = useState(0);
