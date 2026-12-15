@@ -176,15 +176,15 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 32px 28px;
+  gap: 40px 40px;
 }
 .header .all_menu_area .all_mega_menu_wrap .all_mega_grid .all_mega_col {
-  flex: 0 0 calc((100% - 112px) / 4);
+  flex: 0 0 calc((100% - 120px) / 4);
   min-width: 200px;
 }
 .header .all_menu_area .all_mega_menu_wrap .all_mega_depth1 {
   display: block;
-  font-size: 20px;
+  font-size: 1.625rem;
   font-weight: 700;
   color: #434656;
   line-height: 1.35;
@@ -203,7 +203,7 @@
 }
 .header .all_menu_area .all_mega_menu_wrap .all_mega_depth2_link {
   display: block;
-  font-size: 0.875rem;
+  font-size: 1.125rem;
   font-weight: 700;
   color: #434656;
   margin-bottom: 6px;
@@ -223,9 +223,9 @@
 }
 .header .all_menu_area .all_mega_menu_wrap .all_mega_depth3_list a {
   display: inline-block;
-  font-size: 12px;
+  font-size: 1rem;
   line-height: 1.5;
-  color: #A7AABC;
+  color: #444444;
   text-decoration: none;
 }
 .header .all_menu_area .all_mega_menu_wrap .all_mega_depth3_list a:hover {

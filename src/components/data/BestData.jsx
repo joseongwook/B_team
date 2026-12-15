@@ -6,6 +6,8 @@ import BestFashion01 from '../images/main/best_prd_img01.jpg';
 import BestFashion02 from '../images/main/best_prd_img02.jpg';
 import BestFashion03 from '../images/main/best_prd_img03.jpg';
 import BestFashion04 from '../images/main/best_prd_img04.jpg';
+import BestFashion05 from '../images/main/best_prd_img05.jpg';
+import BestFashion06 from '../images/main/best_prd_img06.jpg';
 
 import BestLiving01 from '../images/main/best_prd_living_img01.jpg';
 import BestLiving02 from '../images/main/best_prd_living_img02.jpg';
@@ -129,6 +131,30 @@ export const INITIAL_BEST_TABS = [
         rating: '4.7',
         reviewCount: '(210)',
         discountPrice: '32,900',
+      },
+      {
+        id: 'fashion-05',
+        category: 'fashion',
+        img: BestFashion05,
+        alt: '패션이미지',
+        discount: 69,
+        title: ['아스파 하이브리드 샌드'],
+        cost: '199,000 원',
+        rating: '4.6',
+        reviewCount: '(70)',
+        discountPrice: '62,680',
+      },
+      {
+        id: 'fashion-06',
+        category: 'fashion',
+        img: BestFashion06,
+        alt: '패션이미지',
+        discount: 35,
+        title: ['바토즈 Aco Black'],
+        cost: '189,000 원',
+        rating: '4.9',
+        reviewCount: '(2)',
+        discountPrice: '122,300',
       },
     ],
   },

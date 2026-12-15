@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { Link } from 'react-router';
 import "../assets/styles/common.css";
 import "../assets/styles/reset.css";
 import Blog from "../assets/images/footer_icon_blog.svg";
@@ -48,12 +49,13 @@ function Footer() {
               <li>고객의 소리</li>
               <li>판매자/제휴 문의</li>
               <li>제휴마케팅 / 광고안내</li>
+              <li><Link to="/sub/membership">와우 멤버십 혜택</Link></li>
             </ul>
           </nav>
           <nav className="info_area">
             <p className="txt_p">고객지원 &amp; 센터</p>
             <ul className="info_list">
-              <li>고객센터</li>
+              <li><Link to="/sub/cscenter">고객센터</Link></li>
               <li>1577-7011(유료)</li>
               <li>FAQ</li>
               <li>전자금융거래분쟁처리담당</li>

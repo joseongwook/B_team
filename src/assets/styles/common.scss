@@ -153,17 +153,17 @@
 				display: flex;
 				flex-wrap: wrap;
 				align-items: flex-start;
-				gap: 32px 28px;
+				gap: 40px 40px;
 
 				.all_mega_col {
-					flex: 0 0 calc((100% - 112px) / 4);
+					flex: 0 0 calc((100% - 120px) / 4);
 					min-width: 200px;
 				}
 			}
 
 			.all_mega_depth1 {
 				display: block;
-				font-size: 20px;
+				font-size: $fs26;
 				font-weight: $fw700;
 				color: $colorCh;
 				line-height: 1.35;
@@ -185,7 +185,7 @@
 
 			.all_mega_depth2_link {
 				display: block;
-				font-size: $fs14;
+				font-size: $fs18;
 				font-weight: $fw700;
 				color: $colorCh;
 				margin-bottom: 6px;
@@ -207,9 +207,9 @@
 
 				a {
 					display: inline-block;
-					font-size: 12px;
+					font-size: $fs16;
 					line-height: 1.5;
-					color: $colorGr;
+					color: #444444;
 					text-decoration: none;
 
 					&:hover {

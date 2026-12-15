@@ -22,31 +22,36 @@ import OrderPaymentComplete from './components/Sub_OrderPaymentComplete/OrderPay
 import MyPage from './components/Sub_MyPage/MyPage.jsx';
 import AdminApp from './AdminApp';
 import ProductDetailBaby from './components/Sub_ProductDetail/ProductDetailBaby.jsx'
+import MemberShip from './components/Sub_MemberShip/MemberShip.jsx';
+import BestSale from './components/Sub_BestSale/BestSale.jsx';
+
 function CustomerApp() {
   return (
     <>
       <Topbanner />
       <Header />
-      <Routes>
-        <Route path="/" element={<Main />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<SignUP />} />
-        <Route path="/business" element={<Business />} />
-        <Route path="/sub/cscenter" element={<Cscenter />} />
-        <Route path="/sub/fashion" element={<Fashion />} />
-        <Route path="/sub/living" element={<Living />} />
-        <Route path="/sub/food" element={<Food />} />
-        <Route path="/sub/digital" element={<Digital />} />
-        <Route path="/sub/mobility" element={<Mobility />} />
-        <Route path="/sub/hobby" element={<Hobby />} />
-        <Route path="/sub/family" element={<Family />} />
-        <Route path="/sub/rocket" element={<Rocket />} />
-        <Route path="/sub/order_payment" element={<OrderPayment />} />
-        <Route path="/sub/mypage" element={<MyPage />} />
-        <Route path="/sub/order_payment_complete" element={<OrderPaymentComplete />} />
-        <Route path="/sub/product_detail_baby" element={<ProductDetailBaby/>}/>
-        <Route path="*" element={<Notfound />} />
-      </Routes>
+          <Routes>
+            <Route path="/" element={<Main />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<SignUP />} />
+            <Route path="/business" element={<Business />} />
+            <Route path="/sub/cscenter" element={<Cscenter />} />
+            <Route path="/sub/fashion" element={<Fashion />} />
+            <Route path="/sub/living" element={<Living />} />
+            <Route path="/sub/food" element={<Food />} />
+            <Route path="/sub/digital" element={<Digital />} />
+            <Route path="/sub/mobility" element={<Mobility />} />
+            <Route path="/sub/hobby" element={<Hobby />} />
+            <Route path="/sub/family" element={<Family />} />
+            <Route path="/sub/rocket" element={<Rocket />} />
+            <Route path="/sub/order_payment" element={<OrderPayment />} />
+            <Route path="/sub/mypage" element={<MyPage />} />
+            <Route path="/sub/membership" element={<MemberShip />} />
+            <Route path="/sub/bestsale" element={<BestSale />} />
+            <Route path="/sub/order_payment_complete" element={<OrderPaymentComplete />} />
+            <Route path="/sub/product_detail_baby" element={<ProductDetailBaby/>}/>
+            <Route path="*" element={<Notfound />} />
+          </Routes>
       <Footer />
     </>
   );

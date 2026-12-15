@@ -9,7 +9,7 @@ import promoBannerImg2 from '../components/images/main/promotion_banner_img02.jp
 import promoBannerImg3 from '../components/images/main/promotion_banner_img03.jpg';
 import promoBannerImg4 from '../components/images/main/promotion_banner_img04.jpg';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay } from 'swiper/modules';
+import { Autoplay, EffectFade } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 
@@ -490,9 +490,11 @@ function Header() {
                     <div className="gnb_mega_banner">
                       <Swiper
                         className="gnb_promo_swiper"
-                        modules={[Autoplay]}
+                        modules={[Autoplay, EffectFade]}
                         slidesPerView={1}
                         loop={promoBanners.length > 1}
+                        effect="fade"
+                        fadeEffect={{ crossFade: true }}
                         autoplay={{
                           delay: 2500,
                           disableOnInteraction: false,
