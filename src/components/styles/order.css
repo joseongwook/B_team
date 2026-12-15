@@ -173,7 +173,7 @@
 .order .order_inner .order_L .address_top h3 {
   margin-right: 15px;
 }
-.order .order_inner .order_L .address_top button {
+.order .order_inner .order_L .address_top > button {
   padding: 10px 15px;
   border: none;
   border-bottom: 2px solid transparent;
@@ -181,16 +181,45 @@
   font-size: 0.875rem;
   color: #A7AABC;
 }
-.order .order_inner .order_L .address_top button:first-of-type {
+.order .order_inner .order_L .address_top > button.active {
   border-bottom-color: #0073E9;
   color: #0073E9;
   font-weight: 600;
 }
-.order .order_inner .order_L .address_top button:hover {
+.order .order_inner .order_L .address_top > button:hover {
   color: #0073E9;
 }
-.order .order_inner .order_L .address_top button:last-child {
+.order .order_inner .order_L .address_top > button:last-child {
   padding: 10px;
+}
+.order .order_inner .order_L .modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.order .order_inner .order_L .modal .modal_inner {
+  position: relative;
+}
+.order .order_inner .order_L .modal .modal_inner .close_btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #434656;
+  font-size: 1.5rem;
+  cursor: pointer;
 }
 .order .order_inner .order_L .address_bottom {
   display: block;

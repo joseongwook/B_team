@@ -1,0 +1,72 @@
+@charset "utf-8";
+@use '../../assets/styles/variables' as *;
+
+.address_add {
+  background-color: $colorWh;
+  width: 450px;
+  min-height: 500px;
+  height: auto;
+  padding: 35px;
+  box-sizing: border-box;
+
+  .address_form {
+    .input_group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 15px;
+
+      input {
+        width: 100%;
+        height: 30px;
+        border: none;
+        border-bottom: 1px solid $colorGr;
+        border-radius: 0px;
+        background: none;
+        box-sizing: border-box;
+        outline: none;
+      }
+
+      // 우편번호 입력 영역
+      .zipcode_wrap {
+        position: relative;
+        width: 100%;
+
+        input {
+          padding: 10px;
+        }
+
+        button {
+          position: absolute;
+          right: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          border: none;
+          background: none;
+          cursor: pointer;
+
+          img {
+            width: 18px;
+            height: 18px;
+          }
+        }
+      }
+    }
+  }
+
+  .save_btn{
+    width: 100%; height: 55px;
+    background-color: $colorBl;
+    border: none;
+    border-radius: 10px;
+    color: $colorWh;
+    font-size: $fs18;
+    font-weight: $fw700;
+  }
+
+}
