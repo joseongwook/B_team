@@ -3,6 +3,7 @@ import "../styles/admin_dashboard.scss";
 import img from "../images/main/main_slide_img01.jpg";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {faAngleRight} from '@fortawesome/free-solid-svg-icons';
+
 function AdminDashBoard() {
     return (
         <>

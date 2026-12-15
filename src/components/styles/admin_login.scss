@@ -3,6 +3,9 @@
 /* 변수 선언 */
 @use '../../assets/styles/variables' as *;
 
+.Login{
+  width: 100%;
+}
 .LoginTitle{
   margin: 100px auto 0 auto;
   font-size: $fs24;
