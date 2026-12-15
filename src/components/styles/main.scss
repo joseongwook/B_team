@@ -64,6 +64,11 @@ main{background:#F6F8FF;}
   }
 }
 
+.inner {
+  width: 100%;
+  max-width: $inner;
+  margin: $auto;
+}
 
 /* 메인 슬라이드 영역 */
 .main_slide_wrap {
@@ -314,8 +319,6 @@ main{background:#F6F8FF;}
 .contents02{
   background: $colorWh;
   .content_wrap {
-    max-width: $inner;
-    margin: $auto;
     @include Title();
 
     .tab_wrap {
@@ -376,6 +379,11 @@ main{background:#F6F8FF;}
 
         .product_list_item{
           width: 23%;
+
+          @media screen and (max-width:1660px){
+            width:22%;
+          }
+
           .img_box{
             position: relative;
             margin-bottom: $mb3;
@@ -615,8 +623,6 @@ main{background:#F6F8FF;}
   @include Title();
 
   .content_slide_wrap{
-    max-width: $inner;
-    margin: $auto 100px;
     position: relative;
 
     .promothion_slide{
@@ -717,8 +723,6 @@ main{background:#F6F8FF;}
 .contents05{
   @include Title();
   .best_category_wrap{
-    max-width: $inner;
-    margin: $auto;
     position: relative;
     display: flex;
     justify-content: space-between;
@@ -922,28 +926,32 @@ main{background:#F6F8FF;}
 /* Contents06 */
 .contents06{
   @include Title();
+
   .join_coupang_wrap{
     display: flex;
     justify-content: space-between;
-    max-width: $inner;
-    margin:$auto;
+
     .join_member{
       width: 49%;
       position: relative;
       border-radius: 20px;
       overflow: hidden;
+
       &.left, &.right{
         box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.25);
+
         .text_box{
           position: absolute;
           left: 50px;
           top: 20%;
+
           .txt_p{
             font-size: $fs30;
             font-weight: $fw700;
             color: $colorCh;
             line-height: $lh_13;
             margin-bottom: 75px;
+
             .txt_span{
               display: block;
               font-weight: $fw400;
@@ -964,11 +972,6 @@ main{background:#F6F8FF;}
           margin: 0;
           border-radius: 40px;
         }
-      }
-      .icon_box{
-        position: absolute;
-        right: 20px;
-        top: 20px;
       }
     }
   }
@@ -1016,6 +1019,10 @@ main{background:#F6F8FF;}
             font-size: $fs18;
             margin-top: $mt5;
             line-height: $lh_15;
+            @media screen and (max-width:1600px) {
+              font-size: $fs16;
+              min-height: 80px;
+            }
           }
         }
         .more_btn{
@@ -1032,5 +1039,7 @@ main{background:#F6F8FF;}
 
 /* 반응형 media query */
 @media screen and (max-width: 1660px){
-  $inner:90%;
+  .inner{
+    width: 90%;
+  }
 }

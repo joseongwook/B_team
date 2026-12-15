@@ -97,6 +97,12 @@ main {
 }
 
 /* 섹션 타이틀 공통 */
+.inner {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
 /* 메인 슬라이드 영역 */
 .main_slide_wrap {
   background: #FFFFFF;
@@ -328,10 +334,6 @@ main {
 .contents02 {
   background: #FFFFFF;
 }
-.contents02 .content_wrap {
-  max-width: 1600px;
-  margin: 0 auto;
-}
 .contents02 .content_wrap .title_wrap {
   margin-bottom: 50px;
   text-align: center;
@@ -398,6 +400,11 @@ main {
 }
 .contents02 .content_wrap .tab_content .product_list .product_list_item {
   width: 23%;
+}
+@media screen and (max-width: 1660px) {
+  .contents02 .content_wrap .tab_content .product_list .product_list_item {
+    width: 22%;
+  }
 }
 .contents02 .content_wrap .tab_content .product_list .product_list_item .img_box {
   position: relative;
@@ -609,8 +616,6 @@ main {
   color: #A7AABC;
 }
 .contents04 .content_slide_wrap {
-  max-width: 1600px;
-  margin: 0 auto 100px;
   position: relative;
 }
 .contents04 .content_slide_wrap .promothion_slide {
@@ -718,8 +723,6 @@ main {
   color: #A7AABC;
 }
 .contents05 .best_category_wrap {
-  max-width: 1600px;
-  margin: 0 auto;
   position: relative;
   display: flex;
   justify-content: space-between;
@@ -900,8 +903,6 @@ main {
 .contents06 .join_coupang_wrap {
   display: flex;
   justify-content: space-between;
-  max-width: 1600px;
-  margin: 0 auto;
 }
 .contents06 .join_coupang_wrap .join_member {
   width: 49%;
@@ -941,11 +942,6 @@ main {
   padding: 5px 5px;
   margin: 0;
   border-radius: 40px;
-}
-.contents06 .join_coupang_wrap .join_member .icon_box {
-  position: absolute;
-  right: 20px;
-  top: 20px;
 }
 
 /* contents07 */
@@ -994,6 +990,12 @@ main {
   margin-top: 5%;
   line-height: 1.5;
 }
+@media screen and (max-width: 1600px) {
+  .contents07 .service_wrap .service_box .text_box .txt_p .txt_span {
+    font-size: 1rem;
+    min-height: 80px;
+  }
+}
 .contents07 .service_wrap .service_box .text_box .more_btn {
   max-width: 150px;
   padding: 12px 20px;
@@ -1001,4 +1003,9 @@ main {
   border-radius: 8px;
 }
 
-/* 반응형 media query *//*# sourceMappingURL=main.css.map */
+/* 반응형 media query */
+@media screen and (max-width: 1660px) {
+  .inner {
+    width: 90%;
+  }
+}/*# sourceMappingURL=main.css.map */

@@ -23,7 +23,7 @@ function Contents05() {
           <h2 className='section_title'>카테고리 인기 상품</h2>
           <p className='txt_p'>지금 가장 사랑받는 카테고리별 베스트 아이템을 한자리에 모았어요.</p>
         </article>
-        <article className='best_category_wrap'>
+        <article className='best_category_wrap inner'>
           <div className='category_tab left'>
             <ul className='category_tab_list'>
               {bestTabs.map((tab, idx) => {
