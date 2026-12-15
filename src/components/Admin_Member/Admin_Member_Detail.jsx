@@ -1,11 +1,14 @@
-import React from 'react';
+import React, {useState} from 'react';
+import AdminMemberStatus from './Admin_Member_Status';
 import "../styles/admin_member_detail.scss";
-import img from "../images/main/main_slide_img01.jpg";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import {faAngleRight} from '@fortawesome/free-solid-svg-icons';
-function AdminMember() {
+function AdminMemberDetail() {
+    const [isStatus, setIsStatus] = useState(true);
+    const handleStatus = () => {
+        setIsStatus(!isStatus);
+    }
     return (
         <div className="admin_member_detail">
+            { isStatus && <AdminMemberStatus/>}
             <section className="admin_member_detail_title">
                 <div className="admin_member_detail_title_left">
                     <h2>회원 상세정보</h2>
@@ -13,78 +16,16 @@ function AdminMember() {
                 </div>
                 <div className="admin_member_detail_title_right">
                     <input type="button" value="목록으로" className="btn list_btn"/>
-                    <input type="button" value="상태변경" className="btn status_btn"/>
-                </div>
-            </section>
-
-            <section className="admin_member_detail_content1">
-                <div className="admin_member_detail_content1_left">
-                    <div className="admin_member_detail_content_banner">
-                        <span>김</span>
-                    </div>
-                    <div className="admin_member_detail_content_info">
-                        <ul>
-                            <li>
-                                <div className="admin_member_detail_content1_left_info_name">김민섭</div>
-                                <div className="admin_member_detail_content1_left_info_status">
-                                    <div className="radius gr">정상</div>
-                                    <div className="radius wh">골드</div>
-                                </div>
-                            </li>
-                            <li>회원번호</li>
-                            <li>이메일</li>
-                            <li>가입일 : ??? / 최근로그인 : ???</li>
-                        </ul>
-                    </div>
-                </div>
-                <div className="admin_member_detail_content1_right">
-                    <ul>
-                        <li>
-                            <p>총주문</p>
-                            <span>???건</span>
-                        </li>
-                        <li>
-                            <p>누적결제</p>
-                            <span>???원</span>
-                        </li>
-                        <li>
-                            <p>작성리뷰</p>
-                            <span>???건</span>
-                        </li>
-                    </ul>
+                    <input type="button" value="상태변경" className="btn status_btn" onClick={handleStatus}/>
                 </div>
             </section>
             <section className="admin_member_detail_content2">
                 <div className="admin_member_detail_content2_left">
                     <div className="admin_member_detail_content2_left_title">
-                        <h3>회원 기본정보</h3>
-                        <p>필수 가입 정보 및 등록 연락처</p>
+                        <h3>변경할 계정상태</h3>
                     </div>
                     <div className="admin_member_detail_content2_left_contents">
-                        <div className="admin_member_detail_content2_left_item">
-                            <p>회원번호</p>
-                            <span>1234556</span>
-                        </div>
-                        <div className="admin_member_detail_content2_left_item">
-                            <p>회원명</p>
-                            <span>12345</span>
-                        </div>
-                        <div className="admin_member_detail_content2_left_item">
-                            <p>이메일</p>
-                            <span>TXT@TXT.TXT</span>
-                        </div>
-                        <div className="admin_member_detail_content2_left_item">
-                            <p>연락처</p>
-                            <span>010-2345-1234</span>
-                        </div>
-                        <div className="admin_member_detail_content2_left_item">
-                            <p>가입경로</p>
-                            <span>TXT</span>
-                        </div>
-                        <div className="admin_member_detail_content2_left_item">
-                            <p>개인정보 동의</p>
-                            <span>TXT</span>
-                        </div>
+
                     </div>
                 </div>
                 <div className="admin_member_detail_content2_right">
@@ -169,22 +110,42 @@ function AdminMember() {
                             <h3>배송지 &middot; 계정 보안</h3>
                             <p>민감 정보는 최소한으로 노출합니다.</p>
                         </div>
-                        <div className="admin_member_detail_content4_top__item">
+                        <div className="admin_member_detail_content4_top_item">
                             <ul>
                                 <li>
                                     <p>기본배송지</p>
                                     <span>경기도하남시하남구 하남동 하남로 111번지 11-1</span>
                                 </li>
-                                <li><span>최근 비밀번호 변경</span> : <span>1929.39.29</span></li>
+                                <li><span className="title">최근 비밀번호 변경</span> : <span className="date">1929.39.29</span></li>
                             </ul>
                         </div>
                     </div>
-                    <div className="admin_member_detail_content4_center"></div>
-                    <div className="admin_member_detail_content4_bottom"></div>
+                    <div className="admin_member_detail_content4_center">
+                        <div className="admin_member_detail_content4_center_title">
+                            <h3>문의 &middot; 고객센터 이력</h3>
+                            <p>최근 상담 / 미처리 TXT건</p>
+                        </div>
+                        <div className="admin_member_detail_content4_center_item">
+                            <ul>
+                                <li><div className="qnaHistoryTitle">배송 일정 문의</div><div className="radius gr qnaComplite">답변완료</div></li>
+                                <li><div className="qnaHistoryTitle">상품 색상 교환 문의</div><div className="radius gd qnaComplite">처리완료</div></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div className="admin_member_detail_content4_bottom">
+                        <div className="admin_member_detail_content4_bottom_title">
+                            <h3>관리 이력 &middot; 위험 작업</h3>
+                            <p>계정 차단 및 변경 작업은 사유를 기록합니다.</p>
+                        </div>
+                        <div className="admin_member_detail_content4_bottom_item">
+                            <input type="button" value="관리메모작성" className="btn level_btn"/>
+                            <input type="button" value="탈퇴&middot;삭제검토" className="btn black_btn"/>
+                        </div>
+                    </div>
                 </section>
             </div>
         </div>
     );
 }
 
-export default AdminMember;
+export default AdminMemberDetail;

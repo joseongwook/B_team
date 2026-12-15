@@ -16,6 +16,8 @@
 
 ### `npm install react-datepicker date-fns` 데이트피커(달력) 설치
 
+### `npm i axios` 엑시오스
+
 ### `npm start` 프론트실행
 
 ### `npm run build` 프론트빌드

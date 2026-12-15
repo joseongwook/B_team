@@ -62,6 +62,22 @@
   &:hover{background-color: $colorCh;color: $colorWh;border: 1px solid $colorCh;}
 }
 .black_btn{
+  width: 300px;
+  height: 40px;
+  background-color: $colorCh;
+  border: 1px solid $colorCh;
+  color: $colorWh;
+  &:hover{background-color: $colorWh;color: $colorCh;border: 1px solid $colorCh;}
+}
+.cancel_btn{
+  width: 300px;
+  height: 40px;
+  background-color: $colorWh;
+  border: 1px solid $colorCh;
+  color: $colorCh;
+  &:hover{background-color: $colorCh;color: $colorWh;border: 1px solid $colorCh;}
+}
+.update_btn{
   width: 310px;
   height: 40px;
   background-color: $colorCh;
@@ -69,13 +85,16 @@
   color: $colorWh;
   &:hover{background-color: $colorWh;color: $colorCh;border: 1px solid $colorCh;}
 }
-
 .gre{
   background-color: $colorGre;
 }
 .gd{
   background-color: #FFD700;
 }
+.qnaComplite{
+  width: 210px;
+}
+
 .admin_member_detail{
   margin: 15px auto;
   padding-top: 20px;
@@ -96,7 +115,6 @@
     .admin_member_detail_title_right {
       display: flex;
       gap: 10px;
-
     }
   }
   .admin_member_detail_content{
@@ -289,7 +307,6 @@
   .admin_member_detail_content4{
     width: 100%;
     margin-top: 20px;
-    background-color: $colorIb;
     border-radius: 8px;
     .admin_member_detail_content4_top{
       width:100%;
@@ -297,14 +314,187 @@
       background-color: $colorIb;
       .admin_member_detail_content4_top_item{
         width:100%;
-        .admin_member_detail_content4_top_title{
-          font-size: 20px;
+        margin-top: 15px;
+        p{
+          font-size: 18px;
+          line-height: 30px;
           font-weight: $fw600;
-          margin-bottom: 10px;
-
         }
-
+        span{
+          font-size: 16px;
+          line-height: 30px;
+          font-weight: $fw400;
+        }
+        span.date{
+          margin-left: 10px;
+        }
+        span.title{
+          font-size: 18px;
+          line-height: 30px;
+          font-weight: $fw600;
+          margin-right: 10px;
+        }
+      }
+    }
+    .admin_member_detail_content4_center{
+      width:100%;
+      padding: 20px;
+      background-color: $colorIb;
+      margin-top: 15px;
+      .admin_member_detail_content4_center_item{
+        width:100%;
+        margin-top: 15px;
+        ul{
+          li{
+            padding: 10px 0;
+            line-height: 30px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #eeeeee;
+          }
+        }
+      }
+    }
+    .admin_member_detail_content4_bottom{
+      width:100%;
+      padding: 20px;
+      background-color: $colorIb;
+      margin-top: 15px;
+      .admin_member_detail_content4_bottom_item{
+        width:100%;
+        margin-top: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
       }
     }
   }
+}
+
+.admin_member_status{
+  margin: 15px auto;
+  padding-top: 20px;
+  width: 720px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: $colorWh;
+  border-radius: 8px;
+  padding: 20px;
+  z-index: 1000;
+  .admin_member_status_title {
+    h2 {font-size: 32px;}
+    p {font-size: 17px;}
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eeeeee;
+  }
+  .admin_member_status_content1{
+    width:100%;
+    border-bottom: 1px solid #eeeeee;
+    border-radius: 8px;
+    padding: 20px;
+    li{
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+  }
+  .admin_member_status_content2{
+    width:100%;
+    border-bottom: 1px solid #eeeeee;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    .status_div, .view_div {display: flex;justify-content: space-between;align-items: center;
+      input[type=radio] {display: none;
+        &:checked + label {background: $colorCh;color: $colorWh;border: 1px solid $colorCh;}
+      }
+      .status_btn, .view_btn {width: 250px;height: 47px;border-radius: 4px;font-size: 15px;font-weight: $fw600;cursor: pointer;background: $colorWh;color: $colorCh;border: 1px solid $colorCh;box-sizing: border-box;line-height: 47px;text-align: center;margin-right: 10px;
+        &:hover {background: #A7AABC;color: $colorWh;border: 1px solid #A7AABC;}
+      }
+      .view_btn {
+        width: 250px;
+        height: 47px;
+        border-radius: 4px;
+        font-size: 15px;
+        font-weight: $fw600;
+        cursor: pointer;
+        background: $colorWh;
+        color: $colorCh;
+        border: 1px solid $colorCh;
+        box-sizing: border-box;
+        line-height: 47px;
+        text-align: center;
+        margin-right: 10px;
+
+        &:hover {background: #A7AABC;color: $colorWh;border: 1px solid #A7AABC;}
+      }
+    }
+  }
+  .admin_member_status_content3 {
+    width: 100%;
+    border-bottom: 1px solid #eeeeee;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    .reason_div{
+      width:100%;
+      textarea{
+        margin-top: 10px;
+        width: 100%;
+        height: 100px;
+        border: 1px solid #333333;
+        border-radius: 4px;
+        padding: 10px;
+        font-size: 15px;
+        box-sizing: border-box;
+      }
+    }
+  }
+  .admin_member_status_content4{
+    width:100%;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    border-bottom: 1px solid #eeeeee;
+    .confirm_div{
+      width:100%;
+      input[type=checkbox] {margin-right: 10px;}
+    }
+    .confirm_info{
+      width:100%;
+      background-color: $colorPm;
+      border-radius: 4px;
+      padding: 10px;
+      margin-top: 10px;
+      p{
+        line-height: 30px;
+        font-size: 15px;
+        font-weight: $fw600;
+      }
+      span{
+        line-height: 30px;
+        font-size: 14px;
+        font-weight: $fw500;
+      }
+    }
+  }
+  .admin_member_status_content5{
+    width:100%;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+.dim{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 999;
 }
