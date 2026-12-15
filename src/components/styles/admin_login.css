@@ -32,6 +32,10 @@
   color: #FFFFFF;
 }
 
+.Login {
+  width: 100%;
+}
+
 .LoginTitle {
   margin: 100px auto 0 auto;
   font-size: 1.5rem;

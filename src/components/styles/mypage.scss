@@ -195,7 +195,7 @@
       margin-bottom: 30px;
 
       h3 {
-        margin-bottom: 15px;
+        margin: 30px 0px 15px 0px;
       }
 
       // 주문 배송 현황 제목
@@ -255,6 +255,7 @@
 
           // 상품 이미지
           .product_img {
+            margin-top: 5px;
             position: relative;
             width: 100%;
             aspect-ratio: 1 / 1;
@@ -283,7 +284,7 @@
 
           // 상품명
           h5 {
-            margin: 10px 0 15px;
+            margin: 11px 0 15px;
             font-size: $fs16;
             font-weight: $fw500;
             line-height: $lh_12;

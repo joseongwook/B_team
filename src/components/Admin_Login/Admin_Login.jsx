@@ -1,6 +1,9 @@
 import React, { useState,useRef } from 'react';
 import "../styles/admin_login.scss";
+import apiClient from '../../apiClient';
+import { useNavigate } from 'react-router';
 function AdminLogin() {
+    const navigate = useNavigate();
     const [login, setLogin] = useState({
         id: '',
         password: '',
@@ -33,24 +36,19 @@ function AdminLogin() {
         setShowBlank(false);
         setShowError(false);
         setLoading(true);
+
         try {
-            const response = await fetch('http://localhost:5000/api/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    id: login.id.trim(),
-                    password: login.password,
-                }),
-            });
-            if (!response.ok) {
-                throw new Error('로그인 요청에 실패했습니다.');
-            }
-            const data = await response.json();
-            if(data[0].result === 'TRUE'){
-                alert('로그인성공');
-            }else{
+            apiClient.post(`/api/adminLogin`,login,{ withCredentials: true }).then(res => {
+                console.log(res.data);
+                if(res.data[0].result === 'TRUE'){
+                    navigate('/admin/dashboard');
+                }else{
+                    setShowError(true);
+                }
+            }).catch(err => {
                 setShowError(true);
-            }
+                console.log(err);
+            })
         } catch (err) {
             setShowError(true);
         } finally {

@@ -18,7 +18,8 @@ const ImageUpload = ({
         onChange,
         maxSize = 5,
         disabled = false,
-        objectFit = "contain"
+        objectFit = "contain",
+        inputImageLabel = "이미지 사이즈 : 250 X 250"
      }) => {
         const inputRef = useRef(null);
         const [preview, setPreview] = useState("");
@@ -105,7 +106,7 @@ const ImageUpload = ({
                         (<div className="upload-placeholder">
                             <strong className="upload-label">{label}</strong>
                             <span className="upload-message">등록된 이미지 없음</span>
-                            <span className="upload-guide">클릭하여 이미지를 등록하세요</span>
+                            <span className="upload-guide">{inputImageLabel}</span>
                         </div>
                     )}
                 </button>

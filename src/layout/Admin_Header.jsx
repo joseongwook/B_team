@@ -2,8 +2,10 @@ import React from 'react';
 import Logo from "../assets/images/logo.svg";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {faBell} from '@fortawesome/free-solid-svg-icons';
+import { useAdminAuth } from "../context/AdminAuthContext";
 function AdminHeader() {
-    const isLogin = false;
+    const { isLoggedIn, user } = useAdminAuth();
+
     return (
         <>
             <header className="admin_header">
@@ -12,7 +14,7 @@ function AdminHeader() {
                         <img src={Logo} alt="Logo"/>
                     </h1>
                 </div>
-                {isLogin&&<div className="admin_member_info">
+                {isLoggedIn && <div className="admin_member_info">
                     <div className="bell"><FontAwesomeIcon icon={faBell}/><span className="bellNum">13</span></div>
                     <div className="AD"><span className="char">김</span></div>
                     <div className="admin_member">

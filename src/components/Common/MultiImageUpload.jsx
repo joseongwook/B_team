@@ -245,28 +245,15 @@ const MultiImageUpload = (
                 ) : value.length === 0 ? (
                     <button type="button" className="multi-placeholder" onClick={openFileDialog} disabled={disabled || isFull}>
                         <div className="multi-upload-icon">
-                            <svg
-                                width="30"
-                                height="30"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.5"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <rect x="5" y="5" width="16" height="16" rx="3" />
                                 <path d="M17 2H5a3 3 0 0 0-3 3v12" />
                                 <circle cx="10" cy="10" r="1.5" />
                                 <path d="m21 16-5-5L5 21" />
                             </svg>
                         </div>
-                        <strong className="placeholder-title">
-                            {label}
-                        </strong>
-                        <span className="placeholder-message">
-                            등록된 이미지가 없습니다.
-                        </span>
+                        <strong className="placeholder-title">{label}</strong>
+                        <span className="placeholder-message">등록된 이미지가 없습니다.</span>
 
                         <span className="placeholder-guide">
                             클릭하거나 이미지를 드래그하여 등록하세요.

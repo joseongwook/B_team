@@ -32,13 +32,14 @@
   color: #FFFFFF;
 }
 
-main.Login {
+.admin_member {
   width: 100%;
+  margin-bottom: 15px;
 }
 
 .admin_member_title {
-  padding-left: 24px;
-  padding-top: 31px;
+  width: 1600px;
+  margin: 20px auto;
   display: flex;
   justify-content: space-between;
 }
