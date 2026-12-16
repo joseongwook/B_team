@@ -1,12 +1,46 @@
-import react,{ useState } from "react";
+import React, { useState } from "react";
+import { useLocation, useNavigate } from 'react-router';
 import logo from '../../assets/images/logo.svg';
 import '../styles/login.css';
 import loginQr from '../../assets/images/login_qr.png';
+import apiClient from '../../apiClient';
+import { useCustomerAuth } from '../../context/CustomerAuthContext';
 
 function Login() {
-
-  // 현재 선택된 로그인 탭 관리
   const [loginTab, setLoginTab] = useState(1);
+  const [credentials, setCredentials] = useState({ id: '', password: '' });
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { refreshSession } = useCustomerAuth();
+
+  const handleLogin = async (event) => {
+    event.preventDefault();
+    setErrorMessage('');
+    setLoading(true);
+
+    try {
+      const response = await apiClient.post('/api/login', credentials, { withCredentials: true });
+      const result = Array.isArray(response.data) ? response.data[0]?.result : response.data?.result;
+      if (result !== undefined && !['1', 'true'].includes(String(result).toLowerCase())) {
+        setErrorMessage('아이디 또는 비밀번호를 확인해 주세요.');
+        return;
+      }
+
+      const isLoggedIn = await refreshSession();
+      if (!isLoggedIn) {
+        setErrorMessage('로그인 세션을 확인할 수 없습니다. 다시 로그인해 주세요.');
+        return;
+      }
+
+      navigate(location.state?.from?.pathname || '/', { replace: true });
+    } catch (error) {
+      setErrorMessage(error.response?.data?.message || '로그인 중 오류가 발생했습니다. 다시 시도해 주세요.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -48,15 +82,18 @@ function Login() {
         ========================= */}
 
         {loginTab === 1 && (
-          <div id="tab1" className="email">
+          <form id="tab1" className="email" onSubmit={handleLogin}>
 
             {/* 아이디 입력창 */}
             <div className="input_box">
               <input
                 type="text"
                 id="user_id"
-                name="user_id"
+                name="id"
+                value={credentials.id}
+                onChange={(event) => setCredentials((current) => ({ ...current, id: event.target.value }))}
                 placeholder="쿠팡 아이디(이메일)를 입력해주세요"
+                required
               />
 
               <button
@@ -74,8 +111,11 @@ function Login() {
               <input
                 type="password"
                 id="user_pw"
-                name="user_pw"
+                name="password"
+                value={credentials.password}
+                onChange={(event) => setCredentials((current) => ({ ...current, password: event.target.value }))}
                 placeholder="비밀번호를 입력해주세요"
+                required
               />
 
               <button
@@ -103,11 +143,11 @@ function Login() {
 
             {/* 로그인 및 회원가입 버튼 */}
             <div className="btn">
-              <button>로그인</button>
-              <button>회원가입</button>
+              <button type="submit" disabled={loading}>{loading ? '로그인 중...' : '로그인'}</button>
+              <button type="button" onClick={() => navigate('/signup')}>회원가입</button>
             </div>
-
-          </div>
+            {errorMessage && <p className="error" role="alert">{errorMessage}</p>}
+          </form>
         )}
 
 

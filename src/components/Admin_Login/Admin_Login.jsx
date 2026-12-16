@@ -39,8 +39,7 @@ function AdminLogin() {
 
         try {
             apiClient.post(`/api/adminLogin`,login,{ withCredentials: true }).then(res => {
-                console.log(res.data);
-                if(res.data[0].result === 'TRUE'){
+                if(res.data[0].result === 1){
                     navigate('/admin/dashboard');
                 }else{
                     setShowError(true);

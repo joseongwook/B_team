@@ -5,7 +5,7 @@ import {faBell} from '@fortawesome/free-solid-svg-icons';
 import { useAdminAuth } from "../context/AdminAuthContext";
 function AdminHeader() {
     const { isLoggedIn, user } = useAdminAuth();
-
+    console.log(user);
     return (
         <>
             <header className="admin_header">
