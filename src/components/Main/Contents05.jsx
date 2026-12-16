@@ -62,7 +62,7 @@ function Contents05() {
               key={currentTab ? currentTab.id : 'best-default'}
               modules={[Navigation, Pagination, Scrollbar, Autoplay]}
               spaceBetween={32}
-              slidesPerView={3.2}
+              slidesPerView={2}
               loop={slideItems.length > 3}
               navigation={{
                 prevEl: '.contents05 .best_product_btn_wrap .slide_prev',
@@ -74,6 +74,20 @@ function Contents05() {
                 el: '.contents05 .best_product_btn_wrap .pagination_box',
               }}
               className='contents_slide05'
+              breakpoints={{
+              768: {
+                slidesPerView: 2,
+                spaceBetween: 12,
+              },
+              1024: {
+                slidesPerView: 2.5,
+                spaceBetween: 14,
+              },
+              1360: {
+                slidesPerView: 3.4,
+                spaceBetween: 16,
+              },
+            }}
             >
               {slideItems.map((item) => (
                 <SwiperSlide key={item.id}>
