@@ -25,10 +25,12 @@ import ProductDetailBaby from './components/Sub_ProductDetail/ProductDetailBaby.
 import ProductDetailFood from './components/Sub_ProductDetail/ProductDetailFood.jsx'
 import MemberShip from './components/Sub_MemberShip/MemberShip.jsx';
 import BestSale from './components/Sub_BestSale/BestSale.jsx';
+import Cart from './components/Sub_Cart/Cart.jsx';
+import { CustomerAuthProvider, RequireCustomerAuth } from './context/CustomerAuthContext';
 
 function CustomerApp() {
   return (
-    <>
+    <CustomerAuthProvider>
       <Topbanner />
       <Header />
       <Routes>
@@ -46,16 +48,19 @@ function CustomerApp() {
         <Route path="/sub/family" element={<Family />} />
         <Route path="/sub/rocket" element={<Rocket />} />
         <Route path="/sub/order_payment" element={<OrderPayment />} />
-        <Route path="/sub/mypage" element={<MyPage />} />
         <Route path="/sub/order_payment_complete" element={<OrderPaymentComplete />} />
         <Route path="/sub/product_detail_baby" element={<ProductDetailBaby/>}/>
         <Route path="/sub/product_detail_food" element={<ProductDetailFood/>}/>
         <Route path="/sub/membership" element={<MemberShip />} />
         <Route path="/sub/bestsale" element={<BestSale />} />
+        <Route element={<RequireCustomerAuth />}>
+          <Route path="/sub/cart" element={<Cart />} />
+          <Route path="/sub/mypage" element={<MyPage />} />
+        </Route>
         <Route path="*" element={<Notfound />} />
       </Routes>
       <Footer />
-    </>
+    </CustomerAuthProvider>
   );
 }
 
