@@ -541,8 +541,48 @@
   }
 }
 
+.option_form {
+  .product_option_empty {
+    padding: 18px;
+    color: $colorGr;
+    text-align: center;
+  }
+  .product_option_list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      padding: 6px 10px;
+      border: 1px solid $colorGr;
+      border-radius: 4px;
+      box-sizing: border-box;
+      strong { min-width: 120px; }
+      > span:last-of-type { flex: 1; color: $colorGr; font-size: 13px; }
+    }
+    .product_option_badge {
+      min-width: 65px;
+      padding: 4px 6px;
+      border-radius: 3px;
+      background: $colorPm;
+      color: $colorCh;
+      font-size: 11px;
+      text-align: center;
+    }
+  }
+}
+
 .product_option {
-  width: 735px;
+  width: min(900px, calc(100vw - 32px));
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
   position: fixed;
   top: 50%;
   left: 50%;
@@ -553,6 +593,89 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
   z-index: 1000;
   caption{display: none;}
+  .product_option_title {
+    h2 { margin: 0; }
+    p { margin: 8px 0 0; color: $colorGr; }
+  }
+  .product_option_types {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    button {
+      flex: 1;
+      min-height: 42px;
+      border: 1px solid $colorGr;
+      border-radius: 4px;
+      background: $colorWh;
+      color: $colorCh;
+      cursor: pointer;
+      &.active {
+        border-color: $colorCh;
+        background: $colorCh;
+        color: $colorWh;
+      }
+    }
+  }
+  .product_option_help {
+    margin: 12px 0;
+    color: $colorGr;
+    font-size: 13px;
+  }
+  .product_option_error {
+    margin: 8px 0 0;
+    color: #b42318;
+    font-size: 13px;
+  }
+  .product_option_direct_fields {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1fr 1fr;
+    gap: 10px;
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      input {
+        width: 100%;
+        height: 40px;
+        padding: 0 10px;
+        border: 1px solid $colorGr;
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
+    }
+  }
+  .product_option_direct_actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    label { display: flex; align-items: center; gap: 6px; }
+  }
+  .product_option_add_btn,
+  .product_option_save_btn,
+  .product_option_cancel_btn {
+    min-width: 130px;
+    min-height: 37px;
+    padding: 0 12px;
+    border: 1px solid $colorCh;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: $fw600;
+    cursor: pointer;
+  }
+  .product_option_add_btn,
+  .product_option_save_btn {
+    background: $colorCh;
+    color: $colorWh;
+    &:hover:not(:disabled) { background: $colorWh; color: $colorCh; }
+  }
+  .product_option_cancel_btn {
+    background: $colorWh;
+    color: $colorCh;
+    &:hover { background: $colorCh; color: $colorWh; }
+  }
+  .product_option_add_btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .product_option_search{
     display: flex;
     justify-content: space-between;
@@ -592,84 +715,71 @@
       }
     }
   }
-  .product_option_item{
-    margin-top: 15px;
-    .product_option_item_group{
-      border-bottom: 1px solid $colorGr;
-      padding-bottom: 15px;
-      .product_option_add{
-        display: flex;
-        justify-content: right;
-        align-items: center;
-        .product_option_add_btn{
-          margin-top: 15px;
-          width: 150px;
-          height: 37px;
-          border-radius: 4px;
-          font-size: 15px;
-          font-weight: $fw600;
-          cursor: pointer;
-          background: $colorCh;
-          color: $colorWh;
-          border: 1px solid $colorCh;
-          box-sizing: border-box;
-          line-height: 37px;
-          text-align: center;
-          &:hover{background: $colorWh;color: $colorCh;border: 1px solid $colorCh;}
-        }
-      }
+  .product_option_linked {
+    .product_option_add {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 15px;
     }
-
   }
   .product_option_ins_group{
     margin-top: 15px;
-    .product_option_ins_group_title{
+    .product_option_ins_title {
       font-size: 15px;
       font-weight: $fw600;
-      line-height: 15px;
       color: $colorCh;
     }
-    .product_option_ins_group_item{
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .product_option_empty {
+      padding: 18px;
+      color: $colorGr;
+      text-align: center;
+      border: 1px solid $colorGr;
     }
-    .product_option_save {
+    .product_option_list {
       display: flex;
-      justify-content: right;
-      align-items: center;
-      margin-top: 10px;
-      gap: 10px;
-      .product_option_save_btn{
-        width: 150px;
-        height: 37px;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 190px;
+      overflow-y: auto;
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 42px;
+        padding: 6px 10px;
+        border: 1px solid $colorGr;
         border-radius: 4px;
-        font-size: 15px;
-        font-weight: $fw600;
-        cursor: pointer;
-        background: $colorCh;
-        color: $colorWh;
-        border: 1px solid $colorCh;
         box-sizing: border-box;
-        line-height: 37px;
-        text-align: center;
-        &:hover{background: $colorWh;color: $colorCh;border: 1px solid $colorCh;}
+        strong { min-width: 120px; }
+        > span:last-of-type { flex: 1; color: $colorGr; font-size: 13px; }
+        button {
+          border: 0;
+          background: transparent;
+          color: #b42318;
+          cursor: pointer;
+        }
       }
-      .product_option_cancel_btn{
-        width: 150px;
-        height: 37px;
-        border-radius: 4px;
-        font-size: 15px;
-        font-weight: $fw600;
-        cursor: pointer;
-        background: $colorWh;
+      .product_option_badge {
+        min-width: 65px;
+        padding: 4px 6px;
+        border-radius: 3px;
+        background: $colorPm;
         color: $colorCh;
-        border: 1px solid $colorCh;
-        box-sizing: border-box;
-        line-height: 37px;
+        font-size: 11px;
         text-align: center;
-        &:hover{background: $colorCh;color: $colorWh;border: 1px solid $colorCh;}
       }
     }
+  }
+
+  .product_option_save {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 12px;
+    gap: 10px;
   }
 }

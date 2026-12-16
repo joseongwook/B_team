@@ -19,13 +19,13 @@ export function normalizeSession(data) {
 }
 
 export async function loginWithCredentials(credentials) {
-    const response = await apiClient.post('/api/login', credentials, { withCredentials: true });
+    const response = await apiClient.post('/api/member/login', credentials, { withCredentials: true });
     const result = Array.isArray(response.data) ? response.data[0]?.result : response.data?.result;
 
     return result === undefined || ['1', 'true'].includes(String(result).toLowerCase());
 }
 
 export async function fetchSession() {
-    const response = await apiClient.get('/api/login', { withCredentials: true });
+    const response = await apiClient.get('/api/member/getSession', { withCredentials: true });
     return normalizeSession(response.data);
 }
