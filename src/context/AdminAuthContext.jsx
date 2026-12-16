@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import apiClient from '../apiClient';
-import { normalizeSession } from './sessionAuth';
+import { fetchSession } from './sessionAuth';
 
 const AdminAuthContext = createContext(null);
 
@@ -33,9 +32,8 @@ export function AdminAuthProvider({ children }) {
         checkingRef.current = true;
         setAuth((current) => ({ ...current, loading: true }));
 
-        apiClient.get('/api/adminLogin', { withCredentials: true })
-            .then((res) => {
-                const session = normalizeSession(res.data);
+        fetchSession()
+            .then((session) => {
                 if (session.isLoggedIn && session.adminYn) {
                     setAuth({
                         loading: false,

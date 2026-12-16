@@ -1,7 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router';
-import apiClient from '../apiClient';
-import { normalizeSession } from './sessionAuth';
+import { fetchSession } from './sessionAuth';
 
 const CustomerAuthContext = createContext(null);
 
@@ -9,6 +8,7 @@ export function CustomerAuthProvider({ children }) {
     const [auth, setAuth] = useState({
         loading: true,
         isLoggedIn: false,
+        adminYn: false,
         user: null,
         error: null,
     });
@@ -17,11 +17,11 @@ export function CustomerAuthProvider({ children }) {
         setAuth((current) => ({ ...current, loading: true, error: null }));
 
         try {
-            const response = await apiClient.get('/api/login', { withCredentials: true });
-            const session = normalizeSession(response.data);
+            const session = await fetchSession();
             setAuth({
                 loading: false,
                 isLoggedIn: session.isLoggedIn,
+                adminYn: session.isLoggedIn ? session.adminYn : false,
                 user: session.isLoggedIn ? session.user : null,
                 error: null,
             });
@@ -31,6 +31,7 @@ export function CustomerAuthProvider({ children }) {
             setAuth({
                 loading: false,
                 isLoggedIn: false,
+                adminYn: false,
                 user: null,
                 error: status === 401 || status === 403 ? null : error,
             });

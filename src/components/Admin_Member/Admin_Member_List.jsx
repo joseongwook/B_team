@@ -29,7 +29,7 @@ function AdminMemberList() {
     const [selectedDate, setSelectedDate] = React.useState("");
     const [selectedSort, setSelectedSort] = React.useState("");
     return (
-        <div className="admin_member">
+        <div className="admin_member_wrap">
             <section className="admin_member_title">
                 <div className="admin_member_title_left">
                     <h2>회원 리스트</h2>

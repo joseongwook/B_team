@@ -93,9 +93,6 @@
   outline: none;
   transition: border-color 0.2s;
 }
-.AdminProductNotice .productNotice_form .productNotice_form_title input::-moz-placeholder, .AdminProductNotice .productNotice_form .productNotice_form_content input::-moz-placeholder {
-  color: #aaaaaa;
-}
 .AdminProductNotice .productNotice_form .productNotice_form_title input::placeholder,
 .AdminProductNotice .productNotice_form .productNotice_form_content input::placeholder {
   color: #aaaaaa;
@@ -707,8 +704,52 @@
   margin-left: 10px;
 }
 
+.option_form .product_option_empty {
+  padding: 18px;
+  color: #A7AABC;
+  text-align: center;
+}
+.option_form .product_option_list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.option_form .product_option_list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 6px 10px;
+  border: 1px solid #A7AABC;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.option_form .product_option_list li strong {
+  min-width: 120px;
+}
+.option_form .product_option_list li > span:last-of-type {
+  flex: 1;
+  color: #A7AABC;
+  font-size: 13px;
+}
+.option_form .product_option_list .product_option_badge {
+  min-width: 65px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  background: #E6F4F1;
+  color: #434656;
+  font-size: 11px;
+  text-align: center;
+}
+
 .product_option {
-  width: 735px;
+  width: min(900px, 100vw - 32px);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
   position: fixed;
   top: 50%;
   left: 50%;
@@ -721,6 +762,106 @@
 }
 .product_option caption {
   display: none;
+}
+.product_option .product_option_title h2 {
+  margin: 0;
+}
+.product_option .product_option_title p {
+  margin: 8px 0 0;
+  color: #A7AABC;
+}
+.product_option .product_option_types {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+.product_option .product_option_types button {
+  flex: 1;
+  min-height: 42px;
+  border: 1px solid #A7AABC;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: #434656;
+  cursor: pointer;
+}
+.product_option .product_option_types button.active {
+  border-color: #434656;
+  background: #434656;
+  color: #FFFFFF;
+}
+.product_option .product_option_help {
+  margin: 12px 0;
+  color: #A7AABC;
+  font-size: 13px;
+}
+.product_option .product_option_error {
+  margin: 8px 0 0;
+  color: #b42318;
+  font-size: 13px;
+}
+.product_option .product_option_direct_fields {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr;
+  gap: 10px;
+}
+.product_option .product_option_direct_fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+.product_option .product_option_direct_fields label input {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid #A7AABC;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.product_option .product_option_direct_actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.product_option .product_option_direct_actions label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.product_option .product_option_add_btn,
+.product_option .product_option_save_btn,
+.product_option .product_option_cancel_btn {
+  min-width: 130px;
+  min-height: 37px;
+  padding: 0 12px;
+  border: 1px solid #434656;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.product_option .product_option_add_btn,
+.product_option .product_option_save_btn {
+  background: #434656;
+  color: #FFFFFF;
+}
+.product_option .product_option_add_btn:hover:not(:disabled),
+.product_option .product_option_save_btn:hover:not(:disabled) {
+  background: #FFFFFF;
+  color: #434656;
+}
+.product_option .product_option_cancel_btn {
+  background: #FFFFFF;
+  color: #434656;
+}
+.product_option .product_option_cancel_btn:hover {
+  background: #434656;
+  color: #FFFFFF;
+}
+.product_option .product_option_add_btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 .product_option .product_option_search {
   display: flex;
@@ -761,94 +902,75 @@
   color: #A7AABC;
   text-align: center;
 }
-.product_option .product_option_item {
-  margin-top: 15px;
-}
-.product_option .product_option_item .product_option_item_group {
-  border-bottom: 1px solid #A7AABC;
-  padding-bottom: 15px;
-}
-.product_option .product_option_item .product_option_item_group .product_option_add {
+.product_option .product_option_linked .product_option_add {
   display: flex;
-  justify-content: right;
+  justify-content: flex-end;
   align-items: center;
-}
-.product_option .product_option_item .product_option_item_group .product_option_add .product_option_add_btn {
   margin-top: 15px;
-  width: 150px;
-  height: 37px;
-  border-radius: 4px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  background: #434656;
-  color: #FFFFFF;
-  border: 1px solid #434656;
-  box-sizing: border-box;
-  line-height: 37px;
-  text-align: center;
-}
-.product_option .product_option_item .product_option_item_group .product_option_add .product_option_add_btn:hover {
-  background: #FFFFFF;
-  color: #434656;
-  border: 1px solid #434656;
 }
 .product_option .product_option_ins_group {
   margin-top: 15px;
 }
-.product_option .product_option_ins_group .product_option_ins_group_title {
+.product_option .product_option_ins_group .product_option_ins_title {
   font-size: 15px;
   font-weight: 600;
-  line-height: 15px;
   color: #434656;
 }
-.product_option .product_option_ins_group .product_option_ins_group_item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.product_option .product_option_ins_group .product_option_empty {
+  padding: 18px;
+  color: #A7AABC;
+  text-align: center;
+  border: 1px solid #A7AABC;
 }
-.product_option .product_option_ins_group .product_option_save {
+.product_option .product_option_ins_group .product_option_list {
   display: flex;
-  justify-content: right;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 190px;
+  overflow-y: auto;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.product_option .product_option_ins_group .product_option_list li {
+  display: flex;
   align-items: center;
-  margin-top: 10px;
+  gap: 10px;
+  min-height: 42px;
+  padding: 6px 10px;
+  border: 1px solid #A7AABC;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.product_option .product_option_ins_group .product_option_list li strong {
+  min-width: 120px;
+}
+.product_option .product_option_ins_group .product_option_list li > span:last-of-type {
+  flex: 1;
+  color: #A7AABC;
+  font-size: 13px;
+}
+.product_option .product_option_ins_group .product_option_list li button {
+  border: 0;
+  background: transparent;
+  color: #b42318;
+  cursor: pointer;
+}
+.product_option .product_option_ins_group .product_option_list .product_option_badge {
+  min-width: 65px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  background: #E6F4F1;
+  color: #434656;
+  font-size: 11px;
+  text-align: center;
+}
+.product_option .product_option_save {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 12px;
   gap: 10px;
 }
-.product_option .product_option_ins_group .product_option_save .product_option_save_btn {
-  width: 150px;
-  height: 37px;
-  border-radius: 4px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  background: #434656;
-  color: #FFFFFF;
-  border: 1px solid #434656;
-  box-sizing: border-box;
-  line-height: 37px;
-  text-align: center;
-}
-.product_option .product_option_ins_group .product_option_save .product_option_save_btn:hover {
-  background: #FFFFFF;
-  color: #434656;
-  border: 1px solid #434656;
-}
-.product_option .product_option_ins_group .product_option_save .product_option_cancel_btn {
-  width: 150px;
-  height: 37px;
-  border-radius: 4px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  background: #FFFFFF;
-  color: #434656;
-  border: 1px solid #434656;
-  box-sizing: border-box;
-  line-height: 37px;
-  text-align: center;
-}
-.product_option .product_option_ins_group .product_option_save .product_option_cancel_btn:hover {
-  background: #434656;
-  color: #FFFFFF;
-  border: 1px solid #434656;
-}/*# sourceMappingURL=admin_product_regist.css.map */
+
+/*# sourceMappingURL=admin_product_regist.css.map */

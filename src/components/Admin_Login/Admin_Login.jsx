@@ -1,7 +1,7 @@
 import React, { useState,useRef } from 'react';
 import "../styles/admin_login.scss";
-import apiClient from '../../apiClient';
 import { useNavigate } from 'react-router';
+import { fetchSession, loginWithCredentials } from '../../context/sessionAuth';
 function AdminLogin() {
     const navigate = useNavigate();
     const [login, setLogin] = useState({
@@ -38,24 +38,22 @@ function AdminLogin() {
         setLoading(true);
 
         try {
-            apiClient.post(`/api/adminLogin`,login,{ withCredentials: true }).then(res => {
-                if(res.data[0].result === 1){
-                    navigate('/admin/dashboard');
-                }else{
-                    setShowError(true);
-                }
-            }).catch(err => {
+            const loginSucceeded = await loginWithCredentials(login);
+            if (!loginSucceeded) {
                 setShowError(true);
-                console.log(err);
-            })
+                return;
+            }
+
+            const session = await fetchSession();
+            if (!session.isLoggedIn || !session.adminYn) {
+                setShowError(true);
+                return;
+            }
+
+            navigate('/admin/dashboard');
         } catch (err) {
             setShowError(true);
         } finally {
-            setLogin({
-                id: '',
-                password: '',
-            });
-            inputFocus.current.focus();
             setLoading(false);
         }
     }

@@ -11,7 +11,6 @@ import ProductNotice from "./Admin_Product_Notice";
 import AdminProductOption from "./Admin_Product_Option";
 
 import categoryData from "./category.json";
-import ProductSelectTable from "../Common/ProductSelectTable";
 
 
 const CATEGORY_FILTERS = {
@@ -43,6 +42,8 @@ const calculateDiscount = (originalPrice, sellingPrice) => (
 
 function AdminProductRegist() {
     const [adminoption, setAdminoption] = useState(false);
+    const [productOptions, setProductOptions] = useState([]);
+    const [selectedOptionIds, setSelectedOptionIds] = useState([]);
     const [isActive, setIsActive] = useState(false);
     const [isNormalSaleActive, setIsNormalSaleActive] = useState(false);
     const [isFlashSaleActive, setIsFlashSaleActive] = useState(false);
@@ -71,48 +72,6 @@ function AdminProductRegist() {
             id: "initial-1",
             title: "",
             content: "",},]);
-    const [products1, setProducts1] = useState([
-        {
-            product_id: 100001,
-            product_name: "베이직 라운드 티셔츠",
-            brand_name: "무신사 스탠다드",
-            thumb_image: "/images/products/product01.jpg",
-            category_name: "패션 · 여성의류 · 티셔츠",
-            stock: 120
-        },
-        {
-            product_id: 100002,
-            product_name: "오버핏 옥스포드 셔츠",
-            brand_name: "유니클로",
-            thumb_image: "/images/products/product02.jpg",
-            category_name: "패션 · 남성의류 · 셔츠",
-            stock: 85
-        },
-        {
-            product_id: 100003,
-            product_name: "데일리 와이드 팬츠",
-            brand_name: "스파오",
-            thumb_image: null,
-            category_name: "패션 · 여성의류 · 팬츠",
-            stock: 50
-        },
-        {
-            product_id: 100004,
-            product_name: "데일리 와이드 팬츠",
-            brand_name: "스파오",
-            thumb_image: null,
-            category_name: "패션 · 여성의류 · 팬츠",
-            stock: 50
-        },
-        {
-            product_id: 100005,
-            product_name: "데일리 와이드 팬츠",
-            brand_name: "스파오",
-            thumb_image: null,
-            category_name: "패션 · 여성의류 · 팬츠",
-            stock: 50
-        }
-    ]);
     // const handleSubmit = () => {
     //     console.log(productNotice);
     // };
@@ -148,10 +107,36 @@ function AdminProductRegist() {
     const categoryFilterFields = selectedLeafCategory && selectedRootCategory
         ? getCategoryFilterFields(selectedLeafCategory, selectedRootCategory)
         : [];
+    const deleteSelectedOptions = () => {
+        setProductOptions((current) => {
+            const removedDefault = current.some((option) => (
+                selectedOptionIds.includes(option.id) && option.type === "DIRECT" && option.isDefault
+            ));
+            const remainingOptions = current.filter((option) => !selectedOptionIds.includes(option.id));
+            if (!removedDefault || remainingOptions.some((option) => option.type === "DIRECT" && option.isDefault)) {
+                return remainingOptions;
+            }
+
+            const nextDefault = remainingOptions.find((option) => option.type === "DIRECT");
+            return remainingOptions.map((option) => (
+                option.id === nextDefault?.id ? { ...option, isDefault: true } : option
+            ));
+        });
+        setSelectedOptionIds([]);
+    };
 
     return (
         <div className="admin_product_regist">
-            {adminoption && <AdminProductOption onClose={() => setAdminoption(false)}/> }
+            {adminoption && (
+                <AdminProductOption
+                    existingOptions={productOptions}
+                    onClose={() => setAdminoption(false)}
+                    onSave={(options) => {
+                        setProductOptions(options);
+                        setAdminoption(false);
+                    }}
+                />
+            )}
 
             <section className="admin_product_regist_title">
                 <div className="admin_product_regist_title_left">
@@ -428,11 +413,47 @@ function AdminProductRegist() {
                             <p className="titleP">상품정보 옵션을 추가 구성합니다.</p>
                         </div>
                         <div className="option_btn_div">
-                            <input type="button" value="옵션삭제" className="option_btn"/>
+                            <input
+                                type="button"
+                                value="옵션삭제"
+                                className="option_btn"
+                                onClick={deleteSelectedOptions}
+                                disabled={selectedOptionIds.length === 0}
+                            />
                             <input type="button" value="옵션추가" className="option_btn" onClick={()=> setAdminoption(true)}/>
                         </div>
                         <div className="option_form">
-                            <ProductSelectTable data={products1} maxVisibleRows={3}/>
+                            {productOptions.length === 0 ? (
+                                <p className="product_option_empty">등록된 옵션이 없습니다.</p>
+                            ) : (
+                                <ul className="product_option_list">
+                                    {productOptions.map((option) => (
+                                        <li key={option.id}>
+                                            <input
+                                                type="checkbox"
+                                                checked={selectedOptionIds.includes(option.id)}
+                                                onChange={(event) => {
+                                                    setSelectedOptionIds((current) => (
+                                                        event.target.checked
+                                                            ? [...current, option.id]
+                                                            : current.filter((id) => id !== option.id)
+                                                    ));
+                                                }}
+                                                aria-label={`${option.optionName} 선택`}
+                                            />
+                                            <span className="product_option_badge">
+                                                {option.type === "DIRECT" ? "직접 SKU" : "상품 연결"}
+                                            </span>
+                                            <strong>{option.optionName}</strong>
+                                            <span>
+                                                {option.type === "DIRECT"
+                                                    ? `재고 ${option.stockQty}개${option.isDefault ? " · 기본 옵션" : ""}`
+                                                    : `상품번호 ${option.linkedProductId} · 연결 상품 재고 사용`}
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
                         </div>
                     </article>
                     <article className="productNotice">

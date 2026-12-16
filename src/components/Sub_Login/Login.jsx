@@ -3,8 +3,8 @@ import { useLocation, useNavigate } from 'react-router';
 import logo from '../../assets/images/logo.svg';
 import '../styles/login.css';
 import loginQr from '../../assets/images/login_qr.png';
-import apiClient from '../../apiClient';
 import { useCustomerAuth } from '../../context/CustomerAuthContext';
+import { loginWithCredentials } from '../../context/sessionAuth';
 
 function Login() {
   const [loginTab, setLoginTab] = useState(1);
@@ -21,9 +21,8 @@ function Login() {
     setLoading(true);
 
     try {
-      const response = await apiClient.post('/api/login', credentials, { withCredentials: true });
-      const result = Array.isArray(response.data) ? response.data[0]?.result : response.data?.result;
-      if (result !== undefined && !['1', 'true'].includes(String(result).toLowerCase())) {
+      const loginSucceeded = await loginWithCredentials(credentials);
+      if (!loginSucceeded) {
         setErrorMessage('아이디 또는 비밀번호를 확인해 주세요.');
         return;
       }
