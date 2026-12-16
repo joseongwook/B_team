@@ -221,101 +221,97 @@
 
 	.gnb_list_wrap {
 		flex: 1;
+		min-width: 0;
 		max-width: 960px;
 
 		.gnb_list {
 			display: flex;
 			align-items: center;
 
-			li {
+			> li.gnb_item {
+				position: relative;
 				flex: 1;
 				min-width: 0;
 				text-align: center;
 				white-space: nowrap;
-			}
-		}
 
-		.gnb_mega_menu_wrap {
-			position: fixed;
-			left: 0;
-			width: 100%;
-			z-index: 9999;
-
-			.gnb_mega_inner {
-				padding: 30px 3.5% 50px;
-				background: $colorWh;
-				box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-				height: 45vh;
-
-				.gnb_mega_content {
-					position: relative;
-					height: 100%;
+				> a {
+					display: block;
+					padding: 4px 4px;
 				}
-			}
 
-			.gnb_mega_wrap {
-				display: flex;
-				align-items: flex-start;
-				margin-left: 144px;
-				max-width: 960px;
-				height: 100%;
-			}
+				// 부모 li 정중앙 아래에 자동 정렬되는 서브메뉴
+				.gnb_sub_list {
+					position: absolute;
+					top: calc(100% + 42px); // 헤더 하단 선 아래 여백 (필요시 숫자만 조절)
+					left: 50%;
+					transform: translateX(-50%);
+					z-index: 10000;
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+					gap: 12px;
+					min-width: 100%;
 
-			.gnb_sub_item {
-				width: 120px;
-				display: flex;
-				flex-direction: column;
-				align-items: center;
-				gap: 12px;
+					li {
+						text-align: center;
+						white-space: nowrap;
 
-				li {
-					text-align: center;
-					white-space: nowrap;
-
-					a {
-						font-size: $fs14;
-						font-weight: $fw400;
-						color: $colorCh;
-						text-decoration: none;
-
-						&:hover {
-							color: $colorBl;
-							text-decoration: underline;
-							text-underline-offset: 4px;
-						}
-					}
-				}
-			}
-
-			.gnb_mega_banner {
-				position: absolute;
-				top: 0;
-				right: 0;
-				width: 20%;
-				max-width: 100%;
-
-				.gnb_promo_swiper {
-					width: 100%;
-					border-radius: 8px;
-					overflow: hidden;
-
-					.swiper-slide {
 						a {
-							display: block;
-							width: 100%;
-							height: 100%;
+							font-size: $fs14;
+							font-weight: $fw400;
+							color: $colorCh;
+							text-decoration: none;
 
-							img {
-								display: block;
-								width: 100%;
-								object-fit: cover;
+							&:hover {
+								color: $colorBl;
+								text-decoration: underline;
+								text-underline-offset: 4px;
 							}
 						}
 					}
 				}
 			}
 		}
+
+		// 뒤에 깔리는 흰색 배경 판 + 우측 배너
+		.gnb_mega_bg {
+			position: fixed;
+			left: 0;
+			width: 100%;
+			height: 55vh;
+			padding: 26px 3.5%;
+			background: $colorWh;
+			box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+			z-index: 9999;
+
+			.gnb_mega_banner {
+				position: absolute;
+				top: 26px;
+				right: 16.5%;
+				width: 300px;
+
+				.gnb_promo_swiper {
+					width: 100%;
+					border-radius: 8px;
+					overflow: hidden;
+
+					.swiper-slide a {
+						display: block;
+						width: 100%;
+
+						img {
+							display: block;
+							width: 100%;
+							aspect-ratio: 16 / 10;
+							object-fit: cover;
+						}
+					}
+				}
+			}
+		}
 	}
+
 
 	.search_area {
 		position: relative;

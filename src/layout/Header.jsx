@@ -455,69 +455,61 @@ function Header() {
           >
             <ul className="gnb_list">
               {GnbSubMenus.map((menu) => (
-                <li key={menu.id}>
+                <li key={menu.id} className="gnb_item">
                   <Link to={menu.path} onClick={() => setIsGnbOpen(false)}>
                     {menu.title}
                   </Link>
+
+                  {/* 1뎁스 li 바로 아래 자식으로 2뎁스 배치 -> 무조건 일자 정렬 */}
+                  {isGnbOpen && !isSearchOpen && !isAllMenuOpen && (
+                    <ul className="gnb_sub_list">
+                      {menu.subItems.map((sub, i) => (
+                        <li key={`${menu.id}-${i}`}>
+                          <Link to={sub.path} onClick={() => setIsGnbOpen(false)}>
+                            {sub.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>
 
+            {/* 전체 가로 흰색 배경 판 + 우측 프로모션 배너 */}
             {isGnbOpen && !isSearchOpen && !isAllMenuOpen && (
               <div
-                className="gnb_mega_menu_wrap"
-                style={{ top: `${megaTop + 16}px` }}
+                ref={megaInnerRef}
+                className="gnb_mega_bg"
+                style={{ top: `${megaTop + 12}px` }}
               >
-                <div ref={megaInnerRef} className="gnb_mega_inner">
-                  <div className="gnb_mega_content">
-                    <div className="gnb_mega_wrap">
-                      {GnbSubMenus.map((menu) => (
-                        <ul className="gnb_sub_item" key={menu.id}>
-                          {menu.subItems.map((sub, i) => (
-                            <li key={`${menu.id}-${i}`}>
-                              <Link
-                                to={sub.path}
-                                onClick={() => setIsGnbOpen(false)}
-                              >
-                                {sub.label}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      ))}
-                    </div>
-
-                    <div className="gnb_mega_banner">
-                      <Swiper
-                        className="gnb_promo_swiper"
-                        modules={[Autoplay, EffectFade]}
-                        slidesPerView={1}
-                        loop={promoBanners.length > 1}
-                        effect="fade"
-                        fadeEffect={{ crossFade: true }}
-                        autoplay={{
-                          delay: 2500,
-                          disableOnInteraction: false,
-                          pauseOnMouseEnter: true,
-                        }}
-                      >
-                        {promoBanners.map((banner) => (
-                          <SwiperSlide key={banner.id}>
-                            <Link
-                              to={banner.path}
-                              onClick={() => setIsGnbOpen(false)}
-                            >
-                              <img src={banner.img} alt={banner.alt} />
-                            </Link>
-                          </SwiperSlide>
-                        ))}
-                      </Swiper>
-                    </div>
-                  </div>
+                <div className="gnb_mega_banner">
+                  <Swiper
+                    className="gnb_promo_swiper"
+                    modules={[Autoplay, EffectFade]}
+                    slidesPerView={1}
+                    loop={promoBanners.length > 1}
+                    effect="fade"
+                    fadeEffect={{ crossFade: true }}
+                    autoplay={{
+                      delay: 2500,
+                      disableOnInteraction: false,
+                      pauseOnMouseEnter: true,
+                    }}
+                  >
+                    {promoBanners.map((banner) => (
+                      <SwiperSlide key={banner.id}>
+                        <Link to={banner.path} onClick={() => setIsGnbOpen(false)}>
+                          <img src={banner.img} alt={banner.alt} />
+                        </Link>
+                      </SwiperSlide>
+                    ))}
+                  </Swiper>
                 </div>
               </div>
             )}
           </div>
+
         </div>
 
         <div ref={searchWrapRef} className="search_area">
