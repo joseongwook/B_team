@@ -1,10 +1,31 @@
-import React from 'react';
+import React,{useState,useEffect} from 'react';
+import { Link,useNavigate } from 'react-router';
 import "../styles/admin_dashboard.scss";
 import img from "../images/main/main_slide_img01.jpg";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {faAngleRight} from '@fortawesome/free-solid-svg-icons';
+import apiClient from '../../apiClient';
+import { useParams } from 'react-router-dom';
 
 function AdminDashBoard() {
+    const [lowStock, setLowStock] = useState([]);
+    const [orderCount, setOrderCount] = useState([]);
+    const [hiddenCount, setHiddenCount] = useState([]);
+    const [productCount, setProductCount] = useState(0);
+
+    useEffect(() => {
+        apiClient.get('/api/adminDashBoard/getData')
+            .then(res => {
+                setLowStock(res.data.lowStock);
+                setProductCount(res.data.productCount);
+                setHiddenCount(res.data.hiddenCount);
+                setOrderCount(res.data.orderCount);
+
+                console.log(res.data);
+            })
+            .catch(err => console.log(err));
+    }, []);
+
     return (
         <>
             <div className="admin_board_title">
@@ -21,15 +42,15 @@ function AdminDashBoard() {
                         <ul>
                             <li>
                                 <span className="admin_board_content_left">품절 상품 확인</span>
-                                <span className="admin_board_content_right">건</span>
+                                <span className="admin_board_content_right">{orderCount[2]?.count ?? 0}건</span>
                             </li>
                             <li>
                                 <span className="admin_board_content_left">재고 부족 상품 관리</span>
-                                <span className="admin_board_content_right">건</span>
+                                <span className="admin_board_content_right">{lowStock?.length ?? 0}건</span>
                             </li>
                             <li>
                                 <span className="admin_board_content_left">승인 상품 검토</span>
-                                <span className="admin_board_content_right">건</span>
+                                <span className="admin_board_content_right">{orderCount[0]?.count ?? 0}건</span>
                             </li>
                         </ul>
                     </div>
@@ -41,25 +62,25 @@ function AdminDashBoard() {
                                 <span className="admin_board_status_square green"/>
                                 <span className="admin_board_status_text">전체 상품</span>
                             </div>
-                            <p className="admin_board_status_count">1,234개</p>
+                            <p className="admin_board_status_count">{productCount[0]?.count ?? 0}개</p>
                         </li>
                         <li>
                             <div className="admin_board_status_title">
                                 <span className="admin_board_status_square yellow"/><span className="admin_board_status_text">판매중</span>
                             </div>
-                            <p className="admin_board_status_count">987개</p>
+                            <p className="admin_board_status_count">{orderCount[2]?.count ?? 0}개</p>
                         </li>
                         <li>
                             <div className="admin_board_status_title">
                                 <span className="admin_board_status_square red"/><span className="admin_board_status_text">판매중지</span>
                             </div>
-                            <p className="admin_board_status_count">247개</p>
+                            <p className="admin_board_status_count">{orderCount[3]?.count ?? 0}개</p>
                         </li>
                         <li>
                             <div className="admin_board_status_title">
                                 <span className="admin_board_status_square gray"/><span className="admin_board_status_text">판매거절</span>
                             </div>
-                            <p className="admin_board_status_count">0개</p>
+                            <p className="admin_board_status_count">{orderCount[4]?.count ?? 0}개</p>
                         </li>
                     </ul>
                 </div>
@@ -70,21 +91,21 @@ function AdminDashBoard() {
                         <ul>
                             <li>
                                 <p className="admin_board_content_management_status">정상</p>
-                                <span className="admin_board_content_management_count">1203개</span>
+                                <span className="admin_board_content_management_count">{orderCount[1]?.count ?? 0}개</span>
                                 <button>목록보기</button>
                             </li>
                             <li>
                                 <p className="admin_board_content_management_status">품절</p>
-                                <span className="admin_board_content_management_count">247개</span>
+                                <span className="admin_board_content_management_count">{orderCount[2]?.count ?? 0}개</span>
                                 <button>목록보기</button>
                             </li>
                             <li><p className="admin_board_content_management_status">재고부족</p>
-                                <span className="admin_board_content_management_count">987개</span>
+                                <span className="admin_board_content_management_count">{lowStock?.length ?? 0}개</span>
                                 <button>목록보기</button>
                             </li>
                             <li>
                                 <p className="admin_board_content_management_status">숨김</p>
-                                <span className="admin_board_content_management_count">247개</span>
+                                <span className="admin_board_content_management_count">{hiddenCount[0]?.count}개</span>
                                 <button>목록보기</button>
                             </li>
                         </ul>
