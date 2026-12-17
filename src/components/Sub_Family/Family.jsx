@@ -14,7 +14,7 @@ import 'swiper/css/effect-fade';
 import '../styles/family.css';
 import ProductFilter from '../Sub_ProductList/ProductFilter';
 
-import { DIAPER_ITEMS } from '../data/FamilyData';
+import familyProducts from '../data/product_family.json';
 
 const SORT_OPTIONS = [
   '추천순',
@@ -168,6 +168,17 @@ function Family() {
   const currentCategory =
     categories.find((item) => item.id === categoryTab) || categories[0];
 
+  // 현재 선택된 카테고리 ID
+  const selectedCategory =
+    `cate${String(categoryTab - 1).padStart(2, '0')}`;
+
+  // 선택한 카테고리에 해당하는 상품만 추출
+  const filteredProducts = categoryTab === 1
+    ? familyProducts
+    : familyProducts.filter(
+        item => item.category_id === selectedCategory
+      );
+    
   return (
     <>
       <main>
@@ -382,31 +393,36 @@ function Family() {
                   )}
 
                   {/* 2. 기저귀/물티슈 */}
-                  {categoryTab === 2 && (
-                    <div className="category_diaper">
-                      <ul className={`product_list column${columnCount}`}>
-                        {DIAPER_ITEMS.map((item) => (
+                  <div className="category_diaper">
+                    <ul className={`product_list column${columnCount}`}>
+                      {filteredProducts.map((item) => (
+
+                  // {categoryTab === 2 && (
+                    // <div className="category_diaper">
+                    //   <ul className={`product_list column${columnCount}`}>
+                        // {familyProducts.map((item) => (
+                          
                           <li key={item.id} className="product_list_item">
                             <div className="img_box">
                               <span className="rocket_badge">
                                 <img src={rocket} alt="로켓배송" />
                               </span>
 
-                              {item.hasCart && (
-                                <button
-                                  type="button"
-                                  className="cart_btn"
-                                  aria-label="장바구니 담기"
-                                >
-                                  <img src={cart} alt="장바구니 담기" />
-                                </button>
-                              )}
+                              <button
+                                type="button"
+                                className="cart_btn"
+                                aria-label="장바구니 담기"
+                              >
+                                <img src={cart} alt="장바구니 담기" />
+                              </button>
 
-                              <img src={item.img} alt={item.alt} />
-
-                              {item.discount > 0 && (
+                              <img
+                                src={`${process.env.PUBLIC_URL}/images/product_list/${item.image}`}
+                                alt={item.name}
+                              />
+                              {item.discount_rate > 0 && (
                                 <strong className="discount_badge">
-                                  {item.discount}
+                                  {item.discount_rate}
                                   <span className="percent">%</span>
                                 </strong>
                               )}
@@ -415,16 +431,12 @@ function Family() {
                             <div className="text_box">
                               <div className="info_box top">
                                 <p className="txt_p">
-                                  {item.title[0]}
-                                  {item.title[1] && (
-                                    <>
-                                      <br />
-                                      {item.title[1]}
-                                    </>
-                                  )}
+                                  {item.name}
                                 </p>
-                                {item.cost && item.cost !== '0 원' && (
-                                  <span className="price cost">{item.cost}</span>
+                                {item.original_price > 0 && (
+                                  <span className="price cost">
+                                    {item.original_price.toLocaleString()}원
+                                  </span>
                                 )}
                               </div>
 
@@ -432,11 +444,12 @@ function Family() {
                                 <div className="txt_p">
                                   <img src={star} alt="별점아이콘" />
                                   <span className="rating_score">{item.rating}</span>
-                                  <span className="review_count">{item.reviewCount}</span>
+                                  <span className="review_count">{item.review_count}</span>
                                 </div>
                                 <div className="price_info">
                                   <strong className="price discount">
-                                    {item.discountPrice} <span className="price_won">원</span>
+                                    {item.price.toLocaleString()}
+                                    <span className="price_won">원</span>
                                   </strong>
                                 </div>
                               </div>
@@ -445,98 +458,9 @@ function Family() {
                         ))}
                       </ul>
                     </div>
-                  )}
+                  {/* )} */}
 
-                  {/* 3. 스킨케어/목욕/위생용품 */}
-                  {categoryTab === 3 && (
-                    <div className="category_skincare">
-                      <p>스킨케어/목욕/위생용품</p>
-                    </div>
-                  )}
-
-                  {/* 4. 수유/이유용품/식기 */}
-                  {categoryTab === 4 && (
-                    <div className="category_feeding">
-                      <p>수유/이유용품/식기</p>
-                    </div>
-                  )}
-
-                  {/* 5. 유모차/카시트/출산용품 */}
-                  {categoryTab === 5 && (
-                    <div className="category_stroller">
-                      <p>유모차/카시트/출산용품</p>
-                    </div>
-                  )}
-
-                  {/* 6. 매트/실내용품/가구 */}
-                  {categoryTab === 6 && (
-                    <div className="category_furniture">
-                      <p>매트/실내용품/가구</p>
-                    </div>
-                  )}
-
-                  {/* 7. 신생아/유아패션 */}
-                  {categoryTab === 7 && (
-                    <div className="category_baby_fashion">
-                      <p>신생아/유아패션</p>
-                    </div>
-                  )}
-
-                  {/* 8. 아동/주니어패션 */}
-                  {categoryTab === 8 && (
-                    <div className="category_kids_fashion">
-                      <p>아동/주니어패션</p>
-                    </div>
-                  )}
-
-                  {/* 9. 신발/가방/지갑 */}
-                  {categoryTab === 9 && (
-                    <div className="category_shoes_bag">
-                      <p>신발/가방/지갑</p>
-                    </div>
-                  )}
-
-                  {/* 10. 모자/장갑/기타잡화 */}
-                  {categoryTab === 10 && (
-                    <div className="category_accessories">
-                      <p>모자/장갑/기타잡화</p>
-                    </div>
-                  )}
-
-                  {/* 11. 블록/작동완구 */}
-                  {categoryTab === 11 && (
-                    <div className="category_block_toy">
-                      <p>블록/작동완구</p>
-                    </div>
-                  )}
-
-                  {/* 12. 승용/스포츠/물놀이완구 */}
-                  {categoryTab === 12 && (
-                    <div className="category_ride_toy">
-                      <p>승용/스포츠/물놀이완구</p>
-                    </div>
-                  )}
-
-                  {/* 13. 학습/교육완구 */}
-                  {categoryTab === 13 && (
-                    <div className="category_edu_toy">
-                      <p>학습/교육완구</p>
-                    </div>
-                  )}
-
-                  {/* 14. 유아장난감 */}
-                  {categoryTab === 14 && (
-                    <div className="category_infant_toy">
-                      <p>유아장난감</p>
-                    </div>
-                  )}
-
-                  {/* 15. 역할놀이/인형/피규어 */}
-                  {categoryTab === 15 && (
-                    <div className="category_role_toy">
-                      <p>역할놀이/인형/피규어</p>
-                    </div>
-                  )}
+                  
                 </div>
               </div>
             </div>

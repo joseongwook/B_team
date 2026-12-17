@@ -19,12 +19,7 @@ function Contents02() {
   return (
     <>
       <section className='section_wrap contents02'>
-<<<<<<< HEAD
         <article className='content_wrap inner'>
-=======
-        <article className='content_wrap'>
-
->>>>>>> df22c8eba23e7fd185483048a85bccdebc2bb6c7
           <div className='title_wrap'>
             <h2 className='section_title'>지금 세일 중이에요</h2>
             <p className='txt_p'>
