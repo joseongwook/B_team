@@ -28,7 +28,6 @@ export const DIAPER_ITEMS = [
     id: 'diaper-01',
     category: 'diaper',
     rocket: true,
-    hasCart: true,
     img: product1,
     alt: '기저귀이미지',
     discount: 28,
