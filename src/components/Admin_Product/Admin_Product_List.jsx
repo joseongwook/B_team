@@ -1,8 +1,9 @@
-import React,{useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import '../styles/admin_product_list.scss';
 import product1 from '../images/my_page/product1.svg';
 import AdminProductStatusUpdate from './Admin_Product_Status_Update';
 import ComboBox from "../Common/ComboBox";
+import apiClient from "../../apiClient";
 
 function AdminProductList(props) {
 
@@ -16,6 +17,25 @@ function AdminProductList(props) {
         { value: "가전기기", label: "가전기기" },
         { value: "유아동", label: "유아동" }
     ];
+    const [productCount, setProductCount] = useState({});
+    const [normalCount, setNormalCount] = useState({});
+    const [hiddenCount, setHiddenCount] = useState({});
+    const [lowStock, setLowStock] = useState({});
+    const [initListData, setInitListData] = useState({})
+
+    useEffect(() => {
+        apiClient.get('/api/adminProduct/getData')
+            .then(res => {
+                setProductCount(res.data.productCount);
+                setNormalCount(res.data.normalCount);
+                setHiddenCount(res.data.hiddenCount);
+                setLowStock(res.data.lowStock);
+                setInitListData(res.data.initListData);
+                console.log(res.data.initListData);
+            })
+            .catch(err => console.log(err));
+    }, []);
+
     return (
         <>
             {adminupdate && <AdminProductStatusUpdate onClose={() => setAdminupdate(false)}/>}
@@ -35,7 +55,7 @@ function AdminProductList(props) {
                             <span className="admin_status_square gray"/><span className="admin_product_status_item">전체상품</span>
                         </div>
                         <div className="admin_product_status_item_count">
-                            <span>건</span>
+                            <span>{productCount[0]?.count ?? 0}건</span>
                         </div>
                     </li>
                     <li>
@@ -43,7 +63,7 @@ function AdminProductList(props) {
                             <span className="admin_status_square green"/><span className="admin_product_status_item">정상</span>
                         </div>
                         <div className="admin_product_status_item_count">
-                            <span>건</span>
+                            <span>{normalCount[0]?.count ?? 0}건</span>
                         </div>
                     </li>
                     <li>
@@ -51,7 +71,7 @@ function AdminProductList(props) {
                             <span className="admin_status_square yellow"/><span className="admin_product_status_item">재고부족</span>
                         </div>
                         <div className="admin_product_status_item_count">
-                            <span>건</span>
+                            <span>{lowStock[0]?.count ?? 0}건</span>
                         </div>
                     </li>
                     <li>
@@ -59,7 +79,7 @@ function AdminProductList(props) {
                             <span className="admin_status_square red"/><span className="admin_product_status_item">품절&middot;숨김</span>
                         </div>
                         <div className="admin_product_status_item_count">
-                            <span>건</span>
+                            <span>{hiddenCount[0]?.count ?? 0}건</span>
                         </div>
                     </li>
                 </ul>
@@ -167,7 +187,8 @@ function AdminProductList(props) {
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
+                            {initListData.map((item, index) => (
+                                <tr key={index}>
                                     <th><input type="checkbox"/></th>
                                     <td className="product_title">
                                         <div className="admin_product_list_items_table_img">
@@ -178,11 +199,15 @@ function AdminProductList(props) {
                                             <span>설명</span>
                                         </div>
                                     </td>
-                                    <td>카테고리명</td>
+                                    <td>{}</td>
                                     <td>10,000원</td>
                                     <td>100</td>
                                     <td>판매중</td>
-                                    <td><button>관리</button></td>
+                                    <td><button onClick={() => setAdminupdate(true)}>관리</button></td>
+                                </tr>
+                            ))}
+                                <tr>
+
                                 </tr>
                                 <tr>
                                     <th><input type="checkbox"/></th>
