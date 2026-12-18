@@ -9,12 +9,8 @@ import AdminProductDetail from '../components/Admin_Product/Admin_Product_Detail
 import AdminMemberList from '../components/Admin_Member/Admin_Member_List'
 import AdminMemberDetail from '../components/Admin_Member/Admin_Member_Detail'
 import Notfound from "../components/Sub_Notfound/Notfound";
-import { useAdminAuth } from "../context/AdminAuthContext";
-function Main(){
-    const { loading, isLoggedIn } = useAdminAuth();
 
-    if (loading) return <div>세션 확인 중...</div>;
-    if (!isLoggedIn) return null;
+function Main(){
 
     return(
         <>
