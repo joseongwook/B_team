@@ -1,7 +1,7 @@
 import React from 'react';
 import '../styles/admin_product_list.scss';
 
-function AdminProductStatusUpdate({onClose}) {
+function AdminProductStatusUpdate({products, onClose}) {
     return (
         <div className="product_status_update">
             <div className="product_status_update_title">
@@ -12,9 +12,11 @@ function AdminProductStatusUpdate({onClose}) {
                 <div className="product_status_update_list">
                     <h3>선택 상품</h3>
                     <ul>
-                        <li><span>상품</span></li>
-                        <li><span>상품</span></li>
-                        <li><span>상품</span></li>
+                        {products.map((product) => (
+                            <li key={product.p_id}>
+                                <span>{product.p_name} (상품번호: {product.p_id})</span>
+                            </li>
+                        ))}
                     </ul>
                 </div>
                 <div className="product_status_update_form">
@@ -23,7 +25,7 @@ function AdminProductStatusUpdate({onClose}) {
                         <p>변경할 판매 상태를 선택하세요.</p>
                         <ul>
                             <li>
-                                <input type="radio" name="sale" id="sale_1" />
+                                <input type="radio" name="sale" id="sale_1" checked/>
                                 <label htmlFor="sale_1" className="radio_btn">변경 안함</label>
                             </li>
                             <li>
@@ -41,7 +43,7 @@ function AdminProductStatusUpdate({onClose}) {
                         <p>변경할 고객 노출 상태를 선택하세요.</p>
                         <ul>
                             <li>
-                                <input type="radio" name="exposure" id="exposure_1" />
+                                <input type="radio" name="exposure" id="exposure_1" checked/>
                                 <label htmlFor="exposure_1" className="radio_btn">변경 안함</label>
                             </li>
                             <li>

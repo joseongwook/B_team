@@ -7,8 +7,8 @@ import apiClient from "../../apiClient";
 
 function AdminProductList(props) {
 
-    const [adminupdate, setAdminupdate] = useState(true);
-    const [category, setCategory] = useState("");
+    const [adminupdate, setAdminupdate] = useState(false);
+    const [modalProducts, setModalProducts] = useState([]);
     const categoryOptions = [
         { value: "패션", label: "패션" },
         { value: "뷰티", label: "뷰티" },
@@ -21,8 +21,20 @@ function AdminProductList(props) {
     const [normalCount, setNormalCount] = useState({});
     const [hiddenCount, setHiddenCount] = useState({});
     const [lowStock, setLowStock] = useState({});
-    const [initListData, setInitListData] = useState({})
-
+    const [listData, setListData] = useState([])
+    const [selectedProductIds, setSelectedProductIds] = useState([]);
+    const [isDeletingProducts, setIsDeletingProducts] = useState(false);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const productStatuses = ["normal", "low_stock", "out_of_stock"];
+    const [form, setForm] = useState({
+        product_status: [],
+        category: "",
+        price_min: "",
+        price_max: "",
+        search_text: "",
+        search_sort: "regist_desc",
+    });
     useEffect(() => {
         apiClient.get('/api/adminProduct/getData')
             .then(res => {
@@ -30,15 +42,142 @@ function AdminProductList(props) {
                 setNormalCount(res.data.normalCount);
                 setHiddenCount(res.data.hiddenCount);
                 setLowStock(res.data.lowStock);
-                setInitListData(res.data.initListData);
-                console.log(res.data.initListData);
             })
             .catch(err => console.log(err));
     }, []);
 
+    useEffect(() => {
+        apiClient.get(`/api/adminProduct/searchList?page=${currentPage}`,form)
+            .then((res) => {
+                console.log(res.data);
+                setListData(res.data.ListData);
+                setTotalPages(res.data.pagination.totalPage);
+                setSelectedProductIds([]);
+            })
+            .catch((err) => console.log(err));
+    }, [currentPage]);
+    const handleCheckBox = (e) => {
+        const { value, checked } = e.target;
+        setForm((currentForm) => {
+            if (value === "all") {
+                return {...currentForm,product_status: checked ? productStatuses : [],};
+            }
+            const statuses = checked? [...currentForm.product_status, value]: currentForm.product_status.filter((status) => status !== value);
+            return {...currentForm,product_status: statuses,};
+        });
+    }
+
+    const handleFilterInputChange = (e) => {
+        const { name, value } = e.target;
+        setForm((currentForm) => ({...currentForm,[name]: value,}));};
+
+    const handleFilterReset = () => {
+        setForm((currentForm) => ({
+            ...currentForm,
+            product_status: [],
+            category: "",
+            price_min: "",
+            price_max: "",
+        }));
+    };
+
+    const handleSelectAllProducts = (e) => {
+        setSelectedProductIds(e.target.checked ? listData.map((item) => item.p_id) : []);
+    };
+
+    const handleProductSelection = (e, productId) => {
+        setSelectedProductIds((currentIds) => e.target.checked? [...currentIds, productId]: currentIds.filter((id) => id !== productId));
+    };
+
+    const handlePopup = (product) => {
+        return () => {
+            setModalProducts([product]);
+            setAdminupdate(true);
+        }
+    }
+
+    const handleBulkStatusUpdate = () => {
+        const products = listData.filter((item) => selectedProductIds.includes(item.p_id));
+        if (products.length === 0) {
+            return;
+        }
+        setModalProducts(products);
+        setAdminupdate(true);
+    };
+
+    const handleDeleteSelectedProducts = async () => {
+        if (selectedProductIds.length === 0) {
+            return;
+        }
+
+        const productIdsToDelete = [...selectedProductIds];
+        const confirmed = window.confirm(
+            `선택한 ${productIdsToDelete.length}개 상품을 삭제하시겠습니까?`
+        );
+        if (!confirmed) {
+            return;
+        }
+
+        let failedCount = 0;
+        setIsDeletingProducts(true);
+        try {
+            for (const productId of productIdsToDelete) {
+                try {
+                    await apiClient.delete('/api/adminProduct/deleteData', {
+                        data: { p_id: productId },
+                    });
+                } catch (error) {
+                    failedCount += 1;
+                    console.error(`상품 삭제 실패 (상품번호: ${productId})`, error);
+                }
+            }
+
+            const [listResponse, countResponse] = await Promise.all([
+                apiClient.get(`/api/adminProduct/searchList?page=${currentPage}`),
+                apiClient.get('/api/adminProduct/getData'),
+            ]);
+
+            const refreshedTotalPages = Math.max(1, listResponse.data.pagination.totalPage);
+            setTotalPages(refreshedTotalPages);
+            setProductCount(countResponse.data.productCount);
+            setNormalCount(countResponse.data.normalCount);
+            setHiddenCount(countResponse.data.hiddenCount);
+            setLowStock(countResponse.data.lowStock);
+            setSelectedProductIds([]);
+
+            if (currentPage > refreshedTotalPages) {
+                setCurrentPage(refreshedTotalPages);
+            } else {
+                setListData(listResponse.data.ListData);
+            }
+
+            if (failedCount > 0) {
+                window.alert(`${failedCount}개 상품 삭제에 실패했습니다.`);
+            }
+        } catch (error) {
+            console.error('상품 목록 갱신 실패', error);
+            window.alert('상품 삭제 후 목록을 갱신하지 못했습니다. 새로고침 후 확인해주세요.');
+        } finally {
+            setIsDeletingProducts(false);
+        }
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        apiClient.get(`/api/adminProduct/searchList`,{
+            params: {...form},})
+            .then((res) => {
+                setListData(res.data.ListData);
+                setTotalPages(res.data.pagination.totalPage);
+                setSelectedProductIds([]);
+            })
+            .catch((err) => console.log(err));
+    }
     return (
         <>
-            {adminupdate && <AdminProductStatusUpdate onClose={() => setAdminupdate(false)}/>}
+            {adminupdate && modalProducts.length > 0 && (
+                <AdminProductStatusUpdate products={modalProducts} onClose={() => setAdminupdate(false)}/>
+            )}
             <div className="admin_product_list_title">
                 <div className="admin_product_list_title_left">
                     <h2>상품목록</h2>
@@ -84,224 +223,166 @@ function AdminProductList(props) {
                     </li>
                 </ul>
             </div>
-            <div className="admin_product_list">
-                <div className="admin_product_list_filter">
-                    <div className="admin_product_list_filter_title">
-                        <h3>상품필터</h3>
-                        <button>초기화</button>
+            <form onSubmit={handleSubmit}>
+                <div className="admin_product_list">
+                    <div className="admin_product_list_filter">
+                        <div className="admin_product_list_filter_title">
+                            <h3>상품필터</h3>
+                            <button type="button" onClick={handleFilterReset}>초기화</button>
+                        </div>
+                        <div className="admin_product_list_filter_content">
+                            <ul>
+                                <li className="admin_product_list_filter_content_li">
+                                    <h4>상품상태</h4>
+                                    <ul className="admin_product_list_filter_content_li_ul">
+                                        <li>
+                                            <input type="checkbox" id="all" value="all" checked={productStatuses.every((status) => form.product_status.includes(status))} onChange={handleCheckBox}/>
+                                            <label htmlFor="all">전체 상태</label>
+                                        </li>
+                                        <li>
+                                            <input type="checkbox" id="normal" name="product_status" value="2" checked={form.product_status.includes("normal")} onChange={handleCheckBox}/>
+                                            <label htmlFor="normal">정상</label>
+                                        </li>
+                                        <li>
+                                            <input type="checkbox" id="low_stock" name="product_status" value="3" checked={form.product_status.includes("low_stock")} onChange={handleCheckBox}/>
+                                            <label htmlFor="low_stock">재고부족</label>
+                                        </li>
+                                        <li>
+                                            <input type="checkbox" id="out_of_stock" name="product_status" value="4" checked={form.product_status.includes("out_of_stock")} onChange={handleCheckBox}/>
+                                            <label htmlFor="out_of_stock">품절&middot;숨김</label>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li className="admin_product_list_filter_content_li">
+                                    <h4>카테고리</h4>
+                                    <ComboBox label="카테고리 선택" name="category" options={categoryOptions} value={form.category} onChange={(value) => setForm((currentForm) => ({ ...currentForm, category: value }))} width="200px"/>
+                                </li>
+                                <li className="admin_product_list_filter_content_li">
+                                    <div className="price_title"><h4>가격범위</h4></div>
+                                    <div className="price_content">
+                                        <input type="text" id="price_min" name="price_min" value={form.price_min} onChange={handleFilterInputChange} placeholder="최소가격"/>
+                                        <input type="text" id="price_max" name="price_max" value={form.price_max} onChange={handleFilterInputChange} placeholder="최대가격"/>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div className="admin_product_list_filter_button">
+                            <button type="button" onClick={handleFilterReset}>초기화</button>
+                            <button type="submit">필터 적용</button>
+                        </div>
                     </div>
-                    <div className="admin_product_list_filter_content">
-                        <ul>
-                            <li className="admin_product_list_filter_content_li">
-                                <h4>상품상태</h4>
-                                <ul className="admin_product_list_filter_content_li_ul">
-                                    <li>
-                                        <input type="checkbox" id="all" name="product_status" value="all"/>
-                                        <label htmlFor="all">전체 상태</label>
-                                    </li>
-                                    <li>
-                                        <input type="checkbox" id="normal" name="product_status" value="normal"/>
-                                        <label htmlFor="normal">정상</label>
-                                    </li>
-                                    <li>
-                                        <input type="checkbox" id="low_stock" name="product_status" value="low_stock"/>
-                                        <label htmlFor="low_stock">재고부족</label>
-                                    </li>
-                                    <li>
-                                        <input type="checkbox" id="out_of_stock" name="product_status" value="out_of_stock"/>
-                                        <label htmlFor="out_of_stock">품절&middot;숨김</label>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li className="admin_product_list_filter_content_li">
-                                <h4>카테고리</h4>
-                                <ComboBox
-                                    label="카테고리 선택"
-                                    name="category"
-                                    options={categoryOptions}
-                                    value={category}
-                                    onChange={setCategory}
-                                    width="200px"
-                                />
-                            </li>
-                            <li className="admin_product_list_filter_content_li">
-                                <div className="price_title"><h4>가격범위</h4></div>
-                                <div className="price_content">
-                                    <input type="text" id="price_min" name="price_min" placeholder="최소가격"/>
-                                    <input type="text" id="price_max" name="price_max" placeholder="최대가격"/>
+                    <div className="admin_product_list_items">
+                        <div className="admin_product_list_items_title">
+                            <h3>상품목록</h3>
+                            <p>{productCount[0]?.count ?? 0}개 상품</p>
+                        </div>
+                        <div className="admin_product_list_items_search">
+                            <input type="text" name="search_text" value={form.search_text} onChange={handleFilterInputChange} placeholder="상품명, 상품번호, 카테고리명으로 검색"/>
+                            <select name="search_sort" id="search_sort" value={form.search_sort} onChange={handleFilterInputChange}>
+                                <option value="regist_desc">최근상품순</option>
+                                <option value="name_asc">상품명 오름차순</option>
+                                <option value="name_desc">상품명 내림차순</option>
+                                <option value="price_asc">낮은 가격 순</option>
+                                <option value="price_desc">높은 가격 순</option>
+                            </select>
+                            <button type="submit">검색</button>
+                        </div>
+                        <div className="admin_product_list_items_buttons">
+                            <div>
+                                <span className="admin_square"/>{selectedProductIds.length}건 선택됨
+                            </div>
+                            <div>
+                                <button type="button" onClick={handleBulkStatusUpdate} disabled={selectedProductIds.length === 0}>일괄 상태 변경</button>
+                                <button type="button" onClick={handleDeleteSelectedProducts} disabled={selectedProductIds.length === 0 || isDeletingProducts}>선택 상품 삭제</button>
+                            </div>
+                        </div>
+                        <div className="admin_product_list_items_table">
+                            <table>
+                                <caption>상품 목록</caption>
+                                <colgroup>
+                                    <col style={{ width: '5%' }} />
+                                    <col style={{ width: '20%' }} />
+                                    <col style={{ width: '30%' }} />
+                                    <col style={{ width: '10%' }} />
+                                    <col style={{ width: '10%' }} />
+                                    <col style={{ width: '10%' }} />
+                                    <col style={{ width: '15%' }} />
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <input type="checkbox" checked={listData.length > 0 && listData.every((item) => selectedProductIds.includes(item.p_id))} onChange={handleSelectAllProducts}/>
+                                        </th>
+                                        <td>상품/상품번호</td>
+                                        <td>카테고리</td>
+                                        <td>판매가</td>
+                                        <td>재고</td>
+                                        <td>현재상태</td>
+                                        <td>관리</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {listData.map((item, index) => (
+                                    <tr key={index}>
+                                        <th>
+                                            <input type="checkbox" checked={selectedProductIds.includes(item.p_id)} onChange={(e) => handleProductSelection(e, item.p_id)}/>
+                                        </th>
+                                        <td className="product_title">
+                                            <div className="admin_product_list_items_table_img">
+                                                <img src={product1} alt="상품 이미지"/>
+                                            </div>
+                                            <div className="admin_product_list_items_table_info">
+                                                <p>{item.p_name}</p>
+                                                <span>{item.brand_name}</span>
+                                            </div>
+                                        </td>
+                                        <td>{item.high_category_name} / {item.category_name}</td>
+                                        <td>{item.price}</td>
+                                        <td>{item.qty}</td>
+                                        <td>{item.status}</td>
+                                        <td><button type="button" onClick={handlePopup(item)}>관리</button></td>
+                                    </tr>
+                                ))}
+                                {Array.from(
+                                    { length: Math.max(0, 5 - listData.length) },
+                                    (_, index) => (
+                                        <tr key={`empty-${index}`} aria-hidden="true">
+                                            <th />
+                                            <td />
+                                            <td />
+                                            <td />
+                                            <td />
+                                            <td />
+                                            <td />
+                                        </tr>
+                                    )
+                                )}
+                                </tbody>
+                            </table>
+                            <div className="admin_product_list_items_table_bottom">
+                                <div className="admin_product_list_items_table_bottom_left">
+                                    <span>총 {productCount[0]?.count ?? 0}개 상품</span>
                                 </div>
-                            </li>
-                        </ul>
-                    </div>
-                    <div className="admin_product_list_filter_button">
-                        <button>초기화</button>
-                        <button>필터 적용</button>
-                    </div>
-                </div>
-                <div className="admin_product_list_items">
-                    <div className="admin_product_list_items_title">
-                        <h3>상품목록</h3>
-                        <p>총 24,568개 상품</p>
-                    </div>
-                    <div className="admin_product_list_items_search">
-                        <input type="text" placeholder="상품명, 상품번호, 카테고리명으로 검색"/>
-                        <select name="search_sort" id="search_sort">
-                            <option value="">최근상품순</option>
-                            <option value="name_asc">상품명 오름차순</option>
-                            <option value="name_desc">상품명 내림차순</option>
-                            <option value="price_asc">낮은 가격 순</option>
-                            <option value="price_desc">높은 가격 순</option>
-                        </select>
-                        <button>검색</button>
-                    </div>
-                    <div className="admin_product_list_items_buttons">
-                        <div>
-                            <span className="admin_square"/>4건 선택됨
-                        </div>
-                        <div>
-                            <button>일괄 상태 변경</button>
-                            <button>선택 상품 삭제</button>
-                        </div>
-                    </div>
-                    <div className="admin_product_list_items_table">
-                        <table>
-                            <caption>상품 목록</caption>
-                            <colgroup>
-                                <col style={{ width: '5%' }} />
-                                <col style={{ width: '20%' }} />
-                                <col style={{ width: '30%' }} />
-                                <col style={{ width: '10%' }} />
-                                <col style={{ width: '10%' }} />
-                                <col style={{ width: '10%' }} />
-                                <col style={{ width: '15%' }} />
-                            </colgroup>
-                            <thead>
-                                <tr>
-                                    <th><input type="checkbox"/></th>
-                                    <td>상품/상품번호</td>
-                                    <td>카테고리</td>
-                                    <td>판매가</td>
-                                    <td>재고</td>
-                                    <td>현재상태</td>
-                                    <td>관리</td>
-                                </tr>
-                            </thead>
-                            <tbody>
-                            {initListData.map((item, index) => (
-                                <tr key={index}>
-                                    <th><input type="checkbox"/></th>
-                                    <td className="product_title">
-                                        <div className="admin_product_list_items_table_img">
-                                            <img src={product1} alt="상품 이미지"/>
-                                        </div>
-                                        <div className="admin_product_list_items_table_info">
-                                            <p>상품명</p>
-                                            <span>설명</span>
-                                        </div>
-                                    </td>
-                                    <td>{}</td>
-                                    <td>10,000원</td>
-                                    <td>100</td>
-                                    <td>판매중</td>
-                                    <td><button onClick={() => setAdminupdate(true)}>관리</button></td>
-                                </tr>
-                            ))}
-                                <tr>
-
-                                </tr>
-                                <tr>
-                                    <th><input type="checkbox"/></th>
-                                    <td className="product_title">
-                                        <div className="admin_product_list_items_table_img">
-                                            <img src="product_image.jpg" alt="상품 이미지"/>
-                                        </div>
-                                        <div className="admin_product_list_items_table_info">
-                                            <p>상품명</p>
-                                            <span>설명</span>
-                                        </div>
-                                    </td>
-                                    <td>카테고리명</td>
-                                    <td>10,000원</td>
-                                    <td>100</td>
-                                    <td>판매중</td>
-                                    <td><button>관리</button></td>
-                                </tr>
-                                <tr>
-                                    <th><input type="checkbox"/></th>
-                                    <td className="product_title">
-                                        <div className="admin_product_list_items_table_img">
-                                            <img src="product_image.jpg" alt="상품 이미지"/>
-                                        </div>
-                                        <div className="admin_product_list_items_table_info">
-                                            <p>상품명</p>
-                                            <span>설명</span>
-                                        </div>
-                                    </td>
-                                    <td>카테고리명</td>
-                                    <td>10,000원</td>
-                                    <td>100</td>
-                                    <td>판매중</td>
-                                    <td><button>관리</button></td>
-                                </tr>
-                                <tr>
-                                    <th><input type="checkbox"/></th>
-                                    <td className="product_title">
-                                        <div className="admin_product_list_items_table_img">
-                                            <img src="product_image.jpg" alt="상품 이미지"/>
-                                        </div>
-                                        <div className="admin_product_list_items_table_info">
-                                            <p>상품명</p>
-                                            <span>설명</span>
-                                        </div>
-                                    </td>
-                                    <td>카테고리명</td>
-                                    <td>10,000원</td>
-                                    <td>100</td>
-                                    <td>판매중</td>
-                                    <td><button>관리</button></td>
-                                </tr>
-                                <tr>
-                                    <th><input type="checkbox"/></th>
-                                    <td className="product_title">
-                                        <div className="admin_product_list_items_table_img">
-                                            <img src="product_image.jpg" alt="상품 이미지"/>
-                                        </div>
-                                        <div className="admin_product_list_items_table_info">
-                                            <p>상품명</p>
-                                            <span>설명</span>
-                                        </div>
-                                    </td>
-                                    <td>카테고리명</td>
-                                    <td>10,000원</td>
-                                    <td>100</td>
-                                    <td>판매중</td>
-                                    <td><button onClick={() => setAdminupdate(true)}>관리</button></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <div className="admin_product_list_items_table_bottom">
-                            <div className="admin_product_list_items_table_bottom_left">
-                                <span>총13개상품</span>
-                            </div>
-                            <div className="admin_product_list_items_table_bottom_right">
-                                <ul>
-                                    <li><button>이전</button></li>
-                                    <li><button>1</button></li>
-                                    <li><button>2</button></li>
-                                    <li><button>3</button></li>
-                                    <li><button>4</button></li>
-                                    <li><button>5</button></li>
-                                    <li><button>6</button></li>
-                                    <li><button>7</button></li>
-                                    <li><button>8</button></li>
-                                    <li><button>9</button></li>
-                                    <li><button>다음</button></li>
-                                </ul>
+                                <div className="admin_product_list_items_table_bottom_right">
+                                    <ul>
+                                        <li>
+                                            <button type="button" onClick={() => setCurrentPage((page) => page - 1)} disabled={currentPage === 1}>이전</button>
+                                        </li>
+                                        {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
+                                            <li key={page}>
+                                                <button type="button" onClick={() => setCurrentPage(page)} disabled={currentPage === page} aria-current={currentPage === page ? "page" : undefined}>{page}</button>
+                                            </li>
+                                        ))}
+                                        <li>
+                                            <button type="button" onClick={() => setCurrentPage((page) => page + 1)} disabled={currentPage >= totalPages}>다음</button>
+                                        </li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </form>
         </>
     );
 }

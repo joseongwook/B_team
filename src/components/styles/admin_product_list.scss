@@ -89,11 +89,12 @@
         button:hover{background:$colorCh;color:$colorWh;border:1px solid $colorCh;}
       }
     }
-    .admin_product_list_items_table{width:100%;border-collapse: collapse;
-      table{width:100%;
+    .admin_product_list_items_table{width:100%;
+      table{width:100%;border-collapse: collapse;
         caption{display:none;}
         thead{background:$colorPm;}
         tbody{background:$colorWh;}
+        tr{border-bottom:1px solid $colorGr;}
         th{text-align: center;font-size:15px;font-weight: $fw600;height:45px;}
         td{text-align: center;font-size:15px;font-weight: $fw600;height:45px;}
         td.product_title{
@@ -104,9 +105,9 @@
             width:30px;height:30px;
             img{border:1px solid $colorGr;width:100%;height:100%;}
           }
-          .admin_product_list_items_table_info{display:flex;
-            p{font-size:15px;font-weight: $fw600;}
-            span{font-size:13px;font-weight: $fw400;color:$colorGr;}
+          .admin_product_list_items_table_info{
+            p{font-size:11px;font-weight: $fw600; line-height: 11px;}
+            span{font-size:11px;font-weight: $fw400;color:$colorGr; line-height: 11px;}
           }
         }
       }
@@ -115,6 +116,7 @@
       ul{display:flex;gap: 10px;
         li{width:30px;height:30px;
           button{font-size:15px;font-weight: $fw600; cursor: pointer;border:none;background:none;color:$colorCh;}
+          button[aria-current="page"]{color:#f00;}
         }
       }
     }
