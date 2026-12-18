@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import '../styles/detail_family.css';
+import { useParams } from 'react-router';
+import apiClient from '../../apiClient';
 
 import img01 from '../../assets/images/product_detail_family01.jpg';
 import img02 from '../../assets/images/product_detail_family02.jpg';
@@ -169,6 +171,34 @@ const [isDetailOpen, setIsDetailOpen] = useState(false);
   const toggleOption = (item) => {
     setSelectedOption(item);
   };
+
+  const { id } = useParams();
+
+  // 상품 상세 정보 저장
+  const [product, setProduct] = useState(null);
+
+  console.log('선택한 상품 ID :', id);
+
+  // 상품 상세 정보 조회
+  useEffect(() => {
+    if (!id) return;
+
+    apiClient.get(`/api/product/detail/${id}`)
+
+      .then(res => {
+        setProduct(res.data);
+        console.log('상품 상세 조회 성공:', res.data);
+      })
+
+      .catch(err => {
+        console.error('상품 상세 조회 실패:', err);
+      });
+
+  }, [id]);
+
+  if (id && !product) {
+  return <p>상품 정보를 불러오는 중입니다...</p>;
+}
 
   return (
     <>
@@ -605,37 +635,65 @@ const [isDetailOpen, setIsDetailOpen] = useState(false);
           {/* ========== 오른쪽 영역 ========== */}
           <div className="detail_R">
 
-            <section className="R_top">
+            
+          <section className="R_top">
 
-              <div className="R_icon">
+            <div className="R_icon">
+
+              {/* 로켓배송 여부 */}
+              {Number(product?.rocket_delivery ?? 1) === 1 && (
                 <img src={rocket} alt="로켓 배송" />
+              )}
 
+              {/* 할인 상품에만 할인 특가 표시 */}
+              {Number(product?.discount_rate ?? 28) > 0 && (
                 <div className="discount">
                   <img src={discount} alt="할인 특가" />
                   <p>할인 특가</p>
                 </div>
-              </div>
+              )}
 
-              <p>노브랜드</p>
-              <h2>아기 기저귀 4단계 특대형 28매</h2>
+            </div>
 
-              <p>
-                <span>★★★★★ </span>
-                4.9 1,284개 후기
-              </p>
+            {/* 브랜드 */}
+            <p>{product?.brand ?? '노브랜드'}</p>
 
-            </section>
+            {/* 상품명 */}
+            <h2>{product?.name ?? '아기 기저귀 4단계 특대형 28매'}</h2>
+
+            {/* 리뷰 정보 - 추후 DB 연동 */}
+            <p>리뷰 정보 준비 중</p>
+
+          </section>
+
 
 
             <section className="R_bottom">
-
               <div className="price_wrap">
-                <p className="discount_rate">28% 할인</p>
-                <del className="original_price">11,000 원</del>
+
+                {/* 할인율 */}
+                {Number(product?.discount_rate ?? 28) > 0 && (
+                  <p className="discount_rate">
+                    {Number(product?.discount_rate ?? 28)}% 할인
+                  </p>
+                )}
+
+                {/* 정상가 */}
+                {(product ? product.original_price != null : true) && (
+                  <del className="original_price">
+                    {Number(product?.original_price ?? 16000).toLocaleString()} 원
+                  </del>
+                )}
+
+                {/* 실제 판매가 */}
                 <p className="final_price">
-                  <strong>11,640</strong> 원
+                  <strong>
+                    {Number(product?.price ?? 11640).toLocaleString()}
+                  </strong> 원
                 </p>
+
               </div>
+
 
               {/* 배송 안내 */}
               <div className="delivery_info">

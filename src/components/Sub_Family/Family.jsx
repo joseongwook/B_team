@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router';
 import Banner01 from '../images/product_list/product_category_banner01.png';
 import View2 from '../../assets/images/view2.svg';
 import View3 from '../../assets/images/view3.svg';
@@ -14,7 +15,8 @@ import 'swiper/css/effect-fade';
 import '../styles/family.css';
 import ProductFilter from '../Sub_ProductList/ProductFilter';
 
-import familyProducts from '../data/product_family.json';
+
+import apiClient from '../../apiClient';
 
 const SORT_OPTIONS = [
   '추천순',
@@ -168,17 +170,127 @@ function Family() {
   const currentCategory =
     categories.find((item) => item.id === categoryTab) || categories[0];
 
-  // 현재 선택된 카테고리 ID
-  const selectedCategory =
-    `cate${String(categoryTab - 1).padStart(2, '0')}`;
 
-  // 선택한 카테고리에 해당하는 상품만 추출
-  const filteredProducts = categoryTab === 1
-    ? familyProducts
-    : familyProducts.filter(
-        item => item.category_id === selectedCategory
+  
+  // DB에서 불러온 상품 데이터
+  const [products, setProducts] = useState([]);
+
+  // 상품 목록 조회
+  const loadData = () => {
+    apiClient.get('/api/product/family')
+
+      .then(res => {
+        setProducts(res.data);
+        console.log('상품 조회 성공:', res.data);
+      })
+
+      .catch(err => {
+        console.log('상품 조회 실패:', err);
+      });
+  };
+
+  // 페이지 최초 렌더링 시 상품 조회
+  useEffect(() => {
+    loadData();
+  }, []);
+
+
+  // 상품 필터링
+  const filteredProducts = products.filter((item) => {
+
+    // 선택된 필터를 종류별로 분리
+    const brands = selectedFilters.filter(
+      f => f.group === '브랜드'
+    );
+
+    const priceRange = selectedFilters.find(
+      f => f.group === '가격'
+    );
+
+    const stages = selectedFilters.filter(
+      f => f.group === '단계/크기'
+    );
+
+    const types = selectedFilters.filter(
+      f => f.group === '형태'
+    );
+
+    const genders = selectedFilters.filter(
+      f => f.group === '성별'
+    );
+
+    // 브랜드 조건
+    const matchBrand =
+      brands.length === 0 ||
+      brands.some(f => f.label === item.brand);
+
+    // 가격 조건
+    const matchPrice =
+      !priceRange ||
+      (
+        Number(item.price) >= priceRange.min &&
+        Number(item.price) <= priceRange.max
       );
-    
+
+    // 단계/크기 조건
+    const matchStage =
+      stages.length === 0 ||
+      stages.some(f => item.name.includes(f.label));
+
+    // 형태 조건
+    const matchType =
+      types.length === 0 ||
+      types.some(f => item.name.includes(f.label));
+
+    // 성별 조건
+    const matchGender =
+      genders.length === 0 ||
+      genders.some(f => item.name.includes(f.label));
+
+    // 모든 조건을 만족하는 상품만 반환
+    return (
+      matchBrand &&
+      matchPrice &&
+      matchStage &&
+      matchType &&
+      matchGender
+    );
+  });
+
+  // 상품 정렬
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
+    switch (sortOption) {
+
+      case '낮은가격순':
+        return Number(a.price) - Number(b.price);
+
+      case '높은가격순':
+        return Number(b.price) - Number(a.price);
+
+      case '할인율순':
+        return Number(b.discount_rate) - Number(a.discount_rate);
+
+      // 신상품순 추가
+      case '신상품순':
+        return new Date(b.create_date) - new Date(a.create_date)
+          || b.id - a.id;
+
+      // 판매량순 추가
+      case '판매량순':
+        return Number(b.sales_count) - Number(a.sales_count);
+
+      default:
+        return 0;
+    }
+  });
+
+  const navigate = useNavigate();
+
+  // 상품 상세 페이지 이동
+  const handleProductClick = (id) => {
+    navigate(`/sub/product_detail_baby/${id}`);
+  };
+      
   return (
     <>
       <main>
@@ -392,21 +504,21 @@ function Family() {
                     </div>
                   )}
 
-                  {/* 2. 기저귀/물티슈 */}
-                  <div className="category_diaper">
-                    <ul className={`product_list column${columnCount}`}>
-                      {filteredProducts.map((item) => (
-
-                  // {categoryTab === 2 && (
-                    // <div className="category_diaper">
-                    //   <ul className={`product_list column${columnCount}`}>
-                        // {familyProducts.map((item) => (
-                          
+                          {/* 2. 기저귀/물티슈 */}
+                  {categoryTab === 2 && (
+                    <div className="category_diaper">
+                      <ul className={`product_list column${columnCount}`}>
+                        {sortedProducts.map((item) => (
                           <li key={item.id} className="product_list_item">
+
+                            {/* 상품 이미지 영역 */}
                             <div className="img_box">
-                              <span className="rocket_badge">
-                                <img src={rocket} alt="로켓배송" />
-                              </span>
+
+                              {Number(item.rocket_delivery) === 1 && (
+                                <span className="rocket_badge">
+                                  <img src={rocket} alt="로켓배송" />
+                                </span>
+                              )}
 
                               <button
                                 type="button"
@@ -416,51 +528,83 @@ function Family() {
                                 <img src={cart} alt="장바구니 담기" />
                               </button>
 
+                              {/* 상품 썸네일 */}
                               <img
                                 src={`${process.env.PUBLIC_URL}/images/product_list/${item.image}`}
                                 alt={item.name}
+                                onClick={() => handleProductClick(item.id)}
                               />
-                              {item.discount_rate > 0 && (
+
+                              {/* 할인율 */}
+                              {Number(item.discount_rate) > 0 && (
                                 <strong className="discount_badge">
                                   {item.discount_rate}
                                   <span className="percent">%</span>
                                 </strong>
                               )}
+
                             </div>
 
+                            {/* 상품 정보 영역 */}
                             <div className="text_box">
+
                               <div className="info_box top">
-                                <p className="txt_p">
+
+                                {/* 상품명 */}
+                                <p className="txt_p"
+                                onClick={() => handleProductClick(item.id)}>
                                   {item.name}
+                                  
                                 </p>
-                                {item.original_price > 0 && (
+
+                                {/* 정상가 */}
+                                {Number(item.original_price) > 0 && (
                                   <span className="price cost">
-                                    {item.original_price.toLocaleString()}원
+                                    {Number(item.original_price).toLocaleString()}원
                                   </span>
                                 )}
+
                               </div>
 
                               <div className="info_box bottom">
+
+                                {/* 별점 및 리뷰 수 */}
                                 <div className="txt_p">
-                                  <img src={star} alt="별점아이콘" />
-                                  <span className="rating_score">{item.rating}</span>
-                                  <span className="review_count">{item.review_count}</span>
+                                  {item.review_count > 0 ? (
+                                    <>
+                                      <img src={star} alt="별점아이콘" />
+
+                                      <span className="rating_score">
+                                        {Number(item.rating).toFixed(1)}
+                                      </span>
+
+                                      <span className="review_count">
+                                        ({Number(item.review_count).toLocaleString()})
+                                      </span>
+                                    </>
+                                  ) : (
+                                    <span className="review_count">
+                                      리뷰 없음
+                                    </span>
+                                  )}
                                 </div>
+
+                                {/* 판매가 */}
                                 <div className="price_info">
                                   <strong className="price discount">
-                                    {item.price.toLocaleString()}
+                                    {Number(item.price).toLocaleString()}
                                     <span className="price_won">원</span>
                                   </strong>
                                 </div>
+
                               </div>
+
                             </div>
                           </li>
                         ))}
                       </ul>
                     </div>
-                  {/* )} */}
-
-                  
+                  )}
                 </div>
               </div>
             </div>
