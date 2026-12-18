@@ -22,6 +22,7 @@ import OrderPaymentComplete from './components/Sub_OrderPaymentComplete/OrderPay
 import MyPage from './components/Sub_MyPage/MyPage.jsx';
 import AdminApp from './AdminApp';
 import ProductDetailBaby from './components/Sub_ProductDetail/ProductDetailBaby.jsx'
+
 import ProductDetailFood from './components/Sub_ProductDetail/ProductDetailFood.jsx'
 import MemberShip from './components/Sub_MemberShip/MemberShip.jsx';
 import BestSale from './components/Sub_BestSale/BestSale.jsx';
@@ -50,6 +51,7 @@ function CustomerApp() {
         <Route path="/sub/order_payment" element={<OrderPayment />} />
         <Route path="/sub/order_payment_complete" element={<OrderPaymentComplete />} />
         <Route path="/sub/product_detail_baby" element={<ProductDetailBaby/>}/>
+        <Route path="/sub/product_detail_baby/:id" element={<ProductDetailBaby />} />
         <Route path="/sub/product_detail_food" element={<ProductDetailFood/>}/>
         <Route path="/sub/membership" element={<MemberShip />} />
         <Route path="/sub/bestsale" element={<BestSale />} />

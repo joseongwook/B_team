@@ -216,6 +216,10 @@ function ProductFilter({
     onToggleFilter({
       id: 'price-range',
       label: `${formatNumber(minVal)} ~ ${formatNumber(maxVal)}원`,
+
+      group: '가격',
+      min: minVal,
+      max: maxVal,
     });
   };
 
@@ -329,6 +333,8 @@ function ProductFilter({
                                       onToggleFilter({
                                         id: itemId,
                                         label: option,
+
+                                        group: group.label,
                                       })
                                     }
                                   />
