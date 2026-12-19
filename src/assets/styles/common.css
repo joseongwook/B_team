@@ -717,4 +717,14 @@ footer {
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+}
+
+@media screen and (max-width: 1024px) {
+  .header .all_menu_area {
+    flex: inherit;
+    gap: 20px;
+  }
+  .header .gnb_list_wrap .gnb_list {
+    gap: 20px;
+  }
 }/*# sourceMappingURL=common.css.map */

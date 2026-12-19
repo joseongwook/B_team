@@ -1206,6 +1206,13 @@ main{background:#F6F8FF;}
     max-width: 220px;
     padding: 14px 10px;
   }
+  .contents06 .join_coupang_wrap{
+    flex-direction: column;
+    gap: 40px;
+  }
+  .contents06 .join_coupang_wrap .join_member{
+    width: 100%;
+  }
   .contents07 .service_wrap{
     flex-wrap: wrap;
     .service_box{
