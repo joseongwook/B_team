@@ -47,22 +47,14 @@
       "03hb2lvjlm7r5pkd7dimzkhsm",
       "8a1770e6f5414436a33a4e41",
       "6f19dbd8d4e54080b684ccf6",
-      "d5de49a6a7344c54a7300e14",
       "27dca60006e84193983b1e34",
-      "f7c01758fc0f4b918637fa84",
       "c300129ff01f4575a7ff0cbf",
       "dd1b24805c2d4e22bd6411ed",
       "92d3eed6b05942229f7695af",
       "9228f502aa634a46b270215d",
       "1539122ca6ab423382a7e113",
       "b5c7eb16835c4fc5a8498e6a",
-      "14c1ff03de7c413883fb0db2",
-      "983ddc796f324a6ea98fca57",
-      "4e3d94c00a514348bdde3219",
       "a47fdceb46cb45808650ff3b",
-      "43a77458e4284edf9ddbe005",
-      "aee6fc88edf74e8b995e7344",
-      "14ad60ef68b446b28ab501fe",
       "eb057c8439de486d8bdd1e99",
       "a702bdc6532e4a739e6f40c4",
       "a1f00000000000000000000000000001"
@@ -74,7 +66,6 @@
       "6fb23b0b14a84515ae6933b1",
       "c96acfc93e7a4be0bd2f8625",
       "895027a6f971478b9314f95c",
-      "a13f441bd281426b8a820dcc",
       "fbf908b871de47e287199757",
       "b49e271991a84373981e9a08",
       "3e8a9c9b9d734d64b55aa9c2",
@@ -97,8 +88,6 @@
       "8ea4efe6a8934b84b4902e17",
       "d04ea1c4e8a04c4dba55d5d7",
       "1650d66ea3a444c38bd7442f",
-      "0bdf9c3741d741f5b93c75ee",
-      "5a8d8ab1c9794a0da5f48782",
       "9a31c6044c264821a886d765",
       "76ab2e0a0a5b45febbf1e236",
       "2aab1ec5c7284b988ab3e8f5",
@@ -109,20 +98,13 @@
       "4b27a45da0c54a1cbc2f7b0f",
       "196df08780ca424fa0f21efa",
       "5e14a21f734b4ad4a89a3ba9",
-      "038de6d64bf544ae9d99282f",
-      "8beb416399eb4e1db0b093b5",
-      "d89d7aae1a6f46ac94251071",
       "fe5dcc6c66fe469892c331e6",
       "b0d31e8067694726ad15c073",
-      "d30c4bf870e14880ae06d3ac",
-      "dd7dede8d95d4e6faf62456f",
-      "d6d4b0e356e04353923fb2b3",
       "52a87210ecaa46779069253f",
       "622f9eb7ff0644b4bf59c648",
       "e0dcf99aaaef4faa8b513553",
       "c94f18223b5d4295a99d1e7a",
       "c5fd5412164942d592370378",
-      "ae407f1c1eed45f3a354f7f6",
       "a1f20000000000000000000000000001",
       "a1f20000000000000000000000000002",
       "a1f20000000000000000000000000003"
@@ -137,12 +119,9 @@
       "bed828555943444cb041cd31",
       "6fb3d38d229c4ffe97dbe9d9",
       "22be3372d9bf4317b765ca14",
-      "73cda78cf6214be58907f31c",
       "4bf01420335345528a312b44",
-      "dc5e14ae311c4f198169f835",
       "566aa16081694d7c8fb9412d",
       "aab5ea9936a34a9d94a0b95c",
-      "fc1eb71c8e1e453c990ce966",
       "ce7080fbab334fcbbf708265",
       "102acb90b0f44b42a7f6d517",
       "cb51f303eb134691b79a9af1",
@@ -150,12 +129,10 @@
       "4d6fb2a35c85417c9a253f61",
       "8b411a49b58c4143bbe5fe7d",
       "b0bb030f752242dc99c8c053",
-      "0162fe975ad7478096d0f369",
       "8329f109d1f04d30ac1a4072",
       "3c1237364ff9453faf05b8f5",
       "a3d1116168324075a6817694",
       "01f97110588444be8ecf98cd",
-      "fe947ebda82845c386154951",
       "4e7b228c47cc44d2a54a3bcb",
       "f84b02ea2bf44c558eccaea5",
       "e2edee479f794485a04d57e8",
@@ -522,49 +499,6 @@
           "color": "#7B61A8"
         }
       },
-      "14ad60ef68b446b28ab501fe": {
-        "id": "14ad60ef68b446b28ab501fe",
-        "name": "order_claim",
-        "comment": "취소/교환/반품 요청 (확장 기능)",
-        "columnIds": [
-          "c882b037c9824709ab81576d",
-          "f0f60a8651ae4c1096b6533f",
-          "2d8187de56a642e99c11b5e6",
-          "409565e0315b4ee6a6ffd4a1",
-          "c84d7a8e744843d0b4745b8d",
-          "a6557bafe4d2422595db129f",
-          "9d581043902949149b278220",
-          "568c8369101e4b87abdccd86",
-          "fed0f804a2864d61a7483f28"
-        ],
-        "ui": {
-          "x": 2650,
-          "y": 2168,
-          "color": "#B84E69"
-        }
-      },
-      "14c1ff03de7c413883fb0db2": {
-        "id": "14c1ff03de7c413883fb0db2",
-        "name": "banner",
-        "comment": "메인 슬라이드/띠배너/GNB/중간배너",
-        "columnIds": [
-          "6350ab70c59d4f008d9feddb",
-          "0749dd11283d4882a57419e7",
-          "c172c282128548b4b52d1311",
-          "3c69e07c88954a999df69786",
-          "d159ddb2a1884b72b77c4b6d",
-          "75c4542deb0e42be8fcec62c",
-          "e881a80273de49d4a3035d98",
-          "ba3cb84870ab4c7d9d1cd485",
-          "d2d671105a7248688d6aea9c",
-          "9f746e52b292442cb1b882ef"
-        ],
-        "ui": {
-          "x": 4350,
-          "y": 150,
-          "color": "#B87925"
-        }
-      },
       "1539122ca6ab423382a7e113": {
         "id": "1539122ca6ab423382a7e113",
         "name": "product_view_history",
@@ -606,43 +540,6 @@
           "x": 2711.9237,
           "y": 1275.8412,
           "color": "#B84E69"
-        }
-      },
-      "43a77458e4284edf9ddbe005": {
-        "id": "43a77458e4284edf9ddbe005",
-        "name": "coupon",
-        "comment": "쿠폰 정책",
-        "columnIds": [
-          "26fe2bb11a864cffa44d003b",
-          "b4b638cab88d45b2aa074e31",
-          "1ced8c3657bd4eb1a4913656",
-          "898a861c00fc4e909e221f23",
-          "afc31580e12c425ba20850c0",
-          "c9d4127e3f6842a694833595",
-          "bc31215a7c8d413998279350",
-          "8f0fa03042b6457fa181dfcc"
-        ],
-        "ui": {
-          "x": 2650,
-          "y": 2579,
-          "color": "#B84E69"
-        }
-      },
-      "4e3d94c00a514348bdde3219": {
-        "id": "4e3d94c00a514348bdde3219",
-        "name": "user_terms",
-        "comment": "약관별 회원 동의 이력",
-        "columnIds": [
-          "b059e4b3d18146a28bb83246",
-          "bc51cb2e82d04625b6b86923",
-          "8ab0b6931eea41a4bb0d0c39",
-          "be3af9c69fe24b7697c6c6ae",
-          "edfa6d622d2a4ca986470131"
-        ],
-        "ui": {
-          "x": 1800,
-          "y": 2480,
-          "color": "#20867D"
         }
       },
       "6f19dbd8d4e54080b684ccf6": {
@@ -713,25 +610,6 @@
           "color": "#7B61A8"
         }
       },
-      "983ddc796f324a6ea98fca57": {
-        "id": "983ddc796f324a6ea98fca57",
-        "name": "terms",
-        "comment": "회원가입 약관 버전 관리",
-        "columnIds": [
-          "d66f2d28bb304f74be85e4c7",
-          "7edc32d85957433e81dcfcb9",
-          "f2a98b6281e0439bbc88608c",
-          "86d3cabb5ffc42dfb9ed5cab",
-          "a4c7d6147bac41a792d23095",
-          "3e80af61f07e4fde8bf3640b",
-          "97bb17f90cfe460f8cbfba15"
-        ],
-        "ui": {
-          "x": 1800,
-          "y": 2137,
-          "color": "#20867D"
-        }
-      },
       "a1f00000000000000000000000000001": {
         "id": "a1f00000000000000000000000000001",
         "name": "product_option_link",
@@ -784,27 +662,9 @@
           "1869b56bfc0d49dda8501920"
         ],
         "ui": {
-          "x": 100,
-          "y": 1525,
+          "x": 123.2875,
+          "y": 1589.3832,
           "color": "#0073E9"
-        }
-      },
-      "aee6fc88edf74e8b995e7344": {
-        "id": "aee6fc88edf74e8b995e7344",
-        "name": "user_coupon",
-        "comment": "회원 쿠폰 발급 및 사용 기록",
-        "columnIds": [
-          "20d51d1d560c4733bc335792",
-          "953b9d00c54941609e415734",
-          "c48453f6d993496ab528e774",
-          "ccc2d6f3a4ae497da8eb9711",
-          "cffa96f522614f9f8dccbc42",
-          "863e8cb0bd554a1ebc2f0a72"
-        ],
-        "ui": {
-          "x": 2650,
-          "y": 2956,
-          "color": "#B84E69"
         }
       },
       "b5c7eb16835c4fc5a8498e6a": {
@@ -838,22 +698,6 @@
           "color": "#7B61A8"
         }
       },
-      "d5de49a6a7344c54a7300e14": {
-        "id": "d5de49a6a7344c54a7300e14",
-        "name": "shipping_type",
-        "comment": "배송 유형: 상품 분류와 별도로 관리",
-        "columnIds": [
-          "d4347d6c22c447c7a20f35a1",
-          "18ce5866e08c45d4b86e1ba3",
-          "387516bc49034682b6d4b348",
-          "d4c9d8fcfd594ba595ef209f"
-        ],
-        "ui": {
-          "x": 950,
-          "y": 2681,
-          "color": "#0073E9"
-        }
-      },
       "dd1b24805c2d4e22bd6411ed": {
         "id": "dd1b24805c2d4e22bd6411ed",
         "name": "review_keyword",
@@ -885,27 +729,6 @@
           "x": 1800,
           "y": 2755,
           "color": "#20867D"
-        }
-      },
-      "f7c01758fc0f4b918637fa84": {
-        "id": "f7c01758fc0f4b918637fa84",
-        "name": "shipment",
-        "comment": "배송 내역: 주문 상세별 배송 추적",
-        "columnIds": [
-          "90bbd4f2a335496798e0b289",
-          "c4cd54d2db1e4371bcf4b47b",
-          "0f898d49c4924e20af045207",
-          "a6a2c8c88e66407781f14b4d",
-          "37fc95d101c1485484c53a38",
-          "88676359a49943298afe9836",
-          "169bf288c4024cdebb45de6f",
-          "f6f3d41bf21440dba3215964",
-          "a9991cadf24049afbf0ee085"
-        ],
-        "ui": {
-          "x": 2577.586,
-          "y": 1805.276,
-          "color": "#B84E69"
         }
       }
     },
@@ -2176,162 +1999,6 @@
         "dataType": "TEXT",
         "options": 8
       },
-      "2d8187de56a642e99c11b5e6": {
-        "id": "2d8187de56a642e99c11b5e6",
-        "tableId": "14ad60ef68b446b28ab501fe",
-        "name": "claim_type",
-        "comment": "CANCEL/RETURN/EXCHANGE",
-        "dataType": "VARCHAR(20)",
-        "options": 8
-      },
-      "409565e0315b4ee6a6ffd4a1": {
-        "id": "409565e0315b4ee6a6ffd4a1",
-        "tableId": "14ad60ef68b446b28ab501fe",
-        "name": "quantity",
-        "comment": "요청 수량",
-        "dataType": "INT",
-        "options": 8
-      },
-      "568c8369101e4b87abdccd86": {
-        "id": "568c8369101e4b87abdccd86",
-        "tableId": "14ad60ef68b446b28ab501fe",
-        "name": "requested_at",
-        "comment": "요청일",
-        "dataType": "DATETIME",
-        "default": "CURRENT_TIMESTAMP",
-        "options": 8
-      },
-      "9d581043902949149b278220": {
-        "id": "9d581043902949149b278220",
-        "tableId": "14ad60ef68b446b28ab501fe",
-        "name": "refund_amount",
-        "comment": "취소/반품 시 모의 환불 계산액; 실제 지급 또는 PG 환불 없음",
-        "dataType": "DECIMAL(12,0)",
-        "default": "0",
-        "options": 8
-      },
-      "a6557bafe4d2422595db129f": {
-        "id": "a6557bafe4d2422595db129f",
-        "tableId": "14ad60ef68b446b28ab501fe",
-        "name": "status",
-        "comment": "REQUESTED/APPROVED/REJECTED/COMPLETED",
-        "dataType": "VARCHAR(30)",
-        "options": 8
-      },
-      "c84d7a8e744843d0b4745b8d": {
-        "id": "c84d7a8e744843d0b4745b8d",
-        "tableId": "14ad60ef68b446b28ab501fe",
-        "name": "reason",
-        "comment": "사유",
-        "dataType": "VARCHAR(500)",
-        "options": 8
-      },
-      "c882b037c9824709ab81576d": {
-        "id": "c882b037c9824709ab81576d",
-        "tableId": "14ad60ef68b446b28ab501fe",
-        "name": "claim_id",
-        "comment": "클레임 PK",
-        "dataType": "INT",
-        "options": 11
-      },
-      "f0f60a8651ae4c1096b6533f": {
-        "id": "f0f60a8651ae4c1096b6533f",
-        "tableId": "14ad60ef68b446b28ab501fe",
-        "name": "order_item_id",
-        "comment": "주문 상세 FK",
-        "dataType": "INT",
-        "options": 8
-      },
-      "fed0f804a2864d61a7483f28": {
-        "id": "fed0f804a2864d61a7483f28",
-        "tableId": "14ad60ef68b446b28ab501fe",
-        "name": "completed_at",
-        "comment": "처리일",
-        "dataType": "DATETIME",
-        "options": 0
-      },
-      "0749dd11283d4882a57419e7": {
-        "id": "0749dd11283d4882a57419e7",
-        "tableId": "14c1ff03de7c413883fb0db2",
-        "name": "category_id",
-        "comment": "GNB 연결 카테고리 FK",
-        "dataType": "INT",
-        "options": 0
-      },
-      "3c69e07c88954a999df69786": {
-        "id": "3c69e07c88954a999df69786",
-        "tableId": "14c1ff03de7c413883fb0db2",
-        "name": "title",
-        "comment": "배너명",
-        "dataType": "VARCHAR(200)",
-        "options": 8
-      },
-      "6350ab70c59d4f008d9feddb": {
-        "id": "6350ab70c59d4f008d9feddb",
-        "tableId": "14c1ff03de7c413883fb0db2",
-        "name": "banner_id",
-        "comment": "배너 PK",
-        "dataType": "INT",
-        "options": 11
-      },
-      "75c4542deb0e42be8fcec62c": {
-        "id": "75c4542deb0e42be8fcec62c",
-        "tableId": "14c1ff03de7c413883fb0db2",
-        "name": "link_url",
-        "comment": "연결 경로",
-        "dataType": "VARCHAR(1000)",
-        "options": 0
-      },
-      "9f746e52b292442cb1b882ef": {
-        "id": "9f746e52b292442cb1b882ef",
-        "tableId": "14c1ff03de7c413883fb0db2",
-        "name": "active_yn",
-        "comment": "노출 여부",
-        "dataType": "CHAR(1)",
-        "default": "'Y'",
-        "options": 8
-      },
-      "ba3cb84870ab4c7d9d1cd485": {
-        "id": "ba3cb84870ab4c7d9d1cd485",
-        "tableId": "14c1ff03de7c413883fb0db2",
-        "name": "start_at",
-        "comment": "시작일",
-        "dataType": "DATETIME",
-        "options": 0
-      },
-      "c172c282128548b4b52d1311": {
-        "id": "c172c282128548b4b52d1311",
-        "tableId": "14c1ff03de7c413883fb0db2",
-        "name": "placement",
-        "comment": "TOP/MAIN/GNB/MIDDLE",
-        "dataType": "VARCHAR(30)",
-        "options": 8
-      },
-      "d159ddb2a1884b72b77c4b6d": {
-        "id": "d159ddb2a1884b72b77c4b6d",
-        "tableId": "14c1ff03de7c413883fb0db2",
-        "name": "image_url",
-        "comment": "이미지 경로",
-        "dataType": "VARCHAR(1000)",
-        "options": 8
-      },
-      "d2d671105a7248688d6aea9c": {
-        "id": "d2d671105a7248688d6aea9c",
-        "tableId": "14c1ff03de7c413883fb0db2",
-        "name": "end_at",
-        "comment": "종료일",
-        "dataType": "DATETIME",
-        "options": 0
-      },
-      "e881a80273de49d4a3035d98": {
-        "id": "e881a80273de49d4a3035d98",
-        "tableId": "14c1ff03de7c413883fb0db2",
-        "name": "sort_order",
-        "comment": "노출 순서",
-        "dataType": "INT",
-        "default": "0",
-        "options": 8
-      },
       "72e5bf5561624aa2b4746d82": {
         "id": "72e5bf5561624aa2b4746d82",
         "tableId": "1539122ca6ab423382a7e113",
@@ -2485,112 +2152,6 @@
         "name": "shipping_type_id",
         "comment": "주문 시 배송 유형 FK",
         "dataType": "INT",
-        "options": 8
-      },
-      "1ced8c3657bd4eb1a4913656": {
-        "id": "1ced8c3657bd4eb1a4913656",
-        "tableId": "43a77458e4284edf9ddbe005",
-        "name": "discount_type",
-        "comment": "AMOUNT/PERCENT",
-        "dataType": "VARCHAR(20)",
-        "options": 8
-      },
-      "26fe2bb11a864cffa44d003b": {
-        "id": "26fe2bb11a864cffa44d003b",
-        "tableId": "43a77458e4284edf9ddbe005",
-        "name": "coupon_id",
-        "comment": "쿠폰 PK",
-        "dataType": "INT",
-        "options": 11
-      },
-      "898a861c00fc4e909e221f23": {
-        "id": "898a861c00fc4e909e221f23",
-        "tableId": "43a77458e4284edf9ddbe005",
-        "name": "discount_value",
-        "comment": "할인 값",
-        "dataType": "DECIMAL(12,2)",
-        "options": 8
-      },
-      "8f0fa03042b6457fa181dfcc": {
-        "id": "8f0fa03042b6457fa181dfcc",
-        "tableId": "43a77458e4284edf9ddbe005",
-        "name": "end_at",
-        "comment": "종료일",
-        "dataType": "DATETIME",
-        "options": 8
-      },
-      "afc31580e12c425ba20850c0": {
-        "id": "afc31580e12c425ba20850c0",
-        "tableId": "43a77458e4284edf9ddbe005",
-        "name": "min_order_amount",
-        "comment": "최소 주문액",
-        "dataType": "DECIMAL(12,0)",
-        "default": "0",
-        "options": 8
-      },
-      "b4b638cab88d45b2aa074e31": {
-        "id": "b4b638cab88d45b2aa074e31",
-        "tableId": "43a77458e4284edf9ddbe005",
-        "name": "coupon_name",
-        "comment": "쿠폰명",
-        "dataType": "VARCHAR(150)",
-        "options": 8
-      },
-      "bc31215a7c8d413998279350": {
-        "id": "bc31215a7c8d413998279350",
-        "tableId": "43a77458e4284edf9ddbe005",
-        "name": "start_at",
-        "comment": "시작일",
-        "dataType": "DATETIME",
-        "options": 8
-      },
-      "c9d4127e3f6842a694833595": {
-        "id": "c9d4127e3f6842a694833595",
-        "tableId": "43a77458e4284edf9ddbe005",
-        "name": "max_discount_amount",
-        "comment": "최대 할인액",
-        "dataType": "DECIMAL(12,0)",
-        "options": 0
-      },
-      "8ab0b6931eea41a4bb0d0c39": {
-        "id": "8ab0b6931eea41a4bb0d0c39",
-        "tableId": "4e3d94c00a514348bdde3219",
-        "name": "terms_id",
-        "comment": "약관 버전 FK",
-        "dataType": "INT",
-        "options": 8
-      },
-      "b059e4b3d18146a28bb83246": {
-        "id": "b059e4b3d18146a28bb83246",
-        "tableId": "4e3d94c00a514348bdde3219",
-        "name": "consent_id",
-        "comment": "동의 이력 PK",
-        "dataType": "INT",
-        "options": 11
-      },
-      "bc51cb2e82d04625b6b86923": {
-        "id": "bc51cb2e82d04625b6b86923",
-        "tableId": "4e3d94c00a514348bdde3219",
-        "name": "uid",
-        "comment": "회원 FK",
-        "dataType": "INT",
-        "options": 8
-      },
-      "be3af9c69fe24b7697c6c6ae": {
-        "id": "be3af9c69fe24b7697c6c6ae",
-        "tableId": "4e3d94c00a514348bdde3219",
-        "name": "agreed_yn",
-        "comment": "동의 여부",
-        "dataType": "CHAR(1)",
-        "options": 8
-      },
-      "edfa6d622d2a4ca986470131": {
-        "id": "edfa6d622d2a4ca986470131",
-        "tableId": "4e3d94c00a514348bdde3219",
-        "name": "created_at",
-        "comment": "약관 동의 또는 철회 시각; 최신 상태는 created_at DESC, consent_id DESC로 확인",
-        "dataType": "DATETIME",
-        "default": "CURRENT_TIMESTAMP",
         "options": 8
       },
       "1c5c633c23f3478689ff0fc3": {
@@ -2754,62 +2315,6 @@
         "comment": "키워드 FK 및 PK",
         "dataType": "INT",
         "options": 10
-      },
-      "3e80af61f07e4fde8bf3640b": {
-        "id": "3e80af61f07e4fde8bf3640b",
-        "tableId": "983ddc796f324a6ea98fca57",
-        "name": "required_yn",
-        "comment": "필수 여부",
-        "dataType": "CHAR(1)",
-        "options": 8
-      },
-      "7edc32d85957433e81dcfcb9": {
-        "id": "7edc32d85957433e81dcfcb9",
-        "tableId": "983ddc796f324a6ea98fca57",
-        "name": "terms_code",
-        "comment": "약관 구분",
-        "dataType": "VARCHAR(50)",
-        "options": 8
-      },
-      "86d3cabb5ffc42dfb9ed5cab": {
-        "id": "86d3cabb5ffc42dfb9ed5cab",
-        "tableId": "983ddc796f324a6ea98fca57",
-        "name": "title",
-        "comment": "약관명",
-        "dataType": "VARCHAR(200)",
-        "options": 8
-      },
-      "97bb17f90cfe460f8cbfba15": {
-        "id": "97bb17f90cfe460f8cbfba15",
-        "tableId": "983ddc796f324a6ea98fca57",
-        "name": "effective_at",
-        "comment": "시행일",
-        "dataType": "DATETIME",
-        "options": 8
-      },
-      "a4c7d6147bac41a792d23095": {
-        "id": "a4c7d6147bac41a792d23095",
-        "tableId": "983ddc796f324a6ea98fca57",
-        "name": "content",
-        "comment": "약관 내용",
-        "dataType": "LONGTEXT",
-        "options": 8
-      },
-      "d66f2d28bb304f74be85e4c7": {
-        "id": "d66f2d28bb304f74be85e4c7",
-        "tableId": "983ddc796f324a6ea98fca57",
-        "name": "terms_id",
-        "comment": "약관 PK",
-        "dataType": "INT",
-        "options": 11
-      },
-      "f2a98b6281e0439bbc88608c": {
-        "id": "f2a98b6281e0439bbc88608c",
-        "tableId": "983ddc796f324a6ea98fca57",
-        "name": "version",
-        "comment": "약관 버전",
-        "dataType": "VARCHAR(30)",
-        "options": 8
       },
       "a1f10000000000000000000000000001": {
         "id": "a1f10000000000000000000000000001",
@@ -2985,55 +2490,6 @@
         "dataType": "INT",
         "options": 11
       },
-      "20d51d1d560c4733bc335792": {
-        "id": "20d51d1d560c4733bc335792",
-        "tableId": "aee6fc88edf74e8b995e7344",
-        "name": "user_coupon_id",
-        "comment": "발급 쿠폰 PK",
-        "dataType": "INT",
-        "options": 11
-      },
-      "863e8cb0bd554a1ebc2f0a72": {
-        "id": "863e8cb0bd554a1ebc2f0a72",
-        "tableId": "aee6fc88edf74e8b995e7344",
-        "name": "used_at",
-        "comment": "사용 시각; order_id와 함께 설정 또는 해제(취소 시 정책에 따라)",
-        "dataType": "DATETIME",
-        "options": 0
-      },
-      "953b9d00c54941609e415734": {
-        "id": "953b9d00c54941609e415734",
-        "tableId": "aee6fc88edf74e8b995e7344",
-        "name": "uid",
-        "comment": "회원 FK",
-        "dataType": "INT",
-        "options": 8
-      },
-      "c48453f6d993496ab528e774": {
-        "id": "c48453f6d993496ab528e774",
-        "tableId": "aee6fc88edf74e8b995e7344",
-        "name": "coupon_id",
-        "comment": "쿠폰 FK",
-        "dataType": "INT",
-        "options": 8
-      },
-      "ccc2d6f3a4ae497da8eb9711": {
-        "id": "ccc2d6f3a4ae497da8eb9711",
-        "tableId": "aee6fc88edf74e8b995e7344",
-        "name": "order_id",
-        "comment": "쿠폰 사용 주문 FK; 회원 uid도 주문과 일치해야 함. 주문당 쿠폰 1개, 미사용 NULL",
-        "dataType": "INT",
-        "options": 4
-      },
-      "cffa96f522614f9f8dccbc42": {
-        "id": "cffa96f522614f9f8dccbc42",
-        "tableId": "aee6fc88edf74e8b995e7344",
-        "name": "issued_at",
-        "comment": "발급일",
-        "dataType": "DATETIME",
-        "default": "CURRENT_TIMESTAMP",
-        "options": 8
-      },
       "7493732b6cb641d88f19dd54": {
         "id": "7493732b6cb641d88f19dd54",
         "tableId": "b5c7eb16835c4fc5a8498e6a",
@@ -3091,39 +2547,6 @@
         "comment": "이미지 PK",
         "dataType": "INT",
         "options": 11
-      },
-      "18ce5866e08c45d4b86e1ba3": {
-        "id": "18ce5866e08c45d4b86e1ba3",
-        "tableId": "d5de49a6a7344c54a7300e14",
-        "name": "shipping_code",
-        "comment": "ROCKET/FRESH/GLOBAL/SELLER",
-        "dataType": "VARCHAR(30)",
-        "options": 12
-      },
-      "387516bc49034682b6d4b348": {
-        "id": "387516bc49034682b6d4b348",
-        "tableId": "d5de49a6a7344c54a7300e14",
-        "name": "shipping_name",
-        "comment": "배송 유형명",
-        "dataType": "VARCHAR(60)",
-        "options": 8
-      },
-      "d4347d6c22c447c7a20f35a1": {
-        "id": "d4347d6c22c447c7a20f35a1",
-        "tableId": "d5de49a6a7344c54a7300e14",
-        "name": "shipping_type_id",
-        "comment": "배송 유형 PK",
-        "dataType": "INT",
-        "options": 11
-      },
-      "d4c9d8fcfd594ba595ef209f": {
-        "id": "d4c9d8fcfd594ba595ef209f",
-        "tableId": "d5de49a6a7344c54a7300e14",
-        "name": "min_order_amount",
-        "comment": "최소 주문금액",
-        "dataType": "DECIMAL(12,0)",
-        "default": "0",
-        "options": 8
       },
       "4393041126ad458c8dddec1f": {
         "id": "4393041126ad458c8dddec1f",
@@ -3197,79 +2620,6 @@
         "comment": "관리 메모",
         "dataType": "TEXT",
         "options": 8
-      },
-      "0f898d49c4924e20af045207": {
-        "id": "0f898d49c4924e20af045207",
-        "tableId": "f7c01758fc0f4b918637fa84",
-        "name": "carrier",
-        "comment": "택배사",
-        "dataType": "VARCHAR(80)",
-        "options": 0
-      },
-      "169bf288c4024cdebb45de6f": {
-        "id": "169bf288c4024cdebb45de6f",
-        "tableId": "f7c01758fc0f4b918637fa84",
-        "name": "shipped_at",
-        "comment": "발송일",
-        "dataType": "DATETIME",
-        "options": 0
-      },
-      "37fc95d101c1485484c53a38": {
-        "id": "37fc95d101c1485484c53a38",
-        "tableId": "f7c01758fc0f4b918637fa84",
-        "name": "status",
-        "comment": "READY/SHIPPED/DELIVERED",
-        "dataType": "VARCHAR(30)",
-        "options": 8
-      },
-      "88676359a49943298afe9836": {
-        "id": "88676359a49943298afe9836",
-        "tableId": "f7c01758fc0f4b918637fa84",
-        "name": "estimated_at",
-        "comment": "도착 예정",
-        "dataType": "DATETIME",
-        "options": 0
-      },
-      "90bbd4f2a335496798e0b289": {
-        "id": "90bbd4f2a335496798e0b289",
-        "tableId": "f7c01758fc0f4b918637fa84",
-        "name": "shipment_id",
-        "comment": "배송 PK",
-        "dataType": "INT",
-        "options": 11
-      },
-      "a6a2c8c88e66407781f14b4d": {
-        "id": "a6a2c8c88e66407781f14b4d",
-        "tableId": "f7c01758fc0f4b918637fa84",
-        "name": "tracking_no",
-        "comment": "운송장 번호",
-        "dataType": "VARCHAR(80)",
-        "options": 0
-      },
-      "a9991cadf24049afbf0ee085": {
-        "id": "a9991cadf24049afbf0ee085",
-        "tableId": "f7c01758fc0f4b918637fa84",
-        "name": "shipping_fee",
-        "comment": "품목 배분 배송비",
-        "dataType": "DECIMAL(12,0)",
-        "default": "0",
-        "options": 8
-      },
-      "c4cd54d2db1e4371bcf4b47b": {
-        "id": "c4cd54d2db1e4371bcf4b47b",
-        "tableId": "f7c01758fc0f4b918637fa84",
-        "name": "order_item_id",
-        "comment": "주문 상세 FK",
-        "dataType": "INT",
-        "options": 12
-      },
-      "f6f3d41bf21440dba3215964": {
-        "id": "f6f3d41bf21440dba3215964",
-        "tableId": "f7c01758fc0f4b918637fa84",
-        "name": "delivered_at",
-        "comment": "배송 완료일",
-        "dataType": "DATETIME",
-        "options": 0
       }
     },
     "relationshipEntities": {
@@ -3309,24 +2659,6 @@
           ]
         }
       },
-      "038de6d64bf544ae9d99282f": {
-        "id": "038de6d64bf544ae9d99282f",
-        "relationshipType": 4,
-        "onDelete": 32,
-        "onUpdate": 32,
-        "start": {
-          "tableId": "03hb12onxg0ow7o3959adod80",
-          "columnIds": [
-            "03hb12um42l5cxy3mo3x46vf2"
-          ]
-        },
-        "end": {
-          "tableId": "14c1ff03de7c413883fb0db2",
-          "columnIds": [
-            "0749dd11283d4882a57419e7"
-          ]
-        }
-      },
       "09e1a32a120e44d699e7ffee": {
         "id": "09e1a32a120e44d699e7ffee",
         "relationshipType": 4,
@@ -3342,24 +2674,6 @@
           "tableId": "03hb16agyt42r351qwvobq0ox",
           "columnIds": [
             "03hb16fu6htaf40azoyotgij7"
-          ]
-        }
-      },
-      "0bdf9c3741d741f5b93c75ee": {
-        "id": "0bdf9c3741d741f5b93c75ee",
-        "relationshipType": 4,
-        "onDelete": 32,
-        "onUpdate": 32,
-        "start": {
-          "tableId": "d5de49a6a7344c54a7300e14",
-          "columnIds": [
-            "d4347d6c22c447c7a20f35a1"
-          ]
-        },
-        "end": {
-          "tableId": "27dca60006e84193983b1e34",
-          "columnIds": [
-            "db2ebd3887cf4a2eb580e173"
           ]
         }
       },
@@ -3581,24 +2895,6 @@
           ]
         }
       },
-      "5a8d8ab1c9794a0da5f48782": {
-        "id": "5a8d8ab1c9794a0da5f48782",
-        "relationshipType": 2,
-        "onDelete": 32,
-        "onUpdate": 32,
-        "start": {
-          "tableId": "27dca60006e84193983b1e34",
-          "columnIds": [
-            "d7bd3320e35840e7aeb856af"
-          ]
-        },
-        "end": {
-          "tableId": "f7c01758fc0f4b918637fa84",
-          "columnIds": [
-            "c4cd54d2db1e4371bcf4b47b"
-          ]
-        }
-      },
       "5e14a21f734b4ad4a89a3ba9": {
         "id": "5e14a21f734b4ad4a89a3ba9",
         "relationshipType": 4,
@@ -3727,24 +3023,6 @@
           ]
         }
       },
-      "8beb416399eb4e1db0b093b5": {
-        "id": "8beb416399eb4e1db0b093b5",
-        "relationshipType": 4,
-        "onDelete": 32,
-        "onUpdate": 32,
-        "start": {
-          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
-          "columnIds": [
-            "03hb1iu8cl57ddz7ev8iix2hu"
-          ]
-        },
-        "end": {
-          "tableId": "4e3d94c00a514348bdde3219",
-          "columnIds": [
-            "bc51cb2e82d04625b6b86923"
-          ]
-        }
-      },
       "8ea4efe6a8934b84b4902e17": {
         "id": "8ea4efe6a8934b84b4902e17",
         "relationshipType": 4,
@@ -3814,24 +3092,6 @@
           "tableId": "03hb1ep0ucfhzg9zowouxivvk",
           "columnIds": [
             "03hb1eugbg3dplvg7f6n8htxc"
-          ]
-        }
-      },
-      "a13f441bd281426b8a820dcc": {
-        "id": "a13f441bd281426b8a820dcc",
-        "relationshipType": 4,
-        "onDelete": 32,
-        "onUpdate": 32,
-        "start": {
-          "tableId": "d5de49a6a7344c54a7300e14",
-          "columnIds": [
-            "d4347d6c22c447c7a20f35a1"
-          ]
-        },
-        "end": {
-          "tableId": "03hb19bqjqhwpwkr7wqdsef9h",
-          "columnIds": [
-            "47b0c8d423cf4bffa89f587a"
           ]
         }
       },
@@ -3958,26 +3218,6 @@
           "tableId": "03hb1bnl2vv12td1r0qv0newo",
           "columnIds": [
             "03hb1hs873s6mtpd4nyhuikq1"
-          ]
-        }
-      },
-      "ae407f1c1eed45f3a354f7f6": {
-        "id": "ae407f1c1eed45f3a354f7f6",
-        "relationshipType": 4,
-        "onDelete": 32,
-        "onUpdate": 32,
-        "start": {
-          "tableId": "03hb1mpozzei7gjuzzpkp8cfb",
-          "columnIds": [
-            "60b1882028f144c19aa02f01",
-            "8e12660a7c7e4fd0a09a4261"
-          ]
-        },
-        "end": {
-          "tableId": "aee6fc88edf74e8b995e7344",
-          "columnIds": [
-            "953b9d00c54941609e415734",
-            "ccc2d6f3a4ae497da8eb9711"
           ]
         }
       },
@@ -4143,78 +3383,6 @@
           ]
         }
       },
-      "d30c4bf870e14880ae06d3ac": {
-        "id": "d30c4bf870e14880ae06d3ac",
-        "relationshipType": 4,
-        "onDelete": 32,
-        "onUpdate": 32,
-        "start": {
-          "tableId": "43a77458e4284edf9ddbe005",
-          "columnIds": [
-            "26fe2bb11a864cffa44d003b"
-          ]
-        },
-        "end": {
-          "tableId": "aee6fc88edf74e8b995e7344",
-          "columnIds": [
-            "c48453f6d993496ab528e774"
-          ]
-        }
-      },
-      "d6d4b0e356e04353923fb2b3": {
-        "id": "d6d4b0e356e04353923fb2b3",
-        "relationshipType": 4,
-        "onDelete": 32,
-        "onUpdate": 32,
-        "start": {
-          "tableId": "27dca60006e84193983b1e34",
-          "columnIds": [
-            "d7bd3320e35840e7aeb856af"
-          ]
-        },
-        "end": {
-          "tableId": "14ad60ef68b446b28ab501fe",
-          "columnIds": [
-            "f0f60a8651ae4c1096b6533f"
-          ]
-        }
-      },
-      "d89d7aae1a6f46ac94251071": {
-        "id": "d89d7aae1a6f46ac94251071",
-        "relationshipType": 4,
-        "onDelete": 32,
-        "onUpdate": 32,
-        "start": {
-          "tableId": "983ddc796f324a6ea98fca57",
-          "columnIds": [
-            "d66f2d28bb304f74be85e4c7"
-          ]
-        },
-        "end": {
-          "tableId": "4e3d94c00a514348bdde3219",
-          "columnIds": [
-            "8ab0b6931eea41a4bb0d0c39"
-          ]
-        }
-      },
-      "dd7dede8d95d4e6faf62456f": {
-        "id": "dd7dede8d95d4e6faf62456f",
-        "relationshipType": 4,
-        "onDelete": 32,
-        "onUpdate": 32,
-        "start": {
-          "tableId": "03hb1iqqoj2mghiglf6uuy5vi",
-          "columnIds": [
-            "03hb1iu8cl57ddz7ev8iix2hu"
-          ]
-        },
-        "end": {
-          "tableId": "aee6fc88edf74e8b995e7344",
-          "columnIds": [
-            "953b9d00c54941609e415734"
-          ]
-        }
-      },
       "e0dcf99aaaef4faa8b513553": {
         "id": "e0dcf99aaaef4faa8b513553",
         "relationshipType": 4,
@@ -4327,15 +3495,6 @@
       }
     },
     "indexEntities": {
-      "0162fe975ad7478096d0f369": {
-        "id": "0162fe975ad7478096d0f369",
-        "name": "ix_shipment_tracking_no",
-        "tableId": "f7c01758fc0f4b918637fa84",
-        "indexColumnIds": [
-          "2f260ceb33604bb0acba13cd"
-        ],
-        "unique": false
-      },
       "01f97110588444be8ecf98cd": {
         "id": "01f97110588444be8ecf98cd",
         "name": "ix_product_discount_period",
@@ -4479,16 +3638,6 @@
         ],
         "unique": false
       },
-      "73cda78cf6214be58907f31c": {
-        "id": "73cda78cf6214be58907f31c",
-        "name": "uq_terms_terms_code_version",
-        "tableId": "983ddc796f324a6ea98fca57",
-        "indexColumnIds": [
-          "e5b0caf3e51143ee92314e3f",
-          "4fad7a47b4c449c8b6a8d7f8"
-        ],
-        "unique": true
-      },
       "8329f109d1f04d30ac1a4072": {
         "id": "8329f109d1f04d30ac1a4072",
         "name": "ix_search_history_visitor_key_searched_at",
@@ -4581,17 +3730,6 @@
         ],
         "unique": true
       },
-      "dc5e14ae311c4f198169f835": {
-        "id": "dc5e14ae311c4f198169f835",
-        "name": "ix_banner_placement_active_yn_sort_order",
-        "tableId": "14c1ff03de7c413883fb0db2",
-        "indexColumnIds": [
-          "10eb940f88bb4413a7e91002",
-          "0b15bf7ccfe3421d82ecb8ab",
-          "f48e3b6fc8d94c3499e0f7ee"
-        ],
-        "unique": false
-      },
       "e2edee479f794485a04d57e8": {
         "id": "e2edee479f794485a04d57e8",
         "name": "ix_product_filter_lookup",
@@ -4634,37 +3772,9 @@
           "f3162e0f462545baa05c672f"
         ],
         "unique": true
-      },
-      "fc1eb71c8e1e453c990ce966": {
-        "id": "fc1eb71c8e1e453c990ce966",
-        "name": "ix_user_coupon_uid_used_at",
-        "tableId": "aee6fc88edf74e8b995e7344",
-        "indexColumnIds": [
-          "3dc637b689104dd39d8cb1ce",
-          "9f13fe4f40bc4ddaa46d4764"
-        ],
-        "unique": false
-      },
-      "fe947ebda82845c386154951": {
-        "id": "fe947ebda82845c386154951",
-        "name": "ix_user_terms_latest",
-        "tableId": "4e3d94c00a514348bdde3219",
-        "indexColumnIds": [
-          "579bf28303c344bcab1bdfd9",
-          "e3a6b37c9aae4159a6d36a68",
-          "bbc38d1e33a74035b9d7dfe4",
-          "f62e7898e1d14aa19a7983e8"
-        ],
-        "unique": false
       }
     },
     "indexColumnEntities": {
-      "2f260ceb33604bb0acba13cd": {
-        "id": "2f260ceb33604bb0acba13cd",
-        "indexId": "0162fe975ad7478096d0f369",
-        "columnId": "a6a2c8c88e66407781f14b4d",
-        "orderType": 1
-      },
       "5bf1288c1eee4a1ab1e547d7": {
         "id": "5bf1288c1eee4a1ab1e547d7",
         "indexId": "01f97110588444be8ecf98cd",
@@ -4851,18 +3961,6 @@
         "columnId": "f4d2ad3a25bd4a929f6efdde",
         "orderType": 1
       },
-      "4fad7a47b4c449c8b6a8d7f8": {
-        "id": "4fad7a47b4c449c8b6a8d7f8",
-        "indexId": "73cda78cf6214be58907f31c",
-        "columnId": "f2a98b6281e0439bbc88608c",
-        "orderType": 1
-      },
-      "e5b0caf3e51143ee92314e3f": {
-        "id": "e5b0caf3e51143ee92314e3f",
-        "indexId": "73cda78cf6214be58907f31c",
-        "columnId": "7edc32d85957433e81dcfcb9",
-        "orderType": 1
-      },
       "6a0711c93b0c4d7bbf8614af": {
         "id": "6a0711c93b0c4d7bbf8614af",
         "indexId": "8329f109d1f04d30ac1a4072",
@@ -4983,24 +4081,6 @@
         "columnId": "03hb1bg0koniifmf1bk55kh14",
         "orderType": 1
       },
-      "0b15bf7ccfe3421d82ecb8ab": {
-        "id": "0b15bf7ccfe3421d82ecb8ab",
-        "indexId": "dc5e14ae311c4f198169f835",
-        "columnId": "9f746e52b292442cb1b882ef",
-        "orderType": 1
-      },
-      "10eb940f88bb4413a7e91002": {
-        "id": "10eb940f88bb4413a7e91002",
-        "indexId": "dc5e14ae311c4f198169f835",
-        "columnId": "c172c282128548b4b52d1311",
-        "orderType": 1
-      },
-      "f48e3b6fc8d94c3499e0f7ee": {
-        "id": "f48e3b6fc8d94c3499e0f7ee",
-        "indexId": "dc5e14ae311c4f198169f835",
-        "columnId": "e881a80273de49d4a3035d98",
-        "orderType": 1
-      },
       "003869af04d94e3f9f082cc7": {
         "id": "003869af04d94e3f9f082cc7",
         "indexId": "e2edee479f794485a04d57e8",
@@ -5065,42 +4145,6 @@
         "id": "f3162e0f462545baa05c672f",
         "indexId": "f92120734db64e82ae362660",
         "columnId": "03hb1j0j0orzb9v03juxle2iy",
-        "orderType": 1
-      },
-      "3dc637b689104dd39d8cb1ce": {
-        "id": "3dc637b689104dd39d8cb1ce",
-        "indexId": "fc1eb71c8e1e453c990ce966",
-        "columnId": "953b9d00c54941609e415734",
-        "orderType": 1
-      },
-      "9f13fe4f40bc4ddaa46d4764": {
-        "id": "9f13fe4f40bc4ddaa46d4764",
-        "indexId": "fc1eb71c8e1e453c990ce966",
-        "columnId": "863e8cb0bd554a1ebc2f0a72",
-        "orderType": 1
-      },
-      "579bf28303c344bcab1bdfd9": {
-        "id": "579bf28303c344bcab1bdfd9",
-        "indexId": "fe947ebda82845c386154951",
-        "columnId": "bc51cb2e82d04625b6b86923",
-        "orderType": 1
-      },
-      "bbc38d1e33a74035b9d7dfe4": {
-        "id": "bbc38d1e33a74035b9d7dfe4",
-        "indexId": "fe947ebda82845c386154951",
-        "columnId": "edfa6d622d2a4ca986470131",
-        "orderType": 1
-      },
-      "e3a6b37c9aae4159a6d36a68": {
-        "id": "e3a6b37c9aae4159a6d36a68",
-        "indexId": "fe947ebda82845c386154951",
-        "columnId": "8ab0b6931eea41a4bb0d0c39",
-        "orderType": 1
-      },
-      "f62e7898e1d14aa19a7983e8": {
-        "id": "f62e7898e1d14aa19a7983e8",
-        "indexId": "fe947ebda82845c386154951",
-        "columnId": "b059e4b3d18146a28bb83246",
         "orderType": 1
       }
     }

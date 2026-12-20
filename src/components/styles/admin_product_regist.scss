@@ -14,9 +14,19 @@
   font-weight: $fw400;
 }
 .admin_product_regist {
-  input[type=text] {
+  input[type=text],input[type=number] {
     margin-top: 5px;
-    width: 100%;
+    width: 480px;
+    height: 52px;
+    border: 1px solid $colorGr;
+    border-radius: 4px;
+    padding-left: 10px;
+    box-sizing: border-box;
+    line-height: 52px;
+  }
+  input[type=datetime-local]{
+    margin-top: 5px;
+    width: 210px;
     height: 52px;
     border: 1px solid $colorGr;
     border-radius: 4px;
@@ -177,13 +187,31 @@
           }
         }
         .base_form {
-          .form-group1 {background: $colorWh;margin-top: 15px;}
+          .form-group1 {background: $colorWh;margin-top: 15px;
+             input{
+               width: 980px;
+               height: 52px;
+             }
+          }
           .form-group2 {display: flex;justify-content: space-between;margin-top: 15px;
             .form-group2-left {
-              input[type=text] {width: 480px;height: 52px;}
+              input {
+                width: 480px;
+                height: 52px;
+                border: 1px solid $colorGr;
+                border-radius: 4px;
+                padding-left: 10px;
+                box-sizing: border-box;
+                line-height: 52px;
+              }
             }
             .form-group2-right {
-              input[type=text] {width: 480px;height: 52px;
+              input[type=datetime-local] {width: 480px;height: 52px;
+                border: 1px solid $colorGr;
+                border-radius: 4px;
+                padding-left: 10px;
+                box-sizing: border-box;
+                line-height: 52px;
               }
             }
           }
@@ -578,15 +606,22 @@
   }
 }
 
+.product_option_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7);
+}
+
 .product_option {
   width: min(900px, calc(100vw - 32px));
   max-height: 90vh;
   overflow-y: auto;
   box-sizing: border-box;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  position: relative;
   background: $colorWh;
   padding: 33px 34px 33px 34px;
   border-radius: 8px;
@@ -638,6 +673,7 @@
       input {
         width: 100%;
         height: 40px;
+        margin: 0;
         padding: 0 10px;
         border: 1px solid $colorGr;
         border-radius: 4px;
@@ -716,6 +752,24 @@
     }
   }
   .product_option_linked {
+    .product_option_pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+      button {
+        min-width: 64px;
+        height: 32px;
+        border: 1px solid $colorGr;
+        border-radius: 4px;
+        background: $colorWh;
+        color: $colorCh;
+        cursor: pointer;
+        &:disabled { opacity: 0.5; cursor: not-allowed; }
+      }
+      span { font-size: 13px; color: $colorGr; }
+    }
     .product_option_add {
       display: flex;
       justify-content: flex-end;

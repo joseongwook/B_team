@@ -4,19 +4,14 @@ import product1 from '../images/my_page/product1.svg';
 import AdminProductStatusUpdate from './Admin_Product_Status_Update';
 import ComboBox from "../Common/ComboBox";
 import apiClient from "../../apiClient";
+import { useNavigate } from "react-router";
 
 function AdminProductList(props) {
+    const navigate = useNavigate();
 
     const [adminupdate, setAdminupdate] = useState(false);
     const [modalProducts, setModalProducts] = useState([]);
-    const categoryOptions = [
-        { value: "패션", label: "패션" },
-        { value: "뷰티", label: "뷰티" },
-        { value: "식품", label: "식품" },
-        { value: "주방", label: "주방" },
-        { value: "가전기기", label: "가전기기" },
-        { value: "유아동", label: "유아동" }
-    ];
+    const [categoryOptions, setCategoryOptions] = useState([]);
     const [productCount, setProductCount] = useState({});
     const [normalCount, setNormalCount] = useState({});
     const [hiddenCount, setHiddenCount] = useState({});
@@ -26,7 +21,7 @@ function AdminProductList(props) {
     const [isDeletingProducts, setIsDeletingProducts] = useState(false);
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
-    const productStatuses = ["normal", "low_stock", "out_of_stock"];
+    const productStatuses = ["2", "3", "4"];
     const [form, setForm] = useState({
         product_status: [],
         category: "",
@@ -35,6 +30,17 @@ function AdminProductList(props) {
         search_text: "",
         search_sort: "regist_desc",
     });
+    const [appliedFilters, setAppliedFilters] = useState({});
+
+    const getListParams = (filters, page) => ({
+        page,
+        category: filters.category || undefined,
+        price_min: filters.price_min || undefined,
+        price_max: filters.price_max || undefined,
+        search_text: filters.search_text || undefined,
+        status: filters.product_status?.join(',') || undefined,
+    });
+
     useEffect(() => {
         apiClient.get('/api/adminProduct/getData')
             .then(res => {
@@ -42,12 +48,20 @@ function AdminProductList(props) {
                 setNormalCount(res.data.normalCount);
                 setHiddenCount(res.data.hiddenCount);
                 setLowStock(res.data.lowStock);
+                setCategoryOptions(
+                    res.data.category.map(({ category_id, category_name }) => ({
+                        value: category_id,
+                        label: category_name,
+                    }))
+                );
             })
             .catch(err => console.log(err));
     }, []);
 
     useEffect(() => {
-        apiClient.get(`/api/adminProduct/searchList?page=${currentPage}`,form)
+        apiClient.get('/api/adminProduct/searchList', {
+            params: getListParams(appliedFilters, currentPage),
+        })
             .then((res) => {
                 console.log(res.data);
                 setListData(res.data.ListData);
@@ -55,7 +69,7 @@ function AdminProductList(props) {
                 setSelectedProductIds([]);
             })
             .catch((err) => console.log(err));
-    }, [currentPage]);
+    }, [currentPage, appliedFilters]);
     const handleCheckBox = (e) => {
         const { value, checked } = e.target;
         setForm((currentForm) => {
@@ -96,6 +110,10 @@ function AdminProductList(props) {
         }
     }
 
+    const handleProductDetail = (productId) => {
+        navigate(`/admin/product-detail/${productId}`);
+    };
+
     const handleBulkStatusUpdate = () => {
         const products = listData.filter((item) => selectedProductIds.includes(item.p_id));
         if (products.length === 0) {
@@ -133,7 +151,9 @@ function AdminProductList(props) {
             }
 
             const [listResponse, countResponse] = await Promise.all([
-                apiClient.get(`/api/adminProduct/searchList?page=${currentPage}`),
+                apiClient.get('/api/adminProduct/searchList', {
+                    params: getListParams(appliedFilters, currentPage),
+                }),
                 apiClient.get('/api/adminProduct/getData'),
             ]);
 
@@ -164,27 +184,24 @@ function AdminProductList(props) {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        apiClient.get(`/api/adminProduct/searchList`,{
-            params: {...form},})
-            .then((res) => {
-                setListData(res.data.ListData);
-                setTotalPages(res.data.pagination.totalPage);
-                setSelectedProductIds([]);
-            })
-            .catch((err) => console.log(err));
+        setAppliedFilters({
+            ...form,
+            search_text: form.search_text.trim(),
+        });
+        setCurrentPage(1);
     }
     return (
         <>
             {adminupdate && modalProducts.length > 0 && (
                 <AdminProductStatusUpdate products={modalProducts} onClose={() => setAdminupdate(false)}/>
             )}
-            <div className="admin_product_list_title">
+            <div className="admin_product_list_title admin_page_title">
                 <div className="admin_product_list_title_left">
-                    <h2>상품목록</h2>
+                    <h2 className="admin_page_heading">상품목록</h2>
                     <p>상품의 판매&middot;카테고리&middot;가격&middot;재고&middot;노출 상태를 조회하고 필요한 상품을 수정합니다.</p>
                 </div>
                 <div className="admin_product_list_title_right">
-                    <input type="button" value="상품등록" className="admin_product_list_title_btn"/>
+                    <input type="button" value="상품등록" className="admin_product_list_title_btn" onClick={() => navigate('/admin/product-regist')}/>
                 </div>
             </div>
             <div className="admin_product_status">
@@ -274,7 +291,6 @@ function AdminProductList(props) {
                     <div className="admin_product_list_items">
                         <div className="admin_product_list_items_title">
                             <h3>상품목록</h3>
-                            <p>{productCount[0]?.count ?? 0}개 상품</p>
                         </div>
                         <div className="admin_product_list_items_search">
                             <input type="text" name="search_text" value={form.search_text} onChange={handleFilterInputChange} placeholder="상품명, 상품번호, 카테고리명으로 검색"/>
@@ -329,10 +345,12 @@ function AdminProductList(props) {
                                         </th>
                                         <td className="product_title">
                                             <div className="admin_product_list_items_table_img">
-                                                <img src={product1} alt="상품 이미지"/>
+                                                <img src={item.image || product1} alt="상품 이미지"/>
                                             </div>
                                             <div className="admin_product_list_items_table_info">
-                                                <p>{item.p_name}</p>
+                                                <button type="button" className="admin_product_name_button" onClick={() => handleProductDetail(item.p_id)}>
+                                                    {item.p_name}
+                                                </button>
                                                 <span>{item.brand_name}</span>
                                             </div>
                                         </td>

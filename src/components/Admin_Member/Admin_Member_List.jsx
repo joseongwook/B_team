@@ -30,9 +30,9 @@ function AdminMemberList() {
     const [selectedSort, setSelectedSort] = React.useState("");
     return (
         <div className="admin_member_wrap">
-            <section className="admin_member_title">
+            <section className="admin_member_title admin_page_title">
                 <div className="admin_member_title_left">
-                    <h2>회원 리스트</h2>
+                    <h2 className="admin_page_heading">회원 리스트</h2>
                     <p>상품의 판매&middot;카테고리&middot;가격&middot;재고&middot;노출 상태를 조회하고 필요한 상품을 수정합니다.</p>
                 </div>
                 <div className="admin_member_title_right">

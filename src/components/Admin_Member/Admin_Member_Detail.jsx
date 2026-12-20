@@ -9,9 +9,9 @@ function AdminMemberDetail() {
     return (
         <div className="admin_member_detail">
             { isStatus && <AdminMemberStatus/>}
-            <section className="admin_member_detail_title">
+            <section className="admin_member_detail_title admin_page_title">
                 <div className="admin_member_detail_title_left">
-                    <h2>회원 상세정보</h2>
+                    <h2 className="admin_page_heading">회원 상세정보</h2>
                     <p>회원 기본정보&middot;주문&middot;문의&middot;리뷰&middot;관리 이력을 한 화면에서 확인합니다.</p>
                 </div>
                 <div className="admin_member_detail_title_right">

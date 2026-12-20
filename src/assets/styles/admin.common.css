@@ -139,55 +139,217 @@
 /* 메인영역 */
 .Admin {
   width: 100%;
+  min-height: calc(100vh - 128px);
   display: flex;
+  align-items: stretch;
+  background: #F4F6FA;
+  font-family: "SUIT Variable";
 }
 .Admin .adminAside {
   width: 256px;
-  height: 100%;
+  flex: 0 0 256px;
+  padding: 28px 16px;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border-right: 1px solid #E8EBF1;
 }
-.Admin .adminAside .menuTitle {
-  text-align: center;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #A7AABC;
-  padding: 20px 0;
+.Admin .adminAside .admin_nav {
+  position: sticky;
+  top: 20px;
 }
-.Admin .adminAside ul {
+.Admin .adminAside .admin_nav_title {
+  margin: 0;
+  padding: 0 12px 18px;
+  color: #687083;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.Admin .adminAside .admin_nav_list {
+  display: grid;
+  gap: 6px;
   list-style: none;
   padding: 0;
   margin: 0;
-  text-align: center;
 }
-.Admin .adminAside ul li {
-  padding: 15px 0;
-  cursor: pointer;
-  font-size: 0.8125rem;
+.Admin .adminAside .admin_nav_link {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: #454C5E;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
-.Admin .adminAside ul li .square {
-  display: inline-block;
-  border: 2px solid #222222;
-  width: 14px;
-  height: 14px;
-  line-height: 14px;
-  margin-right: 10px;
+.Admin .adminAside .admin_nav_link:hover {
+  background: #F2F5FA;
+  color: #1769AA;
 }
-.Admin .adminAside ul li:hover {
-  background-color: #E6F4F1;
-  color: #A7AABC;
-  transition: 0.3s;
+.Admin .adminAside .admin_nav_link.is-active {
+  background: #EAF3FF;
+  color: #1769AA;
 }
-.Admin .adminAside ul li:hover .square {
-  border-color: #A7AABC;
+.Admin .adminAside .admin_nav_number {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #F0F2F6;
+  color: #7E8798;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+.Admin .adminAside .is-active .admin_nav_number {
+  background: #1769AA;
+  color: #FFFFFF;
+}
+.Admin .adminAside .admin_nav_arrow {
+  margin-left: auto;
+  color: #A0A7B5;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+.Admin .adminAside .admin_nav_quick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 14px 12px;
+  border: 1px solid #E4EAF2;
+  border-radius: 10px;
+  background: #FBFCFE;
+  color: #30384A;
+  text-decoration: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.Admin .adminAside .admin_nav_quick:hover {
+  border-color: #A9C9EF;
+  background: #F4F8FF;
+}
+.Admin .adminAside .admin_nav_quick strong, .Admin .adminAside .admin_nav_quick small {
+  display: block;
+}
+.Admin .adminAside .admin_nav_quick strong {
+  font-size: 0.875rem;
+}
+.Admin .adminAside .admin_nav_quick small {
+  margin-top: 4px;
+  color: #7E8798;
+  font-size: 0.75rem;
+}
+.Admin .adminAside .admin_nav_quick_icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #1769AA;
+  color: #FFFFFF;
+  font-size: 1.375rem;
+  line-height: 1;
 }
 .Admin .adminMain {
-  width: calc(100% - 256px);
-  background-color: #E6F4F1;
-  border-bottom: 1px solid #A7AABC;
-  padding: 0;
-  margin: 0;
+  flex: 1;
+  min-width: 0;
+  padding: 30px 0;
+  background: #F4F6FA;
   box-sizing: border-box;
 }
 
+.Admin .adminMain h2.admin_page_heading {
+  color: #252B38;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.Admin .adminMain .admin_page_title {
+  width: auto;
+  margin: 0 34px;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+@media (max-width: 860px) {
+  .Admin {
+    flex-direction: column;
+  }
+  .Admin .adminAside {
+    width: 100%;
+    flex: 0 0 auto;
+    padding: 12px 20px;
+    border-right: 0;
+    border-bottom: 1px solid #E8EBF1;
+  }
+  .Admin .adminAside .admin_nav {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .Admin .adminAside .admin_nav_title {
+    padding: 0 6px;
+    white-space: nowrap;
+  }
+  .Admin .adminAside .admin_nav_list {
+    display: flex;
+    flex: 1;
+    gap: 4px;
+  }
+  .Admin .adminAside .admin_nav_link {
+    min-height: 42px;
+    padding: 0 9px;
+    gap: 7px;
+    white-space: nowrap;
+  }
+  .Admin .adminAside .admin_nav_number, .Admin .adminAside .admin_nav_arrow, .Admin .adminAside .admin_nav_quick {
+    display: none;
+  }
+  .Admin .adminMain {
+    padding: 24px 0;
+  }
+  .Admin .adminMain h2.admin_page_heading {
+    font-size: 28px;
+  }
+  .Admin .adminMain .admin_page_title {
+    margin-right: 24px;
+    margin-left: 24px;
+  }
+}
+@media (max-width: 520px) {
+  .Admin .adminAside {
+    padding: 10px 12px;
+  }
+  .Admin .adminAside .admin_nav {
+    display: block;
+  }
+  .Admin .adminAside .admin_nav_title {
+    margin-bottom: 8px;
+  }
+  .Admin .adminAside .admin_nav_list {
+    justify-content: space-between;
+  }
+  .Admin .adminAside .admin_nav_link {
+    min-height: 38px;
+    padding: 0 7px;
+    font-size: 0.75rem;
+  }
+  .Admin .adminMain h2.admin_page_heading {
+    font-size: 24px;
+  }
+  .Admin .adminMain .admin_page_title {
+    margin-right: 16px;
+    margin-left: 16px;
+  }
+}
 /* 푸터 영역 */
 .admin_footer {
   width: 100%;
