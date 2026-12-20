@@ -34,7 +34,8 @@ function Admin_Main() {
                 <Route path="dashboard" element={<AdminDashBoard/>} />
                 <Route path="product-list" element={<AdminProductList/>} />
                 <Route path="product-regist" element={<AdminProductRegister/>} />
-                <Route path="product-detail" element={<AdminProductDetail/>} />
+                <Route path="product-regist/:p_id" element={<AdminProductRegister/>} />
+                <Route path="product-detail/:p_id" element={<AdminProductDetail/>} />
                 <Route path="member-list" element={<AdminMemberList/>} />
                 <Route path="member-detail" element={<AdminMemberDetail/>} />
             </Route>

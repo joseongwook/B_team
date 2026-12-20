@@ -9,9 +9,8 @@ import MultiImageUpload from "../Common/MultiImageUpload";
 import CategorySelect from "../Common/CategorySelect";
 import ProductNotice from "./Admin_Product_Notice";
 import AdminProductOption from "./Admin_Product_Option";
-
-import categoryData from "./category.json";
-
+import apiClient from "../../apiClient";
+import { useNavigate, useParams } from "react-router";
 
 const CATEGORY_FILTERS = {
     패션: ["소재", "색상", "사이즈","성별"],
@@ -40,7 +39,22 @@ const calculateDiscount = (originalPrice, sellingPrice) => (
     originalPrice > 0 && sellingPrice > 0 ? Math.round((1 - sellingPrice / originalPrice) * 100) : 0
 );
 
+const toDateTimeLocal = (value) => {
+    if (!value) return "";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+};
+
 function AdminProductRegist() {
+    const { p_id: productId } = useParams();
+    const navigate = useNavigate();
+    const isEditMode = Boolean(productId);
+    const [categories, setCategories] = useState([]);
+    const [isLoadingCategories, setIsLoadingCategories] = useState(true);
+    const [categoryLoadError, setCategoryLoadError] = useState("");
+    const [categoryReloadKey, setCategoryReloadKey] = useState(0);
+    const [isLoadingProduct, setIsLoadingProduct] = useState(isEditMode);
     const [adminoption, setAdminoption] = useState(false);
     const [productOptions, setProductOptions] = useState([]);
     const [selectedOptionIds, setSelectedOptionIds] = useState([]);
@@ -50,6 +64,21 @@ function AdminProductRegist() {
 
 
     const [productName, setProductName] = useState("");
+    const [productCode, setProductCode] = useState("");
+    const [brandName, setBrandName] = useState("");
+    const [stockQty, setStockQty] = useState("");
+    const [shippingAddress, setShippingAddress] = useState("");
+    const [returnAddress, setReturnAddress] = useState("");
+    const [searchKeyword, setSearchKeyword] = useState("");
+    const [normalStartAt, setNormalStartAt] = useState("");
+    const [normalEndAt, setNormalEndAt] = useState("");
+    const [flashStartAt, setFlashStartAt] = useState("");
+    const [flashEndAt, setFlashEndAt] = useState("");
+    const [statusCode, setStatusCode] = useState("ON_SALE");
+    const [viewYn, setViewYn] = useState("Y");
+    const [submitMessage, setSubmitMessage] = useState("");
+    const [productLoadError, setProductLoadError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const [originalPrice, setOriginalPrice] = useState("");
     const [sellingPrice, setSellingPrice] = useState("");
@@ -72,9 +101,128 @@ function AdminProductRegist() {
             id: "initial-1",
             title: "",
             content: "",},]);
-    // const handleSubmit = () => {
-    //     console.log(productNotice);
-    // };
+    const [existingImages, setExistingImages] = useState([]);
+
+    useEffect(() => {
+        const controller = new AbortController();
+        setIsLoadingCategories(true);
+        setCategoryLoadError("");
+
+        apiClient.get("/api/adminProduct/categories", { signal: controller.signal })
+            .then(({ data }) => {
+                if (!Array.isArray(data)) {
+                    throw new Error("카테고리 목록 응답 형식이 올바르지 않습니다.");
+                }
+                setCategories(data.map((item) => ({
+                    ...item,
+                    category_id: Number(item.category_id),
+                    high_category: item.high_category == null ? null : Number(item.high_category),
+                })));
+            })
+            .catch((error) => {
+                if (controller.signal.aborted) return;
+                console.error("카테고리 목록 조회 실패", error);
+                setCategoryLoadError(error.response?.data?.message || "카테고리 목록을 불러오지 못했습니다.");
+            })
+            .finally(() => {
+                if (!controller.signal.aborted) setIsLoadingCategories(false);
+            });
+
+        return () => controller.abort();
+    }, [categoryReloadKey]);
+
+    useEffect(() => {
+        if (!productId || isLoadingCategories || categoryLoadError) return undefined;
+        let isCurrent = true;
+        setIsLoadingProduct(true);
+
+        apiClient.get(`/api/adminProduct/detail/${productId}`)
+            .then(({ data }) => {
+                if (!isCurrent) return;
+                const { product, images, options, linkedOptions, discounts, notices, filters } = data;
+                const findImage = (type) => images.find((image) => image.image_type === type);
+                const thumb = findImage("THUMB");
+                const main = findImage("MAIN");
+                setProductName(product.p_name || "");
+                setProductCode(product.p_code || "");
+                setBrandName(product.brand_name || product.manufacturer || "");
+                setOriginalPrice(product.p_original_price == null ? "" : String(product.p_original_price));
+                setSellingPrice(product.p_price == null ? "" : String(product.p_price));
+                setStockQty(product.stock_qty == null ? "" : String(product.stock_qty));
+                setShippingAddress(product.p_address || "");
+                setReturnAddress(product.return_address || "");
+                setIsActive(product.rocket_growth_yn === "Y");
+                setStatusCode(product.status_code === "DRAFT" ? "ON_SALE" : (product.status_code || "ON_SALE"));
+                setViewYn(product.p_view_yn || "N");
+
+                const leaf = categories.find((item) => item.category_id === Number(product.category_id));
+                const middle = leaf && categories.find((item) => item.category_id === leaf.high_category);
+                const root = middle && categories.find((item) => item.category_id === middle.high_category);
+                setCategory([root?.category_id, middle?.category_id, leaf?.category_id].filter((id) => id !== undefined));
+
+                const saleDiscount = discounts.find((discount) => discount.discount_type === "SALE" && discount.active_yn === "Y")
+                    || discounts.find((discount) => discount.discount_type === "SALE");
+                const flashDiscount = discounts.find((discount) => discount.discount_type === "SPECIAL" && discount.active_yn === "Y")
+                    || discounts.find((discount) => discount.discount_type === "SPECIAL");
+                setIsNormalSaleActive(Boolean(saleDiscount?.active_yn === "Y"));
+                setNormalSellingPrice(saleDiscount?.discount_price == null ? "" : String(saleDiscount.discount_price));
+                setNormalStartAt(toDateTimeLocal(saleDiscount?.start_at));
+                setNormalEndAt(toDateTimeLocal(saleDiscount?.end_at));
+                setIsFlashSaleActive(Boolean(flashDiscount?.active_yn === "Y"));
+                setFlashSellingPrice(flashDiscount?.discount_price == null ? "" : String(flashDiscount.discount_price));
+                setFlashStartAt(toDateTimeLocal(flashDiscount?.start_at));
+                setFlashEndAt(toDateTimeLocal(flashDiscount?.end_at));
+
+                setThumnailImage(thumb?.image_url || null);
+                setMainImage(main?.image_url || null);
+                setSubImage(images.filter((image) => image.image_type === "SUB").map((image) => image.image_url));
+                setDetailImages(images.filter((image) => image.image_type === "DETAIL").map((image) => image.image_url));
+                setExistingImages(images);
+                setProductOptions([
+                    ...options.map((option) => ({
+                        id: `direct-${option.o_id}`,
+                        type: "DIRECT",
+                        optionName: option.o_name,
+                        skuCode: option.sku_code,
+                        priceDelta: Number(option.price_delta || 0),
+                        stockQty: Number(option.stock_qty || 0),
+                        isDefault: option.is_default === "Y",
+                    })),
+                    ...linkedOptions.map((option) => ({
+                        id: `linked-${option.link_id}`,
+                        type: "LINKED",
+                        optionName: option.option_label || option.linked_product_name,
+                        linkedProductId: option.linked_p_id,
+                        linkedOptionId: option.linked_o_id,
+                    })),
+                ]);
+                setProductNotice(notices.length
+                    ? notices.map((notice) => ({
+                        id: notice.pi_id,
+                        title: notice.pi_name || "",
+                        content: notice.pi_desc || "",
+                    }))
+                    : []);
+                if (leaf) {
+                    const values = {};
+                    filters.forEach((filter) => {
+                        const fieldKey = `${leaf.category_id}_${filter.f_name}`;
+                        values[fieldKey] = filter.numeric_value ?? filter.f_option ?? "";
+                    });
+                    setCategoryFilterValues(values);
+                }
+            })
+            .catch((error) => {
+                if (isCurrent) setProductLoadError(error.response?.data?.message || "상품 정보를 불러오지 못했습니다.");
+            })
+            .finally(() => {
+                if (isCurrent) setIsLoadingProduct(false);
+            });
+
+        return () => {
+            isCurrent = false;
+        };
+    }, [productId, categories, isLoadingCategories, categoryLoadError]);
 
     //Live Preview(미리보기)
     useEffect(() => {
@@ -96,13 +244,13 @@ function AdminProductRegist() {
 
     //카테고리선택
     const selectedLeafCategory = category.length === 3
-        ? categoryData.find(item => item.category_id === category[2])
+        ? categories.find(item => item.category_id === Number(category[2]))
         : null;
     const selectedMiddleCategory = selectedLeafCategory
-        ? categoryData.find(item => item.category_id === selectedLeafCategory.high_category)
+        ? categories.find(item => item.category_id === Number(selectedLeafCategory.high_category))
         : null;
     const selectedRootCategory = selectedMiddleCategory
-        ? categoryData.find(item => item.category_id === selectedMiddleCategory.high_category)
+        ? categories.find(item => item.category_id === Number(selectedMiddleCategory.high_category))
         : null;
     const categoryFilterFields = selectedLeafCategory && selectedRootCategory
         ? getCategoryFilterFields(selectedLeafCategory, selectedRootCategory)
@@ -125,6 +273,116 @@ function AdminProductRegist() {
         setSelectedOptionIds([]);
     };
 
+    const submitProduct = async (saveMode) => {
+        if (isSubmitting) return;
+        setIsSubmitting(true);
+        setSubmitMessage("");
+
+        const filters = selectedLeafCategory
+            ? categoryFilterFields.map((field) => ({
+                name: field,
+                value: categoryFilterValues[`${selectedLeafCategory.category_id}_${field}`] ?? "",
+                filterType: field.includes("당도") || field.includes("중량") ? "number" : "text",
+            }))
+            : [];
+
+        const payload = {
+            saveMode,
+            pCode: productCode,
+            productName,
+            categoryId: category[2] || null,
+            brandName,
+            manufacturer: brandName,
+            originalPrice,
+            sellingPrice,
+            stockQty,
+            shippingAddress,
+            returnAddress,
+            searchKeyword,
+            rocketGrowthYn: isActive ? "Y" : "N",
+            normalSaleActive: isNormalSaleActive ? "Y" : "N",
+            normalDiscount: normalSellingPrice,
+            normalStartAt,
+            normalEndAt,
+            flashSaleActive: isFlashSaleActive ? "Y" : "N",
+            flashDiscount: flashSellingPrice,
+            flashStartAt,
+            flashEndAt,
+            statusCode,
+            viewYn,
+            options: productOptions.map((option) => (
+                option.type === "DIRECT"
+                && productOptions.filter((item) => item.type === "DIRECT").length === 1
+                    ? { ...option, stockQty }
+                    : option
+            )),
+            notices: productNotice,
+            filters,
+            existingImages: existingImages
+                .filter((image) => {
+                    if (image.image_type === "THUMB") return thumnailImage === image.image_url;
+                    if (image.image_type === "MAIN") return mainImage === image.image_url;
+                    if (image.image_type === "SUB") return subImage.includes(image.image_url);
+                    if (image.image_type === "DETAIL") return detailImages.includes(image.image_url);
+                    return false;
+                })
+                .map((image) => ({
+                    imgId: image.img_id,
+                    imageType: image.image_type,
+                    sortOrder: image.sort_order,
+                })),
+        };
+
+        const formData = new FormData();
+        formData.append("payload", JSON.stringify(payload));
+        if (thumnailImage instanceof File) formData.append("thumb", thumnailImage);
+        if (mainImage instanceof File) formData.append("main", mainImage);
+        subImage.forEach((image) => {
+            if (image instanceof File) formData.append("sub", image);
+        });
+        detailImages.forEach((image) => {
+            if (image instanceof File) formData.append("detail", image);
+        });
+
+        try {
+            const response = isEditMode
+                ? await apiClient.put(`/api/adminProduct/updateData/${productId}`, formData, {
+                    headers: { "Content-Type": "multipart/form-data" },
+                })
+                : await apiClient.post("/api/adminProduct/createData", formData, {
+                    headers: { "Content-Type": "multipart/form-data" },
+                });
+            setSubmitMessage(response.data.message);
+        } catch (error) {
+            setSubmitMessage(error.response?.data?.message || "상품을 저장하지 못했습니다.");
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    if (isLoadingCategories) {
+        return <div className="admin_product_regist_loading">DB 카테고리를 불러오는 중입니다.</div>;
+    }
+    if (categoryLoadError) {
+        return (
+            <div className="admin_product_regist_loading" role="alert">
+                <p>{categoryLoadError}</p>
+                <button type="button" onClick={() => setCategoryReloadKey((key) => key + 1)}>다시 시도</button>
+            </div>
+        );
+    }
+    if (isLoadingProduct) {
+        return <div className="admin_product_regist_loading">상품 정보를 불러오는 중입니다.</div>;
+    }
+    if (isEditMode && productLoadError) {
+        return (
+            <div className="admin_product_regist_loading">
+                <p>{productLoadError}</p>
+                <button type="button" onClick={() => navigate("/admin/product-list")}>상품 목록으로</button>
+            </div>
+        );
+    }
+
     return (
         <div className="admin_product_regist">
             {adminoption && (
@@ -138,13 +396,13 @@ function AdminProductRegist() {
                 />
             )}
 
-            <section className="admin_product_regist_title">
+            <section className="admin_product_regist_title admin_page_title">
                 <div className="admin_product_regist_title_left">
-                    <h2>상품등록</h2>
+                    <h2 className="admin_page_heading">{isEditMode ? "상품수정" : "상품등록"}</h2>
                     <p>상품의 판매&middot;카테고리&middot;가격&middot;재고&middot;노출 상태를 조회하고 필요한 상품을 수정합니다.</p>
                 </div>
                 <div className="admin_product_regist_title_right">
-                    <input type="button" value="상품등록" className="admin_product_regist_title_btn"/>
+                    <input type="button" value={isEditMode ? "상품수정" : "상품등록"} className="admin_product_regist_title_btn"/>
                 </div>
             </section>
             <section className="admin_product_regist_flow">
@@ -182,15 +440,15 @@ function AdminProductRegist() {
                                 <div className="form-group2">
                                     <div className="form-group2-left">
                                         <p>상품번호 <span className="required">*</span></p>
-                                        <input type="text" placeholder="상품번호를 입력하세요."/>
+                                        <input type="text" name="p_code" placeholder="상품번호를 입력하세요." value={productCode} onChange={e => setProductCode(e.target.value)}/>
                                     </div>
                                     <div className="form-group2-right">
                                         <p>브랜드 / 제조사</p>
-                                        <input type="text" placeholder="상품번호를 입력하세요."/>
+                                        <input type="text" name="brand_name" placeholder="브랜드명을 입력하세요." value={brandName} onChange={e => setBrandName(e.target.value)}/>
                                     </div>
                                 </div>
                                 <div className="form-group3">
-                                    <CategorySelect categories={categoryData} value={category} onChange={setCategory} depth={3} labels={["대분류","중분류","소분류"]} titles={["1Depth 카테고리","2Depth 카테고리","3Depth 카테고리"]} width="310px" height="52px" gap="25px"/>
+                                    <CategorySelect categories={categories} value={category} onChange={setCategory} depth={3} labels={["대분류","중분류","소분류"]} titles={["1Depth 카테고리","2Depth 카테고리","3Depth 카테고리"]} width="310px" height="52px" gap="25px"/>
                                 </div>
                             </div>
                         </article>
@@ -217,16 +475,16 @@ function AdminProductRegist() {
                                 <div className="form-group2">
                                     <div className="form-group2-left">
                                         <p>재고/수량 <span className="required">*</span></p>
-                                        <input type="text" placeholder="수량을 입력하세요."/>
+                                    <input type="number" min="0" step="1" name="stock_qty" placeholder="수량을 입력하세요." value={stockQty} onChange={e => setStockQty(e.target.value)}/>
                                     </div>
                                     <div className="form-group2-right">
                                         <p>배송지 주소 <span className="required">*</span></p>
-                                        <input type="text" placeholder="배송지를 입력하세요."/>
+                                    <input type="text" name="p_address" placeholder="배송지를 입력하세요." value={shippingAddress} onChange={e => setShippingAddress(e.target.value)}/>
                                     </div>
                                 </div>
                                 <div className="form-group3">
                                     <p>교환&middot;반품주소 <span className="required">*</span></p>
-                                    <input type="text" placeholder="반품받을 주소를 입력하세요."/>
+                                <input type="text" name="return_address" placeholder="반품받을 주소를 입력하세요." value={returnAddress} onChange={e => setReturnAddress(e.target.value)}/>
                                 </div>
                             </div>
                         </article>
@@ -255,11 +513,11 @@ function AdminProductRegist() {
                                     <div className="form-group2">
                                         <div className="form-group2-left">
                                             <p>시작 일시 <span className="required">*</span></p>
-                                            <input type="text" placeholder="수량을 입력하세요."/>
+                                            <input type="datetime-local" value={normalStartAt} onChange={e => setNormalStartAt(e.target.value)}/>
                                         </div>
                                         <div className="form-group2-right">
                                             <p>종료 일시 <span className="required">*</span></p>
-                                            <input type="text" placeholder="배송지를 입력하세요."/>
+                                            <input type="datetime-local" value={normalEndAt} onChange={e => setNormalEndAt(e.target.value)}/>
                                         </div>
                                     </div>
                                 </div>
@@ -289,11 +547,11 @@ function AdminProductRegist() {
                                     <div className="form-group2">
                                         <div className="form-group2-left">
                                             <p>시작 일시 <span className="required">*</span></p>
-                                            <input type="text" placeholder="수량을 입력하세요."/>
+                                            <input type="datetime-local" value={flashStartAt} onChange={e => setFlashStartAt(e.target.value)}/>
                                         </div>
                                         <div className="form-group2-right">
                                             <p>종료 일시 <span className="required">*</span></p>
-                                            <input type="text" placeholder="배송지를 입력하세요."/>
+                                            <input type="datetime-local" value={flashEndAt} onChange={e => setFlashEndAt(e.target.value)}/>
                                         </div>
                                     </div>
                                 </div>
@@ -308,7 +566,7 @@ function AdminProductRegist() {
                                 <div className="form-group1">
                                     <div className="form-group1-left">
                                         <p>검색 키워드 <span className="required">*</span></p>
-                                        <input type="text" placeholder="검색키워드를 설정하세요. 구분기호 : | ( 예: 티셔츠|빨간색|언더웨어)"/>
+                                        <input type="text" name="search_keyword" placeholder="검색키워드를 설정하세요. 구분기호 : | ( 예: 티셔츠|빨간색|언더웨어)" value={searchKeyword} onChange={e => setSearchKeyword(e.target.value)}/>
                                     </div>
                                 </div>
                                 <div className="form-group2">
@@ -399,9 +657,10 @@ function AdminProductRegist() {
                                     </ul>
                                 </div>
                                 <div className="Confirmation_item_btn">
-                                    <input type="button" value="임시저장" className="Confirmation_item_btn_save"/>
-                                    <input type="button" value="상품등록" className="Confirmation_item_btn_regist"/>
+                                    <input type="button" value={isSubmitting ? "저장 중..." : "임시저장"} className="Confirmation_item_btn_save" onClick={() => submitProduct("DRAFT")} disabled={isSubmitting}/>
+                                    <input type="button" value={isSubmitting ? "저장 중..." : (isEditMode ? "상품수정" : "상품등록")} className="Confirmation_item_btn_regist" onClick={() => submitProduct("REGISTER")} disabled={isSubmitting}/>
                                 </div>
+                                {submitMessage && <p className="submit_message">{submitMessage}</p>}
                             </div>
                         </article>
                     </div>
@@ -475,20 +734,20 @@ function AdminProductRegist() {
                                 <div className="form-group-left">
                                     <p>판매상태 <span className="required">*</span></p>
                                     <div className="status_div">
-                                        <input type="radio" name="status" id="status1" />
+                                        <input type="radio" name="status" id="status1" checked={statusCode === "ON_SALE"} onChange={() => setStatusCode("ON_SALE")} />
                                         <label htmlFor="status1" className="status_btn">판매중</label>
-                                        <input type="radio" name="status" id="status2" />
+                                        <input type="radio" name="status" id="status2" checked={statusCode === "SUSPENDED"} onChange={() => setStatusCode("SUSPENDED")} />
                                         <label htmlFor="status2" className="status_btn">판매중지</label>
-                                        <input type="radio" name="status" id="status3" />
+                                        <input type="radio" name="status" id="status3" checked={statusCode === "SOLD_OUT"} onChange={() => setStatusCode("SOLD_OUT")} />
                                         <label htmlFor="status3" className="status_btn">품절</label>
                                     </div>
                                 </div>
                                 <div className="form-group-right">
                                     <p>노출 여부 <span className="required">*</span></p>
                                     <div className="view_div">
-                                        <input type="radio" name="view" id="view1" />
+                                        <input type="radio" name="view" id="view1" checked={viewYn === "Y"} onChange={() => setViewYn("Y")} />
                                         <label htmlFor="view1" className="view_btn">노출</label>
-                                        <input type="radio" name="view" id="view2" />
+                                        <input type="radio" name="view" id="view2" checked={viewYn === "N"} onChange={() => setViewYn("N")} />
                                         <label htmlFor="view2" className="view_btn">숨김</label>
                                     </div>
                                 </div>

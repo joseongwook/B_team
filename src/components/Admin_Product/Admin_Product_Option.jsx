@@ -1,55 +1,19 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch } from '@fortawesome/free-solid-svg-icons';
 import ProductSelectTable from '../Common/ProductSelectTable';
-
-const AVAILABLE_PRODUCTS = [
-    {
-        product_id: 100001,
-        product_name: '베이직 라운드 티셔츠',
-        brand_name: '무신사 스탠다드',
-        thumb_image: '/images/products/product01.jpg',
-        category_name: '패션 · 여성의류 · 티셔츠',
-        stock: 120,
-    },
-    {
-        product_id: 100002,
-        product_name: '오버핏 옥스포드 셔츠',
-        brand_name: '유니클로',
-        thumb_image: '/images/products/product02.jpg',
-        category_name: '패션 · 남성의류 · 셔츠',
-        stock: 85,
-    },
-    {
-        product_id: 100003,
-        product_name: '데일리 와이드 팬츠',
-        brand_name: '스파오',
-        thumb_image: null,
-        category_name: '패션 · 여성의류 · 팬츠',
-        stock: 50,
-    },
-    {
-        product_id: 100004,
-        product_name: '코튼 에코백',
-        brand_name: '스파오',
-        thumb_image: null,
-        category_name: '패션 · 잡화 · 가방',
-        stock: 50,
-    },
-    {
-        product_id: 100005,
-        product_name: '데일리 양말 3족',
-        brand_name: '스파오',
-        thumb_image: null,
-        category_name: '패션 · 잡화 · 양말',
-        stock: 50,
-    },
-];
+import apiClient from '../../apiClient';
 
 function AdminProductOption({ onClose, onSave, existingOptions = [] }) {
     const [optionType, setOptionType] = useState('DIRECT');
     const [options, setOptions] = useState(existingOptions);
     const [search, setSearch] = useState('');
+    const [products, setProducts] = useState([]);
+    const [productsById, setProductsById] = useState({});
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const [isLoadingProducts, setIsLoadingProducts] = useState(true);
+    const [productLoadError, setProductLoadError] = useState('');
     const [selectedProductIds, setSelectedProductIds] = useState([]);
     const [optionName, setOptionName] = useState('');
     const [skuCode, setSkuCode] = useState('');
@@ -58,15 +22,70 @@ function AdminProductOption({ onClose, onSave, existingOptions = [] }) {
     const [isDefault, setIsDefault] = useState(false);
     const [validationMessage, setValidationMessage] = useState('');
 
-    const filteredProducts = useMemo(() => {
-        const keyword = search.trim().toLowerCase();
-        return AVAILABLE_PRODUCTS.filter((product) => (
-            !keyword
-            || product.product_name.toLowerCase().includes(keyword)
-            || String(product.product_id).includes(keyword)
-            || product.brand_name.toLowerCase().includes(keyword)
-        ));
-    }, [search]);
+    useEffect(() => {
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') onClose();
+        };
+        window.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [onClose]);
+
+    useEffect(() => {
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(async () => {
+            setIsLoadingProducts(true);
+            setProductLoadError('');
+            try {
+                const response = await apiClient.get('/api/adminProduct/searchList', {
+                    params: {
+                        page: currentPage,
+                        search_text: search.trim() || undefined,
+                    },
+                    signal: controller.signal,
+                });
+                if (!Array.isArray(response.data?.ListData)) {
+                    throw new Error('상품 목록 응답 형식이 올바르지 않습니다.');
+                }
+
+                const loadedProducts = response.data.ListData.map((product) => ({
+                    product_id: product.p_id,
+                    product_name: product.p_name,
+                    brand_name: product.brand_name,
+                    thumb_image: product.image,
+                    category_name: [product.high_category_name, product.category_name]
+                        .filter(Boolean)
+                        .join(' · '),
+                    stock: product.qty == null ? 0 : Number(product.qty),
+                }));
+                setProducts(loadedProducts);
+                setProductsById((current) => ({
+                    ...current,
+                    ...Object.fromEntries(loadedProducts.map((product) => [product.product_id, product])),
+                }));
+                const pageCount = Number(response.data.pagination?.totalPage);
+                setTotalPages(Number.isInteger(pageCount) && pageCount > 0 ? pageCount : 1);
+            } catch (error) {
+                if (controller.signal.aborted) return;
+                console.error('옵션 연결용 상품 목록 조회 실패', error);
+                setProducts([]);
+                setProductLoadError('상품 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+            } finally {
+                if (!controller.signal.aborted) setIsLoadingProducts(false);
+            }
+        }, 300);
+
+        return () => {
+            window.clearTimeout(timeoutId);
+            controller.abort();
+        };
+    }, [currentPage, search]);
 
     const addDirectOption = () => {
         const name = optionName.trim();
@@ -109,9 +128,9 @@ function AdminProductOption({ onClose, onSave, existingOptions = [] }) {
     };
 
     const addLinkedProducts = () => {
-        const selectedProducts = AVAILABLE_PRODUCTS.filter((product) => (
-            selectedProductIds.includes(product.product_id)
-        ));
+        const selectedProducts = selectedProductIds
+            .map((productId) => productsById[productId])
+            .filter(Boolean);
         const existingLinkedIds = new Set(
             options.filter((option) => option.type === 'LINKED').map((option) => option.linkedProductId)
         );
@@ -144,145 +163,84 @@ function AdminProductOption({ onClose, onSave, existingOptions = [] }) {
     };
 
     return (
-        <div className="product_option">
+        <div className="product_option_overlay" onMouseDown={onClose}>
+            <div className="product_option" onMouseDown={(event) => event.stopPropagation()}>
             <div className="product_option_title">
                 <h2>상품 옵션 구성</h2>
                 <p>직접 옵션 SKU를 만들거나 기존 상품을 옵션으로 연결할 수 있습니다.</p>
             </div>
 
-            <div className="product_option_types" role="group" aria-label="옵션 유형">
-                <button
-                    type="button"
-                    aria-pressed={optionType === 'DIRECT'}
-                    className={optionType === 'DIRECT' ? 'active' : ''}
-                    onClick={() => {
-                        setOptionType('DIRECT');
-                        setValidationMessage('');
-                    }}
-                >
-                    직접 옵션 / 재고 SKU
-                </button>
-                <button
-                    type="button"
-                    aria-pressed={optionType === 'LINKED'}
-                    className={optionType === 'LINKED' ? 'active' : ''}
-                    onClick={() => {
-                        setOptionType('LINKED');
-                        setValidationMessage('');
-                    }}
-                >
-                    기존 상품 연결
-                </button>
+            <div className="product_option_types">
+                <button type="button" className={optionType === 'DIRECT' ? 'active' : ''} onClick={() => { setOptionType('DIRECT'); setValidationMessage(''); }}>직접 옵션 / 재고 SKU</button>
+                <button type="button" className={optionType === 'LINKED' ? 'active' : ''} onClick={() => { setOptionType('LINKED'); setValidationMessage('');}}>기존 상품 연결</button>
             </div>
 
             {optionType === 'DIRECT' ? (
-                <section className="product_option_direct" aria-label="직접 옵션 추가">
-                    <p className="product_option_help">
-                        색상·사이즈별 재고를 입력합니다. 직접 옵션의 재고는 이 옵션에 저장됩니다.
-                    </p>
+                <section className="product_option_direct">
+                    <p className="product_option_help">색상·사이즈별 재고를 입력합니다. 직접 옵션의 재고는 이 옵션에 저장됩니다.</p>
                     <div className="product_option_direct_fields">
-                        <label>
-                            옵션명
-                            <input
-                                type="text"
-                                value={optionName}
-                                onChange={(event) => setOptionName(event.target.value)}
-                                placeholder="예: 검정 / M"
-                            />
+                        <label>옵션명
+                            <input type="text" value={optionName} onChange={(event) => setOptionName(event.target.value)} placeholder="예: 검정 / M"/>
                         </label>
-                        <label>
-                            SKU 코드
-                            <input
-                                type="text"
-                                value={skuCode}
-                                onChange={(event) => setSkuCode(event.target.value)}
-                                placeholder="고유한 SKU 코드"
-                                required
-                            />
+                        <label>SKU 코드
+                            <input type="text" value={skuCode} onChange={(event) => setSkuCode(event.target.value)} placeholder="고유한 SKU 코드" required/>
                         </label>
-                        <label>
-                            추가 금액
-                            <input
-                                type="number"
-                                min="0"
-                                value={priceDelta}
-                                onChange={(event) => setPriceDelta(event.target.value)}
-                            />
+                        <label>추가 금액
+                            <input type="number" min="0" value={priceDelta} onChange={(event) => setPriceDelta(event.target.value)}/>
                         </label>
-                        <label>
-                            재고 수량
-                            <input
-                                type="number"
-                                min="0"
-                                step="1"
-                                value={stockQty}
-                                onChange={(event) => setStockQty(event.target.value)}
-                                placeholder="0"
-                            />
+                        <label>재고 수량
+                            <input type="number" min="0" step="1" value={stockQty} onChange={(event) => setStockQty(event.target.value)} placeholder="0"/>
                         </label>
                     </div>
                     <div className="product_option_direct_actions">
                         <label>
-                            <input
-                                type="checkbox"
-                                checked={isDefault}
-                                onChange={(event) => setIsDefault(event.target.checked)}
-                            />
+                            <input type="checkbox" checked={isDefault} onChange={(event) => setIsDefault(event.target.checked)}/>
                             기본 옵션으로 지정
                         </label>
                         <button type="button" className="product_option_add_btn" onClick={addDirectOption}>
                             직접 옵션 추가
                         </button>
                     </div>
-                    {validationMessage && <p className="product_option_error" role="alert">{validationMessage}</p>}
+                    {validationMessage && <p className="product_option_error">{validationMessage}</p>}
                 </section>
             ) : (
-                <section className="product_option_linked" aria-label="기존 상품 연결">
+                <section className="product_option_linked">
                     <p className="product_option_help">
-                        연결된 상품의 가격과 재고는 해당 상품에서 관리합니다. 아래 목록은 현재 화면용 예시 데이터입니다.
+                        등록된 상품을 검색해 옵션으로 연결합니다. 연결된 상품의 가격과 재고는 해당 상품에서 관리합니다.
                     </p>
                     <div className="product_option_search">
                         <label className="product_option_search_title" htmlFor="option-product-search">
                             상품명 / 상품번호 검색
                         </label>
                         <div className="product_option_search_input">
-                            <input
-                                id="option-product-search"
-                                type="text"
-                                value={search}
-                                onChange={(event) => setSearch(event.target.value)}
-                                placeholder="상품명 또는 상품번호를 입력하세요."
-                            />
+                            <input id="option-product-search" type="text" value={search} onChange={(event) => {
+                                    setSearch(event.target.value);
+                                    setCurrentPage(1);
+                                    setProducts([]);
+                                    setIsLoadingProducts(true);
+                                }} placeholder="상품명 또는 상품번호를 입력하세요." />
                             <FontAwesomeIcon icon={faSearch} className="product_option_search_icon" />
                         </div>
                     </div>
-                    <ProductSelectTable
-                        data={filteredProducts}
-                        selectedIds={selectedProductIds}
-                        onChange={setSelectedProductIds}
-                        maxVisibleRows={3}
-                        emptyMessage="검색된 상품이 없습니다."
-                    />
+                    <ProductSelectTable data={products} selectedIds={selectedProductIds} onChange={setSelectedProductIds} maxVisibleRows={3} emptyMessage={ isLoadingProducts? '상품을 불러오는 중입니다.' : productLoadError? '상품 목록을 표시할 수 없습니다.': '검색된 상품이 없습니다.'}/>
+                    {productLoadError && <p className="product_option_error">{productLoadError}</p>}
+                    <div className="product_option_pagination">
+                        <button type="button" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={isLoadingProducts || currentPage <= 1}>이전</button>
+                        <span>{currentPage} / {totalPages}</span>
+                        <button type="button" onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))} disabled={isLoadingProducts || currentPage >= totalPages}>다음</button>
+                    </div>
                     <div className="product_option_add">
-                        <button
-                            type="button"
-                            className="product_option_add_btn"
-                            onClick={addLinkedProducts}
-                            disabled={selectedProductIds.length === 0}
-                        >
-                            선택 상품 연결
-                        </button>
+                        <button type="button" className="product_option_add_btn" onClick={addLinkedProducts} disabled={selectedProductIds.length === 0}>선택 상품 연결</button>
                     </div>
                 </section>
             )}
 
-            <section className="product_option_ins_group" aria-label="추가된 옵션">
+            <section className="product_option_ins_group">
                 <div className="product_option_ins_title">
                     <p>추가된 옵션 ({options.length})</p>
                 </div>
-                {options.length === 0 ? (
-                    <p className="product_option_empty">아직 등록한 옵션이 없습니다.</p>
-                ) : (
+                {options.length === 0 ? (<p className="product_option_empty">아직 등록한 옵션이 없습니다.</p>
+                    ) : (
                     <ul className="product_option_list">
                         {options.map((option) => (
                             <li key={option.id}>
@@ -301,7 +259,7 @@ function AdminProductOption({ onClose, onSave, existingOptions = [] }) {
                                         상품번호 {option.linkedProductId} · 연결 상품 재고 사용
                                     </span>
                                 )}
-                                <button type="button" onClick={() => removeOption(option.id)} aria-label={`${option.optionName} 삭제`}>
+                                <button type="button" onClick={() => removeOption(option.id)}>
                                     삭제
                                 </button>
                             </li>
@@ -314,6 +272,7 @@ function AdminProductOption({ onClose, onSave, existingOptions = [] }) {
                 <button type="button" className="product_option_cancel_btn" onClick={onClose}>취소</button>
                 <button type="button" className="product_option_save_btn" onClick={() => onSave(options)}>옵션 적용</button>
             </div>
+        </div>
         </div>
     );
 }

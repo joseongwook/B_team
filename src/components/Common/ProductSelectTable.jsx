@@ -137,10 +137,12 @@ const ProductSelectTable = ({
 
         if (disabled) return;
 
+        const visibleIds = new Set(data.map(item => item[rowKey]));
+        const selectedOutsidePage = selectedIds.filter(id => !visibleIds.has(id));
         onChange?.(
             checked
-                ? data.map(item => item[rowKey])
-                : []
+                ? [...selectedOutsidePage, ...data.map(item => item[rowKey])]
+                : selectedOutsidePage
         );
 
     };
@@ -151,11 +153,13 @@ const ProductSelectTable = ({
 
         if (disabled) return;
 
+        const visibleIds = new Set(data.map(item => item[rowKey]));
+        const selectedOutsidePage = selectedIds.filter(item => !visibleIds.has(item));
         const newSelectedIds = checked
-            ? [...new Set([...checkedIds, id])]
-            : checkedIds.filter(item => item !== id);
+            ? [...selectedOutsidePage, ...checkedIds, id]
+            : [...selectedOutsidePage, ...checkedIds.filter(item => item !== id)];
 
-        onChange?.(newSelectedIds);
+        onChange?.([...new Set(newSelectedIds)]);
 
     };
 

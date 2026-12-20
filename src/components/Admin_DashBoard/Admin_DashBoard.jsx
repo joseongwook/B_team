@@ -1,11 +1,10 @@
 import React,{useState,useEffect} from 'react';
-import { Link,useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import "../styles/admin_dashboard.scss";
 import img from "../images/main/main_slide_img01.jpg";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {faAngleRight} from '@fortawesome/free-solid-svg-icons';
 import apiClient from '../../apiClient';
-import { useParams } from 'react-router-dom';
 
 function AdminDashBoard() {
     const [lowStock, setLowStock] = useState([]);
@@ -28,8 +27,8 @@ function AdminDashBoard() {
 
     return (
         <>
-            <div className="admin_board_title">
-                <h2>관리자홈</h2>
+            <div className="admin_board_title admin_page_title">
+                <h2 className="admin_page_heading">관리자홈</h2>
                 <p>오늘 처리할 업무와 상품 운영 상태를 한눈에 확인합니다.</p>
             </div>
             <div className="admin_board_content">
@@ -92,21 +91,21 @@ function AdminDashBoard() {
                             <li>
                                 <p className="admin_board_content_management_status">정상</p>
                                 <span className="admin_board_content_management_count">{orderCount[1]?.count ?? 0}개</span>
-                                <button>목록보기</button>
+                                <Link className="admin_board_management_link" to="/admin/product-list">목록보기</Link>
                             </li>
                             <li>
                                 <p className="admin_board_content_management_status">품절</p>
                                 <span className="admin_board_content_management_count">{orderCount[2]?.count ?? 0}개</span>
-                                <button>목록보기</button>
+                                <Link className="admin_board_management_link" to="/admin/product-list">목록보기</Link>
                             </li>
                             <li><p className="admin_board_content_management_status">재고부족</p>
                                 <span className="admin_board_content_management_count">{lowStock?.length ?? 0}개</span>
-                                <button>목록보기</button>
+                                <Link className="admin_board_management_link" to="/admin/product-list">목록보기</Link>
                             </li>
                             <li>
                                 <p className="admin_board_content_management_status">숨김</p>
                                 <span className="admin_board_content_management_count">{hiddenCount[0]?.count}개</span>
-                                <button>목록보기</button>
+                                <Link className="admin_board_management_link" to="/admin/product-list">목록보기</Link>
                             </li>
                         </ul>
                     </div>
@@ -114,9 +113,9 @@ function AdminDashBoard() {
                         <h3>바로가기</h3>
                         <p>자주 사용하는 관리자 업무</p>
                         <ul>
-                            <li><div className="text_box"><p className="admin_board_content_quick_nav_text">상품등록</p><span>회원정보/이미지입력</span></div><FontAwesomeIcon icon={faAngleRight} /></li>
-                            <li><div className="text_box"><p className="admin_board_content_quick_nav_text">상품목록</p><span>판매/노출상태 변경</span></div><FontAwesomeIcon icon={faAngleRight} /></li>
-                            <li><div className="text_box"><p className="admin_board_content_quick_nav_text">회원관리</p><span>회원조회/상태 변경</span></div><FontAwesomeIcon icon={faAngleRight} /></li>
+                            <li><Link className="admin_board_quick_link" to="/admin/product-regist"><div className="text_box"><p className="admin_board_content_quick_nav_text">상품등록</p><span>상품 정보와 이미지를 등록합니다</span></div><FontAwesomeIcon icon={faAngleRight} /></Link></li>
+                            <li><Link className="admin_board_quick_link" to="/admin/product-list"><div className="text_box"><p className="admin_board_content_quick_nav_text">상품목록</p><span>판매 상태를 확인하고 수정합니다</span></div><FontAwesomeIcon icon={faAngleRight} /></Link></li>
+                            <li><Link className="admin_board_quick_link" to="/admin/member-list"><div className="text_box"><p className="admin_board_content_quick_nav_text">회원관리</p><span>회원 정보와 상태를 확인합니다</span></div><FontAwesomeIcon icon={faAngleRight} /></Link></li>
                         </ul>
                     </div>
                 </div>
