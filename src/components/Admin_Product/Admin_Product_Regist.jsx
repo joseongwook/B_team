@@ -136,7 +136,6 @@ function AdminProductRegist() {
         parsePrice(originalPrice),
         parsePrice(currentSellingPrice)
     );
-
     const [thumnailImage, setThumnailImage] = useState(null);
     const [thumbnailPreview, setThumbnailPreview] = useState("");
     const [mainImage, setMainImage] = useState([]);
@@ -144,6 +143,13 @@ function AdminProductRegist() {
     const [detailImages, setDetailImages] = useState([]);
     const [category, setCategory] = useState([]);
     const [categoryFilterValues, setCategoryFilterValues] = useState({});
+    const isLivePreviewReady = Boolean(
+        productName.trim()
+        && productCode.trim()
+        && category[2]
+        && thumbnailPreview
+        && parsePrice(currentSellingPrice) > 0
+    );
 
     const [productNotice, setProductNotice] = useState([{
             id: "initial-1",
@@ -770,7 +776,7 @@ function AdminProductRegist() {
                                 <MultiImageUpload name="detailImages" label="DETAIL IMG" width="100%" height="250px" previewWidth="140px" previewHeight="180px" value={detailImages} onChange={setDetailImages} maxCount={10} maxSize={10}/>
                             </div>
                         </article>
-                        <article className="livePreview">
+                        {isLivePreviewReady && <article className="livePreview">
                             <div className="livePreview_title">
                                 <h3 className="titleH3">LIVE PREVIEW</h3>
                                 <p className="titleP">고객에게 보이는 상품 정보를 확인합니다.</p>
@@ -794,7 +800,7 @@ function AdminProductRegist() {
                                     </ul>
                                 </div>
                             </div>
-                        </article>
+                        </article>}
                         <article className="Confirmation">
                             <div className="Confirmation_title">
                                 <h3 className="titleH3">등록전 확인사항</h3>
@@ -850,26 +856,18 @@ function AdminProductRegist() {
                                 <ul className="product_option_list">
                                     {productOptions.map((option) => (
                                         <li key={option.id}>
-                                            <input
-                                                type="checkbox"
-                                                checked={selectedOptionIds.includes(option.id)}
-                                                onChange={(event) => {
+                                            <input type="checkbox" checked={selectedOptionIds.includes(option.id)} onChange={(event) => {
                                                     setSelectedOptionIds((current) => (
-                                                        event.target.checked
-                                                            ? [...current, option.id]
-                                                            : current.filter((id) => id !== option.id)
+                                                        event.target.checked ? [...current, option.id] : current.filter((id) => id !== option.id)
                                                     ));
                                                 }}
-                                                aria-label={`${option.optionName} 선택`}
-                                            />
+                                                aria-label={`${option.optionName} 선택`}/>
                                             <span className="product_option_badge">
                                                 {option.type === "DIRECT" ? "직접 SKU" : "상품 연결"}
                                             </span>
                                             <strong>{option.optionName}</strong>
                                             <span>
-                                                {option.type === "DIRECT"
-                                                    ? `재고 ${option.stockQty}개${option.isDefault ? " · 기본 옵션" : ""}`
-                                                    : `상품번호 ${option.linkedProductId} · 연결 상품 재고 사용`}
+                                                {option.type === "DIRECT" ? `재고 ${option.stockQty}개${option.isDefault ? " · 기본 옵션" : ""}` : `상품번호 ${option.linkedProductId} · 연결 상품 재고 사용`}
                                             </span>
                                         </li>
                                     ))}

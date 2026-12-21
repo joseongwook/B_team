@@ -27,6 +27,13 @@ function AdminProductList(props) {
     const [isDeletingProducts, setIsDeletingProducts] = useState(false);
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
+    const pageNumberLimit = 10;
+    const pageNumberStart = Math.floor((currentPage - 1) / pageNumberLimit) * pageNumberLimit + 1;
+    const pageNumberEnd = Math.min(pageNumberStart + pageNumberLimit - 1, totalPages);
+    const visiblePages = Array.from(
+        { length: Math.max(0, pageNumberEnd - pageNumberStart + 1) },
+        (_, index) => pageNumberStart + index
+    );
     const productStatuses = ["2", "3", "4"];
     const [form, setForm] = useState({
         product_status: [],
@@ -123,7 +130,42 @@ function AdminProductList(props) {
         navigate(`/admin/product-detail/${productId}`);
     };
 
-    const handleBulkStatusUpdate = () => {
+    const handleBulkStatusUpdate = async (changes) => {
+        const productIds = modalProducts.map((product) => product.p_id);
+        if (productIds.length === 0) {
+            throw new Error('변경할 상품을 선택해 주세요.');
+        }
+        const response = await apiClient.put('/api/adminProduct/bulkStatusUpdate', {
+            productIds,
+            ...changes,
+        });
+
+        setAdminupdate(false);
+        setModalProducts([]);
+        setSelectedProductIds([]);
+
+        try {
+            const [listResponse, countResponse] = await Promise.all([
+                apiClient.get('/api/adminProduct/searchList', {
+                    params: getListParams(appliedFilters, currentPage),
+                }),
+                apiClient.get('/api/adminProduct/getData'),
+            ]);
+            setListData(listResponse.data.ListData);
+            setTotalPages(listResponse.data.pagination.totalPage);
+            setProductCount(countResponse.data.productCount);
+            setNormalCount(countResponse.data.normalCount);
+            setHiddenCount(countResponse.data.hiddenCount);
+            setLowStock(countResponse.data.lowStock);
+        } catch (error) {
+            console.error('상품 상태 변경 후 목록 갱신 실패', error);
+            window.alert('상태는 변경됐지만 목록을 갱신하지 못했습니다. 새로고침해 주세요.');
+        }
+
+        return response;
+    };
+
+    const openBulkStatusUpdate = () => {
         const products = listData.filter((item) => selectedProductIds.includes(item.p_id));
         if (products.length === 0) {
             return;
@@ -202,7 +244,11 @@ function AdminProductList(props) {
     return (
         <>
             {adminupdate && modalProducts.length > 0 && (
-                <AdminProductStatusUpdate products={modalProducts} onClose={() => setAdminupdate(false)}/>
+                <AdminProductStatusUpdate
+                    products={modalProducts}
+                    onClose={() => setAdminupdate(false)}
+                    onSave={handleBulkStatusUpdate}
+                />
             )}
             <div className="admin_product_list_title admin_page_title">
                 <div className="admin_product_list_title_left">
@@ -311,7 +357,7 @@ function AdminProductList(props) {
                                 <span className="admin_square"/>{selectedProductIds.length}건 선택됨
                             </div>
                             <div>
-                                <button type="button" onClick={handleBulkStatusUpdate} disabled={selectedProductIds.length === 0}>일괄 상태 변경</button>
+                                <button type="button" onClick={openBulkStatusUpdate} disabled={selectedProductIds.length === 0}>일괄 상태 변경</button>
                                 <button type="button" onClick={handleDeleteSelectedProducts} disabled={selectedProductIds.length === 0 || isDeletingProducts}>선택 상품 삭제</button>
                             </div>
                         </div>
@@ -364,20 +410,7 @@ function AdminProductList(props) {
                                         <td><button type="button" onClick={handlePopup(item)}>관리</button></td>
                                     </tr>
                                 ))}
-                                {Array.from(
-                                    { length: Math.max(0, 5 - listData.length) },
-                                    (_, index) => (
-                                        <tr key={`empty-${index}`} aria-hidden="true">
-                                            <th />
-                                            <td />
-                                            <td />
-                                            <td />
-                                            <td />
-                                            <td />
-                                            <td />
-                                        </tr>
-                                    )
-                                )}
+                                {Array.from({ length: Math.max(0, 5 - listData.length) },(_, index) => (<tr key={`empty-${index}`} aria-hidden="true"><th /><td /><td /><td /><td /><td /><td /></tr>))}
                                 </tbody>
                             </table>
                             <div className="admin_product_list_items_table_bottom">
@@ -389,7 +422,7 @@ function AdminProductList(props) {
                                         <li>
                                             <button type="button" onClick={() => setCurrentPage((page) => page - 1)} disabled={currentPage === 1}>이전</button>
                                         </li>
-                                        {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
+                                        {visiblePages.map((page) => (
                                             <li key={page}>
                                                 <button type="button" onClick={() => setCurrentPage(page)} disabled={currentPage === page} aria-current={currentPage === page ? "page" : undefined}>{page}</button>
                                             </li>

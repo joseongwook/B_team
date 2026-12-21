@@ -32,15 +32,59 @@
   color: #FFFFFF;
 }
 
-.btn {
+.admin_member_detail {
+  margin: 15px auto;
+  padding-top: 20px;
+  width: 1600px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.admin_member_detail .btn {
   border-radius: 4px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 40px;
+  border-width: 1px;
+  border-style: solid;
 }
-
-.radius {
+.admin_member_detail .admin_member_detail_current_status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: #434656;
+  font-size: 14px;
+}
+.admin_member_detail .member_status_badge {
+  min-width: 64px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid #0D9800;
+  border-radius: 14px;
+  background: #edf8ec;
+  color: #0D9800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+.admin_member_detail .member_status_badge.restricted,
+.admin_member_detail .member_status_badge.paused,
+.admin_member_detail .member_status_badge.suspended {
+  border-color: #DD0000;
+  background: #fff0f0;
+  color: #DD0000;
+}
+.admin_member_detail .member_status_badge.dormant {
+  border-color: #d48b00;
+  background: #fff7df;
+  color: #9a6500;
+}
+.admin_member_detail .radius {
   border-radius: 30px;
   background-color: #A7AABC;
   color: #FFFFFF;
@@ -50,8 +94,7 @@
   justify-content: center;
   align-items: center;
 }
-
-.qna {
+.admin_member_detail .qna {
   width: 200px;
   height: 40px;
   background-color: #FFD700;
@@ -59,8 +102,7 @@
   border: 1px solid #FFD700;
   margin-right: 20px;
 }
-
-.review {
+.admin_member_detail .review {
   width: 200px;
   height: 40px;
   background-color: #0D9800;
@@ -68,101 +110,95 @@
   border: 1px solid #0D9800;
   margin-right: 20px;
 }
-
-.list_btn {
+.admin_member_detail .list_btn {
   width: 100px;
   height: 40px;
   background-color: #FFFFFF;
   color: #434656;
   border: 1px solid #434656;
 }
-.list_btn:hover {
+.admin_member_detail .list_btn:hover {
   background-color: #434656;
   color: #FFFFFF;
   border: 1px solid #434656;
 }
-
-.status_btn {
+.admin_member_detail .status_btn {
   width: 100px;
   height: 40px;
   background-color: #434656;
   border: 1px solid #434656;
   color: #FFFFFF;
 }
-.status_btn:hover {
+.admin_member_detail .status_btn:hover {
   background-color: #FFFFFF;
   color: #434656;
   border: 1px solid #434656;
 }
-
-.level_btn {
+.admin_member_detail .level_btn {
   width: 310px;
   height: 40px;
   background-color: #FFFFFF;
   color: #434656;
   border: 1px solid #434656;
 }
-.level_btn:hover {
+.admin_member_detail .level_btn:hover {
   background-color: #434656;
   color: #FFFFFF;
   border: 1px solid #434656;
 }
-
-.black_btn {
+.admin_member_detail .black_btn {
   width: 300px;
   height: 40px;
   background-color: #434656;
   border: 1px solid #434656;
   color: #FFFFFF;
 }
-.black_btn:hover {
+.admin_member_detail .black_btn:hover {
   background-color: #FFFFFF;
   color: #434656;
   border: 1px solid #434656;
 }
-
-.cancel_btn {
+.admin_member_detail .cancel_btn {
   width: 300px;
   height: 40px;
   background-color: #FFFFFF;
   border: 1px solid #434656;
   color: #434656;
 }
-.cancel_btn:hover {
+.admin_member_detail .cancel_btn:hover {
   background-color: #434656;
   color: #FFFFFF;
   border: 1px solid #434656;
 }
-
-.update_btn {
+.admin_member_detail .update_btn {
   width: 310px;
   height: 40px;
   background-color: #434656;
   border: 1px solid #434656;
   color: #FFFFFF;
 }
-.update_btn:hover {
+.admin_member_detail .update_btn:hover {
   background-color: #FFFFFF;
   color: #434656;
   border: 1px solid #434656;
 }
-
-.gre {
+.admin_member_detail .gre {
   background-color: #0D9800;
+  color: #FFFFFF;
+  border: 1px solid #0D9800;
 }
-
-.gd {
+.admin_member_detail .gd {
   background-color: #FFD700;
+  color: #222222;
+  border: 1px solid #d4b000;
 }
-
-.qnaComplite {
+.admin_member_detail .restricted {
+  background-color: #DD0000;
+  color: #FFFFFF;
+  border: 1px solid #DD0000;
+}
+.admin_member_detail .qnaComplite {
   width: 210px;
-}
-
-.admin_member_detail {
-  margin: 15px auto;
-  padding-top: 20px;
-  width: 1600px;
 }
 .admin_member_detail .admin_member_detail_title {
   display: flex;
@@ -182,6 +218,7 @@
   width: 1600px;
   display: flex;
   justify-content: space-between;
+  box-sizing: border-box;
 }
 .admin_member_detail .admin_member_detail_content1 {
   display: flex;
@@ -249,13 +286,17 @@
   margin-top: 20px;
   display: flex;
   justify-content: space-between;
+  box-sizing: border-box;
 }
 .admin_member_detail .admin_member_detail_content2 .admin_member_detail_content2_left {
+  width: 900px;
   min-width: 900px;
   height: 350px;
   background-color: #FAFBFF;
   border-radius: 8px;
   padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 .admin_member_detail .admin_member_detail_content2 .admin_member_detail_content2_left .admin_member_detail_content2_left_contents {
   margin-top: 15px;
@@ -267,7 +308,8 @@
 .admin_member_detail .admin_member_detail_content2 .admin_member_detail_content2_left .admin_member_detail_content2_left_contents .admin_member_detail_content2_left_item {
   margin: 10px 5px;
   width: 100%;
-  height: 60px;
+  min-height: 60px;
+  box-sizing: border-box;
   border-radius: 8px;
   border-bottom: 1px solid #eeeeee;
 }
@@ -281,8 +323,9 @@
 }
 .admin_member_detail .admin_member_detail_content2 .admin_member_detail_content2_right {
   margin-left: 20px;
-  width: 100%;
+  width: 680px;
   height: 350px;
+  box-sizing: border-box;
   background-color: #FAFBFF;
   border-radius: 8px;
   padding: 20px;
@@ -306,9 +349,17 @@
   width: 100%;
   display: flex;
   justify-content: space-between;
+  gap: 10px;
+}
+.admin_member_detail .admin_member_detail_content2 .admin_member_detail_content2_right .admin_member_detail_content2_right_btn .level_btn,
+.admin_member_detail .admin_member_detail_content2 .admin_member_detail_content2_right .admin_member_detail_content2_right_btn .black_btn {
+  width: calc(50% - 5px);
+  min-width: 0;
 }
 .admin_member_detail .admin_member_detail_content3 {
+  width: 900px;
   min-width: 900px;
+  box-sizing: border-box;
   margin-right: 20px;
   margin-top: 20px;
 }
@@ -355,7 +406,9 @@
   line-height: 50px;
 }
 .admin_member_detail .admin_member_detail_content4 {
-  width: 100%;
+  width: 680px;
+  min-width: 680px;
+  box-sizing: border-box;
   margin-top: 20px;
   border-radius: 8px;
 }
@@ -417,6 +470,14 @@
   justify-content: space-between;
   align-items: center;
 }
+.admin_member_detail .admin_member_detail_content4 .admin_member_detail_content4_bottom .admin_member_detail_content4_bottom_item .admin_member_history_list {
+  width: 100%;
+}
+.admin_member_detail .admin_member_detail_content4 .admin_member_detail_content4_bottom .admin_member_detail_content4_bottom_item .admin_member_history_list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eeeeee;
+  line-height: 24px;
+}
 
 .admin_member_status {
   margin: 15px auto;
@@ -431,6 +492,11 @@
   padding: 20px;
   z-index: 1000;
 }
+.admin_member_status .admin_member_status_title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 .admin_member_status .admin_member_status_title h2 {
   font-size: 32px;
 }
@@ -440,6 +506,16 @@
 .admin_member_status .admin_member_status_title {
   padding-bottom: 10px;
   border-bottom: 1px solid #eeeeee;
+}
+.admin_member_status .admin_member_status_title .admin_member_status_current {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #434656;
+}
+.admin_member_status .admin_member_status_title .admin_member_status_current .member_status_badge {
+  min-width: 72px;
 }
 .admin_member_status .admin_member_status_content1 {
   width: 100%;
@@ -486,6 +562,8 @@
   line-height: 47px;
   text-align: center;
   margin-right: 10px;
+  appearance: none;
+  -webkit-appearance: none;
 }
 .admin_member_status .admin_member_status_content2 .status_div .status_btn:hover, .admin_member_status .admin_member_status_content2 .status_div .view_btn:hover, .admin_member_status .admin_member_status_content2 .view_div .status_btn:hover, .admin_member_status .admin_member_status_content2 .view_div .view_btn:hover {
   background: #A7AABC;
@@ -569,6 +647,21 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  box-sizing: border-box;
+  gap: 10px;
+}
+.admin_member_status .admin_member_status_content5 .status_error {
+  flex: 1;
+}
+.admin_member_status .admin_member_status_content5 .cancel_btn,
+.admin_member_status .admin_member_status_content5 .update_btn {
+  width: 160px;
+  min-height: 40px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 4px;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 .dim {
@@ -579,4 +672,6 @@
   height: 100%;
   background: rgba(0, 0, 0, 0.7);
   z-index: 999;
-}/*# sourceMappingURL=admin_member_detail.css.map */
+}
+
+/*# sourceMappingURL=admin_member_detail.css.map */

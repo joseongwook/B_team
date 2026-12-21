@@ -252,15 +252,16 @@
   box-sizing: border-box;
   margin-right: 10px;
 }
-.admin_product_list .admin_product_list_items .admin_product_list_items_search select {
-  width: 218px;
-  height: 47px;
-  border: 1px solid #A7AABC;
-  font-size: 15px;
-  font-weight: 600;
-  padding-left: 10px;
+.admin_product_list .admin_product_list_items .admin_product_list_items_search .combo-box {
+  width: 218px !important;
+  flex: 0 0 218px;
 }
-.admin_product_list .admin_product_list_items .admin_product_list_items_search button {
+.admin_product_list .admin_product_list_items .admin_product_list_items_search .combo-box .combo-select {
+  height: 47px !important;
+  border-color: #A7AABC;
+  border-radius: 4px;
+}
+.admin_product_list .admin_product_list_items .admin_product_list_items_search > button {
   width: 243px;
   height: 47px;
   border-radius: 4px;
@@ -272,10 +273,7 @@
   background: #434656;
   color: #FFFFFF;
 }
-.admin_product_list .admin_product_list_items .admin_product_list_items_search button:hover {
-  background: #FFFFFF;
-  color: #434656;
-  border: 1px solid #434656;
+.admin_product_list .admin_product_list_items .admin_product_list_items_search > button:hover {
   background: #FFFFFF;
   color: #434656;
   border: 1px solid #434656;

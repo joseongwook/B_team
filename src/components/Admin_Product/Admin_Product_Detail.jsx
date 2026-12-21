@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router';
 import '../styles/admin_product_detail.scss'
 import apiClient from '../../apiClient';
 import imgFallback from '../images/product_list/productlist_family_01.jpg'
+import AdminProductStatusUpdate from './Admin_Product_Status_Update';
 
 function AdminProductDetail(props) {
     const { p_id } = useParams();
@@ -10,6 +11,23 @@ function AdminProductDetail(props) {
     const [detail, setDetail] = useState(null);
     const [loadError, setLoadError] = useState("");
     const [isLoading, setIsLoading] = useState(true);
+    const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
+
+    const handleStatusSave = async (changes) => {
+        await apiClient.put('/api/adminProduct/bulkStatusUpdate', {
+            productIds: [detail.product.p_id],
+            ...changes,
+        });
+
+        setIsStatusModalOpen(false);
+        try {
+            const response = await apiClient.get(`/api/adminProduct/detail/${p_id}`);
+            setDetail(response.data);
+        } catch (error) {
+            console.error('상품 상태 변경 후 상세 정보 갱신 실패', error);
+            window.alert('상태는 변경됐지만 상세 정보를 갱신하지 못했습니다. 새로고침해 주세요.');
+        }
+    };
 
     useEffect(() => {
         if (!p_id) {
@@ -43,6 +61,13 @@ function AdminProductDetail(props) {
 
     return (
         <>
+            {isStatusModalOpen && (
+                <AdminProductStatusUpdate
+                    products={[product]}
+                    onClose={() => setIsStatusModalOpen(false)}
+                    onSave={handleStatusSave}
+                />
+            )}
             <div className="admin_product_detail_title admin_page_title">
                 <div className="admin_product_detail_title_left">
                     <h2 className="admin_page_heading">상품상세정보</h2>
@@ -50,7 +75,7 @@ function AdminProductDetail(props) {
                 </div>
                 <div className="admin_product_detail_title_right">
                     <input type="button" value="목록으로" className="list_btn" onClick={() => navigate('/admin/product-list')}/>
-                    <input type="button" value="상태변경" className="status_update_btn"/>
+                    <input type="button" value="상태변경" className="status_update_btn" onClick={() => setIsStatusModalOpen(true)}/>
                     <input type="button" value="상품정보수정" className="product_update_btn" onClick={() => navigate(`/admin/product-regist/${p_id}`)}/>
                 </div>
             </div>

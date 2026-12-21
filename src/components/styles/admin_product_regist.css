@@ -55,6 +55,16 @@
   box-sizing: border-box;
   line-height: 52px;
 }
+.admin_product_regist select {
+  width: 480px;
+  height: 52px;
+  border: 1px solid #A7AABC;
+  border-radius: 4px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  background-color: #FFFFFF;
+  font: inherit;
+}
 .admin_product_regist input[type=datetime-local] {
   margin-top: 5px;
   width: 210px;
@@ -64,6 +74,28 @@
   padding-left: 10px;
   box-sizing: border-box;
   line-height: 52px;
+}
+
+.submit_error {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid #e5a3a3;
+  border-radius: 4px;
+  background: #fff5f5;
+  color: #8b1e1e;
+}
+.submit_error strong {
+  display: block;
+  margin-bottom: 6px;
+}
+.submit_error p {
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+
+.submit_message {
+  margin-top: 12px;
+  color: #256b36;
 }
 
 .AdminProductNotice {
@@ -415,8 +447,10 @@
   margin-bottom: 4px;
 }
 .admin_product_regist_content .admin_product_regist_content_top .categoryFilter .categoryFilter_form .form-group2 .categoryFilter_field input[type=text],
-.admin_product_regist_content .admin_product_regist_content_top .categoryFilter .categoryFilter_form .form-group2 .categoryFilter_field input[type=number] {
+.admin_product_regist_content .admin_product_regist_content_top .categoryFilter .categoryFilter_form .form-group2 .categoryFilter_field input[type=number],
+.admin_product_regist_content .admin_product_regist_content_top .categoryFilter .categoryFilter_form .form-group2 .categoryFilter_field select {
   margin-top: 0;
+  width: 100%;
 }
 .admin_product_regist_content .admin_product_regist_content_top .admin_product_regist_content_top_right .admin_product_regist_content_top_right_top {
   margin-left: 24px;
