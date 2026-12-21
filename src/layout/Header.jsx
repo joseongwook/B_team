@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
+import { useCustomerAuth } from '../context/CustomerAuthContext';
 import logoImg from '../assets/images/logo.svg';
 import allMenu from '../assets/images/all_menu.svg';
 import SearCh from '../assets/images/search_icon.svg';
@@ -172,6 +173,7 @@ function getThirdDepthItems(subItem, fallbackPath) {
 }
 
 function Header() {
+  const { isLoggedIn, logout } = useCustomerAuth();
   const [isGnbOpen, setIsGnbOpen] = useState(false);
   const [isAllMenuOpen, setIsAllMenuOpen] = useState(false);
   const [megaTop, setMegaTop] = useState(210);
@@ -341,7 +343,11 @@ function Header() {
     <header className="header">
       <nav className="lnb_area">
         <ul className="lnb_list">
-          <li><Link to='/login'>LOGIN</Link></li>
+          <li>
+            {isLoggedIn
+              ? <button type="button" onClick={logout}>LOGOUT</button>
+              : <Link to='/login'>LOGIN</Link>}
+          </li>
           <li className='line'></li>
           <li><Link to='/signup'>JOIN</Link></li>
           <li className='line'></li>

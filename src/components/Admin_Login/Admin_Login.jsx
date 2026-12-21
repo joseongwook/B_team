@@ -1,7 +1,7 @@
 import React, { useState,useRef } from 'react';
 import "../styles/admin_login.scss";
 import { useNavigate } from 'react-router';
-import { fetchSession, loginWithCredentials } from '../../context/sessionAuth';
+import { clearAuthToken, loginWithCredentials } from '../../context/jwtAuth';
 function AdminLogin() {
     const navigate = useNavigate();
     const [login, setLogin] = useState({
@@ -38,14 +38,9 @@ function AdminLogin() {
         setLoading(true);
 
         try {
-            const loginSucceeded = await loginWithCredentials(login);
-            if (!loginSucceeded) {
-                setShowError(true);
-                return;
-            }
-
-            const session = await fetchSession();
-            if (!session.isLoggedIn || !session.adminYn) {
+            const currentAuth = await loginWithCredentials(login);
+            if (!currentAuth.isLoggedIn || !currentAuth.adminYn) {
+                clearAuthToken();
                 setShowError(true);
                 return;
             }

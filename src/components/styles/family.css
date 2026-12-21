@@ -548,6 +548,71 @@
 .family_page .family_wrap.bottom .bottom_main .bottom_R .category_content {
   width: 100%;
 }
+.family_page .product_list_state {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 320px;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  border: 1px solid #e8ebef;
+  border-radius: 12px;
+  background: #fff;
+  color: #555;
+  text-align: center;
+}
+.family_page .product_list_state .product_list_state_icon {
+  display: flex;
+  width: 64px;
+  height: 64px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: #f3f6f8;
+  color: #89929b;
+  font-size: 30px;
+  font-weight: 600;
+}
+.family_page .product_list_state .product_list_state_icon svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+.family_page .product_list_state h3 {
+  margin: 0 0 8px;
+  color: #222;
+  font-size: 18px;
+  font-weight: 600;
+}
+.family_page .product_list_state p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.family_page .product_list_state button {
+  min-height: 38px;
+  margin-top: 20px;
+  padding: 0 18px;
+  border: 1px solid #d5d9de;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.family_page .product_list_state button:hover {
+  border-color: #0075eb;
+  color: #0075eb;
+}
 .family_page .product_list {
   display: flex;
   justify-content: space-between;
