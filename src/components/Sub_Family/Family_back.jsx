@@ -259,27 +259,9 @@ function Family() {
           <article className="family_wrap bottom">
 
             {/* 카테고리 탭 */}
-            <div
-              ref={tabRef}
-              onScroll={updateScrollMask}
-              className={`category_tab ${!isAtStart ? 'has-left-fade' : ''} ${
-                !isAtEnd ? 'has-right-fade' : ''
-              }`}
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUpOrLeave}
-              onMouseLeave={handleMouseUpOrLeave}
-            >
+            <div ref={tabRef} onScroll={updateScrollMask} className={`category_tab ${!isAtStart ? 'has-left-fade' : ''} ${ !isAtEnd ? 'has-right-fade' : '' }`} onMouseDown={handleMouseDown} onMouseMove={handleMouseMove} onMouseUp={handleMouseUpOrLeave} onMouseLeave={handleMouseUpOrLeave}>
               {categories.map((item) => (
-                <button
-                  type="button"
-                  key={item.id}
-                  className={`category_btn ${
-                    categoryTab === item.id ? 'active' : ''
-                  }`}
-                  onClick={() => handleClick(item.id)}
-                  aria-pressed={categoryTab === item.id}
-                >
+                <button type="button" key={item.id} className={`category_btn ${ categoryTab === item.id ? 'active' : '' }`} onClick={() => handleClick(item.id)} aria-pressed={categoryTab === item.id}>
                   {item.name}
                 </button>
               ))}
@@ -287,12 +269,7 @@ function Family() {
 
             <div className="bottom_main">
               {/* 공통 - 필터 */}
-              <ProductFilter
-                category="family"
-                categoryTab={categoryTab}
-                selectedFilters={selectedFilters}
-                onToggleFilter={handleToggleFilter}
-              />
+              <ProductFilter category="family" categoryTab={categoryTab} selectedFilters={selectedFilters} onToggleFilter={handleToggleFilter}/>
 
               <div className="bottom_R">
                 {/* 공통 - 선택된 필터 칩 + 위쪽 버튼 */}
@@ -302,11 +279,7 @@ function Family() {
                       {selectedFilters.map((item) => (
                         <span key={item.id} className="selected_filter_chip">
                           {item.label}
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveFilter(item.id)}
-                            aria-label={`${item.label} 해제`}
-                          >
+                          <button type="button" onClick={() => handleRemoveFilter(item.id)} aria-label={`${item.label} 해제`}>
                             ×
                           </button>
                         </span>
@@ -331,17 +304,8 @@ function Family() {
                         <div className='select_btn_choice_wrap'>
                           <ul className='choice_list'>
                             {SORT_OPTIONS.map((option) => (
-                              <li
-                                key={option}
-                                className={`list_item ${
-                                  sortOption === option ? 'selected' : ''
-                                }`}
-                              >
-                                <a
-                                  href="#none"
-                                  title={option}
-                                  onClick={(e) => handleSelectSort(e, option)}
-                                >
+                              <li key={option} className={`list_item ${sortOption === option ? 'selected' : ''}`}>
+                                <a href="#none" title={option} onClick={(e) => handleSelectSort(e, option)}>
                                   {option}
                                 </a>
                               </li>
@@ -350,22 +314,10 @@ function Family() {
                         </div>
                       )}
                     </div>
-                    <button
-                      type="button"
-                      className={`layout_btn ${columnCount === 3 ? 'active' : ''}`}
-                      onClick={() => setColumnCount(3)}
-                      aria-pressed={columnCount === 3}
-                      aria-label="3열 보기"
-                    >
+                    <button type="button" className={`layout_btn ${columnCount === 3 ? 'active' : ''}`} onClick={() => setColumnCount(3)} aria-pressed={columnCount === 3} aria-label="3열 보기">
                       <img src={View2} alt="3열 보기" />
                     </button>
-                    <button
-                      type="button"
-                      className={`layout_btn ${columnCount === 4 ? 'active' : ''}`}
-                      onClick={() => setColumnCount(4)}
-                      aria-pressed={columnCount === 4}
-                      aria-label="4열 보기"
-                    >
+                    <button type="button" className={`layout_btn ${columnCount === 4 ? 'active' : ''}`} onClick={() => setColumnCount(4)} aria-pressed={columnCount === 4} aria-label="4열 보기">
                       <img src={View3} alt="4열 보기" />
                     </button>
                   </div>
@@ -393,11 +345,7 @@ function Family() {
                               </span>
 
                               {item.hasCart && (
-                                <button
-                                  type="button"
-                                  className="cart_btn"
-                                  aria-label="장바구니 담기"
-                                >
+                                <button type="button" className="cart_btn" aria-label="장바구니 담기">
                                   <img src={cart} alt="장바구니 담기" />
                                 </button>
                               )}

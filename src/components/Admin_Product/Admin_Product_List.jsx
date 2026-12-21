@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
 import '../styles/admin_product_list.scss';
-import product1 from '../images/my_page/product1.svg';
 import AdminProductStatusUpdate from './Admin_Product_Status_Update';
 import ComboBox from "../Common/ComboBox";
 import apiClient from "../../apiClient";
@@ -8,6 +7,13 @@ import { useNavigate } from "react-router";
 
 function AdminProductList(props) {
     const navigate = useNavigate();
+    const searchSortOptions = [
+        { value: "regist_desc", label: "최근상품순" },
+        { value: "name_asc", label: "상품명 오름차순" },
+        { value: "name_desc", label: "상품명 내림차순" },
+        { value: "price_asc", label: "낮은 가격 순" },
+        { value: "price_desc", label: "높은 가격 순" },
+    ];
 
     const [adminupdate, setAdminupdate] = useState(false);
     const [modalProducts, setModalProducts] = useState([]);
@@ -49,10 +55,13 @@ function AdminProductList(props) {
                 setHiddenCount(res.data.hiddenCount);
                 setLowStock(res.data.lowStock);
                 setCategoryOptions(
-                    res.data.category.map(({ category_id, category_name }) => ({
-                        value: category_id,
-                        label: category_name,
-                    }))
+                    [
+                        { value: "", label: "전체" },
+                        ...res.data.category.map(({ category_id, category_name }) => ({
+                            value: category_id,
+                            label: category_name,
+                        })),
+                    ]
                 );
             })
             .catch(err => console.log(err));
@@ -257,15 +266,15 @@ function AdminProductList(props) {
                                             <label htmlFor="all">전체 상태</label>
                                         </li>
                                         <li>
-                                            <input type="checkbox" id="normal" name="product_status" value="2" checked={form.product_status.includes("normal")} onChange={handleCheckBox}/>
+                                            <input type="checkbox" id="normal" name="product_status" value="2" checked={form.product_status.includes("2")} onChange={handleCheckBox}/>
                                             <label htmlFor="normal">정상</label>
                                         </li>
                                         <li>
-                                            <input type="checkbox" id="low_stock" name="product_status" value="3" checked={form.product_status.includes("low_stock")} onChange={handleCheckBox}/>
+                                            <input type="checkbox" id="low_stock" name="product_status" value="3" checked={form.product_status.includes("3")} onChange={handleCheckBox}/>
                                             <label htmlFor="low_stock">재고부족</label>
                                         </li>
                                         <li>
-                                            <input type="checkbox" id="out_of_stock" name="product_status" value="4" checked={form.product_status.includes("out_of_stock")} onChange={handleCheckBox}/>
+                                            <input type="checkbox" id="out_of_stock" name="product_status" value="4" checked={form.product_status.includes("4")} onChange={handleCheckBox}/>
                                             <label htmlFor="out_of_stock">품절&middot;숨김</label>
                                         </li>
                                     </ul>
@@ -294,13 +303,7 @@ function AdminProductList(props) {
                         </div>
                         <div className="admin_product_list_items_search">
                             <input type="text" name="search_text" value={form.search_text} onChange={handleFilterInputChange} placeholder="상품명, 상품번호, 카테고리명으로 검색"/>
-                            <select name="search_sort" id="search_sort" value={form.search_sort} onChange={handleFilterInputChange}>
-                                <option value="regist_desc">최근상품순</option>
-                                <option value="name_asc">상품명 오름차순</option>
-                                <option value="name_desc">상품명 내림차순</option>
-                                <option value="price_asc">낮은 가격 순</option>
-                                <option value="price_desc">높은 가격 순</option>
-                            </select>
+                            <ComboBox label="정렬 기준 선택" name="search_sort" options={searchSortOptions} value={form.search_sort} onChange={(value) => setForm((currentForm) => ({ ...currentForm, search_sort: value }))} width="200px" />
                             <button type="submit">검색</button>
                         </div>
                         <div className="admin_product_list_items_buttons">
@@ -345,7 +348,7 @@ function AdminProductList(props) {
                                         </th>
                                         <td className="product_title">
                                             <div className="admin_product_list_items_table_img">
-                                                <img src={item.image || product1} alt="상품 이미지"/>
+                                                <img src={item.image} alt="상품 이미지"/>
                                             </div>
                                             <div className="admin_product_list_items_table_info">
                                                 <button type="button" className="admin_product_name_button" onClick={() => handleProductDetail(item.p_id)}>

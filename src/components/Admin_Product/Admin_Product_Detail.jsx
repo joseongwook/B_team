@@ -80,6 +80,7 @@ function AdminProductDetail(props) {
                             <li><p>판매상태</p><span>{product.status_name || "-"}</span></li>
                             <li><p>고객노출</p><span>{product.p_view_yn === 'Y' ? '노출' : '숨김'}</span></li>
                             <li><p>누적판매</p><span>{Number(product.sold_qty || 0).toLocaleString('ko-KR')}건</span></li>
+                            <li><p>리뷰 평점</p><span>{Number(product.average_rating || 0).toFixed(1)}점 ({Number(product.review_count || 0).toLocaleString('ko-KR')}개)</span></li>
                         </ul>
                     </div>
                 </div>

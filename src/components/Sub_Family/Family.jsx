@@ -14,9 +14,8 @@ import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 import '../styles/family.css';
 import ProductFilter from '../Sub_ProductList/ProductFilter';
-
-
 import apiClient from '../../apiClient';
+import {useCustomerAuth} from "../../context/CustomerAuthContext";
 
 const SORT_OPTIONS = [
   '추천순',
@@ -27,9 +26,36 @@ const SORT_OPTIONS = [
   '신상품순',
 ];
 
+const isRatingFilter = name => /(평점|별점|rating)/i.test(name || '');
+
+
+const matchesRatingOption = (rating, label) => {
+  const numbers = (String(label).match(/\d+(?:\.\d+)?/g) || []).map(Number);
+  if (numbers.length >= 2 && /~|～|〜|부터.*까지|[-–—]/.test(label)) {
+    return rating >= numbers[0] && rating < numbers[1];
+  }
+  if (numbers.length !== 1) return false;
+  if (/이상|부터|>=|≥/.test(label)) {
+    return /초과|(^|[^<])>(?![=])/.test(label) ? rating > numbers[0] : rating >= numbers[0];
+  }
+  if (/이하|미만|<=|≤/.test(label)) {
+    return /미만|(^|[^>])<(?![=])/.test(label) ? rating < numbers[0] : rating <= numbers[0];
+  }
+  return rating === numbers[0];
+};
+
 function Family() {
-  // 카테고리 탭 (기본값: 2 - 기저귀/물티슈)
-  const [categoryTab, setCategoryTab] = useState(2);
+  const [categories, setCategories] = useState([]);
+  const [categoryTab, setCategoryTab] = useState(0);
+  const [products, setProducts] = useState([]);
+  const [filters, setFilters] = useState([]);
+  const [isLoadingCategories, setIsLoadingCategories] = useState(true);
+  const [isLoadingProducts, setIsLoadingProducts] = useState(true);
+  const [isLoadingFilters, setIsLoadingFilters] = useState(true);
+  const [categoryError, setCategoryError] = useState('');
+  const [productError, setProductError] = useState('');
+  const [filterError, setFilterError] = useState('');
+  const {loading, isLoggedIn,user} = useCustomerAuth();
 
   // PC 상품 열 개수 (기본값: 3열, 선택 가능: 3열 / 4열)
   const [columnCount, setColumnCount] = useState(3);
@@ -70,6 +96,9 @@ function Family() {
   };
 
   useEffect(() => {
+      console.log('user : ',user);
+      console.log('isLoggedIn : ',isLoggedIn);
+
     updateScrollMask();
     window.addEventListener('resize', updateScrollMask);
     return () => window.removeEventListener('resize', updateScrollMask);
@@ -118,7 +147,7 @@ function Family() {
       dragStateRef.current.moved = false;
       return;
     }
-    setCategoryTab(id);
+    setCategoryTab(Number(id));
     setSelectedFilters([]);
   };
 
@@ -128,6 +157,12 @@ function Family() {
       if (filterItem.id === 'price-range') {
         const withoutPrice = prev.filter((item) => item.id !== 'price-range');
         return [...withoutPrice, filterItem];
+      }
+
+      if (filterItem.filterType === 'RADIO') {
+        const withoutGroup = prev.filter(item => item.group !== filterItem.group);
+        const wasSelected = prev.some(item => item.id === filterItem.id);
+        return wasSelected ? withoutGroup : [...withoutGroup, filterItem];
       }
 
       const exists = prev.some((item) => item.id === filterItem.id);
@@ -149,112 +184,103 @@ function Family() {
     setIsSortOpen(false);
   };
 
-  const categories = [
-    { id: 1, name: '전체', breadcrumb: '전체' },
-    { id: 2, name: '기저귀/물티슈', breadcrumb: '기저귀/물티슈' },
-    { id: 3, name: '스킨케어/목욕/위생용품', breadcrumb: '스킨케어/목욕/위생용품' },
-    { id: 4, name: '수유/이유용품/식기', breadcrumb: '수유/이유용품/식기' },
-    { id: 5, name: '유모차/카시트/출산용품', breadcrumb: '유모차/카시트/출산용품' },
-    { id: 6, name: '매트/실내용품/가구', breadcrumb: '매트/실내용품/가구' },
-    { id: 7, name: '신생아/유아패션', breadcrumb: '신생아/유아패션' },
-    { id: 8, name: '아동/주니어패션', breadcrumb: '아동/주니어패션' },
-    { id: 9, name: '신발/가방/지갑', breadcrumb: '신발/가방/지갑' },
-    { id: 10, name: '모자/장갑/기타잡화', breadcrumb: '모자/장갑/기타잡화' },
-    { id: 11, name: '블록/작동완구', breadcrumb: '블록/작동완구' },
-    { id: 12, name: '승용/스포츠/물놀이완구', breadcrumb: '승용/스포츠/물놀이완구' },
-    { id: 13, name: '학습/교육완구', breadcrumb: '학습/교육완구' },
-    { id: 14, name: '유아장난감', breadcrumb: '유아장난감' },
-    { id: 15, name: '역할놀이/인형/피규어', breadcrumb: '역할놀이/인형/피규어' }
-  ];
-
-  const currentCategory =
-    categories.find((item) => item.id === categoryTab) || categories[0];
-
-
-  
-  // DB에서 불러온 상품 데이터
-  const [products, setProducts] = useState([]);
-
-  // 상품 목록 조회
-  const loadData = () => {
-    apiClient.get('/api/product/family')
-
-      .then(res => {
-        setProducts(res.data);
-        console.log('상품 조회 성공:', res.data);
-      })
-
-      .catch(err => {
-        console.log('상품 조회 실패:', err);
-      });
-  };
-
-  // 페이지 최초 렌더링 시 상품 조회
   useEffect(() => {
-    loadData();
+    const controller = new AbortController();
+    apiClient.get('/api/product/family/categories', { signal: controller.signal })
+      .then(({ data }) => {
+        if (!Array.isArray(data)) throw new Error('카테고리 응답 형식이 올바르지 않습니다.');
+        setCategories([{ id: 0, name: '전체', breadcrumb: '전체', parentName: '유아용품' }, ...data.map(item => ({
+          id: Number(item.id),
+          name: item.name,
+          breadcrumb: item.name,
+          parentName: item.parent_name,
+        }))]);
+        setCategoryError('');
+      })
+      .catch(error => {
+        if (controller.signal.aborted) return;
+        console.error('패밀리 카테고리 조회 실패', error);
+        setCategoryError(error.response?.data?.message || '카테고리를 불러오지 못했습니다.');
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoadingCategories(false);
+      });
+    return () => controller.abort();
   }, []);
 
+  useEffect(() => {
+    if (isLoadingCategories || categoryError) return undefined;
+    const controller = new AbortController();
+    setIsLoadingProducts(true);
+    setProductError('');
+    apiClient.get('/api/product/family', {
+      params: { categoryId: categoryTab || 0 },
+      signal: controller.signal,
+    })
+      .then(({ data }) => {
+        if (!Array.isArray(data)) throw new Error('상품 목록 응답 형식이 올바르지 않습니다.');
+        setProducts(data);
+      })
+      .catch(error => {
+        if (controller.signal.aborted) return;
+        console.error('패밀리 상품 조회 실패', error);
+        setProductError(error.response?.data?.message || '상품을 불러오지 못했습니다.');
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoadingProducts(false);
+      });
+    return () => controller.abort();
+  }, [categoryTab, isLoadingCategories, categoryError]);
 
-  // 상품 필터링
+  useEffect(() => {
+    if (isLoadingCategories || categoryError) return undefined;
+    const controller = new AbortController();
+    setIsLoadingFilters(true);
+    setFilterError('');
+    apiClient.get('/api/product/family/filters', {
+      params: { categoryId: categoryTab || 0 },
+      signal: controller.signal,
+    })
+      .then(({ data }) => {
+        if (!Array.isArray(data)) throw new Error('필터 응답 형식이 올바르지 않습니다.');
+        setFilters(data);
+      })
+      .catch(error => {
+        if (controller.signal.aborted) return;
+        console.error('패밀리 필터 조회 실패', error);
+        setFilterError(error.response?.data?.message || '필터를 불러오지 못했습니다.');
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoadingFilters(false);
+      });
+    return () => controller.abort();
+  }, [categoryTab, isLoadingCategories, categoryError]);
+
+  const currentCategory = categories.find(item => item.id === categoryTab);
+
   const filteredProducts = products.filter((item) => {
+    const priceRange = selectedFilters.find(filter => filter.id === 'price-range');
+    if (priceRange && (Number(item.price) < priceRange.min || Number(item.price) > priceRange.max)) return false;
 
-    // 선택된 필터를 종류별로 분리
-    const brands = selectedFilters.filter(
-      f => f.group === '브랜드'
-    );
+    const selectedByFilter = new Map();
+    selectedFilters
+      .filter(filter => filter.filterId)
+      .forEach(filter => {
+        if (!selectedByFilter.has(filter.filterId)) selectedByFilter.set(filter.filterId, []);
+        selectedByFilter.get(filter.filterId).push(filter);
+      });
 
-    const priceRange = selectedFilters.find(
-      f => f.group === '가격'
-    );
+    return Array.from(selectedByFilter.entries()).every(([filterId, selections]) => {
+      if (isRatingFilter(selections[0].group)) {
+        const rating = Number(item.rating) || 0;
+        return selections.some(selection => matchesRatingOption(rating, selection.label));
+      }
 
-    const stages = selectedFilters.filter(
-      f => f.group === '단계/크기'
-    );
-
-    const types = selectedFilters.filter(
-      f => f.group === '형태'
-    );
-
-    const genders = selectedFilters.filter(
-      f => f.group === '성별'
-    );
-
-    // 브랜드 조건
-    const matchBrand =
-      brands.length === 0 ||
-      brands.some(f => f.label === item.brand);
-
-    // 가격 조건
-    const matchPrice =
-      !priceRange ||
-      (
-        Number(item.price) >= priceRange.min &&
-        Number(item.price) <= priceRange.max
-      );
-
-    // 단계/크기 조건
-    const matchStage =
-      stages.length === 0 ||
-      stages.some(f => item.name.includes(f.label));
-
-    // 형태 조건
-    const matchType =
-      types.length === 0 ||
-      types.some(f => item.name.includes(f.label));
-
-    // 성별 조건
-    const matchGender =
-      genders.length === 0 ||
-      genders.some(f => item.name.includes(f.label));
-
-    // 모든 조건을 만족하는 상품만 반환
-    return (
-      matchBrand &&
-      matchPrice &&
-      matchStage &&
-      matchType &&
-      matchGender
-    );
+      return (item.filter_values || []).some(filterValue => (
+        Number(filterValue.id) === Number(filterId)
+        && selections.some(selection => Number(selection.optionId) === Number(filterValue.option_id))
+      ));
+    });
   });
 
   // 상품 정렬
@@ -290,7 +316,10 @@ function Family() {
   const handleProductClick = (id) => {
     navigate(`/sub/product_detail_baby/${id}`);
   };
-      
+
+  const handleCartAdd = (id) => {
+
+  }
   return (
     <>
       <main>
@@ -304,10 +333,10 @@ function Family() {
                   <ul className='path_list'>
                     <li className='list_item'><a href="#none" title="">패밀리</a></li>
                     <li className='list_item path_arrow'><i className='fa-solid fa-chevron-right right_arrow'></i></li>
-                    <li className='list_item'><a href="#none" title="">유아용품</a></li>
+                    <li className='list_item'><a href="#none" title="">{currentCategory?.parentName || '유아용품'}</a></li>
                     <li className='list_item path_arrow'><i className='fa-solid fa-chevron-right right_arrow'></i></li>
                     <li className='list_item on'>
-                      <a href="#none" title="">{currentCategory.breadcrumb}</a>
+                      <a href="#none" title="">{currentCategory?.breadcrumb || '전체'}</a>
                     </li>
                   </ul>
                 </div>
@@ -382,37 +411,26 @@ function Family() {
           <article className="family_wrap bottom">
 
             {/* 카테고리 탭 */}
-            <div
-              ref={tabRef}
-              onScroll={updateScrollMask}
-              className={`category_tab ${!isAtStart ? 'has-left-fade' : ''} ${
-                !isAtEnd ? 'has-right-fade' : ''
-              }`}
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUpOrLeave}
-              onMouseLeave={handleMouseUpOrLeave}
-            >
-              {categories.map((item) => (
-                <button
-                  type="button"
-                  key={item.id}
-                  className={`category_btn ${
-                    categoryTab === item.id ? 'active' : ''
-                  }`}
-                  onClick={() => handleClick(item.id)}
-                  aria-pressed={categoryTab === item.id}
-                >
+            <div ref={tabRef} onScroll={updateScrollMask} className={`category_tab ${!isAtStart ? 'has-left-fade' : ''} ${ !isAtEnd ? 'has-right-fade' : ''}`} onMouseDown={handleMouseDown} onMouseMove={handleMouseMove} onMouseUp={handleMouseUpOrLeave} onMouseLeave={handleMouseUpOrLeave}>
+              {isLoadingCategories ? (
+                <p className="category_tab_message">카테고리를 불러오는 중입니다.</p>
+              ) : categoryError ? (
+                <p className="category_tab_message">{categoryError}</p>
+              ) : (
+                categories.map((item) => (
+                <button type="button" key={item.id} className={`category_btn ${categoryTab === item.id ? 'active' : ''}`} onClick={() => handleClick(item.id)} aria-pressed={categoryTab === item.id}>
                   {item.name}
                 </button>
-              ))}
+                ))
+              )}
             </div>
 
             <div className="bottom_main">
               {/* 공통 - 필터 */}
               <ProductFilter
-                category="family"
-                categoryTab={categoryTab}
+                filters={filters}
+                isLoading={isLoadingFilters}
+                error={filterError}
                 selectedFilters={selectedFilters}
                 onToggleFilter={handleToggleFilter}
               />
@@ -425,11 +443,7 @@ function Family() {
                       {selectedFilters.map((item) => (
                         <span key={item.id} className="selected_filter_chip">
                           {item.label}
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveFilter(item.id)}
-                            aria-label={`${item.label} 해제`}
-                          >
+                          <button type="button" onClick={() => handleRemoveFilter(item.id)} aria-label={`${item.label} 해제`}>
                             ×
                           </button>
                         </span>
@@ -497,40 +511,56 @@ function Family() {
                 {/* 카테고리별 컨텐츠 */}
                 <div className="category_content">
 
-                  {/* 1. 전체 */}
-                  {categoryTab === 1 && (
-                    <div className="category_all">
-                      <p>전체</p>
+                <div className="category_diaper">
+                  {isLoadingProducts ? (
+                    <div className="product_list_state" role="status">
+                      <span className="product_list_state_icon" aria-hidden="true">…</span>
+                      <p>상품을 불러오는 중입니다.</p>
                     </div>
-                  )}
-
-                          {/* 2. 기저귀/물티슈 */}
-                  {categoryTab === 2 && (
-                    <div className="category_diaper">
+                  ) : productError ? (
+                    <div className="product_list_state" role="alert">
+                      <span className="product_list_state_icon" aria-hidden="true">!</span>
+                      <p>{productError}</p>
+                    </div>
+                  ) : sortedProducts.length === 0 ? (
+                    <div className="product_list_state" role="status">
+                      <span className="product_list_state_icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" focusable="false">
+                          <path d="M8 17h32l-3 23H11L8 17Z" />
+                          <path d="m17 17 7-10 7 10M17 25v8m7-8v8m7-8v8" />
+                        </svg>
+                      </span>
+                      <h3>{selectedFilters.length ? '조건에 맞는 상품이 없습니다.' : '등록된 상품이 없습니다.'}</h3>
+                      <p>
+                        {selectedFilters.length
+                          ? '선택한 필터를 변경하거나 해제해 보세요.'
+                          : '이 카테고리에는 아직 판매 중인 상품이 없습니다.'}
+                      </p>
+                      {selectedFilters.length > 0 && (
+                        <button type="button" onClick={() => setSelectedFilters([])}>
+                          필터 초기화
+                        </button>
+                      )}
+                    </div>
+                  ) : (
                       <ul className={`product_list column${columnCount}`}>
                         {sortedProducts.map((item) => (
                           <li key={item.id} className="product_list_item">
-
                             {/* 상품 이미지 영역 */}
                             <div className="img_box">
-
                               {Number(item.rocket_delivery) === 1 && (
                                 <span className="rocket_badge">
                                   <img src={rocket} alt="로켓배송" />
                                 </span>
                               )}
 
-                              <button
-                                type="button"
-                                className="cart_btn"
-                                aria-label="장바구니 담기"
-                              >
+                              <button type="button" className="cart_btn" aria-label="장바구니 담기" onClick={()=> handleCartAdd(item.id)} >
                                 <img src={cart} alt="장바구니 담기" />
                               </button>
 
                               {/* 상품 썸네일 */}
                               <img
-                                src={`${process.env.PUBLIC_URL}/images/product_list/${item.image}`}
+                                src={item.image}
                                 alt={item.name}
                                 onClick={() => handleProductClick(item.id)}
                               />
@@ -596,19 +626,16 @@ function Family() {
                                     <span className="price_won">원</span>
                                   </strong>
                                 </div>
-
                               </div>
-
                             </div>
                           </li>
                         ))}
                       </ul>
-                    </div>
                   )}
                 </div>
               </div>
             </div>
-
+          </div>
           </article>
         </section>
       </main>
@@ -617,4 +644,3 @@ function Family() {
 }
 
 export default Family;
-

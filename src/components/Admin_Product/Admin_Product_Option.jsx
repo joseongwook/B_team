@@ -4,7 +4,7 @@ import { faSearch } from '@fortawesome/free-solid-svg-icons';
 import ProductSelectTable from '../Common/ProductSelectTable';
 import apiClient from '../../apiClient';
 
-function AdminProductOption({ onClose, onSave, existingOptions = [] }) {
+function AdminProductOption({ onClose, onSave, existingOptions = [], currentProductId = null }) {
     const [optionType, setOptionType] = useState('DIRECT');
     const [options, setOptions] = useState(existingOptions);
     const [search, setSearch] = useState('');
@@ -54,7 +54,9 @@ function AdminProductOption({ onClose, onSave, existingOptions = [] }) {
                     throw new Error('상품 목록 응답 형식이 올바르지 않습니다.');
                 }
 
-                const loadedProducts = response.data.ListData.map((product) => ({
+                const loadedProducts = response.data.ListData
+                    .filter((product) => Number(product.p_id) !== Number(currentProductId))
+                    .map((product) => ({
                     product_id: product.p_id,
                     product_name: product.p_name,
                     brand_name: product.brand_name,
@@ -85,7 +87,7 @@ function AdminProductOption({ onClose, onSave, existingOptions = [] }) {
             window.clearTimeout(timeoutId);
             controller.abort();
         };
-    }, [currentPage, search]);
+    }, [currentPage, currentProductId, search]);
 
     const addDirectOption = () => {
         const name = optionName.trim();

@@ -24,6 +24,16 @@
     box-sizing: border-box;
     line-height: 52px;
   }
+  select {
+    width: 480px;
+    height: 52px;
+    border: 1px solid $colorGr;
+    border-radius: 4px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    background-color: $colorWh;
+    font: inherit;
+  }
   input[type=datetime-local]{
     margin-top: 5px;
     width: 210px;
@@ -35,6 +45,31 @@
     line-height: 52px;
   }
 }
+
+.submit_error {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid #e5a3a3;
+  border-radius: 4px;
+  background: #fff5f5;
+  color: #8b1e1e;
+
+  strong {
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  p {
+    margin: 4px 0 0;
+    line-height: 1.5;
+  }
+}
+
+.submit_message {
+  margin-top: 12px;
+  color: #256b36;
+}
+
 .AdminProductNotice {
   box-sizing: border-box;
 
@@ -314,8 +349,10 @@
             }
 
             input[type=text],
-            input[type=number] {
+            input[type=number],
+            select {
               margin-top: 0;
+              width: 100%;
             }
           }
         }

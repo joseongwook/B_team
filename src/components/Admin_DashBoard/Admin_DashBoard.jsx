@@ -12,6 +12,10 @@ function AdminDashBoard() {
     const [hiddenCount, setHiddenCount] = useState([]);
     const [productCount, setProductCount] = useState(0);
 
+    const getStatusCount = statusId => (
+        Number(orderCount.find(item => Number(item.p_status) === statusId)?.count) || 0
+    );
+
     useEffect(() => {
         apiClient.get('/api/adminDashBoard/getData')
             .then(res => {
@@ -19,8 +23,6 @@ function AdminDashBoard() {
                 setProductCount(res.data.productCount);
                 setHiddenCount(res.data.hiddenCount);
                 setOrderCount(res.data.orderCount);
-
-                console.log(res.data);
             })
             .catch(err => console.log(err));
     }, []);
@@ -41,15 +43,15 @@ function AdminDashBoard() {
                         <ul>
                             <li>
                                 <span className="admin_board_content_left">품절 상품 확인</span>
-                                <span className="admin_board_content_right">{orderCount[2]?.count ?? 0}건</span>
+                                <span className="admin_board_content_right">{getStatusCount(3)}건</span>
                             </li>
                             <li>
                                 <span className="admin_board_content_left">재고 부족 상품 관리</span>
                                 <span className="admin_board_content_right">{lowStock?.length ?? 0}건</span>
                             </li>
                             <li>
-                                <span className="admin_board_content_left">승인 상품 검토</span>
-                                <span className="admin_board_content_right">{orderCount[0]?.count ?? 0}건</span>
+                                <span className="admin_board_content_left">작성중 상품 확인</span>
+                                <span className="admin_board_content_right">{getStatusCount(1)}건</span>
                             </li>
                         </ul>
                     </div>
@@ -65,21 +67,21 @@ function AdminDashBoard() {
                         </li>
                         <li>
                             <div className="admin_board_status_title">
-                                <span className="admin_board_status_square yellow"/><span className="admin_board_status_text">판매중</span>
+                                <span className="admin_board_status_square green"/><span className="admin_board_status_text">판매중</span>
                             </div>
-                            <p className="admin_board_status_count">{orderCount[2]?.count ?? 0}개</p>
+                            <p className="admin_board_status_count">{getStatusCount(2)}개</p>
                         </li>
                         <li>
                             <div className="admin_board_status_title">
-                                <span className="admin_board_status_square red"/><span className="admin_board_status_text">판매중지</span>
+                                <span className="admin_board_status_square red"/><span className="admin_board_status_text">품절</span>
                             </div>
-                            <p className="admin_board_status_count">{orderCount[3]?.count ?? 0}개</p>
+                            <p className="admin_board_status_count">{getStatusCount(3)}개</p>
                         </li>
                         <li>
                             <div className="admin_board_status_title">
-                                <span className="admin_board_status_square gray"/><span className="admin_board_status_text">판매거절</span>
+                                <span className="admin_board_status_square yellow"/><span className="admin_board_status_text">판매중지</span>
                             </div>
-                            <p className="admin_board_status_count">{orderCount[4]?.count ?? 0}개</p>
+                            <p className="admin_board_status_count">{getStatusCount(4)}개</p>
                         </li>
                     </ul>
                 </div>
@@ -89,13 +91,13 @@ function AdminDashBoard() {
                         <p>상태를 선택하면 해당 상품 목록으로 이동합니다.</p>
                         <ul>
                             <li>
-                                <p className="admin_board_content_management_status">정상</p>
-                                <span className="admin_board_content_management_count">{orderCount[1]?.count ?? 0}개</span>
+                                <p className="admin_board_content_management_status">판매중</p>
+                                <span className="admin_board_content_management_count">{getStatusCount(2)}개</span>
                                 <Link className="admin_board_management_link" to="/admin/product-list">목록보기</Link>
                             </li>
                             <li>
                                 <p className="admin_board_content_management_status">품절</p>
-                                <span className="admin_board_content_management_count">{orderCount[2]?.count ?? 0}개</span>
+                                <span className="admin_board_content_management_count">{getStatusCount(3)}개</span>
                                 <Link className="admin_board_management_link" to="/admin/product-list">목록보기</Link>
                             </li>
                             <li><p className="admin_board_content_management_status">재고부족</p>

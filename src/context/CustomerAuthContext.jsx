@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router';
-import { fetchSession } from './sessionAuth';
+import { clearAuthToken, fetchCurrentUser } from './jwtAuth';
 
 const CustomerAuthContext = createContext(null);
 
@@ -13,21 +13,22 @@ export function CustomerAuthProvider({ children }) {
         error: null,
     });
 
-    const refreshSession = useCallback(async () => {
+    const refreshAuth = useCallback(async () => {
         setAuth((current) => ({ ...current, loading: true, error: null }));
 
         try {
-            const session = await fetchSession();
+            const currentAuth = await fetchCurrentUser();
             setAuth({
                 loading: false,
-                isLoggedIn: session.isLoggedIn,
-                adminYn: session.isLoggedIn ? session.adminYn : false,
-                user: session.isLoggedIn ? session.user : null,
+                isLoggedIn: currentAuth.isLoggedIn,
+                adminYn: currentAuth.isLoggedIn ? currentAuth.adminYn : false,
+                user: currentAuth.isLoggedIn ? currentAuth.user : null,
                 error: null,
             });
-            return session.isLoggedIn;
+            return currentAuth.isLoggedIn;
         } catch (error) {
             const status = error.response?.status;
+            if (status === 401 || status === 403) clearAuthToken();
             setAuth({
                 loading: false,
                 isLoggedIn: false,
@@ -39,12 +40,17 @@ export function CustomerAuthProvider({ children }) {
         }
     }, []);
 
+    const logout = useCallback(() => {
+        clearAuthToken();
+        setAuth({ loading: false, isLoggedIn: false, adminYn: false, user: null, error: null });
+    }, []);
+
     useEffect(() => {
-        refreshSession();
-    }, [refreshSession]);
+        refreshAuth();
+    }, [refreshAuth]);
 
     return (
-        <CustomerAuthContext.Provider value={{ ...auth, refreshSession }}>
+        <CustomerAuthContext.Provider value={{ ...auth, refreshAuth, logout }}>
             {children}
         </CustomerAuthContext.Provider>
     );
@@ -63,7 +69,7 @@ export function RequireCustomerAuth() {
         return (
             <div role="alert">
                 로그인 상태를 확인하지 못했습니다.
-                <button type="button" onClick={auth.refreshSession}>다시 시도</button>
+                <button type="button" onClick={auth.refreshAuth}>다시 시도</button>
             </div>
         );
     }

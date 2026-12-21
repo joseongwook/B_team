@@ -12,24 +12,6 @@ import AdminProductOption from "./Admin_Product_Option";
 import apiClient from "../../apiClient";
 import { useNavigate, useParams } from "react-router";
 
-const CATEGORY_FILTERS = {
-    패션: ["소재", "색상", "사이즈","성별"],
-    리빙: ["소재", "색상", "크기/규격"],
-    식품: ["원산지", "보관방법", "중량 (kg)"],
-    디지털: ["모델명", "색상"],
-    모빌리티: ["적용 차종/모델", "규격"],
-    취미: ["소재", "색상", "규격"],
-    패밀리: ["대상 연령", "소재", "크기"],
-};
-
-const getCategoryFilterFields = (leafCategory, rootCategory) => {
-    if (leafCategory.category_name === "과일") {
-        return ["원산지", "당도 (°Bx)", "중량 (kg)", "크기/규격"];
-    }
-
-    return CATEGORY_FILTERS[rootCategory.category_name] || ["브랜드", "소재", "색상"];
-};
-
 const parsePrice = value => {
     const price = Number(value.replace(/,/g, "").trim());
     return Number.isFinite(price) ? price : 0;
@@ -38,6 +20,57 @@ const parsePrice = value => {
 const calculateDiscount = (originalPrice, sellingPrice) => (
     originalPrice > 0 && sellingPrice > 0 ? Math.round((1 - sellingPrice / originalPrice) * 100) : 0
 );
+
+const isRatingFilter = filterName => filterName.includes("평점");
+const isDiscountFilter = filterName => filterName.includes("할인율") || filterName.includes("할인률");
+
+const getNumericOption = (options, value) => {
+    const numericValue = Number(value);
+    if (!Number.isFinite(numericValue)) return "";
+
+    const parsedOptions = options.map(option => {
+        const label = option.option_name;
+        const numbers = (label.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+        const isRange = /~|～|〜|부터.*까지|[-–—]/.test(label) && numbers.length >= 2;
+        return { label, numbers, isRange };
+    });
+
+    const range = parsedOptions.find(option => (
+        option.isRange
+        && numericValue >= option.numbers[0]
+        && numericValue < option.numbers[1]
+    ));
+    if (range) return range.label;
+
+    const exact = parsedOptions.find(option => (
+        !option.isRange
+        && option.numbers.length === 1
+        && numericValue === option.numbers[0]
+    ));
+    if (exact) return exact.label;
+
+    const lowerBounds = parsedOptions.filter(option => (
+        !option.isRange
+        && option.numbers.length === 1
+        && /이상|초과|부터|>=|≥/.test(option.label)
+        && (option.label.includes("초과") || /(^|[^<])>(?![=])/.test(option.label)
+            ? numericValue > option.numbers[0]
+            : numericValue >= option.numbers[0])
+    )).sort((left, right) => right.numbers[0] - left.numbers[0]);
+    if (lowerBounds.length) return lowerBounds[0].label;
+
+    const upperBounds = parsedOptions.filter(option => (
+        !option.isRange
+        && option.numbers.length === 1
+        && /이하|미만|<=|≤/.test(option.label)
+        && (option.label.includes("미만") || /(^|[^>])<(?![=])/.test(option.label)
+            ? numericValue < option.numbers[0]
+            : numericValue <= option.numbers[0])
+    )).sort((left, right) => left.numbers[0] - right.numbers[0]);
+    if (upperBounds.length) return upperBounds[0].label;
+
+    return "";
+};
 
 const toDateTimeLocal = (value) => {
     if (!value) return "";
@@ -51,6 +84,9 @@ function AdminProductRegist() {
     const navigate = useNavigate();
     const isEditMode = Boolean(productId);
     const [categories, setCategories] = useState([]);
+    const [categoryFilterData, setCategoryFilterData] = useState({ categoryId: null, fields: [] });
+    const [isLoadingCategoryFilters, setIsLoadingCategoryFilters] = useState(false);
+    const [categoryFilterLoadError, setCategoryFilterLoadError] = useState("");
     const [isLoadingCategories, setIsLoadingCategories] = useState(true);
     const [categoryLoadError, setCategoryLoadError] = useState("");
     const [categoryReloadKey, setCategoryReloadKey] = useState(0);
@@ -77,6 +113,7 @@ function AdminProductRegist() {
     const [statusCode, setStatusCode] = useState("ON_SALE");
     const [viewYn, setViewYn] = useState("Y");
     const [submitMessage, setSubmitMessage] = useState("");
+    const [submitError, setSubmitError] = useState(null);
     const [productLoadError, setProductLoadError] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -84,10 +121,21 @@ function AdminProductRegist() {
     const [sellingPrice, setSellingPrice] = useState("");
     const [normalSellingPrice, setNormalSellingPrice] = useState("");
     const [flashSellingPrice, setFlashSellingPrice] = useState("");
+    const [averageRating, setAverageRating] = useState(0);
+    const [reviewCount, setReviewCount] = useState(0);
 
     const sellingDiscount = calculateDiscount(parsePrice(originalPrice), parsePrice(sellingPrice));
     const normalSellingDiscount = calculateDiscount(parsePrice(originalPrice), parsePrice(normalSellingPrice));
     const flashSellingDiscount = calculateDiscount(parsePrice(originalPrice), parsePrice(flashSellingPrice));
+    const currentSellingPrice = isFlashSaleActive && flashSellingPrice !== ""
+        ? flashSellingPrice
+        : isNormalSaleActive && normalSellingPrice !== ""
+            ? normalSellingPrice
+            : sellingPrice;
+    const currentSellingDiscount = calculateDiscount(
+        parsePrice(originalPrice),
+        parsePrice(currentSellingPrice)
+    );
 
     const [thumnailImage, setThumnailImage] = useState(null);
     const [thumbnailPreview, setThumbnailPreview] = useState("");
@@ -149,6 +197,8 @@ function AdminProductRegist() {
                 setOriginalPrice(product.p_original_price == null ? "" : String(product.p_original_price));
                 setSellingPrice(product.p_price == null ? "" : String(product.p_price));
                 setStockQty(product.stock_qty == null ? "" : String(product.stock_qty));
+                setAverageRating(Number(product.average_rating) || 0);
+                setReviewCount(Number(product.review_count) || 0);
                 setShippingAddress(product.p_address || "");
                 setReturnAddress(product.return_address || "");
                 setIsActive(product.rocket_growth_yn === "Y");
@@ -181,6 +231,7 @@ function AdminProductRegist() {
                 setProductOptions([
                     ...options.map((option) => ({
                         id: `direct-${option.o_id}`,
+                        optionId: option.o_id,
                         type: "DIRECT",
                         optionName: option.o_name,
                         skuCode: option.sku_code,
@@ -207,7 +258,8 @@ function AdminProductRegist() {
                     const values = {};
                     filters.forEach((filter) => {
                         const fieldKey = `${leaf.category_id}_${filter.f_name}`;
-                        values[fieldKey] = filter.numeric_value ?? filter.f_option ?? "";
+                        const value = filter.numeric_value ?? filter.f_option ?? "";
+                        values[fieldKey] = value;
                     });
                     setCategoryFilterValues(values);
                 }
@@ -246,15 +298,57 @@ function AdminProductRegist() {
     const selectedLeafCategory = category.length === 3
         ? categories.find(item => item.category_id === Number(category[2]))
         : null;
-    const selectedMiddleCategory = selectedLeafCategory
-        ? categories.find(item => item.category_id === Number(selectedLeafCategory.high_category))
-        : null;
-    const selectedRootCategory = selectedMiddleCategory
-        ? categories.find(item => item.category_id === Number(selectedMiddleCategory.high_category))
-        : null;
-    const categoryFilterFields = selectedLeafCategory && selectedRootCategory
-        ? getCategoryFilterFields(selectedLeafCategory, selectedRootCategory)
+    const selectedLeafCategoryId = selectedLeafCategory?.category_id;
+    const categoryFilterFields = selectedLeafCategory
+        && categoryFilterData.categoryId === selectedLeafCategoryId
+        ? categoryFilterData.fields
         : [];
+    const getCategoryFilterValue = filter => {
+        if (isRatingFilter(filter.filter_name)) {
+            const rating = reviewCount > 0 ? averageRating : 0;
+            return getNumericOption(filter.options, rating);
+        }
+        if (isDiscountFilter(filter.filter_name)) {
+            return getNumericOption(filter.options, currentSellingDiscount);
+        }
+        return categoryFilterValues[`${selectedLeafCategoryId}_${filter.filter_name}`] ?? "";
+    };
+
+    useEffect(() => {
+        if (!selectedLeafCategoryId) {
+            setCategoryFilterData({ categoryId: null, fields: [] });
+            setCategoryFilterLoadError("");
+            setIsLoadingCategoryFilters(false);
+            return undefined;
+        }
+
+        const controller = new AbortController();
+        const categoryId = selectedLeafCategoryId;
+        setCategoryFilterLoadError("");
+        setIsLoadingCategoryFilters(true);
+
+        apiClient.get(`/api/adminProduct/filters/${categoryId}`, { signal: controller.signal })
+            .then(({ data }) => {
+                if (!Array.isArray(data)) {
+                    throw new Error("카테고리 필터 응답 형식이 올바르지 않습니다.");
+                }
+                setCategoryFilterData({
+                    categoryId,
+                    fields: data,
+                });
+            })
+            .catch(error => {
+                if (controller.signal.aborted) return;
+                console.error("카테고리 필터 조회 실패", error);
+                setCategoryFilterLoadError(error.response?.data?.message || "카테고리 필터를 불러오지 못했습니다.");
+            })
+            .finally(() => {
+                if (!controller.signal.aborted) setIsLoadingCategoryFilters(false);
+            });
+
+        return () => controller.abort();
+    }, [selectedLeafCategoryId]);
+
     const deleteSelectedOptions = () => {
         setProductOptions((current) => {
             const removedDefault = current.some((option) => (
@@ -273,16 +367,31 @@ function AdminProductRegist() {
         setSelectedOptionIds([]);
     };
 
+    const showSubmitError = (reason) => {
+        setSubmitMessage("");
+        setSubmitError(reason);
+        window.alert(`${reason.title}\n원인: ${reason.cause}\n조치: ${reason.action}`);
+    };
+
     const submitProduct = async (saveMode) => {
         if (isSubmitting) return;
+        if (selectedLeafCategory && (isLoadingCategoryFilters || categoryFilterLoadError)) {
+            showSubmitError({
+                title: "상품을 저장할 수 없습니다.",
+                cause: categoryFilterLoadError || "카테고리 필터를 아직 불러오지 못했습니다.",
+                action: "필터 조회가 완료된 뒤 다시 저장해 주세요.",
+            });
+            return;
+        }
         setIsSubmitting(true);
         setSubmitMessage("");
+        setSubmitError(null);
 
         const filters = selectedLeafCategory
-            ? categoryFilterFields.map((field) => ({
-                name: field,
-                value: categoryFilterValues[`${selectedLeafCategory.category_id}_${field}`] ?? "",
-                filterType: field.includes("당도") || field.includes("중량") ? "number" : "text",
+            ? categoryFilterFields.map((filter) => ({
+                name: filter.filter_name,
+                value: getCategoryFilterValue(filter),
+                filterType: filter.filter_type,
             }))
             : [];
 
@@ -354,7 +463,17 @@ function AdminProductRegist() {
                 });
             setSubmitMessage(response.data.message);
         } catch (error) {
-            setSubmitMessage(error.response?.data?.message || "상품을 저장하지 못했습니다.");
+            const responseError = error.response?.data?.error;
+            const reason = responseError || {
+                title: error.response ? "상품 저장 요청이 거부되었습니다." : "서버에 연결할 수 없습니다.",
+                cause: error.response?.data?.message
+                    || error.message
+                    || "저장 요청 중 알 수 없는 오류가 발생했습니다.",
+                action: error.response
+                    ? "입력값과 선택된 항목을 확인한 뒤 다시 시도해 주세요."
+                    : "백엔드 서버 실행 상태와 네트워크 연결을 확인해 주세요.",
+            };
+            showSubmitError(reason);
         } finally {
             setIsSubmitting(false);
         }
@@ -388,6 +507,7 @@ function AdminProductRegist() {
             {adminoption && (
                 <AdminProductOption
                     existingOptions={productOptions}
+                    currentProductId={productId}
                     onClose={() => setAdminoption(false)}
                     onSave={(options) => {
                         setProductOptions(options);
@@ -572,18 +692,53 @@ function AdminProductRegist() {
                                 <div className="form-group2">
                                 {!selectedLeafCategory ? (
                                     <p className="categoryFilter_empty">3단계 카테고리를 선택하면 입력 항목이 표시됩니다.</p>
+                                ) : categoryFilterLoadError ? (
+                                    <p className="categoryFilter_empty">{categoryFilterLoadError}</p>
+                                ) : isLoadingCategoryFilters ? (
+                                    <p className="categoryFilter_empty">카테고리 필터를 불러오는 중입니다.</p>
                                 ) : (
                                     <>
                                         <div className="categoryFilter_fields">
-                                            {categoryFilterFields.map(field => {
-                                                const fieldKey = `${selectedLeafCategory.category_id}_${field}`;
-                                                const inputType = field.includes("당도") || field.includes("중량")
-                                                    ? "number"
-                                                    : "text";
+                                            {categoryFilterFields.map(filter => {
+                                                const fieldKey = `${selectedLeafCategory.category_id}_${filter.filter_name}`;
+                                                const value = getCategoryFilterValue(filter);
+                                                const isAutomaticFilter = isRatingFilter(filter.filter_name)
+                                                    || isDiscountFilter(filter.filter_name);
+                                                const isBrandFilter = ["브랜드", "브랜드명"].includes(filter.filter_name);
                                                 return (
                                                     <div className="categoryFilter_field" key={fieldKey}>
-                                                        <label htmlFor={`categoryFilter_${fieldKey}`}>{field}</label>
-                                                        <input id={`categoryFilter_${fieldKey}`} name={`categoryFilter_${fieldKey}`} type={inputType} min={inputType === "number" ? "0" : undefined} step={field.includes("당도") ? "0.1" : "any"} placeholder={`${field} 입력`} value={categoryFilterValues[fieldKey] ?? ""} onChange={event => setCategoryFilterValues(current => ({...current, [fieldKey]: event.target.value,}))}/>
+                                                        <label htmlFor={`categoryFilter_${fieldKey}`}>{filter.filter_name}</label>
+                                                        {isAutomaticFilter ? (
+                                                            <select
+                                                                id={`categoryFilter_${fieldKey}`}
+                                                                name={`categoryFilter_${fieldKey}`}
+                                                                value={value}
+                                                                disabled
+                                                            >
+                                                                <option value="">해당 옵션 없음</option>
+                                                                {filter.options.map(option => (
+                                                                    <option key={option.option_id} value={option.option_name}>{option.option_name}</option>
+                                                                ))}
+                                                            </select>
+                                                        ) : isBrandFilter ? (
+                                                            <input id={`categoryFilter_${fieldKey}`} name={`categoryFilter_${fieldKey}`} type="text" value={brandName} placeholder="기본정보에서 브랜드를 입력하세요." readOnly/>
+                                                        ) : filter.filter_type === "RANGE" ? (
+                                                            <input id={`categoryFilter_${fieldKey}`} name={`categoryFilter_${fieldKey}`} type="number" min="0" step="any" placeholder={`${filter.filter_name} 입력`} value={value} onChange={event => setCategoryFilterValues(current => ({ ...current, [fieldKey]: event.target.value }))}/>
+                                                        ) : filter.filter_type === "RADIO" || filter.filter_type === "CHECKBOX" ? (
+                                                            <select
+                                                                id={`categoryFilter_${fieldKey}`}
+                                                                name={`categoryFilter_${fieldKey}`}
+                                                                value={value}
+                                                                onChange={event => setCategoryFilterValues(current => ({ ...current, [fieldKey]: event.target.value }))}
+                                                            >
+                                                                <option value="">선택하세요</option>
+                                                                {filter.options.map(option => (
+                                                                    <option key={option.option_id} value={option.option_name}>{option.option_name}</option>
+                                                                ))}
+                                                            </select>
+                                                        ) : (
+                                                            <input id={`categoryFilter_${fieldKey}`} name={`categoryFilter_${fieldKey}`} type="text" placeholder={`${filter.filter_name} 입력`} value={value} onChange={event => setCategoryFilterValues(current => ({ ...current, [fieldKey]: event.target.value }))}/>
+                                                        )}
                                                     </div>
                                                 );
                                             })}
@@ -660,7 +815,14 @@ function AdminProductRegist() {
                                     <input type="button" value={isSubmitting ? "저장 중..." : "임시저장"} className="Confirmation_item_btn_save" onClick={() => submitProduct("DRAFT")} disabled={isSubmitting}/>
                                     <input type="button" value={isSubmitting ? "저장 중..." : (isEditMode ? "상품수정" : "상품등록")} className="Confirmation_item_btn_regist" onClick={() => submitProduct("REGISTER")} disabled={isSubmitting}/>
                                 </div>
-                                {submitMessage && <p className="submit_message">{submitMessage}</p>}
+                                {submitError && (
+                                    <div className="submit_error" role="alert">
+                                        <strong>{submitError.title}</strong>
+                                        <p><b>원인:</b> {submitError.cause}</p>
+                                        <p><b>조치:</b> {submitError.action}</p>
+                                    </div>
+                                )}
+                                {submitMessage && <p className="submit_message" role="status">{submitMessage}</p>}
                             </div>
                         </article>
                     </div>
