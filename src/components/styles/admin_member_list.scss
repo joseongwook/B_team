@@ -2,6 +2,19 @@
 
 /* 변수 선언 */
 @use '../../assets/styles/variables' as *;
+.member_load_error,
+.status_error {
+  color: #c62828;
+  font-size: 14px;
+  font-weight: $fw600;
+  margin: 8px 0;
+}
+.admin_member_clickable_row {
+  cursor: pointer;
+  &:hover {
+    background-color: $colorPm;
+  }
+}
 .admin_member_wrap{
   width:100%;
   margin-bottom: 15px;

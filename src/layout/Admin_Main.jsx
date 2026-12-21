@@ -38,6 +38,7 @@ function Admin_Main() {
                 <Route path="product-detail/:p_id" element={<AdminProductDetail/>} />
                 <Route path="member-list" element={<AdminMemberList/>} />
                 <Route path="member-detail" element={<AdminMemberDetail/>} />
+                <Route path="member-detail/:m_id" element={<AdminMemberDetail/>} />
             </Route>
             <Route path="/" element={<AdminLogin/>} />
             <Route path="*" element={<Notfound />} />
