@@ -3,11 +3,6 @@ import '../styles/detail_family.css';
 import { useParams } from 'react-router';
 import apiClient from '../../apiClient';
 
-import img01 from '../../assets/images/product_detail_family01.jpg';
-import img02 from '../../assets/images/product_detail_family02.jpg';
-import img03 from '../../assets/images/product_detail_family03.jpg';
-import img04 from '../../assets/images/product_detail_family04.jpg';
-import img05 from '../../assets/images/product_detail_family05.jpg';
 import detail from '../../assets/images/product_detail_family.svg';
 import rocket from '../../assets/images/rocket.svg';
 import recommend_A from '../../assets/images/product_detail_family_A.jpg';
@@ -74,6 +69,9 @@ const [isDetailOpen, setIsDetailOpen] = useState(false);
 
     };
 
+    // DB에서 받아온 이미지 목록
+
+
     // 스크롤 이벤트 등록
     window.addEventListener('scroll', handleScroll);
 
@@ -87,17 +85,11 @@ const [isDetailOpen, setIsDetailOpen] = useState(false);
 
   }, []);
 
-  // 상품 이미지 배열
-  const productImages = [
-    img01,
-    img02,
-    img03,
-    img04,
-    img05
-  ];
 
   // 현재 선택된 이미지 번호
   const [selectedImg, setSelectedImg] = useState(0);
+
+  
 
   // 후기 키워드 목록
   const reviewKeywords = [
@@ -172,12 +164,11 @@ const [isDetailOpen, setIsDetailOpen] = useState(false);
     setSelectedOption(item);
   };
 
+    // URL에서 상품 ID 가져오기
   const { id } = useParams();
 
   // 상품 상세 정보 저장
   const [product, setProduct] = useState(null);
-
-  console.log('선택한 상품 ID :', id);
 
   // 상품 상세 정보 조회
   useEffect(() => {
@@ -187,7 +178,6 @@ const [isDetailOpen, setIsDetailOpen] = useState(false);
 
       .then(res => {
         setProduct(res.data);
-        console.log('상품 상세 조회 성공:', res.data);
       })
 
       .catch(err => {
@@ -196,9 +186,43 @@ const [isDetailOpen, setIsDetailOpen] = useState(false);
 
   }, [id]);
 
+
+  // DB에서 받아온 이미지 목록
+  const images = product?.images ?? [];
+
+  // 상세 설명 이미지 추출
+  const detailImages = images.filter(
+    item => item.image_type === 'DETAIL'
+  );
+
+  // 대표 이미지 및 추가 이미지 추출
+  const galleryImages = images.filter(
+    item => item.image_type === 'MAIN'
+        || item.image_type === 'SUB'
+  );
+
+  // 목록 썸네일 이미지 추출
+  const thumbImages = images.filter(
+    item => item.image_type === 'THUMB'
+  );
+
+  // 갤러리 이미지가 없으면 목록 썸네일 사용
+  const productImages = (
+    galleryImages.length > 0
+      ? galleryImages
+      : thumbImages
+  ).map(item => `${process.env.PUBLIC_URL || ''}${item.img_path}`);
+
+  // 상품이 변경되면 첫 번째 이미지 선택
+  useEffect(() => {
+    setSelectedImg(0);
+  }, [id]);
+
+
+  // 상품 정보 로딩 처리
   if (id && !product) {
-  return <p>상품 정보를 불러오는 중입니다...</p>;
-}
+    return <p>상품 정보를 불러오는 중입니다...</p>;
+  }
 
   return (
     <>
@@ -213,11 +237,15 @@ const [isDetailOpen, setIsDetailOpen] = useState(false);
 
               {/* 메인 이미지 */}
               <div className="main_img">
-                <img
-                  src={productImages[selectedImg]}
-                  alt={`노브랜드 아기 기저귀 ${selectedImg + 1}`}
-                  className={selectedImg === 0 ? 'first_img' : ''}
-                />
+                {productImages.length > 0 ? (
+                  <img
+                    src={productImages[selectedImg] ?? productImages[0]}
+                    alt={`${product?.name ?? '상품'} 이미지`}
+                    className={selectedImg === 0 ? 'first_img' : ''}
+                  />
+                ) : (
+                  <p>등록된 상품 이미지가 없습니다.</p>
+                )}
               </div>
 
               {/* 하단 썸네일 이미지 */}
@@ -292,10 +320,18 @@ const [isDetailOpen, setIsDetailOpen] = useState(false);
                 id="product-detail-image"
                 className={`detail_img_wrap ${isDetailOpen ? 'open' : ''}`}
               >
-                <img
-                  src={detail}
-                  alt="노브랜드 아기 기저귀 상세"
-                />
+                {/* 상품 상세 설명 이미지 */}
+                {detailImages.length > 0 ? (
+                  detailImages.map(item => (
+                    <img
+                      key={item.img_id}
+                      src={`${process.env.PUBLIC_URL || ''}${item.img_path}`}
+                      alt="상품 상세 설명"
+                    />
+                  ))
+                ) : (
+                  <p>상품 상세 정보 준비 중입니다.</p>
+                )}
               </div>
 
               {/* 상세 정보 열기 / 닫기 버튼 */}
