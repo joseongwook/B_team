@@ -1,0 +1,31 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
+import logoImg from '../assets/images/logo.svg';
+import MobileUser from '../assets/images/m_user_icon.svg';
+import MobileBussiness from '../assets/images/m_bussiness_icon.svg';
+import MobileSearch from '../assets/images/m_search_icon.svg';
+
+function Mobile_Header() {
+  return (
+    <header className='pc_hidden display_show_999'>
+      <div className='m_header_wrap'>
+        <div className="m_logo_area">
+          <h1>
+            <Link to='/'>
+              <img src={logoImg} alt="사이트로고" />
+            </Link>
+          </h1>
+        </div>
+        <nav className="m_lnb_area">
+          <ul className="m_lnb_list">
+            <li><Link to='/login'><img src={MobileUser} alt='로그인/회원가입'/></Link></li>
+            <li><Link to='/business'><img src={MobileBussiness} alt='판매자 가입'/></Link></li>
+            <li><Link to='/sub/cscenter'><img src={MobileSearch} alt='검색'/></Link></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+  )
+}
+
+export default Mobile_Header

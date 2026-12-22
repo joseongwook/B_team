@@ -21,11 +21,11 @@ function Contents05() {
       <section className='section_wrap contents05'>
         <article className='title_wrap'>
           <h2 className='section_title'>카테고리 인기 상품</h2>
-          <p className='txt_p'>지금 가장 사랑받는 카테고리별 베스트 아이템을 한자리에 모았어요.</p>
+          <p className='txt_p'>지금 가장 사랑받는 카테고리별<br className='pc_hidden display_show_768'/> 베스트 아이템을 한자리에 모았어요.</p>
         </article>
         <article className='best_category_wrap inner'>
           <div className='category_tab left'>
-            <ul className='category_tab_list'>
+            <ul className='category_tab_list display_none_768'>
               {bestTabs.map((tab, idx) => {
                 const isActive = activeIndex === idx;
                 return (
@@ -51,6 +51,27 @@ function Contents05() {
                         더보기 +
                       </Link>
                     )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <div className='m_category_wrap pc_hidden display_show_768'>
+            <ul className='category_tab_list mobile_tab_list'>
+              {bestTabs.map((tab, idx) => {
+                const isActive = activeIndex === idx;
+                return (
+                  <li
+                    key={tab.id}
+                    className={`category_tab_menu ${isActive ? 'active' : ''}`}
+                  >
+                    <button
+                      type='button'
+                      className='category_tab_btn'
+                      onClick={() => setActiveIndex(idx)}
+                    >
+                      {tab.label}
+                    </button>
                   </li>
                 );
               })}

@@ -7,7 +7,7 @@ function Contents06() {
       <section className='section_wrap contents06'>
         <article className='title_wrap'>
           <h2 className='section_title'>쿠팡 회원가입하고 다양한 혜택을 만나보세요!</h2>
-          <p className='txt_p'>첫 구매 웰컴 쿠폰부터 로켓배송 무료체험까지 지금 바로 시작하세요.</p>
+          <p className='txt_p'>첫 구매 웰컴 쿠폰부터<br className='pc_hidden display_show_768'/> 로켓배송 무료체험까지 지금 바로 시작하세요.</p>
         </article>
         <article className='join_coupang_wrap inner'>
           <div className='join_member generalmember left'>

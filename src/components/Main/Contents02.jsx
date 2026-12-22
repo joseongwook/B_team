@@ -23,7 +23,7 @@ function Contents02() {
           <div className='title_wrap'>
             <h2 className='section_title'>지금 세일 중이에요</h2>
             <p className='txt_p'>
-              카테고리별 인기 상품을 지금 가장 합리적인 특가로 만나보세요!
+              카테고리별 인기 상품을<br className='pc_hidden display_show_768'/> 지금 가장 합리적인 특가로 만나보세요!
             </p>
           </div>
 

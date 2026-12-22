@@ -9,7 +9,7 @@ function Contents07() {
       <section className='section_wrap contents07'>
         <article className='title_wrap'>
           <h2 className='section_title'>서비스 및 지원</h2>
-          <p className='txt_p'>이용 중 궁금한 점이 있으시거나 도움이 필요하신가요?</p>
+          <p className='txt_p'>이용 중 궁금한 점이 있으시거나<br className='pc_hidden display_show_768'/> 도움이 필요하신가요?</p>
         </article>
         <article className='service_wrap'>
           <div className='service_box cscenter_box'>

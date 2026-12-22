@@ -338,7 +338,7 @@ function Header() {
   };
 
   return (
-    <header className="header">
+    <header className="header display_none_999">
       <nav className="lnb_area">
         <ul className="lnb_list">
           <li><Link to='/login'>LOGIN</Link></li>

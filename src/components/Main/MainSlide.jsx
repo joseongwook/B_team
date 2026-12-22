@@ -55,7 +55,7 @@ function MainSlide() {
           swiperRef.current = swiper;
         }}
         spaceBetween={16} //슬라이드간격
-        slidesPerView={2.9} //보여지는 슬라이드 개수
+        slidesPerView={1.5} //보여지는 슬라이드 개수
         centeredSlides={true} //
         loop={true}
         navigation={{
@@ -76,7 +76,7 @@ function MainSlide() {
         className="main_slide" //슬라이드서식 적용하고 싶으면 작성하기
         breakpoints={{
         768: {
-          slidesPerView: 3.2,
+          slidesPerView: 2.4,
           spaceBetween: 12,
         },
         1024: {

@@ -21,14 +21,20 @@ function Contents04() {
       <section className='section_wrap contents04'>
         <article className='title_wrap'>
           <h2 className='section_title'>이 상품, 구매할 때 되지 않으셨나요?</h2>
-          <p className='txt_p'>고객님이 자주 구매하신 상품의 주기예요. 놓치지 말고 간편하게 챙겨보세요!</p>
+          <p className='txt_p'>고객님이 자주 구매하신 상품의 주기예요. <br className='pc_hidden display_show_768'/>놓치지 말고 간편하게 챙겨보세요!</p>
         </article>
         <article className='content_slide_wrap inner'>
           <Swiper
           modules={[Navigation, Pagination, Scrollbar, Autoplay]}
           spaceBetween={30}
-          slidesPerView={2}
-          slidesPerGroup={2}
+          slidesPerView={1}
+          slidesPerGroup={1}
+          breakpoints={{
+            999: {
+              slidesPerView: 2,
+              slidesPerGroup: 2,
+            },
+          }}
           loop={true}
           navigation={{
             prevEl: '.contents04 .promotion_btn_wrap .slide_prev',
