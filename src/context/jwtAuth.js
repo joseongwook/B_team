@@ -1,0 +1,39 @@
+import apiClient from '../apiClient';
+
+const TOKEN_KEY = 'jwtToken';
+
+function toBoolean(value) {
+    if (typeof value === 'string') {
+        return ['1', 'true', 'y', 'yes'].includes(value.trim().toLowerCase());
+    }
+
+    return value === true || value === 1;
+}
+
+export function normalizeAuth(data) {
+    const user = data?.user ?? data;
+
+    return {
+        isLoggedIn: toBoolean(data?.isLoggedIn ?? user?.loggedIn),
+        adminYn: toBoolean(data?.adminYn ?? user?.adminYn),
+        user,
+    };
+}
+
+export async function loginWithCredentials(credentials) {
+    const response = await apiClient.post('/api/member/login', credentials);
+    if (!response.data?.token) {
+        throw new Error('로그인 응답에 인증 토큰이 없습니다.');
+    }
+    localStorage.setItem(TOKEN_KEY, response.data.token);
+    return normalizeAuth(response.data);
+}
+
+export async function fetchCurrentUser() {
+    const response = await apiClient.get('/api/member/me');
+    return normalizeAuth(response.data);
+}
+
+export function clearAuthToken() {
+    localStorage.removeItem(TOKEN_KEY);
+}

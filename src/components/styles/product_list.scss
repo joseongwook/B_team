@@ -1,0 +1,791 @@
+@charset "utf-8";
+@use '../../assets/styles/variables' as *;
+
+.product_list_page {
+  margin: $auto;
+  width: $inner;
+
+  .product_list_wrap {
+    background-color: $colorWh;
+    border-radius: 20px;
+    padding: 50px 0;
+
+    .title_wrap {
+      width: 90%;
+      margin: $auto;
+
+      .section_title {
+        font-size: $fs30;
+        color: $colorCh;
+        line-height: $lh_15;
+        margin-bottom: 10px;
+      }
+
+      .category_path_box {
+        margin-bottom: $mb5;
+
+        .path_list {
+          display: flex;
+          gap: 10px;
+
+          .list_item {
+            font-size: 16px;
+            color: $colorCh;
+            font-weight: $fw400;
+
+            &.on {
+              font-weight: $fw700;
+            }
+          }
+        }
+      }
+
+      .category_banner_wrap {
+        .product_list_category_slide01 {
+          padding-bottom: 65px;
+
+          .swiper-slide {
+            display: flex;
+            border: 1px solid rgb(67 70 86 / 50%);
+            border-radius: 15px;
+            overflow: hidden;
+
+            .text_box {
+              width: 65%;
+              position: relative;
+
+              .txt_p {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                left: 50px;
+                font-size: $fs40;
+                line-height: $lh_14;
+                font-weight: $fw700;
+
+                .txt_span {
+                  display: block;
+                  font-size: $fs18;
+                  margin-bottom: 24px;
+
+                  &:nth-of-type(2) {
+                    font-size: $fs20;
+                    font-product_list: $fontPoppins;
+                    margin-bottom: 0;
+                    margin-top: 28px;
+                    color: $colorGr;
+                    font-weight: $fw400;
+                  }
+                }
+              }
+            }
+
+            .img_box {
+              width: 35%;
+              overflow: hidden;
+            }
+          }
+
+          .swiper-pagination-bullet {
+            width: 12px;
+            height: 12px;
+            background: $colorGr;
+            border: 1px solid $colorGr;
+            opacity: .5;
+          }
+
+          .swiper-pagination-bullet-active {
+            width: 45px;
+            transition: width .5s;
+            border-radius: 12px;
+            background: $colorGr;
+            opacity: 1;
+            border: 1px solid transparent;
+          }
+        }
+      }
+    }
+  }
+
+  .product_list_wrap.bottom {
+    background-color: $colorWh;
+    margin-top: 30px;
+    border-radius: 20px;
+    padding: 30px;
+
+    // 카테고리 탭
+    // ======================================
+    .category_tab {
+      display: flex;
+      width: 100%;
+      margin: 40px 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      user-select: none;
+      cursor: grab;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      &.has-right-fade {
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 95%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 95%, transparent 100%);
+      }
+
+      &.has-left-fade {
+        -webkit-mask-image: linear-gradient(to left, #000 0%, #000 95%, transparent 100%);
+        mask-image: linear-gradient(to left, #000 0%, #000 95%, transparent 100%);
+      }
+
+      &.has-left-fade.has-right-fade {
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent 0%,
+          #000 5%,
+          #000 95%,
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          to right,
+          transparent 0%,
+          #000 5%,
+          #000 95%,
+          transparent 100%
+        );
+      }
+
+      .category_btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 0 20px;
+        height: 40px;
+        background: transparent;
+        border: none;
+        box-sizing: border-box;
+        border-bottom: 4px solid $colorGr;
+        color: $colorGr;
+        cursor: pointer;
+
+        font: {
+          product_list: $fontSuit;
+          weight: $fw600;
+          size: $fs18;
+        }
+
+        // 활성화된 탭
+        &.active {
+          color: $colorCh;
+          border-bottom-color: $colorCh;
+        }
+      }
+    }
+
+    .bottom_main {
+      display: flex;
+      width: 100%;
+
+      .bottom_L {
+        width: 240px;
+        margin-right: 24px;
+        flex-shrink: 0;
+        align-self: stretch;
+
+        .filter {
+          position: sticky;
+          top: 10px;
+
+          .filter_main_title,
+          > p {
+            font-size: $fs20;
+            font-weight: $fw600;
+            margin-bottom: 50px;
+          }
+
+          .filter_box {
+            background-color: $colorWh;
+            border: 1px solid $colorGr;
+            border-radius: 15px;
+            box-sizing: border-box;
+            padding: 20px;
+
+            dl {
+              .blind,
+              dt.blind {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                margin: -1px;
+                padding: 0;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                border: 0;
+              }
+
+              dt,
+              dd {
+                height: 70px;
+                line-height: 70px;
+                border-bottom: 1px solid $colorGr;
+                font-weight: $fw700;
+              }
+
+              dt {
+                font-size: $fs22;
+              }
+
+              dd {
+                font-size: $fs18;
+                cursor: pointer;
+              }
+            }
+          }
+        }
+
+        // 공용 필터 아코디언 & 이중 범위 슬라이더
+        .product_filter {
+          .filter_box {
+            dl {
+              .filter_group {
+                margin-bottom: 10px;
+                border-bottom: 1px solid #e5e7eb;
+                padding-bottom: 8px;
+
+                &:last-child {
+                  border-bottom: none;
+                  margin-bottom: 0;
+                  padding-bottom: 0;
+                }
+
+                .filter_heading {
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  height: auto;
+                  line-height: 1.4;
+                  padding: 14px 16px;
+                  border-bottom: none;
+                  border-radius: 14px;
+                  background-color: transparent;
+                  color: $colorBk;
+                  font-size: 18px;
+                  font-weight: 600;
+                  cursor: pointer;
+                  transition: background-color 0.2s ease, color 0.2s ease;
+
+                  &.active {
+                    background-color: #eef7f4;
+                    color: $colorBl;
+                    .toggle_icon{
+                      color: $colorBl;
+                    }
+                  }
+
+                  .toggle_icon {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 18px;
+                    height: 18px;
+                    flex-shrink: 0;
+                    font-size: 20px;
+                    font-weight: 700;
+                    line-height: 1;
+                    color: $colorBk;
+
+                    img,
+                    svg {
+                      display: block;
+                      width: 100%;
+                      height: 100%;
+                    }
+                  }
+                }
+
+                .filter_detail {
+                  padding: 16px 4px 6px;
+                }
+              }
+
+              .price_filter_form {
+                .price_label {
+                  margin-bottom: 12px;
+                  font-size: 14px;
+                  font-weight: 500;
+                  color: #6b7280;
+                }
+
+                .price_inputs {
+                  display: flex;
+                  align-items: center;
+                  gap: 6px;
+                  margin-bottom: 20px;
+
+                  .price_input {
+                    width: 100%;
+                    min-width: 0;
+                    height: 44px;
+                    padding: 0 8px;
+                    border: 1.5px solid #d1d5db;
+                    border-radius: 12px;
+                    background-color: #fff;
+                    color: #374151;
+                    font-size: 15px;
+                    font-weight: 500;
+                    text-align: center;
+                    box-sizing: border-box;
+                    outline: none;
+                    transition: border-color 0.2s ease;
+
+                    &:focus {
+                      border-color: #0075eb;
+                    }
+                  }
+
+                  .tilde {
+                    flex-shrink: 0;
+                    font-size: 14px;
+                    color: #6b7280;
+                  }
+                }
+
+                .range_slider_wrap {
+                  position: relative;
+                  height: 32px;
+                  display: flex;
+                  align-items: center;
+
+                  .slider_track {
+                    position: relative;
+                    width: 100%;
+                    height: 6px;
+                    border-radius: 999px;
+                    background-color: #dce3ea;
+                    overflow: hidden;
+
+                    .slider_range_active {
+                      position: absolute;
+                      top: 0;
+                      height: 100%;
+                      background-color: #0075eb;
+                      border-radius: 999px;
+                    }
+                  }
+
+                  .range_input {
+                    position: absolute;
+                    left: 0;
+                    width: 100%;
+                    height: 32px;
+                    margin: 0;
+                    background: transparent;
+                    pointer-events: none;
+                    -webkit-appearance: none;
+                    appearance: none;
+
+                    &::-webkit-slider-thumb {
+                      -webkit-appearance: none;
+                      appearance: none;
+                      pointer-events: auto;
+                      width: 24px;
+                      height: 24px;
+                      border-radius: 50%;
+                      border: 5px solid #0075eb;
+                      background-color: #fff;
+                      box-shadow: 0 2px 6px rgba(0, 117, 235, 0.2);
+                      cursor: pointer;
+                    }
+
+                    &::-moz-range-thumb {
+                      pointer-events: auto;
+                      width: 24px;
+                      height: 24px;
+                      border-radius: 50%;
+                      border: 5px solid #0075eb;
+                      background-color: #fff;
+                      box-shadow: 0 2px 6px rgba(0, 117, 235, 0.2);
+                      cursor: pointer;
+                    }
+                  }
+                }
+
+                .price_apply_btn {
+                  margin-top: 14px;
+                  width: 100%;
+                  height: 36px;
+                  border: 1px solid #d1d5db;
+                  border-radius: 10px;
+                  background-color: #fff;
+                  color: #222;
+                  font-size: 13px;
+                  font-weight: 600;
+                  cursor: pointer;
+                  transition: background-color 0.2s ease, border-color 0.2s ease;
+
+                  &:hover {
+                    border-color: #0075eb;
+                    background-color: #f3f8ff;
+                    color: #0075eb;
+                  }
+                }
+              }
+
+              .filter_option_list {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+
+                .filter_option_item {
+                  height: auto;
+                  line-height: 1.4;
+                  border-bottom: none;
+                  font-weight: 400;
+
+                  label {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-size: 14px;
+                    color: #333;
+                    cursor: pointer;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .bottom_R {
+        flex: 1;
+        min-width: 0;
+
+        .filter_btn {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 10px;
+          width: 100%;
+          margin-bottom: 32px;
+
+          .selected_filter_list {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
+
+            .selected_filter_chip {
+              min-width: 100px;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              gap: 6px;
+              padding: 6px 12px;
+              border-radius: 999px;
+              border: 1px solid $colorGr;
+              background-color: $colorPm;
+              color: $colorBk;
+              font-size: 14px;
+              font-weight: 500;
+
+              button {
+                border: none;
+                background: transparent;
+                color: $colorBk;
+                font-size: 20px;
+                line-height: 1;
+                cursor: pointer;
+                padding: 0;
+
+                &:hover {
+                  color: #111;
+                }
+              }
+            }
+          }
+
+          .sort_layout_btns {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+
+            .select_btn_wrap {
+              position: relative;
+
+              .select_btn {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 15px;
+                width: 145px;
+                height: 50px;
+                padding: 0;
+                border-radius: 50px;
+                box-sizing: border-box;
+                background-color: $colorWh;
+                border: 1px solid $colorGr;
+                font-weight: bold;
+                cursor: pointer;
+
+                .down_arrow {
+                  display: block;
+
+                  img {
+                    width: 14px;
+                    transition: transform 0.2s ease;
+                    transform: rotate(0deg);
+                  }
+                }
+              }
+              &.active .select_btn .down_arrow img {
+                transform: rotate(180deg);
+              }
+              .select_btn_choice_wrap {
+                padding: 10px 0;
+                overflow-y: auto;
+                z-index: 1;
+                position: absolute;
+                left: 0;
+                top: 100%;
+                width: 120px;
+                max-height: 120px;
+                background: #fff;
+                -webkit-box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.15);
+                box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.25);
+                border-radius: 10px;
+
+                .choice_list {
+                  .list_item {
+                    position: relative;
+
+                    a {
+                      display: block;
+                      font-size: $fs13;
+                      line-height: $lh_12;
+                      padding: 4px 4px 4px 14px;
+                      color: $colorGr;
+
+                      &:hover {
+                        background-color: #eeeeee;
+                      }
+                    }
+
+                    &.selected a {
+                      font-weight: 700;
+                      color: $colorCh;
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          button.layout_btn {
+            width: auto;
+            height: auto;
+            padding: 4px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            cursor: pointer;
+            opacity: 0.35;
+            transition: opacity 0.2s ease;
+
+            &.active,
+            &:hover {
+              background: transparent;
+              border: none;
+              opacity: 1; // 활성: 진하게
+            }
+
+            img {
+              display: block;
+              width: 24px;
+              height: 24px;
+              filter: brightness(0); // 흰색 SVG를 검은색으로 표시
+            }
+          }
+
+          @media (max-width: 767px) {
+            .layout_btn {
+              display: none;
+            }
+          }
+        }
+
+        .category_content {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  // 기본 4열 / 클릭 시 3열
+  .product_list {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin-bottom: $mb7;
+
+    .product_list_item {
+      margin-bottom: 2%;
+      flex: 0 0 calc((100% - 128px) / 4);
+      width: calc((100% - 128px) / 4);
+
+      .img_box {
+        position: relative;
+        margin-bottom: $mb3;
+
+        .rocket_badge {
+          position: absolute;
+          left: 0px;
+          top: 0px;
+          display: inline-block;
+          padding: 8px 18px;
+          background-color: $colorWh;
+
+          img {
+            max-width: 99px;
+          }
+        }
+
+        .cart_btn {
+          position: absolute;
+          right: 12px;
+          top: 12px;
+          width: 50px;
+          height: 50px;
+          border: 1px solid $colorBk;
+          border-radius: 50%;
+          background: $colorWh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+
+          img {
+            max-width: 22px;
+          }
+        }
+
+        .discount_badge {
+          position: absolute;
+          right: 12px;
+          bottom: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: $fs28;
+          font-weight: $fw700;
+          color: $colorWh;
+          background: $colorPk;
+          border-radius: 50%;
+          padding: 10px;
+          height: 70px;
+          width: 70px;
+
+          .percent {
+            font-size: $fs20;
+          }
+        }
+      }
+
+      .text_box {
+        .info_box {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+
+          .txt_p {
+            font-size: $fs16;
+            color: $colorCh;
+
+            img {
+              width: 18px;
+              max-width: 100%;
+            }
+          }
+
+          .price.cost {
+            font-size: $fs18;
+            color: $colorGr;
+            text-decoration: line-through;
+            font-weight: $fw400;
+          }
+
+          &.bottom {
+            .discount {
+              font-size: $fs24;
+              color: $colorRed;
+              line-height: $lh_12;
+
+              .price_won {
+                font-size: $fs18;
+                font-weight: $fw600;
+              }
+            }
+
+            .txt_p {
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              gap: 5px;
+              font-size: $fs14;
+
+              .review_count {
+                color: $colorGr;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // .layout_btn 클릭 시 3열 전환
+    &.column3 {
+      gap: 48px;
+
+      .product_list_item {
+        flex: 0 0 calc((100% - 96px) / 3);
+        width: calc((100% - 96px) / 3);
+      }
+    }
+    &.column4 {
+      .product_list_item {
+        .text_box {
+          .info_box {
+            .txt_p {
+              font-size: $fs14; 
+            }
+
+            .price.cost {
+              font-size: $fs16;
+            }
+
+            &.bottom {
+              .discount {
+                font-size: $fs20;
+
+                .price_won {
+                  font-size: $fs16;
+                }
+              }
+
+              .txt_p {
+                font-size: $fs13;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
