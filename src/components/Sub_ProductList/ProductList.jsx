@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {useNavigate, useParams} from 'react-router';
-import { jwtDecode } from 'jwt-decode';
 import View2 from '../../assets/images/view2.svg';
 import View3 from '../../assets/images/view3.svg';
 import rocket from '../images/product_list/rocket.svg';
@@ -187,8 +186,7 @@ function ProductList() {
     setCategoryError('');
     setCategoryTab(0);
     setSelectedFilters([]);
-    apiClient.get(`/api/product/list/categories/${id}`, { signal: controller.signal })
-      .then(({ data }) => {
+    apiClient.get(`/api/product/list/categories/${id}`, { signal: controller.signal }).then(({ data }) => {
         if (!Array.isArray(data)) throw new Error('카테고리 응답 형식이 올바르지 않습니다.');
         setCategories([...data.map(item => ({
           id: Number(item.id),
@@ -197,13 +195,11 @@ function ProductList() {
           parentName: item.parent_name,
         }))]);
         setCategoryError('');
-      })
-      .catch(error => {
+      }).catch(error => {
         if (controller.signal.aborted) return;
         console.error('패밀리 카테고리 조회 실패', error);
         setCategoryError(error.response?.data?.message || '카테고리를 불러오지 못했습니다.');
-      })
-      .finally(() => {
+      }).finally(() => {
         if (!controller.signal.aborted) setIsLoadingCategories(false);
       });
     return () => controller.abort();
@@ -217,17 +213,14 @@ function ProductList() {
     apiClient.get(`/api/product/list/${id}`, {
       params: { categoryId: categoryTab || 0 },
       signal: controller.signal,
-    })
-      .then(({ data }) => {
+    }).then(({ data }) => {
         if (!Array.isArray(data)) throw new Error('상품 목록 응답 형식이 올바르지 않습니다.');
         setProducts(data);
-      })
-      .catch(error => {
+      }).catch(error => {
         if (controller.signal.aborted) return;
         console.error('패밀리 상품 조회 실패', error);
         setProductError(error.response?.data?.message || '상품을 불러오지 못했습니다.');
-      })
-      .finally(() => {
+      }).finally(() => {
         if (!controller.signal.aborted) setIsLoadingProducts(false);
       });
     return () => controller.abort();
@@ -241,17 +234,14 @@ function ProductList() {
     apiClient.get(`/api/product/list/filters/${id}`, {
       params: { categoryId: categoryTab || 0 },
       signal: controller.signal,
-    })
-      .then(({ data }) => {
+    }).then(({ data }) => {
         if (!Array.isArray(data)) throw new Error('필터 응답 형식이 올바르지 않습니다.');
         setFilters(data);
-      })
-      .catch(error => {
+      }).catch(error => {
         if (controller.signal.aborted) return;
         console.error('패밀리 필터 조회 실패', error);
         setFilterError(error.response?.data?.message || '필터를 불러오지 못했습니다.');
-      })
-      .finally(() => {
+      }).finally(() => {
         if (!controller.signal.aborted) setIsLoadingFilters(false);
       });
     return () => controller.abort();
@@ -264,9 +254,7 @@ function ProductList() {
     if (priceRange && (Number(item.price) < priceRange.min || Number(item.price) > priceRange.max)) return false;
 
     const selectedByFilter = new Map();
-    selectedFilters
-      .filter(filter => filter.filterId)
-      .forEach(filter => {
+    selectedFilters.filter(filter => filter.filterId).forEach(filter => {
         if (!selectedByFilter.has(filter.filterId)) selectedByFilter.set(filter.filterId, []);
         selectedByFilter.get(filter.filterId).push(filter);
       });
@@ -314,8 +302,9 @@ function ProductList() {
   const navigate = useNavigate();
 
   // 상품 상세 페이지 이동
-  const handleProductClick = (id) => {
-    navigate(`/sub/product_detail_baby/${id}`);
+  const handleProductClick = (item) => {
+    const query = item.parent_id ? '?category=' + item.parent_id : '';
+    navigate(`/sub/productDetail/${item.id}${query}`);
   };
 
   const cartPendingRef = useRef(false);
@@ -388,12 +377,7 @@ function ProductList() {
 
                   <div className="sort_layout_btns">
                     <div className={`select_btn_wrap ${isSortOpen ? 'active' : ''}`} ref={sortWrapRef}>
-                      <button
-                        type="button"
-                        className="select_btn"
-                        onClick={() => setIsSortOpen((prev) => !prev)}
-                        aria-expanded={isSortOpen}
-                      >
+                      <button type="button" className="select_btn" onClick={() => setIsSortOpen((prev) => !prev)} aria-expanded={isSortOpen}>
                         {sortOption}
                         <span className='down_arrow'>
                           <img src={Down} alt="아래화살표 아이콘" />
@@ -403,41 +387,18 @@ function ProductList() {
                         <div className='select_btn_choice_wrap'>
                           <ul className='choice_list'>
                             {SORT_OPTIONS.map((option) => (
-                              <li
-                                key={option}
-                                className={`list_item ${
-                                  sortOption === option ? 'selected' : ''
-                                }`}
-                              >
-                                <a
-                                  href="#none"
-                                  title={option}
-                                  onClick={(e) => handleSelectSort(e, option)}
-                                >
-                                  {option}
-                                </a>
+                              <li key={option} className={`list_item ${ sortOption === option ? 'selected' : ''}`}>
+                                <a href="#none" title={option} onClick={(e) => handleSelectSort(e, option)}>{option}</a>
                               </li>
                             ))}
                           </ul>
                         </div>
                       )}
                     </div>
-                    <button
-                      type="button"
-                      className={`layout_btn ${columnCount === 3 ? 'active' : ''}`}
-                      onClick={() => setColumnCount(3)}
-                      aria-pressed={columnCount === 3}
-                      aria-label="3열 보기"
-                    >
+                    <button type="button" className={`layout_btn ${columnCount === 3 ? 'active' : ''}`} onClick={() => setColumnCount(3)} aria-pressed={columnCount === 3} aria-label="3열 보기">
                       <img src={View2} alt="3열 보기" />
                     </button>
-                    <button
-                      type="button"
-                      className={`layout_btn ${columnCount === 4 ? 'active' : ''}`}
-                      onClick={() => setColumnCount(4)}
-                      aria-pressed={columnCount === 4}
-                      aria-label="4열 보기"
-                    >
+                    <button type="button" className={`layout_btn ${columnCount === 4 ? 'active' : ''}`} onClick={() => setColumnCount(4)} aria-pressed={columnCount === 4} aria-label="4열 보기">
                       <img src={View3} alt="4열 보기" />
                     </button>
                   </div>
@@ -494,11 +455,7 @@ function ProductList() {
                               </button>
 
                               {/* 상품 썸네일 */}
-                              <img
-                                src={item.image}
-                                alt={item.name}
-                                onClick={() => handleProductClick(item.id)}
-                              />
+                              <img src={item.image} alt={item.name} onClick={() => handleProductClick(item)}/>
 
                               {/* 할인율 */}
                               {Number(item.discount_rate) > 0 && (
@@ -512,15 +469,9 @@ function ProductList() {
 
                             {/* 상품 정보 영역 */}
                             <div className="text_box">
-
                               <div className="info_box top">
-
                                 {/* 상품명 */}
-                                <p className="txt_p"
-                                onClick={() => handleProductClick(item.id)}>
-                                  {item.name}
-                                  
-                                </p>
+                                <p className="txt_p" onClick={() => handleProductClick(item)}>{item.name}</p>
 
                                 {/* 정상가 */}
                                 {Number(item.original_price) > 0 && (

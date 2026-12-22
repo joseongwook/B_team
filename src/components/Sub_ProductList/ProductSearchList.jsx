@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {useNavigate, useParams} from 'react-router';
-import { jwtDecode } from 'jwt-decode';
 import View2 from '../../assets/images/view2.svg';
 import View3 from '../../assets/images/view3.svg';
 import rocket from '../images/product_list/rocket.svg';
@@ -209,7 +208,7 @@ function ProductSearchList() {
 
   // 상품 상세 페이지 이동
   const handleProductClick = (id) => {
-    navigate(`/sub/product_detail_baby/${id}`);
+    navigate(`/sub/productDetail/${id}`);
   };
 
   const cartPendingRef = useRef(false);

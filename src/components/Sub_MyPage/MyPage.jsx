@@ -1,21 +1,9 @@
 // src/components/Sub_MyPage/MyPage.jsx
 import wow from '../../assets/images/coupang_wow.svg';
 
-// 배송 로고
-import rocket from '../../assets/images/rocket.svg';
 
 import travel from '../../assets/images/coupang_travel.svg';
 import play from '../../assets/images/coupang_play.svg';
-import product1 from '../images/my_page/product1.svg';
-import product2 from '../images/my_page/product2.svg';
-import product3 from '../images/my_page/product3.svg';
-import product4 from '../images/my_page/product4.svg';
-import product5 from '../images/my_page/product5.svg';
-import product6 from '../images/my_page/product6.svg';
-import product7 from '../images/my_page/product7.svg';
-import product8 from '../images/my_page/product8.svg';
-import product9 from '../images/my_page/product9.svg';
-import product10 from '../images/my_page/product10.svg';
 import icon1 from '../../assets/images/mypage_menu_icon_1.svg';
 import icon2 from '../../assets/images/mypage_menu_icon_2.svg';
 import icon3 from '../../assets/images/mypage_menu_icon_3.svg';
@@ -29,104 +17,40 @@ import cash from '../../assets/images/icon_cash.svg';
 import star from '../../assets/images/star.svg';
 import '../styles/mypage.css';
 
+import { useCustomerAuth } from '../../context/CustomerAuthContext';
+import { useShopData, imageUrl, discountRate, shippingBadge } from '../shopData';
+
+const statuses = {
+  ORDERED: '주문 완료', SHIPPING: '배송 중', DELIVERED: '배송 완료',
+  COMPLETED: '구매 확정', CANCELLED: '주문 취소', RETURNED: '반품 완료',
+};
+
 function MyPage() {
 
-      // ======================================
-      // 01. 상품 데이터_주문 배송 현황
-      // ======================================
-    
-      const products = [
-        {
-          id: 1,
-          date: '2026.10.31 구매',
-          delivery: '배송 중',
-          image: product1,
-          name: '하기스 네이처메이드 밴드형 기저귀 남녀공용 4단계',
-          quantity: 1,
-          price: 23200
-        },
-        {
-          id: 2,
-          date: '2026.09.15 구매',
-          delivery: '배송 완료',
-          image: product2,
-          name: '유메르 코넬리 블라우스 [6colors]',
-          quantity: 1,
-          price: 57200
-        },
-        {
-          id: 3,
-          date: '2026.07.23 구매',
-          delivery: '배송 완료',
-          image: product3,
-          name: '프론트로우 [Premium] Cashmere Knit Cardigam_8color',
-          quantity: 1,
-          price: 88600
-        },
-        {
-          id: 4,
-          date: '2026.02.09 구매',
-          delivery: '배송 완료',
-          image: product4,
-          name: '온앤온 퍼카라 레더 하프 구스 다운 NEP6XMA10_10',
-          quantity: 1,
-          price: 92100
-        },
-        {
-          id: 5,
-          date: '2026.01.21 구매',
-          delivery: '배송 완료',
-          image: product5,
-          name: '시드라마 CLOUD SEARING FUR COAT',
-          quantity: 1,
-          price: 44700
-        }
-      ];
+  const { user } = useCustomerAuth();
+  const { userName, uid } = user.userInfo;
+  const { data, error } = useShopData('/api/member/mypage', uid);
+  const { orders = [], frequent = [], recommendations = [] } = data || {};
+  const message = error || (!data ? '불러오는 중입니다.' : '');
+  const frequentProducts = frequent.map(item => {
+    const base = Number(item.unit_base_quantity);
+    const unitPrice = base && Number(item.unit_quantity) && item.unit_name
+      ? `${base}${item.unit_name}당 ${Math.round(item.price * base / item.unit_quantity).toLocaleString('ko-KR')}원`
+      : null;
+    return {
+      ...item, image: imageUrl(item.image), price: Number(item.price), unitPrice,
+      originalPrice: Number(item.originalPrice) > Number(item.price) ? Number(item.originalPrice) : null,
+      discount: discountRate(item.originalPrice, item.price) || null, quantity: 1,
+    };
+  });
 
-      // ======================================
-      // 02. 상품 데이터_자주 구매한 상품
-      // ======================================
-
-      const frequentProducts = [
-        {
-          id: 1,
-          image: product1,
-          count: 10,
-          name: '하기스 네이처메이드 밴드형 기저귀, 남녀공용 4단계 120매',
-          price: 54400,
-          unitPrice: '1개당 453원',
-          quantity: 1
-        },
-        {
-          id: 2,
-          image: product9,
-          count: 1,
-          brand: '디마레',
-          name: '시그니처 캐시미어 니트 후드집업',
-          originalPrice: 200000,
-          price: 174598,
-          discount: 45,
-          quantity: 1
-        },
-        {
-          id: 3,
-          image: product10,
-          count: 2,
-          name: '풀무원 토이쿠키 만들기 숲속 동물들 생일파티 (냉동)',
-          originalPrice: 8900,
-          price: 8400,
-          discount: 5,
-          unitPrice: '1세트당 8400원',
-          quantity: 1
-        }
-      ];
   return (
     <div className='wrapper section_wrap'>
       <div className="mypage_wrap">
         <div className="mypage_top">
         {/* 마이페이지 제목 */}
         <h2>MY 쿠팡</h2>
-        <p><img src={cash} alt="쿠팡 캐시" />쿠팡 캐시 <span>0000원</span></p>
+        <p><img src={cash} alt="쿠팡 캐시" />쿠팡 캐시 <span>–</span></p>
       </div>
 
       <section className="mypage">
@@ -136,7 +60,7 @@ function MyPage() {
 
           <h3>
             <img src={smile} alt="마이페이지" />
-            000님, 안녕하세요!
+            {userName}님, 안녕하세요!
           </h3>
 
           <ul className="mypage_gnb">
@@ -180,90 +104,24 @@ function MyPage() {
                 <button type="button" value='주문ㆍ배송 현황 전체보기'>전체보기</button>
               </div>
               <section className="current_status_wrap">
-                <div className="product">
-                  <div className="status_top">
-                    <p>2026.10.31 구매</p>
-                    <p className="shipping">배송 중</p>
+                {!orders.length && <p>{message || '최근 주문이 없습니다.'}</p>}
+                {orders.map(item => (
+                  <div className="product" key={item.id}>
+                    <div className="status_top">
+                      <p>{item.date} 구매</p>
+                      <p className={item.status === 'SHIPPING' ? 'shipping' : undefined}>
+                        {statuses[item.status] || item.status}
+                      </p>
+                    </div>
+                    <div className="product_img">
+                      <img src={imageUrl(item.image)} alt={item.name} className="product_photo" />
+                      {shippingBadge(item.shippingType, 'rocket_badge')}
+                    </div>
+                    <h5>{item.name}</h5>
+                    <p className="quantity">수량 {item.quantity}개</p>
+                    <p className="price"><strong>{Number(item.price).toLocaleString('ko-KR')}</strong>원</p>
                   </div>
-                  <div className="product_img">
-                    <img
-                      src={product1}
-                      alt="하기스 밴드형 기저귀"
-                      className="product_photo"
-                    />
-                    <img
-                      src={rocket}
-                      alt="로켓배송 뱃지"
-                      className="rocket_badge"
-                    />
-                  </div>
-                  <h5>하기스 네이처메이드 밴드형 기저귀 남녀공용 4단계</h5>
-                  <p className="quantity">수량 1개</p>
-                  <p className="price"><strong>23,200</strong>원</p>
-                </div>
-                <div className="product">
-                  <div className="status_top">
-                    <p>2026.09.15 구매</p>
-                    <p>배송 완료</p>
-                  </div>
-                  <div className="product_img">
-                    <img
-                      src={product2}
-                      alt="유메르 코넬리 블라우스(6colors)"
-                      className="product_photo"
-                    />
-                    <img
-                      src={rocket}
-                      alt="로켓배송 뱃지"
-                      className="rocket_badge"
-                    />
-                  </div>
-                  <h5>유메르 코넬리 블라우스(6colors)</h5>
-                  <p className="quantity">수량 1개</p>
-                  <p className="price"><strong>57,200</strong>원</p>
-                </div>
-                <div className="product">
-                  <div className="status_top">
-                    <p>2026.07.23 구매</p>
-                    <p>배송 완료</p>
-                  </div>
-                  <div className="product_img">
-                    <img
-                      src={product3}
-                      alt="프론트로우 캐시미어 니트 가디건"
-                      className="product_photo"
-                    />
-                    <img
-                      src={rocket}
-                      alt="로켓배송 뱃지"
-                      className="rocket_badge"
-                    />
-                  </div>
-                  <h5>프론트로우<br/>[Premium] Cashmere Knit Cardigan_8color</h5>
-                  <p className="quantity">수량 1개</p>
-                  <p className="price"><strong>88,600</strong>원</p>
-                </div>
-                <div className="product">
-                  <div className="status_top">
-                    <p>2026.02.09 구매</p>
-                    <p>배송 완료</p>
-                  </div>
-                  <div className="product_img">
-                    <img
-                      src={product4}
-                      alt="온앤온 퍼카라 레더 하프 구스 다운"
-                      className="product_photo"
-                    />
-                    <img
-                      src={rocket}
-                      alt="로켓배송 뱃지"
-                      className="rocket_badge"
-                    />
-                  </div>
-                  <h5>온앤온<br/>퍼카라 레더 하프 구스 다운 NEP6XMA10_10</h5>
-                  <p className="quantity">수량 1개</p>
-                  <p className="price"><strong>92,100</strong>원</p>
-                </div>
+                ))}
               </section>
             </article>
 
@@ -280,6 +138,7 @@ function MyPage() {
 
                 <section className="frequent_products_wrap">
 
+                  {!frequent.length && <p>{message || '구매 내역이 없습니다.'}</p>}
                   {frequentProducts.map((item) => (
 
                     <div className="frequent_item" key={item.id}>
@@ -388,98 +247,31 @@ function MyPage() {
               {/* 03. 맞춤 추천 상품 */}
               <article className="recommended_products">
                 <div className="recommended_products_top">
-                  <h3>000님을 위한 추천 상품</h3>
+                  <h3>{userName}님을 위한 추천 상품</h3>
                   <button type="button" value='추천 상품 전체보기'>전체보기</button>
                 </div>
                 <section className="recommended_products_wrap">
-                <div className="product">
-                  <div className="product_img">
-                    <img
-                      src={product6}
-                      alt="샤드라마 클라우드 시어링 퍼 코트 베이지"
-                      className="product_photo"
-                    />
-                    <img
-                      src={rocket}
-                      alt="로켓배송 뱃지"
-                      className="rocket_badge"
-                    />
-                    <span className="discount">
-                      40%
-                    </span>
-                  </div>
-                  <h5>샤드라마 CLOUD SEARING FUR COAT [BEIGE]</h5>
-                  <div className="product_meta">
-                    <div className="review">
-                      <img
-                        src={star}
-                        alt="별점"
-                        className="rating"
-                      />
-                      <p>4.1(2,511)</p>
-                    </div>
-                    <p className="price"><strong>50,307</strong>원</p>
-                  </div>
-                </div>
-                <div className="product">
-                  <div className="product_img">
-                    <img
-                      src={product7}
-                      alt="로브로브 스너그 하이넥 퍼 자켓 미스티 베이지"
-                      className="product_photo"
-                    />
-                    <img
-                      src={rocket}
-                      alt="로켓배송 뱃지"
-                      className="rocket_badge"
-                    />
-                    <span className="discount">
-                      48%
-                    </span>
-                  </div>
-                  <h5>로브로브 스너그 하이넥 퍼 자켓_MISTY BEIGE</h5>
-                  <div className="product_meta">
-                    <div className="review">
-                      <img
-                        src={star}
-                        alt="별점"
-                        className="rating"
-                      />
-                      <p>4.5(2,111)</p>
-                    </div>
-                    <p className="price"><strong>132,387</strong>원</p>
-                  </div>
-                </div>
-                <div className="product">
-                  <div className="product_img">
-                    <img
-                      src={product8}
-                      alt="마르벳 볼레로 퍼 자켓 아이보리, 블랙"
-                      className="product_photo"
-                    />
-                    <img
-                      src={rocket}
-                      alt="로켓배송 뱃지"
-                      className="rocket_badge"
-                    />
-                    <span className="discount">
-                      10%
-                    </span>
-                  </div>
-                  <h5>마르벳 Bolero Fur Jacket_아이보리, 블랙</h5>
-                  <div className="product_meta">
-                    <div className="review">
-                      <img
-                        src={star}
-                        alt="별점"
-                        className="rating"
-                      />
-                      <p>3.4(1,531)</p>
-                    </div>
-                    <p className="price"><strong>105,720</strong>원</p>
-                  </div>
-                </div>
-
+                  {!recommendations.length && <p>{message || '추천 상품이 없습니다.'}</p>}
+                  {recommendations.map(item => {
+                    const rate = discountRate(item.originalPrice, item.price);
+                    return (
+                      <div className="product" key={item.id}>
+                        <div className="product_img">
+                          <img src={imageUrl(item.image)} alt={item.name} className="product_photo" />
+                          {shippingBadge(item.shippingType, 'rocket_badge')}
+                          {rate > 0 && <span className="discount">{rate}%</span>}
+                        </div>
+                        <h5>{item.name}</h5>
+                        <div className="product_meta">
+                          <div className="review">
+                            <img src={star} alt="별점" className="rating" />
+                            <p>{Number(item.rating).toFixed(1)}({Number(item.reviews).toLocaleString('ko-KR')})</p>
+                          </div>
+                          <p className="price"><strong>{Number(item.price).toLocaleString('ko-KR')}</strong>원</p>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </section>
               </article>
 
