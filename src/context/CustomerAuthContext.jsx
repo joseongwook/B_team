@@ -28,13 +28,13 @@ export function CustomerAuthProvider({ children }) {
             return currentAuth.isLoggedIn;
         } catch (error) {
             const status = error.response?.status;
-            if (status === 401 || status === 403) clearAuthToken();
+            if ([401, 403, 431].includes(status)) clearAuthToken();
             setAuth({
                 loading: false,
                 isLoggedIn: false,
                 adminYn: false,
                 user: null,
-                error: status === 401 || status === 403 ? null : error,
+                error: [401, 403, 431].includes(status) ? null : error,
             });
             return false;
         }

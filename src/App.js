@@ -8,22 +8,14 @@ import Login from './components/Sub_Login/Login.jsx';
 import SignUP from './components/Sub_SignUp/SignUp.jsx';
 import Business from './components/Sub_Business/Business.jsx';
 import Cscenter from './components/Sub_Cscenter/Cscenter.jsx';
-import Fashion from './components/Sub_Fashion/Fashion.jsx';
-import Living from './components/Sub_Living/Living.jsx';
-import Food from './components/Sub_Food/Food.jsx';
-import Digital from './components/Sub_Digital/Digital.jsx';
-import Mobility from './components/Sub_Mobility/Mobility.jsx';
-import Hobby from './components/Sub_Hobby/Hobby.jsx';
-import Family from './components/Sub_Family/Family.jsx';
-import Rocket from './components/Sub_Rocket/Rocket.jsx';
+
 import Notfound from './components/Sub_Notfound/Notfound.jsx';
 import OrderPayment from './components/Sub_OrderPayment/OrderPayment.jsx';
 import OrderPaymentComplete from './components/Sub_OrderPaymentComplete/OrderPaymentComplete.jsx';
 import MyPage from './components/Sub_MyPage/MyPage.jsx';
 import AdminApp from './AdminApp';
-import ProductDetailBaby from './components/Sub_ProductDetail/ProductDetailBaby.jsx'
+import ProductDetail from './components/Sub_ProductDetail/ProductDetail.jsx'
 import ProductList from './components/Sub_ProductList/ProductList.jsx'
-import ProductDetailFood from './components/Sub_ProductDetail/ProductDetailFood.jsx'
 import MemberShip from './components/Sub_MemberShip/MemberShip.jsx';
 import BestSale from './components/Sub_BestSale/BestSale.jsx';
 import Cart from './components/Sub_Cart/Cart.jsx';
@@ -43,7 +35,7 @@ function CustomerApp() {
         <Route path="/business" element={<Business />} />
         <Route path="/sub/cscenter" element={<Cscenter />} />
         <Route path="/sub/productList" element={<ProductList />} />
-        <Route path="/sub/productList/:id" element={<ProductList />} />
+        <Route path="/sub/productList/:id?" element={<ProductList />} />
         <Route path="/sub/productSearch" element={<ProductSearchList />} />
         {/*<Route path="/sub/fashion" element={<Fashion />} />*/}
         {/*<Route path="/sub/living" element={<Living />} />*/}
@@ -55,9 +47,7 @@ function CustomerApp() {
         {/*<Route path="/sub/rocket" element={<Rocket />} />*/}
         <Route path="/sub/order_payment" element={<OrderPayment />} />
         <Route path="/sub/order_payment_complete" element={<OrderPaymentComplete />} />
-        <Route path="/sub/product_detail_baby" element={<ProductDetailBaby/>}/>
-        <Route path="/sub/product_detail_baby/:id" element={<ProductDetailBaby />} />
-        <Route path="/sub/product_detail_food" element={<ProductDetailFood/>}/>
+        <Route path="/sub/productDetail/:id" element={<ProductDetail />} />
         <Route path="/sub/membership" element={<MemberShip />} />
         <Route path="/sub/bestsale" element={<BestSale />} />
         <Route element={<RequireCustomerAuth />}>

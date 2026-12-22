@@ -314,7 +314,7 @@ function Family() {
 
   // 상품 상세 페이지 이동
   const handleProductClick = (id) => {
-    navigate(`/sub/product_detail_baby/${id}`);
+    navigate(`/sub/productDetail/${id}`);
   };
 
   const handleCartAdd = (id) => {
