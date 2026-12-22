@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router';
 import Header from './layout/Header';
 import Main from './layout/Main';
 import Footer from './layout/Footer';
+import Mobile_Footer from './layout/Mobile_Footer';
 import Topbanner from './layout/Topbanner';
 import Login from './components/Sub_Login/Login.jsx';
 import SignUP from './components/Sub_SignUp/SignUp.jsx';
@@ -55,6 +56,7 @@ function CustomerApp() {
         <Route path="*" element={<Notfound />} />
       </Routes>
       <Footer />
+      <Mobile_Footer/>
     </>
   );
 }

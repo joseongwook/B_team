@@ -913,7 +913,7 @@ main {
 .contents06 .join_coupang_wrap .join_member {
   width: 49%;
   position: relative;
-  border-radius: 20px;
+  border-radius: 26px;
   overflow: hidden;
 }
 .contents06 .join_coupang_wrap .join_member.left, .contents06 .join_coupang_wrap .join_member.right {

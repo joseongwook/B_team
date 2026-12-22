@@ -36,7 +36,7 @@ function Footer() {
   };
 
   return (
-    <footer className="footer">
+    <footer className="footer display_none_1024">
       <div className="footer_area top">
         <div className="footer_info">
           <nav className="info_area">
