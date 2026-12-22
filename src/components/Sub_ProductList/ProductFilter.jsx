@@ -45,18 +45,11 @@ function ProductFilter({
       <div className="filter product_filter">
         <p className="filter_main_title">필터</p>
         <div className="filter_box">
-          {isLoading ? (
-            <p className="filter_empty">필터를 불러오는 중입니다.</p>
-          ) : error ? (
-            <p className="filter_empty">{error}</p>
-          ) : (
+          {isLoading ? ( <p className="filter_empty">필터를 불러오는 중입니다.</p>) : error ? (<p className="filter_empty">{error}</p>) : (
             <dl>
               <dt className="blind">필터</dt>
               <div className={`filter_group ${openFilterName === '가격' ? 'is-open' : ''}`}>
-                <dd
-                  className={`filter_heading ${openFilterName === '가격' ? 'active' : ''}`}
-                  onClick={() => setOpenFilterName(current => current === '가격' ? '' : '가격')}
-                >
+                <dd className={`filter_heading ${openFilterName === '가격' ? 'active' : ''}`} onClick={() => setOpenFilterName(current => current === '가격' ? '' : '가격')}>
                   <span className="heading_text">가격</span>
                   <span className="toggle_icon">{openFilterName === '가격' ? '−' : '+'}</span>
                 </dd>
@@ -65,21 +58,9 @@ function ProductFilter({
                     <form className="price_filter_form" onSubmit={handlePriceApply}>
                       <p className="price_label">금액대</p>
                       <div className="price_inputs">
-                        <input
-                          type="text"
-                          className="price_input"
-                          value={formatNumber(minVal)}
-                          onChange={event => setMinVal(Math.min(parseNumber(event.target.value), maxVal))}
-                          aria-label="최소 금액"
-                        />
+                        <input type="text" className="price_input" value={formatNumber(minVal)} onChange={event => setMinVal(Math.min(parseNumber(event.target.value), maxVal))} aria-label="최소 금액"/>
                         <span className="tilde">~</span>
-                        <input
-                          type="text"
-                          className="price_input"
-                          value={formatNumber(maxVal)}
-                          onChange={event => setMaxVal(Math.max(parseNumber(event.target.value), minVal))}
-                          aria-label="최대 금액"
-                        />
+                        <input type="text" className="price_input" value={formatNumber(maxVal)} onChange={event => setMaxVal(Math.max(parseNumber(event.target.value), minVal))} aria-label="최대 금액"/>
                       </div>
                       <div className="range_slider_wrap">
                         <div className="slider_track">
@@ -91,26 +72,8 @@ function ProductFilter({
                             }}
                           />
                         </div>
-                        <input
-                          type="range"
-                          className="range_input range_min"
-                          min={MIN_LIMIT}
-                          max={MAX_LIMIT}
-                          step={STEP}
-                          value={minVal}
-                          onChange={event => setMinVal(Math.min(Number(event.target.value), maxVal - STEP))}
-                          aria-label="최소 금액 슬라이더"
-                        />
-                        <input
-                          type="range"
-                          className="range_input range_max"
-                          min={MIN_LIMIT}
-                          max={MAX_LIMIT}
-                          step={STEP}
-                          value={maxVal}
-                          onChange={event => setMaxVal(Math.max(Number(event.target.value), minVal + STEP))}
-                          aria-label="최대 금액 슬라이더"
-                        />
+                        <input type="range" className="range_input range_min" min={MIN_LIMIT} max={MAX_LIMIT} step={STEP} value={minVal} onChange={event => setMinVal(Math.min(Number(event.target.value), maxVal - STEP))} aria-label="최소 금액 슬라이더"/>
+                        <input type="range" className="range_input range_max" min={MIN_LIMIT} max={MAX_LIMIT} step={STEP} value={maxVal} onChange={event => setMaxVal(Math.max(Number(event.target.value), minVal + STEP))} aria-label="최대 금액 슬라이더"/>
                       </div>
                       <button type="submit" className="price_apply_btn">적용</button>
                     </form>
@@ -138,20 +101,7 @@ function ProductFilter({
                               return (
                                 <li key={itemId} className="filter_option_item">
                                   <label>
-                                    <input
-                                      type={filter.type === 'RADIO' ? 'radio' : 'checkbox'}
-                                      name={`filter-${filter.id}`}
-                                      checked={isChecked}
-                                      onChange={() => onToggleFilter?.({
-                                        id: itemId,
-                                        label: option.label,
-                                        group: filter.name,
-                                        filterId: filter.id,
-                                        filterType: filter.type,
-                                        optionId: option.id,
-                                        value: option.label,
-                                      })}
-                                    />
+                                    <input type={filter.type === 'RADIO' ? 'radio' : 'checkbox'} name={`filter-${filter.id}`} checked={isChecked} onChange={() => onToggleFilter?.({ id: itemId, label: option.label, group: filter.name, filterId: filter.id, filterType: filter.type, optionId: option.id, value: option.label, })}/>
                                     <span>{option.label}</span>
                                   </label>
                                 </li>

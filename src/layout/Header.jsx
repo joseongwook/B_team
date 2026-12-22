@@ -343,14 +343,24 @@ function Header() {
     <header className="header">
       <nav className="lnb_area">
         <ul className="lnb_list">
-          <li>
-            {isLoggedIn
-              ? <button type="button" onClick={logout}>LOGOUT</button>
-              : <Link to='/login'>LOGIN</Link>}
-          </li>
-          <li className='line'></li>
-          <li><Link to='/signup'>JOIN</Link></li>
-          <li className='line'></li>
+          {isLoggedIn?(
+            <>
+            <li><button type="button" onClick={logout}>LOGOUT</button></li>
+            <li className='line'></li>
+            <li><Link to='/sub/mypage'>MY PAGE</Link></li>
+            <li className='line'></li>
+            <li><Link to='/sub/cart'>CART</Link></li>
+            <li className='line'></li>
+            </>
+            ):(
+            <>
+              <li><Link to='/login'>LOGIN</Link></li>
+              <li className='line'></li>
+              <li><Link to='/signup'>JOIN</Link></li>
+              <li className='line'></li>
+            </>
+            )
+          }
           <li><Link to='/business'>BUSINESS</Link></li>
           <li className='line'></li>
           <li><Link to='/sub/cscenter'>HELP</Link></li>
@@ -367,29 +377,16 @@ function Header() {
 
       <nav className="all_menu_wrap">
         <div className="all_menu_area" ref={allMenuWrapRef}>
-          <button
-            type="button"
-            className={`all_menu ${isAllMenuOpen ? 'active' : ''}`}
-            aria-expanded={isAllMenuOpen}
-            onClick={handleToggleAllMenu}
-          >
+          <button type="button" className={`all_menu ${isAllMenuOpen ? 'active' : ''}`} aria-expanded={isAllMenuOpen} onClick={handleToggleAllMenu}>
             <img src={allMenu} alt="전체메뉴" />전체보기
           </button>
 
           {isAllMenuOpen && (
-            <div
-              className="all_mega_menu_wrap"
-              style={{ top: `${megaTop + 15}px` }}
-            >
+            <div className="all_mega_menu_wrap" style={{ top: `${megaTop + 15}px` }}>
               <div className="all_mega_inner">
                 <div className="all_mega_header">
                   <strong className="all_mega_title">전체 카테고리</strong>
-                  <button
-                    type="button"
-                    className="all_mega_close_btn"
-                    onClick={() => setIsAllMenuOpen(false)}
-                    aria-label="전체메뉴 닫기"
-                  >
+                  <button type="button" className="all_mega_close_btn" onClick={() => setIsAllMenuOpen(false)} aria-label="전체메뉴 닫기">
                     ×
                   </button>
                 </div>
@@ -413,25 +410,13 @@ function Header() {
                             const thirdItems = getThirdDepthItems(sub, menu.path);
 
                             return (
-                              <li
-                                key={`${menu.id}-${i}`}
-                                className="all_mega_depth2_item"
-                              >
-                                <Link
-                                  to={sub.path}
-                                  className="all_mega_depth2_link"
-                                  onClick={() => setIsAllMenuOpen(false)}
-                                >
-                                  {sub.label}
-                                </Link>
+                              <li key={`${menu.id}-${i}`} className="all_mega_depth2_item">
+                                <Link to={sub.path} className="all_mega_depth2_link" onClick={() => setIsAllMenuOpen(false)}>{sub.label}</Link>
 
                                 <ul className="all_mega_depth3_list">
                                   {thirdItems.map((third, tIdx) => (
                                     <li key={`${menu.id}-${i}-${tIdx}`}>
-                                      <Link
-                                        to={third.path}
-                                        onClick={() => setIsAllMenuOpen(false)}
-                                      >
+                                      <Link to={third.path} onClick={() => setIsAllMenuOpen(false)}>
                                         {third.label}
                                       </Link>
                                     </li>
@@ -449,16 +434,7 @@ function Header() {
             </div>
           )}
 
-          <div
-            ref={gnbListRef}
-            className="gnb_list_wrap"
-            onMouseEnter={() => {
-              if (!isSearchOpen && !isAllMenuOpen) {
-                updateMegaTop();
-                setIsGnbOpen(true);
-              }
-            }}
-          >
+          <div ref={gnbListRef} className="gnb_list_wrap" onMouseEnter={() => { if (!isSearchOpen && !isAllMenuOpen) { updateMegaTop(); setIsGnbOpen(true); }}}>
             <ul className="gnb_list">
               {GnbSubMenus.map((menu) => (
                 <li key={menu.id}>
@@ -481,12 +457,7 @@ function Header() {
                         <ul className="gnb_sub_item" key={menu.id}>
                           {menu.subItems.map((sub, i) => (
                             <li key={`${menu.id}-${i}`}>
-                              <Link
-                                to={sub.path}
-                                onClick={() => setIsGnbOpen(false)}
-                              >
-                                {sub.label}
-                              </Link>
+                              <Link to={sub.path} onClick={() => setIsGnbOpen(false)}>{sub.label}</Link>
                             </li>
                           ))}
                         </ul>
@@ -528,13 +499,7 @@ function Header() {
 
         <div ref={searchWrapRef} className="search_area">
           <form className="search_box" onSubmit={handleSearchSubmit}>
-            <input
-              className="search_input"
-              type="text"
-              name=""
-              id=""
-              value={searchKeyword}
-              placeholder="검색어를 입력해주세요"
+            <input className="search_input" type="text" name="" id="" value={searchKeyword} placeholder="검색어를 입력해주세요"
               onFocus={() => {
                 setIsGnbOpen(false);
                 setIsAllMenuOpen(false);
@@ -556,22 +521,10 @@ function Header() {
                     <ul className="recent_search_list">
                       {recentKeywords.map((word, idx) => (
                         <li key={`${word}-${idx}`}>
-                          <button
-                            type="button"
-                            className="recent_keyword_btn"
-                            onClick={() => {
-                              setSearchKeyword(word);
-                              setIsSearchOpen(false);
-                            }}
-                          >
+                          <button type="button" className="recent_keyword_btn" onClick={() => { setSearchKeyword(word); setIsSearchOpen(false);}}>
                             {word}
                           </button>
-                          <button
-                            type="button"
-                            className="recent_delete_btn"
-                            aria-label={`${word} 삭제`}
-                            onClick={() => handleDeleteKeyword(idx)}
-                          >
+                          <button type="button" className="recent_delete_btn" aria-label={`${word} 삭제`} onClick={() => handleDeleteKeyword(idx)}>
                             ×
                           </button>
                         </li>
@@ -586,13 +539,7 @@ function Header() {
                   <ul className="recommend_tag_list">
                     {recommendedTags.map((tag) => (
                       <li key={tag}>
-                        <button
-                          type="button"
-                          className="recommend_tag_btn"
-                          onClick={() => handleTagClick(tag)}
-                        >
-                          {tag}
-                        </button>
+                        <button type="button" className="recommend_tag_btn" onClick={() => handleTagClick(tag)}>{tag}</button>
                       </li>
                     ))}
                   </ul>
@@ -600,20 +547,8 @@ function Header() {
               </div>
 
               <div className="search_dropdown_footer">
-                <button
-                  type="button"
-                  className="search_clear_all_btn"
-                  onClick={handleClearAllKeywords}
-                >
-                  전체 삭제
-                </button>
-                <button
-                  type="button"
-                  className="search_close_btn"
-                  onClick={() => setIsSearchOpen(false)}
-                >
-                  닫기
-                </button>
+                <button type="button" className="search_clear_all_btn" onClick={handleClearAllKeywords}>전체 삭제</button>
+                <button type="button" className="search_close_btn" onClick={() => setIsSearchOpen(false)}>닫기</button>
               </div>
             </div>
           )}
