@@ -41,12 +41,13 @@ function CustomerApp() {
         <Route path="/sub/productList" element={<ProductList />} />
         <Route path="/sub/productList/:id?" element={<ProductList />} />
         <Route path="/sub/productSearch" element={<ProductSearchList />} />
-        <Route path="/sub/order_payment" element={<OrderPayment />} />
         <Route path="/sub/order_payment_complete" element={<OrderPaymentComplete />} />
         <Route path="/sub/productDetail/:id" element={<ProductDetail />} />
         <Route path="/sub/membership" element={<MemberShip />} />
         <Route path="/sub/bestsale" element={<BestSale />} />
         <Route element={<RequireCustomerAuth />}>
+          <Route path="/sub/order_payment" element={<OrderPayment />} />
+          <Route path="/sub/order_payment/:productId/:optionId/:quantity" element={<OrderPayment />} />
           <Route path="/sub/cart" element={<Cart />} />
           <Route path="/sub/mypage" element={<MyPage />} />
         </Route>

@@ -1,15 +1,69 @@
 // src/components/Sub_OrderPayment/OrderPayment.jsx
+import apiClient from '../../apiClient';
 import { useState } from 'react';
 import '../styles/order.css';
-import product1 from '../../assets/images/product1.png';
-import product2 from '../../assets/images/product2.png';
+import { imageUrl, useShopData } from '../Common/shopData';
 import DeliveryDate from '../Common/DeliveryDate';
-import { useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import Add from './OrderPayment_add';
-import axios from 'axios';
 
 
 function OrderPayment() {
+  const { productId, optionId, quantity } = useParams();
+  const { state } = useLocation();
+  const selected = state?.products;
+  const path = productId ? '/api/product/detail/' + encodeURIComponent(productId)
+    : selected?.length ? '/api/cart/getCart' : null;
+  const { data, error } = useShopData(path);
+  if (!path) return <p>주문할 상품이 없습니다. <Link to="/sub/cart">장바구니로 이동</Link></p>;
+  if (error) return <p role="alert">{error}</p>;
+  if (!data) return <p role="status">주문 상품을 확인하고 있습니다.</p>;
+
+  if (!productId) {
+    const products = selected.map(item => data.find(row => row.id === item.id));
+    const changed = products.some((item, i) => !item?.available || item.quantity > item.stock || item.quantity !== selected[i].quantity ||
+      item.optionId !== selected[i].optionId || item.deliveryType !== selected[i].deliveryType);
+    if (changed) return <p role="alert">장바구니 상품이나 재고가 변경되었습니다. <Link to="/sub/cart">장바구니 확인</Link></p>;
+    return <OrderForm products={products} path={path} />;
+  }
+  const option = data.options.find(item => String(item.id) === optionId);
+  const count = Number(quantity);
+  if (Number(data.saleStatus) !== 2 || !option || !Number.isSafeInteger(count) || count < 1 || count > Number(option.stock)) {
+    return (
+      <p role="alert">
+        선택한 옵션이나 수량을 주문할 수 없습니다.{' '}
+        <Link to={`/sub/productDetail/${data.id}`}>상품 다시 선택하기</Link>
+      </p>
+    );
+  }
+  const delta = Number(option.delta || 0);
+  const product = {
+    id: data.id,
+    name: data.name,
+    image: imageUrl(data.image),
+    optionId: option.id,
+    optionName: option.name,
+    quantity: count,
+    price: Number(data.price) + delta,
+    originalPrice: Number(data.originalPrice) + delta,
+  };
+  return <OrderForm products={[product]} path={path} directPurchase />;
+}
+
+function OrderForm({ products, path, directPurchase = false }) {
+  const [checking, setChecking] = useState(false);
+  const [notice, setNotice] = useState('');
+  const [term, setTerm] = useState(null);
+  const [addresses, setAddresses] = useState([]);
+  const saveAddress = address => {
+    setAddresses(prev => [...prev, address]);
+    setAddressTab(addresses.length);
+    setShowModal(false);
+  };
+  const navigate = useNavigate();
+  const total = products.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const discount = products.reduce((sum, item) =>
+    sum + Math.max(0, item.originalPrice - item.price) * item.quantity, 0);
 
   const [payment, setPayment] = useState('money');
   const [otherPayment, setOtherPayment] = useState('transfer');
@@ -37,28 +91,36 @@ function OrderPayment() {
   };
 
   // 현재 선택된 배송지
-  const currentAddress = addressData[addressTab];
-
-
-    // 01. 상품 데이터
-    // ======================================
-  
-    const products = [
-      {
-        id: 1,
-        image: product1,
-        name: '네이처메이드 기저귀 공용 팬티형 (단계별 선택), 4팩',
-        quantity: 1
-      },
-      {
-        id: 2,
-        image: product2,
-        name: '시그니처 그린 아기물티슈 캡형 20팩',
-        quantity: 1
+  const currentAddress = addressData[addressTab] || addresses[addressTab];
+  const completeOrder = async () => {
+    if (checking) return;
+    setChecking(true);
+    setNotice('');
+    try {
+      const { data } = await apiClient.get(path);
+      const changed = products.some(item => {
+        if (directPurchase) {
+          const option = data.options.find(row => row.id === item.optionId);
+          return Number(data.saleStatus) !== 2 || !option || option.stock < item.quantity ||
+            Number(data.price) + Number(option.delta || 0) !== item.price;
+        }
+        const row = data.find(row => row.id === item.id);
+        return !row?.available || row.optionId !== item.optionId || row.deliveryType !== item.deliveryType ||
+          row.quantity !== item.quantity || row.stock < item.quantity || row.price !== item.price;
+      });
+      if (changed) {
+        setNotice('가격이나 재고가 변경되었습니다. 새로고침 후 주문 내용을 확인해 주세요.');
+        return;
       }
-    ];
+      navigate('/sub/order_payment_complete', { replace: true, state: { products, total, directPurchase } });
+    } catch {
+      setNotice('상품 정보를 확인하지 못했습니다. 다시 시도해 주세요.');
+    } finally {
+      setChecking(false);
+    }
+  };
 
-    const navigate = useNavigate();
+
 
   return (
     <main>
@@ -68,34 +130,21 @@ function OrderPayment() {
       <div className="order_inner">
         <article className="order_L">
           
-          <div className="address_top">
+          <div className="address_top" style={{flexWrap: "wrap"}}>
             <h3>배송지</h3>
 
             {/* 집 */}
-            <button
-              type="button"
-              className={addressTab === 'home' ? 'active' : ''}
-              onClick={() => setAddressTab('home')}
-              aria-pressed={addressTab === 'home'}
-            >
-              집
-            </button>
+            <button type="button" className={addressTab === 'home' ? 'active' : ''} onClick={() => setAddressTab('home')} aria-pressed={addressTab === 'home'}>집</button>
 
             {/* 회사 */}
-            <button
-              type="button"
-              className={addressTab === 'company' ? 'active' : ''}
-              onClick={() => setAddressTab('company')}
-              aria-pressed={addressTab === 'company'}
-            >
-              회사
-            </button>
+            <button type="button" className={addressTab === 'company' ? 'active' : ''} onClick={() => setAddressTab('company')} aria-pressed={addressTab === 'company'}>회사</button>
 
+            {addresses.map((item, i) => (
+              <button type="button" key={i} className={addressTab === i ? 'active' : ''}
+                aria-pressed={addressTab === i} onClick={() => setAddressTab(i)}>{item.label}</button>
+            ))}
             {/* 배송지 추가 */}
-            <button
-              type="button"
-              onClick={() => setShowModal(true)}
-            >
+            <button type="button" onClick={() => setShowModal(true)} aria-label="배송지 추가">
               <i className="fa-solid fa-plus"></i>
             </button>
           </div>
@@ -104,15 +153,8 @@ function OrderPayment() {
           {showModal && (
             <div className="modal">
               <div className="modal_inner">
-
-                <Add />
-
-                <button
-                  type="button"
-                  onClick={() => setShowModal(false)}
-                  className="close_btn"
-                  aria-label="배송지 추가 창 닫기"
-                >
+                <Add onSave={saveAddress} />
+                <button type="button" onClick={() => setShowModal(false)} className="close_btn" aria-label="배송지 추가 창 닫기">
                   <i className="fa-solid fa-xmark"></i>
                 </button>
 
@@ -163,21 +205,16 @@ function OrderPayment() {
                 <div className="order_item" key={product.id}>
 
                   {/* 상품 이미지 */}
-                  <img
-                    className="order_img"
-                    src={product.image}
-                    alt={product.name}
-                  />
+                  <img className="order_img" src={product.image} alt={product.name}/>
 
                   {/* 상품 정보 */}
                   <div className="order_info">
                     <p className="order_name">
                       {product.name}
+                      {product.optionName && ` · ${product.optionName}`}
                     </p>
 
-                    <p className="order_quantity">
-                      수량 : {product.quantity}개
-                    </p>
+                    <p className="order_quantity">수량 {product.quantity}개 · {(product.price * product.quantity).toLocaleString('ko-KR')}원</p>
                   </div>
 
                 </div>
@@ -194,31 +231,13 @@ function OrderPayment() {
         ====================================== */}
 
         <div className="payment_option">
-          <input
-            type="radio"
-            id="money"
-            name="payment"
-            checked={payment === 'money'}
-            onChange={() => setPayment('money')}
-          />
+          <input type="radio" id="money" name="payment" checked={payment === 'money'} onChange={() => setPayment('money')}/>
           <label htmlFor="money">쿠페이 머니 : 0원</label>
 
-          <input
-            type="radio"
-            id="card"
-            name="payment"
-            checked={payment === 'card'}
-            onChange={() => setPayment('card')}
-          />
+          <input type="radio" id="card" name="payment" checked={payment === 'card'} onChange={() => setPayment('card')}/>
           <label htmlFor="card">신용/체크카드</label>
 
-          <input
-            type="radio"
-            id="other"
-            name="payment"
-            checked={payment === 'other'}
-            onChange={() => setPayment('other')}
-          />
+          <input type="radio" id="other" name="payment" checked={payment === 'other'} onChange={() => setPayment('other')}/>
           <label htmlFor="other">다른 결제 수단</label>
         </div>
 
@@ -264,40 +283,16 @@ function OrderPayment() {
             {/* 세부 결제 수단 선택 */}
 
             <div className="other_payment_option">
-              <input
-                type="radio"
-                id="transfer"
-                name="other_payment"
-                checked={otherPayment === 'transfer'}
-                onChange={() => setOtherPayment('transfer')}
-              />
+              <input type="radio" id="transfer" name="other_payment" checked={otherPayment === 'transfer'} onChange={() => setOtherPayment('transfer')}/>
               <label htmlFor="transfer">계좌이체</label>
 
-              <input
-                type="radio"
-                id="corporate"
-                name="other_payment"
-                checked={otherPayment === 'corporate'}
-                onChange={() => setOtherPayment('corporate')}
-              />
+              <input type="radio" id="corporate" name="other_payment" checked={otherPayment === 'corporate'} onChange={() => setOtherPayment('corporate')}/>
               <label htmlFor="corporate">법인카드</label>
 
-              <input
-                type="radio"
-                id="mobile"
-                name="other_payment"
-                checked={otherPayment === 'mobile'}
-                onChange={() => setOtherPayment('mobile')}
-              />
+              <input type="radio" id="mobile" name="other_payment" checked={otherPayment === 'mobile'} onChange={() => setOtherPayment('mobile')}/>
               <label htmlFor="mobile">휴대폰</label>
 
-              <input
-                type="radio"
-                id="virtual"
-                name="other_payment"
-                checked={otherPayment === 'virtual'}
-                onChange={() => setOtherPayment('virtual')}
-              />
+              <input type="radio" id="virtual" name="other_payment" checked={otherPayment === 'virtual'} onChange={() => setOtherPayment('virtual')}/>
               <label htmlFor="virtual">무통장입금(가상계좌)</label>
             </div>
 
@@ -359,12 +354,7 @@ function OrderPayment() {
                   <option value="lgu_mvno">LG U+ 알뜰폰</option>
                 </select>
 
-                <input
-                  type="tel"
-                  name="mobile_number"
-                  placeholder="휴대폰 번호 입력"
-                  maxLength={11}
-                />
+                <input type="tel" name="mobile_number" placeholder="휴대폰 번호 입력" maxLength={11}/>
 
                 <p>· 휴대폰 결제 금액은 다음 달 통신요금에 합산 청구됩니다.</p>
                 <p>· 통신사별 결제 한도에 따라 이용이 제한될 수 있습니다.</p>
@@ -386,11 +376,7 @@ function OrderPayment() {
                   <option value="ibk">기업은행</option>
                 </select>
 
-                <input
-                  type="text"
-                  name="depositor"
-                  placeholder="입금자명 입력"
-                />
+                <input type="text" name="depositor" placeholder="입금자명 입력"/>
 
                 <p>현금으로 결제한 모든 금액은 우리은행과 채무지급보증계약을 체결하여 고객님의 안전거래를 보장하고 있습니다.</p>
                 <p>· 입금완료 후 상품 품절로 인해 자동 취소 된 상품은 환불 처리해 드립니다.</p>
@@ -427,7 +413,7 @@ function OrderPayment() {
           {/* 총 선택 상품 금액 */}
           <div className="price_row">
             <span>총 상품 가격</span>
-            <strong>114,000원</strong>
+            <strong>{(total + discount).toLocaleString('ko-KR')}원</strong>
           </div>
 
           {/* 할인 금액 */}
@@ -435,17 +421,17 @@ function OrderPayment() {
 
             <div className="price_row total_discount">
               <span>총 할인 금액</span>
-              <strong>- 52,500원</strong>
+              <strong>- {discount.toLocaleString('ko-KR')}원</strong>
             </div>
 
             <div className="price_row sub_discount">
               <span>쿠팡 할인</span>
-              <span>- 40,000원</span>
+              <span>- {discount.toLocaleString('ko-KR')}원</span>
             </div>
 
             <div className="price_row sub_discount">
               <span>쿠폰 할인</span>
-              <span>- 12,500원</span>
+              <span>- 0원</span>
             </div>
 
           </div>
@@ -459,7 +445,7 @@ function OrderPayment() {
           {/* 최종 주문 금액 */}
           <div className="price_row total_price">
             <span>총 주문 금액</span>
-            <strong>61,500원</strong>
+            <strong>{total.toLocaleString('ko-KR')}원</strong>
           </div>
 
         </div>
@@ -467,26 +453,22 @@ function OrderPayment() {
         {/* 약관 동의 */}
         <section className="agree">
 
-          <div className="agree_row">
-            <p>구매 조건 확인 및 결제 대행 서비스 약관 동의</p>
-            <button type="button">보기</button>
-          </div>
-
-          <div className="agree_row">
-            <p>쿠팡풀필먼트서비스(유)의 개인정보 제3자 제공 동의</p>
-            <button type="button">보기</button>
-          </div>
-
-          <div className="agree_row">
-            <p>개인정보 제3자 제공 동의</p>
-            <button type="button">보기</button>
-          </div>
-
-          <div className="agree_row">
-            <p>개인정보 수집 및 이용 안내</p>
-            <button type="button">보기</button>
-          </div>
-
+          {[
+            ['구매 조건 확인 및 결제 대행 서비스 약관 동의', '상품명, 옵션, 수량과 금액을 확인해 주세요. 결제로 실제 청구나 배송은 진행되지 않습니다.'],
+            ['쿠팡풀필먼트서비스(유)의 개인정보 제3자 제공 동의', '이 주문의 배송지는 물류 업체에 전달되지 않습니다.'],
+            ['개인정보 제3자 제공 동의', '결제 과정에서 결제사나 판매자에게 배송지 및 연락처를 전송하지 않습니다.'],
+            ['개인정보 수집 및 이용 안내', '추가한 배송지와 연락처는 현재 주문 화면에만 표시되며 화면을 벗어나면 사라집니다.']
+          ].map(([title, body], index) => (
+            <div key={title}>
+              <div className="agree_row">
+                <p>{title}</p>
+                <button type="button" aria-expanded={term === index} onClick={() => setTerm(term === index ? null : index)}>
+                  {term === index ? '닫기' : '보기'}
+                </button>
+              </div>
+              {term === index && <p>{body}</p>}
+            </div>
+          ))}
           <p className="agree_notice">
             오픈마켓 상품의 경우, 쿠팡(주)는 통신판매중개자로서
             상품 정보 및 거래에 대한 책임을 지지 않습니다.
@@ -501,12 +483,9 @@ function OrderPayment() {
         
 
         {/* 주문하기 버튼 */}
-        <button
-          type="button"
-          className="order_btn"
-          onClick={() => navigate('/sub/order_payment_complete')}
-        >
-          결제하기
+        {notice && <p role="alert">{notice}</p>}
+        <button type="button" className="order_btn" disabled={checking} onClick={completeOrder}>
+          {checking ? '확인 중…' : '결제하기'}
         </button>
         </article>
       </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link, useSearchParams } from 'react-router';
 import Banner01 from '../images/product_list/product_category_banner01.png';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay, Scrollbar, EffectFade } from 'swiper/modules';
@@ -6,23 +7,44 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 
-function ProductTop({ currentCategory }) {
+function ProductTop({ currentCategory, rootId, categoryTab }) {
+  const [params] = useSearchParams();
+  const search = new URLSearchParams(params);
+  search.delete('categoryId');
+  const path = [];
+  if (currentCategory) {
+    const { familyId, familyName, parentId, parentName, name } = currentCategory;
+    path.push({ id: familyId, name: familyName });
+    if (categoryTab || rootId === parentId) {
+      path.push({ id: parentId, name: parentName });
+    }
+    if (categoryTab) path.push({ id: categoryTab, name });
+  }
+  if (!categoryTab) path.push({ id: 0, name: '전체' });
+
   return (
     <article className='product_list_wrap top'>
       <div className='title_wrap'>
-        <h2 className='section_title'>패밀리</h2>
+        <h2 className='section_title'>{currentCategory?.familyName || '전체 상품'}</h2>
         <div className='category_path_box'>
-          <div className='path'>
+          <nav className='path' aria-label="현재 카테고리">
             <ul className='path_list'>
-              <li className='list_item'><a href="#none" title="">패밀리</a></li>
-              <li className='list_item path_arrow'><i className='fa-solid fa-chevron-right right_arrow'></i></li>
-              <li className='list_item'><a href="#none" title="">{currentCategory?.parentName || '유아용품'}</a></li>
-              <li className='list_item path_arrow'><i className='fa-solid fa-chevron-right right_arrow'></i></li>
-              <li className='list_item on'>
-                <a href="#none" title="">{currentCategory?.breadcrumb || '전체'}</a>
-              </li>
+              {path.map(({ id, name }, index) => (
+                <React.Fragment key={id}>
+                  {index > 0 && <li className="list_item path_arrow" aria-hidden="true">
+                    <i className="fa-solid fa-chevron-right right_arrow" />
+                  </li>}
+                  {index === path.length - 1 ? (
+                    <li className="list_item on" aria-current="page">{name}</li>
+                  ) : (
+                    <li className="list_item">
+                      <Link to={{ pathname: '/sub/productList/' + id, search: search.toString() }}>{name}</Link>
+                    </li>
+                  )}
+                </React.Fragment>
+              ))}
             </ul>
-          </div>
+          </nav>
         </div>
         <div className='category_banner_wrap'>
           <Swiper modules={[Pagination, Autoplay, Scrollbar, EffectFade]} effect="fade" fadeEffect={{ crossFade: true }} spaceBetween={16} slidesPerView={1} loop={true} autoplay={{ delay: 3000 }} pagination={{ type: 'bullets', clickable: true }} scrollbar={{ draggable: true }} className='product_list_category_slide01'>

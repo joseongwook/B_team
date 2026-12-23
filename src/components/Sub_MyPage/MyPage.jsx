@@ -1,6 +1,6 @@
 // src/components/Sub_MyPage/MyPage.jsx
 import wow from '../../assets/images/coupang_wow.svg';
-import {useRef, useState} from 'react';
+import {useState} from 'react';
 import QuantityControl from "../Common/QuantityControl";
 import travel from '../../assets/images/coupang_travel.svg';
 import play from '../../assets/images/coupang_play.svg';
@@ -19,8 +19,8 @@ import '../styles/mypage.css';
 
 import { useCustomerAuth } from '../../context/CustomerAuthContext';
 import {useNavigate} from 'react-router';
-import { useShopData, imageUrl, discountRate, shippingBadge } from '../shopData';
-import apiClient from "../../apiClient";
+import { useShopData, imageUrl, discountRate, shippingBadge } from '../Common/shopData';
+import useAddToCart from '../Common/useAddToCart';
 
 const statuses = {
   ORDERED: '주문 완료', SHIPPING: '배송 중', DELIVERED: '배송 완료',
@@ -29,14 +29,26 @@ const statuses = {
 
 function MyPage() {
   const navigate = useNavigate();
-  const [quantity, setQuantity] = useState(1);
-  const {loading, isLoggedIn, user } = useCustomerAuth();
+  const [quantities, setQuantities] = useState({});
+  const { user } = useCustomerAuth();
+  const { loading, isAddingCart, handleCartAdd } = useAddToCart();
   const { userName, uid } = user.userInfo;
-  const { data, error } = useShopData('/api/member/mypage', uid);
-  const { orders = [], frequent = [], recommendations = [] } = data || {};
+  const [view, setView] = useState({ section: '', page: 1 });
+  const query = view.section ? `?section=${view.section}&page=${view.page}` : '';
+  const { data, error } = useShopData('/api/member/mypage' + query, uid);
+  const rows = section => (data?.[section] || []).slice(0, 12);
+  const orders = rows('orders');
+  const frequent = rows('frequent');
+  const recommendations = rows('recommendations');
   const message = error || (!data ? '불러오는 중입니다.' : '');
-  const cartPendingRef = useRef(false);
-  const [isAddingCart, setIsAddingCart] = useState(false);
+  const controls = section => view.section !== section
+    ? <button type="button" onClick={() => setView({ section, page: 1 })}>전체보기</button>
+    : <div>
+        <button type="button" disabled={view.page === 1} onClick={() => setView({ section, page: view.page - 1 })}>이전</button>
+        <span> {view.page}쪽 </span>
+        <button type="button" disabled={!(data?.[section]?.length > 12)} onClick={() => setView({ section, page: view.page + 1 })}>다음</button>
+        <button type="button" onClick={() => setView({ section: '', page: 1 })}>접기</button>
+      </div>;
   const frequentProducts = frequent.map(item => {
     const base = Number(item.unit_base_quantity);
     const unitPrice = base && Number(item.unit_quantity) && item.unit_name
@@ -45,7 +57,7 @@ function MyPage() {
     return {
       ...item, image: imageUrl(item.image), price: Number(item.price), unitPrice,
       originalPrice: Number(item.originalPrice) > Number(item.price) ? Number(item.originalPrice) : null,
-      discount: discountRate(item.originalPrice, item.price) || null, quantity: 1,
+      discount: discountRate(item.originalPrice, item.price) || null, quantity: quantities[item.id] ?? 1,
     };
   });
   const handleProduct = (item) => {
@@ -53,28 +65,7 @@ function MyPage() {
     navigate(`/sub/productDetail/${item.pId}${query}`);
   }
 
-  const handleAddToCart = async (item) => {
-    console.log(item);
-    return false;
-    if (loading || cartPendingRef.current) return;
-    if (!isLoggedIn) {
-      window.alert('로그인 후 장바구니를 이용해 주세요.');
-      navigate('/login');
-      return;
-    }
-    cartPendingRef.current = true;
-    setIsAddingCart(true);
-    try {
-      const { data } = await apiClient.post('/api/cart/items', { productId: item.id ,q:item.quantity });
-      window.alert(data.message || '장바구니에 상품 1개를 담았습니다.🥸🥺🥹🥹');
-    } catch (error) {
-      window.alert(error.response?.data?.message || '장바구니에 담지 못했습니다. 다시 시도해 주세요.😭');
-      if (error.response?.status === 401) navigate('/login');
-    } finally {
-      cartPendingRef.current = false;
-      setIsAddingCart(false);
-    }
-  }
+
   return (
     <div className='wrapper section_wrap'>
       <div className="mypage_wrap">
@@ -132,9 +123,9 @@ function MyPage() {
               <h3>최근 주문</h3>
               <div className="current_status">
                 <h4>주문ㆍ배송 현황</h4>
-                <button type="button" value='주문ㆍ배송 현황 전체보기'>전체보기</button>
+                {controls('orders')}
               </div>
-              <section className="current_status_wrap">
+              <section className="current_status_wrap" style={view.section === 'orders' ? { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' } : undefined}>
                 {!orders.length && <p>{message || '최근 주문이 없습니다.'}</p>}
                 {orders.map(item => (
 
@@ -165,7 +156,7 @@ function MyPage() {
 
                 <div className="frequent_products_top">
                   <h3>자주 구매한 상품</h3>
-                  <button type="button">전체보기</button>
+                  {controls('frequent')}
                 </div>
 
                 <section className="frequent_products_wrap">
@@ -216,8 +207,8 @@ function MyPage() {
 
                       {/* 03. 수량 및 장바구니 */}
                       <div className="product_actions">
-                        <QuantityControl value={quantity} onChange={setQuantity} width="80px" height="30px" backgroundColor="#f5f5f5" color="#333333" border="1px solid #dddddd" borderRadius="5px" fontSize="14px" />
-                        <button type="button" className="cart_btn" aria-label="장바구니 담기" onClick={() => handleAddToCart(item,quantity)}>
+                        <QuantityControl value={item.quantity} disabled={isAddingCart} onChange={value => setQuantities(prev => ({ ...prev, [item.id]: value }))} width="80px" height="30px" backgroundColor="#f5f5f5" color="#333333" border="1px solid #dddddd" borderRadius="5px" fontSize="14px" />
+                        <button type="button" className="cart_btn" aria-label="장바구니 담기" disabled={loading || isAddingCart} onClick={() => handleCartAdd(item.id, item.quantity)}>
                           <img src={cart} alt='장바구니 담기' />
                         </button>
                       </div>
@@ -231,9 +222,9 @@ function MyPage() {
               <article className="recommended_products">
                 <div className="recommended_products_top">
                   <h3>{userName}님을 위한 추천 상품</h3>
-                  <button type="button" value='추천 상품 전체보기'>전체보기</button>
+                  {controls('recommendations')}
                 </div>
-                <section className="recommended_products_wrap">
+                <section className="recommended_products_wrap" style={view.section === 'recommendations' ? { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', height: 'auto' } : undefined}>
                   {!recommendations.length && <p>{message || '추천 상품이 없습니다.'}</p>}
                   {recommendations.map(item => {
                     const rate = discountRate(item.originalPrice, item.price);

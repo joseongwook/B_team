@@ -1,9 +1,9 @@
-import { hasMainDiscount } from '../pricing';
+import { hasMainDiscount } from '../Common/pricing';
 import React, { useState } from 'react';
 import { Link } from 'react-router';
 import { INITIAL_SALE_TABS, SALE_ICONS } from '../data/SaleData';
 
-import { useShopData, shippingBadge } from '../shopData';
+import { useShopData, shippingBadge } from '../Common/shopData';
 
 const TARGET_PATH = '/sub/productDetail';
 
@@ -43,11 +43,7 @@ function Contents02() {
           <div className='tab_wrap'>
             <ul className='tab_list'>
               {saleTabs.map((tab, idx) => (
-                <li
-                  key={tab.id}
-                  className={`tab_item ${tab.id} ${activeIndex === idx ? 'active' : ''}`}
-                  onClick={() => setActiveIndex(idx)}
-                >
+                <li key={tab.id} className={`tab_item ${tab.id} ${activeIndex === idx ? 'active' : ''}`} onClick={() => setActiveIndex(idx)}>
                   {tab.label}
                 </li>
               ))}
@@ -63,10 +59,7 @@ function Contents02() {
                 <li key={item.id} className='product_list_item'>
 
                   {/* 두 번째 탭에만 상세 페이지 링크 연결 */}
-                  <ProductWrapper
-                    className='product_inner'
-                    {...(isTargetTab ? { to: TARGET_PATH + '/' + item.id + '?category=31' } : {})}
-                  >
+                  <ProductWrapper className='product_inner' {...(isTargetTab ? { to: TARGET_PATH + '/' + item.id + '?category=31' } : {})}>
 
                     <div className='img_box'>
                       <span className='rocket_badge'>

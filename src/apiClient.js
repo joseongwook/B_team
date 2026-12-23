@@ -9,7 +9,7 @@ const apiClient = axios.create({
 });
 
 apiClient.interceptors.request.use((config) => {
-    const token = localStorage.getItem('jwtToken');
+    const token = sessionStorage.getItem('jwtToken') || localStorage.getItem('jwtToken');
     if (token && config.url !== '/api/member/login') {
         config.headers.Authorization = `Bearer ${token}`;
     }
