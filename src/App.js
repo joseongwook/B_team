@@ -12,27 +12,25 @@ import SignUpComplete from './components/Sub_SignUpComplete/SignUpComplete.jsx';
 import Business from './components/Sub_Business/Business.jsx';
 import Cscenter from './components/Sub_Cscenter/Cscenter.jsx';
 import ProductSearchList from './components/Sub_ProductList/ProductSearchList.jsx';
-import Cart from'./components/Sub_Cart/Cart.jsx'
+import Cart from './components/Sub_Cart/Cart.jsx';
 import Notfound from './components/Sub_Notfound/Notfound.jsx';
 import OrderPayment from './components/Sub_OrderPayment/OrderPayment.jsx';
 import OrderPaymentComplete from './components/Sub_OrderPaymentComplete/OrderPaymentComplete.jsx';
 import MyPage from './components/Sub_MyPage/MyPage.jsx';
 import AdminApp from './AdminApp';
-import ProductDetail from './components/Sub_ProductDetail/ProductDetail.jsx'
-import ProductList from './components/Sub_ProductList/ProductList.jsx'
+import ProductDetail from './components/Sub_ProductDetail/ProductDetail.jsx';
+import ProductList from './components/Sub_ProductList/ProductList.jsx';
 import MemberShip from './components/Sub_MemberShip/MemberShip.jsx';
 import BestSale from './components/Sub_BestSale/BestSale.jsx';
 import MobileQuickbar from './layout/Mobile_Quickbar.jsx';
-import ProductSearchList from './components/Sub_ProductList/ProductSearchList.jsx';
-import {CustomerAuthProvider, RequireCustomerAuth} from './context/CustomerAuthContext';
-import Cart from './components/Sub_Cart/Cart.jsx';
+import { CustomerAuthProvider, RequireCustomerAuth } from './context/CustomerAuthContext';
 
 function CustomerApp() {
   return (
     <CustomerAuthProvider>
       <Topbanner />
       <Header />
-      <MobileHeader/>
+      <MobileHeader />
       <Routes>
         <Route path="/" element={<Main />} />
         <Route path="/login" element={<Login />} />
@@ -55,8 +53,8 @@ function CustomerApp() {
         <Route path="*" element={<Notfound />} />
       </Routes>
       <Footer />
-      <MobileFooter/>
-      <MobileQuickbar/>
+      <MobileFooter />
+      <MobileQuickbar />
     </CustomerAuthProvider>
   );
 }
