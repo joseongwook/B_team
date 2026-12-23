@@ -1,6 +1,6 @@
 // src/components/Sub_MyPage/MyPage.jsx
 import wow from '../../assets/images/coupang_wow.svg';
-import { useState } from 'react';
+import {useRef, useState} from 'react';
 import QuantityControl from "../Common/QuantityControl";
 import travel from '../../assets/images/coupang_travel.svg';
 import play from '../../assets/images/coupang_play.svg';
@@ -20,6 +20,7 @@ import '../styles/mypage.css';
 import { useCustomerAuth } from '../../context/CustomerAuthContext';
 import {useNavigate} from 'react-router';
 import { useShopData, imageUrl, discountRate, shippingBadge } from '../shopData';
+import apiClient from "../../apiClient";
 
 const statuses = {
   ORDERED: '주문 완료', SHIPPING: '배송 중', DELIVERED: '배송 완료',
@@ -29,11 +30,13 @@ const statuses = {
 function MyPage() {
   const navigate = useNavigate();
   const [quantity, setQuantity] = useState(1);
-  const { user } = useCustomerAuth();
+  const {loading, isLoggedIn, user } = useCustomerAuth();
   const { userName, uid } = user.userInfo;
   const { data, error } = useShopData('/api/member/mypage', uid);
   const { orders = [], frequent = [], recommendations = [] } = data || {};
   const message = error || (!data ? '불러오는 중입니다.' : '');
+  const cartPendingRef = useRef(false);
+  const [isAddingCart, setIsAddingCart] = useState(false);
   const frequentProducts = frequent.map(item => {
     const base = Number(item.unit_base_quantity);
     const unitPrice = base && Number(item.unit_quantity) && item.unit_name
@@ -50,6 +53,28 @@ function MyPage() {
     navigate(`/sub/productDetail/${item.pId}${query}`);
   }
 
+  const handleAddToCart = async (item) => {
+    console.log(item);
+    return false;
+    if (loading || cartPendingRef.current) return;
+    if (!isLoggedIn) {
+      window.alert('로그인 후 장바구니를 이용해 주세요.');
+      navigate('/login');
+      return;
+    }
+    cartPendingRef.current = true;
+    setIsAddingCart(true);
+    try {
+      const { data } = await apiClient.post('/api/cart/items', { productId: item.id ,q:item.quantity });
+      window.alert(data.message || '장바구니에 상품 1개를 담았습니다.🥸🥺🥹🥹');
+    } catch (error) {
+      window.alert(error.response?.data?.message || '장바구니에 담지 못했습니다. 다시 시도해 주세요.😭');
+      if (error.response?.status === 401) navigate('/login');
+    } finally {
+      cartPendingRef.current = false;
+      setIsAddingCart(false);
+    }
+  }
   return (
     <div className='wrapper section_wrap'>
       <div className="mypage_wrap">
@@ -192,6 +217,9 @@ function MyPage() {
                       {/* 03. 수량 및 장바구니 */}
                       <div className="product_actions">
                         <QuantityControl value={quantity} onChange={setQuantity} width="80px" height="30px" backgroundColor="#f5f5f5" color="#333333" border="1px solid #dddddd" borderRadius="5px" fontSize="14px" />
+                        <button type="button" className="cart_btn" aria-label="장바구니 담기" onClick={() => handleAddToCart(item,quantity)}>
+                          <img src={cart} alt='장바구니 담기' />
+                        </button>
                       </div>
                     </div>
                   ))}
