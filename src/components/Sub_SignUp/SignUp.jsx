@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
-import axios from 'axios';
+import apiClient from '../../apiClient';
 
 // src/components/Sub_SignUp/SignUp.jsx
 import logo from '../../assets/images/logo.svg';
@@ -174,20 +174,18 @@ function SignUp() {
 
     // 회원가입 API 요청
     try {
+
       setIsSubmitting(true);
 
-      await axios.post(
-        'http://localhost:5000/api/member/join',
-        {
-          email: form.email.trim(),
-          user_name: form.user_name.trim(),
-          password: form.password,
-          tel_no: form.tel_no.trim()
-        }
-      );
+      await apiClient.post('/api/member/join', {
+        email: form.email.trim(),
+        user_name: form.user_name.trim(),
+        password: form.password,
+        tel_no: form.tel_no.trim()
+      });
 
       // 회원가입 성공
-      setSuccess('회원가입 완료');
+      alert('회원가입이 완료되었습니다!');
 
       // 입력값 초기화
       setForm({
@@ -198,22 +196,27 @@ function SignUp() {
         tel_no: ''
       });
 
+      // 약관 동의 초기화
       setCheckedAgreements([]);
 
-      // 회원가입 완료 페이지 이동
-      navigate('/signup_complete');
+      navigate('/signupcomplete');
 
     } catch (err) {
 
-      console.error('회원가입 실패:', err);
+      // 오류 상태 확인
+      console.error('회원가입 실패:', err.response?.status);
 
+      // 오류 메시지 출력
       setError(
         err.response?.data?.error ||
+        err.response?.data?.message ||
         '회원가입에 실패했습니다.'
       );
 
     } finally {
+
       setIsSubmitting(false);
+
     }
   };
 
