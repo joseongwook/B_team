@@ -1,7 +1,7 @@
 import React, { useState,useRef } from 'react';
 import "../styles/admin_login.scss";
-import apiClient from '../../apiClient';
 import { useNavigate } from 'react-router';
+import { clearAuthToken, loginWithCredentials } from '../../context/jwtAuth';
 function AdminLogin() {
     const navigate = useNavigate();
     const [login, setLogin] = useState({
@@ -38,25 +38,17 @@ function AdminLogin() {
         setLoading(true);
 
         try {
-            apiClient.post(`/api/adminLogin`,login,{ withCredentials: true }).then(res => {
-                console.log(res.data);
-                if(res.data[0].result === 'TRUE'){
-                    navigate('/admin/dashboard');
-                }else{
-                    setShowError(true);
-                }
-            }).catch(err => {
+            const currentAuth = await loginWithCredentials(login);
+            if (!currentAuth.isLoggedIn || !currentAuth.adminYn) {
+                clearAuthToken();
                 setShowError(true);
-                console.log(err);
-            })
+                return;
+            }
+
+            navigate('/admin/dashboard');
         } catch (err) {
             setShowError(true);
         } finally {
-            setLogin({
-                id: '',
-                password: '',
-            });
-            inputFocus.current.focus();
             setLoading(false);
         }
     }

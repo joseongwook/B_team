@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { Link } from 'react-router';
 import { INITIAL_SALE_TABS, SALE_ICONS } from '../data/SaleData';
 
-// 이동할 상세 페이지 경로
-const TARGET_PATH = '/sub/product_detail_food';
+import { useShopData, shippingBadge } from '../shopData';
+
+const TARGET_PATH = '/sub/productDetail';
 
 function Contents02() {
   const [saleTabs] = useState(INITIAL_SALE_TABS);
@@ -11,7 +12,17 @@ function Contents02() {
   const currentTab = saleTabs[activeIndex];
 
   // 두 번째 탭인지 확인
-  const isTargetTab = activeIndex === 1;
+  const isTargetTab = currentTab.id === 'food';
+  const { data: food = [], error } = useShopData(isTargetTab ? '/api/product/list/31' : null);
+  const items = isTargetTab ? food.filter(item => item.discount_rate > 0)
+    .slice(0, currentTab.items.length).map(item => ({
+      id: item.id, img: item.image, alt: item.name, title: [item.name],
+      discount: item.discount_rate, shippingType: item.shippingType,
+      cost: Number(item.original_price).toLocaleString('ko-KR') + ' 원',
+      discountPrice: Number(item.price).toLocaleString('ko-KR'),
+      rating: Number(item.rating).toFixed(1),
+      reviewCount: '(' + Number(item.review_count).toLocaleString('ko-KR') + ')',
+    })) : currentTab.items;
 
   // 두 번째 탭이면 Link, 나머지는 div
   const ProductWrapper = isTargetTab ? Link : 'div';
@@ -46,21 +57,21 @@ function Contents02() {
           <div className={`tab_content ${currentTab.id} active`}>
             <ul className='product_list'>
 
-              {currentTab.items.map((item) => (
+              {isTargetTab && error && <li role="alert">{error}</li>}
+              {items.map((item) => (
                 <li key={item.id} className='product_list_item'>
 
                   {/* 두 번째 탭에만 상세 페이지 링크 연결 */}
                   <ProductWrapper
                     className='product_inner'
-                    {...(isTargetTab ? { to: TARGET_PATH } : {})}
+                    {...(isTargetTab ? { to: TARGET_PATH + '/' + item.id + '?category=31' } : {})}
                   >
 
                     <div className='img_box'>
                       <span className='rocket_badge'>
-                        <img
-                          src={SALE_ICONS.rocket}
-                          alt='로켓프레시'
-                        />
+                        {isTargetTab ? shippingBadge(item.shippingType) : (
+                          <img src={SALE_ICONS.rocket} alt='로켓배송' />
+                        )}
                       </span>
 
                       <img src={item.img} alt={item.alt} />

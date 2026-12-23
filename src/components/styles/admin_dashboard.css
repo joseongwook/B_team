@@ -1,5 +1,4 @@
 @charset "UTF-8";
-/* 변수 선언 */
 /* 폰트 변수 */
 /* 색상 */
 /* 폰트 사이즈 */
@@ -33,191 +32,306 @@
 }
 
 .admin_board_title {
-  padding-left: 54px;
-  padding-top: 31px;
+  padding: 0 36px;
 }
 .admin_board_title h2 {
-  font-size: 32px;
+  margin: 0;
+  color: #252B38;
+  font-size: 30px;
+  font-weight: 700;
 }
 .admin_board_title p {
-  font-size: 17px;
+  margin: 8px 0 0;
+  color: #737B8C;
+  font-size: 0.875rem;
 }
 
 .admin_board_content {
-  padding-left: 34px;
-  margin-top: 12px;
+  display: grid;
+  gap: 18px;
+  padding: 22px 36px 0;
 }
 .admin_board_content .admin_board_content_banner {
-  width: 100%;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.85fr);
+  gap: 18px;
+  align-items: stretch;
 }
 .admin_board_content .admin_board_content_banner .admin_board_content_banner_img {
-  width: 980px;
-  height: 192px;
+  min-width: 0;
+  height: 210px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #E8EDF4;
 }
 .admin_board_content .admin_board_content_banner .admin_board_content_banner_img img {
   width: 100%;
   height: 100%;
-  border-radius: 8px;
+  display: block;
+  object-fit: cover;
 }
 .admin_board_content .admin_board_content_banner .admin_board_content_banner_text {
-  width: 580px;
-  height: 192px;
-  background-color: #FAFBFF;
-  padding: 16px 20px 0 20px;
-  border-radius: 8px;
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid #E8EBF1;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-sizing: border-box;
 }
 .admin_board_content .admin_board_content_banner .admin_board_content_banner_text h3 {
-  font-size: 22px;
   margin: 0;
+  color: #30384A;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 .admin_board_content .admin_board_content_banner .admin_board_content_banner_text ul {
-  width: 525px;
-  height: 130px;
   list-style: none;
-  padding-top: 10px;
+  padding: 8px 0 0;
+  margin: 8px 0 0;
 }
 .admin_board_content .admin_board_content_banner .admin_board_content_banner_text ul li {
-  height: 36px;
-  padding-top: 5px;
-  font-size: 17px;
-  border-bottom: 1px solid #434656;
   display: flex;
   justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid #EEF0F4;
+  color: #60697A;
+  font-size: 0.875rem;
 }
-.admin_board_content .admin_board_content_product_status {
-  width: 100%;
-  height: 124px;
-  margin-top: 12px;
+.admin_board_content .admin_board_content_banner .admin_board_content_banner_text ul li:last-child {
+  border-bottom: 0;
 }
 .admin_board_content .admin_board_content_product_status ul {
-  width: 100%;
-  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
   list-style: none;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
+  padding: 0;
+  margin: 0;
 }
 .admin_board_content .admin_board_content_product_status ul li {
-  width: 375px;
-  height: 100%;
-  font-size: 17px;
-  padding-top: 15px;
-  padding-left: 15px;
-  background-color: #FAFBFF;
-  border-radius: 8px;
+  min-height: 114px;
+  padding: 17px 18px;
+  border: 1px solid #E8EBF1;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+.admin_board_content .admin_board_content_product_status ul li .admin_board_status_title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #697184;
+  font-size: 0.8125rem;
 }
 .admin_board_content .admin_board_content_product_status ul li .admin_board_status_title .admin_board_status_square {
+  width: 9px;
+  height: 9px;
   display: inline-block;
-  border: 1px solid #222222;
-  width: 14px;
-  height: 14px;
-  line-height: 14px;
-  margin-right: 10px;
+  border-radius: 50%;
 }
 .admin_board_content .admin_board_content_product_status ul li .admin_board_status_title .red {
-  background: #f00;
+  background: #E45B62;
 }
 .admin_board_content .admin_board_content_product_status ul li .admin_board_status_title .yellow {
-  background: #ff0;
+  background: #E8B94F;
 }
 .admin_board_content .admin_board_content_product_status ul li .admin_board_status_title .green {
-  background: #0f0;
+  background: #47A984;
 }
 .admin_board_content .admin_board_content_product_status ul li .admin_board_status_title .gray {
-  background: #ccc;
+  background: #9AA2B1;
 }
 .admin_board_content .admin_board_content_product_status ul li .admin_board_status_count {
-  font-weight: 600;
-  font-size: 30px;
-  line-height: 77px;
+  margin: 15px 0 0;
+  color: #252B38;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
   text-align: right;
-  padding-right: 30px;
-  padding-top: 10px;
 }
 .admin_board_content .admin_board_content_bottom {
-  display: flex;
-  justify-content: space-between;
-  padding-left: 14px;
-  width: 100%;
-  height: 310px;
-  margin-top: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  gap: 18px;
 }
-.admin_board_content .admin_board_content_bottom .admin_board_content_management {
-  width: 1012px;
-  height: 310px;
-  background-color: #FAFBFF;
-  border-radius: 8px;
+.admin_board_content .admin_board_content_bottom .admin_board_content_management,
+.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav {
+  min-width: 0;
   padding: 20px;
+  border: 1px solid #E8EBF1;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+.admin_board_content .admin_board_content_bottom .admin_board_content_management h3,
+.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav h3 {
+  margin: 0;
+  color: #30384A;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.admin_board_content .admin_board_content_bottom .admin_board_content_management > p,
+.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav > p {
+  margin: 6px 0 0;
+  color: #81899A;
+  font-size: 0.75rem;
 }
 .admin_board_content .admin_board_content_bottom .admin_board_content_management ul {
-  width: 100%;
-  height: 248px;
-  list-style: none;
-  padding: 15px 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 5px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 17px 0 0;
 }
 .admin_board_content .admin_board_content_bottom .admin_board_content_management ul li {
-  display: inline-block;
-  width: 447px;
-  height: 87px;
-  background-color: #E6F4F1;
-  border-radius: 8px;
-  padding-left: 10px;
+  min-width: 0;
+  min-height: 82px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 12px 14px;
+  border: 1px solid #EEF0F4;
+  border-radius: 10px;
+  background: #FBFCFE;
+  box-sizing: border-box;
 }
 .admin_board_content .admin_board_content_bottom .admin_board_content_management ul li .admin_board_content_management_status {
-  padding: 10px 0 0px 10px;
-  font-size: 17px;
+  margin: 0;
+  color: #697184;
+  font-size: 0.8125rem;
 }
 .admin_board_content .admin_board_content_bottom .admin_board_content_management ul li .admin_board_content_management_count {
-  padding: 10px 0 0px 10px;
-  font-size: 26px;
+  grid-column: 1;
+  color: #30384A;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.admin_board_content .admin_board_content_bottom .admin_board_content_management ul li .admin_board_management_link {
+  grid-column: 2;
+  grid-row: 1/span 2;
+  padding: 7px 10px;
+  border: 1px solid #DCE5F0;
+  border-radius: 7px;
+  color: #1769AA;
+  font-size: 0.75rem;
   font-weight: 600;
+  text-decoration: none;
 }
-.admin_board_content .admin_board_content_bottom .admin_board_content_management ul li button {
-  float: right;
-  margin-right: 20px;
-}
-.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav {
-  width: 548px;
-  height: 310px;
-  margin-right: 15px;
-  background-color: #FAFBFF;
-  border-radius: 8px;
-  padding: 20px;
+.admin_board_content .admin_board_content_bottom .admin_board_content_management ul li .admin_board_management_link:hover {
+  border-color: #1769AA;
+  background: #F2F7FF;
 }
 .admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav ul {
-  width: 100%;
-  height: 248px;
+  display: grid;
+  gap: 8px;
   list-style: none;
-  padding: 5px 0;
-  gap: 5px;
+  padding: 0;
+  margin: 16px 0 0;
 }
 .admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav ul li {
-  width: 496px;
-  height: 60px;
+  overflow: hidden;
+  border: 1px solid #EEF0F4;
+  border-radius: 9px;
+  background: #FBFCFE;
+}
+.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav .admin_board_quick_link {
+  min-height: 58px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #E6F4F1;
-  border-radius: 8px;
-  margin-top: 10px;
+  gap: 12px;
+  padding: 8px 14px;
+  color: #30384A;
+  text-decoration: none;
+  transition: background-color 0.18s ease;
 }
-.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav ul li .text_box {
-  padding-left: 10px;
+.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav .admin_board_quick_link:hover {
+  background: #F2F7FF;
 }
-.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav ul li .text_box span {
-  font-size: 14px;
-  color: #A7AABC;
+.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav .admin_board_quick_link:hover .fa-angle-right {
+  color: #1769AA;
+  transform: translateX(2px);
 }
-.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav ul li .text_box .admin_board_content_quick_nav_text {
-  font-size: 17px;
-  font-weight: 600;
+.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav .admin_board_quick_link .text_box {
+  min-width: 0;
 }
-.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav ul li .fa-angle-right {
-  margin-right: 20px;
-}/*# sourceMappingURL=admin_dashboard.css.map */
+.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav .admin_board_quick_link .text_box .admin_board_content_quick_nav_text {
+  margin: 0 0 3px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav .admin_board_quick_link .text_box span {
+  color: #81899A;
+  font-size: 0.75rem;
+}
+.admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav .admin_board_quick_link .fa-angle-right {
+  flex: 0 0 auto;
+  color: #A0A7B5;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+@media (max-width: 1100px) {
+  .admin_board_title,
+  .admin_board_content {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .admin_board_content .admin_board_content_banner {
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.9fr);
+  }
+  .admin_board_content .admin_board_content_product_status ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .admin_board_content .admin_board_content_bottom {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .admin_board_title {
+    padding: 0 16px;
+  }
+  .admin_board_title h2 {
+    font-size: 25px;
+  }
+  .admin_board_content {
+    gap: 12px;
+    padding: 18px 16px 0;
+  }
+  .admin_board_content .admin_board_content_banner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .admin_board_content .admin_board_content_banner .admin_board_content_banner_img {
+    height: 170px;
+  }
+  .admin_board_content .admin_board_content_banner .admin_board_content_banner_text {
+    padding: 17px;
+  }
+  .admin_board_content .admin_board_content_product_status ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .admin_board_content .admin_board_content_product_status ul li {
+    min-height: 100px;
+    padding: 14px;
+  }
+  .admin_board_content .admin_board_content_product_status ul li .admin_board_status_count {
+    font-size: 24px;
+  }
+  .admin_board_content .admin_board_content_bottom {
+    gap: 12px;
+  }
+  .admin_board_content .admin_board_content_bottom .admin_board_content_management,
+  .admin_board_content .admin_board_content_bottom .admin_board_content_quick_nav {
+    padding: 16px;
+  }
+  .admin_board_content .admin_board_content_bottom .admin_board_content_management ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*# sourceMappingURL=admin_dashboard.css.map */

@@ -1,12 +1,40 @@
-import react,{ useState } from "react";
+import React, { useState } from "react";
+import { useLocation, useNavigate } from 'react-router';
 import logo from '../../assets/images/logo.svg';
 import '../styles/login.css';
 import loginQr from '../../assets/images/login_qr.png';
+import { useCustomerAuth } from '../../context/CustomerAuthContext';
+import { loginWithCredentials } from '../../context/jwtAuth';
 
 function Login() {
-
-  // 현재 선택된 로그인 탭 관리
   const [loginTab, setLoginTab] = useState(1);
+  const [credentials, setCredentials] = useState({ id: '', password: '' });
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { refreshAuth } = useCustomerAuth();
+
+  const handleLogin = async (event) => {
+    event.preventDefault();
+    setErrorMessage('');
+    setLoading(true);
+
+    try {
+      await loginWithCredentials(credentials);
+      const isLoggedIn = await refreshAuth();
+      if (!isLoggedIn) {
+        setErrorMessage('로그인 정보를 확인할 수 없습니다. 다시 로그인해 주세요.');
+        return;
+      }
+
+      navigate(location.state?.from?.pathname || '/', { replace: true });
+    } catch (error) {
+      setErrorMessage(error.response?.data?.message || '로그인 중 오류가 발생했습니다. 다시 시도해 주세요.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -18,28 +46,9 @@ function Login() {
 
         {/* 공통 영역 : 로그인 탭 버튼 */}
         <div className="login_tab">
-
-          <button
-            className={`login_btn ${loginTab === 1 ? 'active' : ''}`}
-            onClick={() => setLoginTab(1)}
-          >
-            이메일 로그인
-          </button>
-
-          <button
-            className={`login_btn ${loginTab === 2 ? 'active' : ''}`}
-            onClick={() => setLoginTab(2)}
-          >
-            휴대폰번호 로그인
-          </button>
-
-          <button
-            className={`login_btn ${loginTab === 3 ? 'active' : ''}`}
-            onClick={() => setLoginTab(3)}
-          >
-            QR코드 로그인
-          </button>
-
+          <button className={`login_btn ${loginTab === 1 ? 'active' : ''}`} onClick={() => setLoginTab(1)}>이메일 로그인</button>
+          <button className={`login_btn ${loginTab === 2 ? 'active' : ''}`} onClick={() => setLoginTab(2)}>휴대폰번호 로그인</button>
+          <button className={`login_btn ${loginTab === 3 ? 'active' : ''}`} onClick={() => setLoginTab(3)}>QR코드 로그인</button>
         </div>
 
 
@@ -48,41 +57,21 @@ function Login() {
         ========================= */}
 
         {loginTab === 1 && (
-          <div id="tab1" className="email">
+          <form id="tab1" className="email" onSubmit={handleLogin}>
 
             {/* 아이디 입력창 */}
             <div className="input_box">
-              <input
-                type="text"
-                id="user_id"
-                name="user_id"
-                placeholder="쿠팡 아이디(이메일)를 입력해주세요"
-              />
+              <input type="text" id="user_id" name="id" value={credentials.id} onChange={(event) => setCredentials((current) => ({ ...current, id: event.target.value }))} placeholder="쿠팡 아이디(이메일)를 입력해주세요" required/>
 
-              <button
-                type="button"
-                className="clear_btn"
-                aria-label="아이디 지우기"
-              >
-                <i className="fa-solid fa-circle-xmark"></i>
-              </button>
+              <button type="button" className="clear_btn" aria-label="아이디 지우기"><i className="fa-solid fa-circle-xmark"></i></button>
             </div>
 
 
             {/* 비밀번호 입력창 */}
             <div className="input_box">
-              <input
-                type="password"
-                id="user_pw"
-                name="user_pw"
-                placeholder="비밀번호를 입력해주세요"
-              />
+              <input type="password" id="user_pw" name="password" value={credentials.password} onChange={(event) => setCredentials((current) => ({ ...current, password: event.target.value }))} placeholder="비밀번호를 입력해주세요" required/>
 
-              <button
-                type="button"
-                className="pw_btn"
-                aria-label="비밀번호 보기"
-              >
+              <button type="button" className="pw_btn" aria-label="비밀번호 보기">
                 <i className="fa-regular fa-eye"></i>
               </button>
             </div>
@@ -97,17 +86,16 @@ function Login() {
               </label>
 
               <p>아이디ㆍ비밀번호 찾기</p>
-
             </div>
 
 
             {/* 로그인 및 회원가입 버튼 */}
             <div className="btn">
-              <button>로그인</button>
-              <button>회원가입</button>
+              <button type="submit" disabled={loading}>{loading ? '로그인 중...' : '로그인'}</button>
+              <button type="button" onClick={() => navigate('/signup')}>회원가입</button>
             </div>
-
-          </div>
+            {errorMessage && <p className="error" role="alert">{errorMessage}</p>}
+          </form>
         )}
 
 
@@ -121,18 +109,9 @@ function Login() {
 
             {/* 휴대폰 번호 입력창 */}
             <div className="input_box">
-              <input
-                type="tel"
-                id="user_phone"
-                name="user_phone"
-                placeholder="휴대폰 번호"
-              />
+              <input type="tel" id="user_phone" name="user_phone" placeholder="휴대폰 번호"/>
 
-              <button
-                type="button"
-                className="clear_btn"
-                aria-label="휴대폰 번호 지우기"
-              >
+              <button type="button" className="clear_btn" aria-label="휴대폰 번호 지우기">
                 <i className="fa-solid fa-circle-xmark"></i>
               </button>
             </div>

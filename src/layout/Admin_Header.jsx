@@ -1,11 +1,8 @@
 import React from 'react';
 import Logo from "../assets/images/logo.svg";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import {faBell} from '@fortawesome/free-solid-svg-icons';
 import { useAdminAuth } from "../context/AdminAuthContext";
 function AdminHeader() {
-    const { isLoggedIn, user } = useAdminAuth();
-
+    const { isLoggedIn, user, logout } = useAdminAuth();
     return (
         <>
             <header className="admin_header">
@@ -14,14 +11,15 @@ function AdminHeader() {
                         <img src={Logo} alt="Logo"/>
                     </h1>
                 </div>
-                {isLoggedIn && <div className="admin_member_info">
-                    <div className="bell"><FontAwesomeIcon icon={faBell}/><span className="bellNum">13</span></div>
-                    <div className="AD"><span className="char">김</span></div>
-                    <div className="admin_member">
-                        <p>김민섭</p>
-                        <span>관리자</span>
+                {isLoggedIn && (
+                    <div className="admin_member_info">
+                        <div className="admin_member">
+                            <p>{user?.userInfo?.userName || user?.userInfo?.email}</p>
+                            <span>관리자</span>
+                        </div>
+                        <button type="button" onClick={logout}>로그아웃</button>
                     </div>
-                </div>}
+                )}
             </header>
         </>
     );

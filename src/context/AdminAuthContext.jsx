@@ -1,60 +1,70 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import apiClient from '../apiClient';
+import { clearAuthToken, fetchCurrentUser } from './jwtAuth';
 
 const AdminAuthContext = createContext(null);
 
 export function AdminAuthProvider({ children }) {
     const location = useLocation();
     const navigate = useNavigate();
-    const lastCheckedPathRef = useRef(null);
     const checkingRef = useRef(false);
     const [auth, setAuth] = useState({
         loading: true,
         isLoggedIn: false,
+        adminYn: false,
         user: null,
     });
+
+    const logout = () => {
+        clearAuthToken();
+        setAuth({ loading: false, isLoggedIn: false, adminYn: false, user: null });
+        navigate('/admin', { replace: true });
+    };
 
     useEffect(() => {
         const isLoginPage = location.pathname === '/admin' || location.pathname === '/admin/';
         if (isLoginPage) {
-            lastCheckedPathRef.current = location.pathname;
-            setAuth({ loading: false, isLoggedIn: false, user: null });
+            setAuth({ loading: false, isLoggedIn: false, user: null, adminYn: false });
             return;
         }
 
         if (!location.pathname.startsWith('/admin')) return;
-        if (lastCheckedPathRef.current === location.pathname || checkingRef.current) return;
+        if (auth.isLoggedIn && auth.adminYn) return;
+        if (checkingRef.current) return;
 
-        lastCheckedPathRef.current = location.pathname;
         checkingRef.current = true;
         setAuth((current) => ({ ...current, loading: true }));
 
-        apiClient.get('/api/adminLogin', { withCredentials: true })
-            .then((res) => {
-                if (res.data.isLoggedIn) {
+        fetchCurrentUser()
+            .then((currentAuth) => {
+                if (currentAuth.isLoggedIn && currentAuth.adminYn) {
                     setAuth({
                         loading: false,
                         isLoggedIn: true,
-                        user: res.data.user,
+                        adminYn: currentAuth.adminYn,
+                        user: currentAuth.user,
                     });
                 } else {
-                    setAuth({ loading: false, isLoggedIn: false, user: null });
+                    clearAuthToken();
+                    setAuth({ loading: false, isLoggedIn: false, user: null, adminYn: false });
                     navigate('/admin', { replace: true });
                 }
             })
             .catch(() => {
-                setAuth({ loading: false, isLoggedIn: false, user: null });
+                clearAuthToken();
+                setAuth({ loading: false, isLoggedIn: false, user: null, adminYn: false });
                 navigate('/admin', { replace: true });
             })
             .finally(() => {
                 checkingRef.current = false;
             });
-    }, [location.pathname, navigate]);
+    }, [auth.adminYn, auth.isLoggedIn, location.pathname, navigate]);
 
     return (
-        <AdminAuthContext.Provider value={auth}>
-            {children}
+        <AdminAuthContext.Provider value={{ ...auth, logout }}>
+            {!location.pathname.match(/^\/admin\/?$/) && (auth.loading || !auth.isLoggedIn)
+                ? <div role="status">관리자 로그인 확인 중...</div>
+                : children}
         </AdminAuthContext.Provider>
     );
 }

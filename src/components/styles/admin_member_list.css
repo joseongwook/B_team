@@ -32,7 +32,22 @@
   color: #FFFFFF;
 }
 
-.admin_member {
+.member_load_error,
+.status_error {
+  color: #c62828;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.admin_member_clickable_row {
+  cursor: pointer;
+}
+.admin_member_clickable_row:hover {
+  background-color: #E6F4F1;
+}
+
+.admin_member_wrap {
   width: 100%;
   margin-bottom: 15px;
 }
@@ -414,4 +429,6 @@
   border: none;
   background: none;
   color: #434656;
-}/*# sourceMappingURL=admin_member_list.css.map */
+}
+
+/*# sourceMappingURL=admin_member_list.css.map */

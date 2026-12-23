@@ -1,14 +1,36 @@
-import React from 'react';
+import React,{useState,useEffect} from 'react';
+import { Link } from 'react-router';
 import "../styles/admin_dashboard.scss";
 import img from "../images/main/main_slide_img01.jpg";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {faAngleRight} from '@fortawesome/free-solid-svg-icons';
+import apiClient from '../../apiClient';
 
 function AdminDashBoard() {
+    const [lowStock, setLowStock] = useState([]);
+    const [orderCount, setOrderCount] = useState([]);
+    const [hiddenCount, setHiddenCount] = useState([]);
+    const [productCount, setProductCount] = useState(0);
+
+    const getStatusCount = statusId => (
+        Number(orderCount.find(item => Number(item.p_status) === statusId)?.count) || 0
+    );
+
+    useEffect(() => {
+        apiClient.get('/api/adminDashBoard/getData')
+            .then(res => {
+                setLowStock(res.data.lowStock);
+                setProductCount(res.data.productCount);
+                setHiddenCount(res.data.hiddenCount);
+                setOrderCount(res.data.orderCount);
+            })
+            .catch(err => console.log(err));
+    }, []);
+
     return (
         <>
-            <div className="admin_board_title">
-                <h2>관리자홈</h2>
+            <div className="admin_board_title admin_page_title">
+                <h2 className="admin_page_heading">관리자홈</h2>
                 <p>오늘 처리할 업무와 상품 운영 상태를 한눈에 확인합니다.</p>
             </div>
             <div className="admin_board_content">
@@ -21,15 +43,15 @@ function AdminDashBoard() {
                         <ul>
                             <li>
                                 <span className="admin_board_content_left">품절 상품 확인</span>
-                                <span className="admin_board_content_right">건</span>
+                                <span className="admin_board_content_right">{getStatusCount(3)}건</span>
                             </li>
                             <li>
                                 <span className="admin_board_content_left">재고 부족 상품 관리</span>
-                                <span className="admin_board_content_right">건</span>
+                                <span className="admin_board_content_right">{lowStock?.length ?? 0}건</span>
                             </li>
                             <li>
-                                <span className="admin_board_content_left">승인 상품 검토</span>
-                                <span className="admin_board_content_right">건</span>
+                                <span className="admin_board_content_left">작성중 상품 확인</span>
+                                <span className="admin_board_content_right">{getStatusCount(1)}건</span>
                             </li>
                         </ul>
                     </div>
@@ -41,25 +63,25 @@ function AdminDashBoard() {
                                 <span className="admin_board_status_square green"/>
                                 <span className="admin_board_status_text">전체 상품</span>
                             </div>
-                            <p className="admin_board_status_count">1,234개</p>
+                            <p className="admin_board_status_count">{productCount[0]?.count ?? 0}개</p>
                         </li>
                         <li>
                             <div className="admin_board_status_title">
-                                <span className="admin_board_status_square yellow"/><span className="admin_board_status_text">판매중</span>
+                                <span className="admin_board_status_square green"/><span className="admin_board_status_text">판매중</span>
                             </div>
-                            <p className="admin_board_status_count">987개</p>
+                            <p className="admin_board_status_count">{getStatusCount(2)}개</p>
                         </li>
                         <li>
                             <div className="admin_board_status_title">
-                                <span className="admin_board_status_square red"/><span className="admin_board_status_text">판매중지</span>
+                                <span className="admin_board_status_square red"/><span className="admin_board_status_text">품절</span>
                             </div>
-                            <p className="admin_board_status_count">247개</p>
+                            <p className="admin_board_status_count">{getStatusCount(3)}개</p>
                         </li>
                         <li>
                             <div className="admin_board_status_title">
-                                <span className="admin_board_status_square gray"/><span className="admin_board_status_text">판매거절</span>
+                                <span className="admin_board_status_square yellow"/><span className="admin_board_status_text">판매중지</span>
                             </div>
-                            <p className="admin_board_status_count">0개</p>
+                            <p className="admin_board_status_count">{getStatusCount(4)}개</p>
                         </li>
                     </ul>
                 </div>
@@ -69,23 +91,23 @@ function AdminDashBoard() {
                         <p>상태를 선택하면 해당 상품 목록으로 이동합니다.</p>
                         <ul>
                             <li>
-                                <p className="admin_board_content_management_status">정상</p>
-                                <span className="admin_board_content_management_count">1203개</span>
-                                <button>목록보기</button>
+                                <p className="admin_board_content_management_status">판매중</p>
+                                <span className="admin_board_content_management_count">{getStatusCount(2)}개</span>
+                                <Link className="admin_board_management_link" to="/admin/product-list">목록보기</Link>
                             </li>
                             <li>
                                 <p className="admin_board_content_management_status">품절</p>
-                                <span className="admin_board_content_management_count">247개</span>
-                                <button>목록보기</button>
+                                <span className="admin_board_content_management_count">{getStatusCount(3)}개</span>
+                                <Link className="admin_board_management_link" to="/admin/product-list">목록보기</Link>
                             </li>
                             <li><p className="admin_board_content_management_status">재고부족</p>
-                                <span className="admin_board_content_management_count">987개</span>
-                                <button>목록보기</button>
+                                <span className="admin_board_content_management_count">{lowStock?.length ?? 0}개</span>
+                                <Link className="admin_board_management_link" to="/admin/product-list">목록보기</Link>
                             </li>
                             <li>
                                 <p className="admin_board_content_management_status">숨김</p>
-                                <span className="admin_board_content_management_count">247개</span>
-                                <button>목록보기</button>
+                                <span className="admin_board_content_management_count">{hiddenCount[0]?.count}개</span>
+                                <Link className="admin_board_management_link" to="/admin/product-list">목록보기</Link>
                             </li>
                         </ul>
                     </div>
@@ -93,9 +115,9 @@ function AdminDashBoard() {
                         <h3>바로가기</h3>
                         <p>자주 사용하는 관리자 업무</p>
                         <ul>
-                            <li><div className="text_box"><p className="admin_board_content_quick_nav_text">상품등록</p><span>회원정보/이미지입력</span></div><FontAwesomeIcon icon={faAngleRight} /></li>
-                            <li><div className="text_box"><p className="admin_board_content_quick_nav_text">상품목록</p><span>판매/노출상태 변경</span></div><FontAwesomeIcon icon={faAngleRight} /></li>
-                            <li><div className="text_box"><p className="admin_board_content_quick_nav_text">회원관리</p><span>회원조회/상태 변경</span></div><FontAwesomeIcon icon={faAngleRight} /></li>
+                            <li><Link className="admin_board_quick_link" to="/admin/product-regist"><div className="text_box"><p className="admin_board_content_quick_nav_text">상품등록</p><span>상품 정보와 이미지를 등록합니다</span></div><FontAwesomeIcon icon={faAngleRight} /></Link></li>
+                            <li><Link className="admin_board_quick_link" to="/admin/product-list"><div className="text_box"><p className="admin_board_content_quick_nav_text">상품목록</p><span>판매 상태를 확인하고 수정합니다</span></div><FontAwesomeIcon icon={faAngleRight} /></Link></li>
+                            <li><Link className="admin_board_quick_link" to="/admin/member-list"><div className="text_box"><p className="admin_board_content_quick_nav_text">회원관리</p><span>회원 정보와 상태를 확인합니다</span></div><FontAwesomeIcon icon={faAngleRight} /></Link></li>
                         </ul>
                     </div>
                 </div>
