@@ -135,6 +135,9 @@
   outline: none;
   transition: border-color 0.2s;
 }
+.AdminProductNotice .productNotice_form .productNotice_form_title input::-moz-placeholder, .AdminProductNotice .productNotice_form .productNotice_form_content input::-moz-placeholder {
+  color: #aaaaaa;
+}
 .AdminProductNotice .productNotice_form .productNotice_form_title input::placeholder,
 .AdminProductNotice .productNotice_form .productNotice_form_content input::placeholder {
   color: #aaaaaa;
@@ -1061,6 +1064,4 @@
   align-items: center;
   margin-top: 12px;
   gap: 10px;
-}
-
-/*# sourceMappingURL=admin_product_regist.css.map */
+}/*# sourceMappingURL=admin_product_regist.css.map */

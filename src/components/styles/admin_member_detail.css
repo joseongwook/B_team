@@ -45,7 +45,8 @@
   font-weight: 600;
   cursor: pointer;
   box-sizing: border-box;
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   -webkit-appearance: none;
   min-height: 40px;
   border-width: 1px;
@@ -562,7 +563,8 @@
   line-height: 47px;
   text-align: center;
   margin-right: 10px;
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   -webkit-appearance: none;
 }
 .admin_member_status .admin_member_status_content2 .status_div .status_btn:hover, .admin_member_status .admin_member_status_content2 .status_div .view_btn:hover, .admin_member_status .admin_member_status_content2 .view_div .status_btn:hover, .admin_member_status .admin_member_status_content2 .view_div .view_btn:hover {
@@ -660,7 +662,8 @@
   border-width: 1px;
   border-style: solid;
   border-radius: 4px;
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   -webkit-appearance: none;
 }
 
@@ -672,6 +675,4 @@
   height: 100%;
   background: rgba(0, 0, 0, 0.7);
   z-index: 999;
-}
-
-/*# sourceMappingURL=admin_member_detail.css.map */
+}/*# sourceMappingURL=admin_member_detail.css.map */
