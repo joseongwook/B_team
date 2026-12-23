@@ -8,6 +8,7 @@ import MobileFooter from './layout/Mobile_Footer';
 import Topbanner from './layout/Topbanner';
 import Login from './components/Sub_Login/Login.jsx';
 import SignUP from './components/Sub_SignUp/SignUp.jsx';
+import SignUpComplete from './components/Sub_SignUpComplete/SignUpComplete.jsx';
 import Business from './components/Sub_Business/Business.jsx';
 import Cscenter from './components/Sub_Cscenter/Cscenter.jsx';
 
@@ -35,6 +36,7 @@ function CustomerApp() {
         <Route path="/" element={<Main />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUP />} />
+        <Route path="/signupcomplete" element={<SignUpComplete />} />
         <Route path="/business" element={<Business />} />
         <Route path="/sub/cscenter" element={<Cscenter />} />
         <Route path="/sub/productList" element={<ProductList />} />
