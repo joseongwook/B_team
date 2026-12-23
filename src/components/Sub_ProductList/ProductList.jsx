@@ -321,10 +321,10 @@ function ProductList() {
     cartPendingRef.current = true;
     setIsAddingCart(true);
     try {
-      const { data } = await apiClient.post('/api/cart/items', { productId: id });
-      window.alert(data.message || '장바구니에 상품 1개를 담았습니다.');
+      const { data } = await apiClient.post('/api/cart/items', { productId: id,q:1});
+      window.alert(data.message || '장바구니에 상품 1개를 담았습니다.🥸🥺🥹🥹');
     } catch (error) {
-      window.alert(error.response?.data?.message || '장바구니에 담지 못했습니다. 다시 시도해 주세요.');
+      window.alert(error.response?.data?.message || '장바구니에 담지 못했습니다. 다시 시도해 주세요.😭');
       if (error.response?.status === 401) navigate('/login');
     } finally {
       cartPendingRef.current = false;

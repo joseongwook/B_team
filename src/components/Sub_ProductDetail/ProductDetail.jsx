@@ -4,6 +4,7 @@ import { useShopData, imageUrl, discountRate, shippingBadge } from '../shopData'
 import discount from '../../assets/images/discount.svg';
 import location from '../../assets/images/location.svg';
 import QuantityControl from '../Common/QuantityControl';
+import {useNavigate} from 'react-router';
 
 import '../styles/detail_family.css';
 import '../styles/detail_food.css';
@@ -92,7 +93,7 @@ function DetailView({ product, food }) {
     };
 
   }, []);
-
+  const navigate = useNavigate();
   // 현재 선택된 이미지 번호
   const [selectedImg, setSelectedImg] = useState(0);
 
@@ -137,7 +138,10 @@ function DetailView({ product, food }) {
   const rows = Array.from({ length: Math.ceil(info.length / columns) }, (_, i) =>
     info.slice(i * columns, (i + 1) * columns)
   );
-
+  const handleProductClick = (item) => {
+    const query = item.categoryId ? '?category=' + item.categoryId : '';
+    navigate(`/sub/productDetail/${item.id}${query}`);
+  };
   return (
     <>
       <main>
@@ -166,18 +170,8 @@ function DetailView({ product, food }) {
               <div className="thumbnail_wrap">
 
                 {productImages.map((item, index) => (
-                  <button
-                    type="button"
-                    key={index}
-                    className={`thumbnail_btn ${selectedImg === index ? 'active' : ''}`}
-                    onClick={() => setSelectedImg(index)}
-                    aria-label={`${index + 1}번 상품 이미지 보기`}
-                    aria-pressed={selectedImg === index}
-                  >
-                    <img
-                      src={item}
-                      alt={`상품 이미지 ${index + 1}`}
-                    />
+                  <button type="button" key={index} className={`thumbnail_btn ${selectedImg === index ? 'active' : ''}`} onClick={() => setSelectedImg(index)} aria-label={`${index + 1}번 상품 이미지 보기`} aria-pressed={selectedImg === index}>
+                    <img src={item} alt={`상품 이미지 ${index + 1}`}/>
                   </button>
                 ))}
 
@@ -187,59 +181,20 @@ function DetailView({ product, food }) {
 
             {/* ========== 탭 메뉴 ========== */}
             <div className="detail_tab">
-
-              <button
-                type="button"
-                className={`tab_btn ${detailTab === 1 ? 'active' : ''}`}
-                onClick={() => moveToSection(1, detailRef)}
-              >
-                제품 상세
-              </button>
-
-              <button
-                type="button"
-                className={`tab_btn ${detailTab === 2 ? 'active' : ''}`}
-                onClick={() => moveToSection(2, infoRef)}
-              >
-                필수 정보
-              </button>
-
-              <button
-                type="button"
-                className={`tab_btn ${detailTab === 3 ? 'active' : ''}`}
-                onClick={() => moveToSection(3, reviewRef)}
-              >
-                상품 후기
-              </button>
-
-              <button
-                type="button"
-                className={`tab_btn ${detailTab === 4 ? 'active' : ''}`}
-                onClick={() => moveToSection(4, inquiryRef)}
-              >
-                교환ㆍ반품
-              </button>
-
+              <button type="button" className={`tab_btn ${detailTab === 1 ? 'active' : ''}`} onClick={() => moveToSection(1, detailRef)}>제품 상세</button>
+              <button type="button" className={`tab_btn ${detailTab === 2 ? 'active' : ''}`} onClick={() => moveToSection(2, infoRef)}>필수 정보</button>
+              <button type="button" className={`tab_btn ${detailTab === 3 ? 'active' : ''}`} onClick={() => moveToSection(3, reviewRef)}>상품 후기</button>
+              <button type="button" className={`tab_btn ${detailTab === 4 ? 'active' : ''}`} onClick={() => moveToSection(4, inquiryRef)}>교환ㆍ반품</button>
             </div>
 
             {/* ========== 01. 제품 상세 ========== */}
-            <div
-              className="detail_content product_detail"
-              ref={detailRef}
-            >
+            <div className="detail_content product_detail" ref={detailRef}>
               {/* 상세 이미지 영역 */}
-              <div
-                id="product-detail-image"
-                className={`detail_img_wrap ${isDetailOpen ? 'open' : ''}`}
-              >
+              <div id="product-detail-image" className={`detail_img_wrap ${isDetailOpen ? 'open' : ''}`}>
                 {/* 상품 상세 설명 이미지 */}
                 {detailImages.length > 0 ? (
                   detailImages.map(item => (
-                    <img
-                      key={item.img_id}
-                      src={productImage(item)}
-                      alt="상품 상세 설명"
-                    />
+                    <img key={item.img_id} src={productImage(item)} alt="상품 상세 설명"/>
                   ))
                 ) : (
                   <p>{product.description || '상품 상세 정보 준비 중입니다.'}</p>
@@ -247,13 +202,7 @@ function DetailView({ product, food }) {
               </div>
 
               {/* 상세 정보 열기 / 닫기 버튼 */}
-              <button
-                type="button"
-                className="detail_btn"
-                aria-expanded={isDetailOpen}
-                aria-controls="product-detail-image"
-                onClick={() => {
-                  setIsDetailOpen(!isDetailOpen);
+              <button type="button" className="detail_btn" aria-expanded={isDetailOpen} aria-controls="product-detail-image" onClick={() => {setIsDetailOpen(!isDetailOpen);
 
                   // 상세 정보를 닫을 때 상단으로 이동
                   if (isDetailOpen) {
@@ -266,20 +215,12 @@ function DetailView({ product, food }) {
               >
                 {isDetailOpen ? '상세 정보 닫기' : '상세 정보 열기'}
 
-                <i
-                  className={`fa-solid ${
-                    isDetailOpen ? 'fa-chevron-up' : 'fa-chevron-down'
-                  }`}
-                  aria-hidden="true"
-                />
+                <i className={`fa-solid ${isDetailOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`} aria-hidden="true"/>
               </button>
             </div>
 
             {/* ========== 02. 필수 정보 ========== */}
-            <div
-              className="detail_content product_info"
-              ref={infoRef}
-            >
+            <div className="detail_content product_info" ref={infoRef}>
               <section>
                 <div className="info_L">
                   <p>품명 및 모델명</p>
@@ -322,10 +263,7 @@ function DetailView({ product, food }) {
             </div>
 
             {/* ========== 03. 상품 후기 ========== */}
-            <div
-              className="detail_content product_review"
-              ref={reviewRef}
-            >
+            <div className="detail_content product_review" ref={reviewRef}>
               <div className="review_title">
                 <span>REVIEW</span>
                 <p>구매 후기</p>
@@ -337,15 +275,7 @@ function DetailView({ product, food }) {
 
                 {reviewKeywords.map(keyword => (
                   <li key={keyword}>
-                    <button
-                      type="button"
-                      className={`review_btn ${selectedKeywords.includes(keyword) ? 'active' : ''}`}
-                      aria-label={keyword}
-                      aria-pressed={selectedKeywords.includes(keyword)}
-                      onClick={() => toggleKeyword(keyword)}
-                    >
-                      {keyword}
-                    </button>
+                    <button type="button" className={`review_btn ${selectedKeywords.includes(keyword) ? 'active' : ''}`} aria-label={keyword} aria-pressed={selectedKeywords.includes(keyword)} onClick={() => toggleKeyword(keyword)}>{keyword}</button>
                   </li>
                 ))}
               </ul>
@@ -358,9 +288,7 @@ function DetailView({ product, food }) {
               {!review.length && <p>등록된 후기가 없습니다.</p>}
             {review.map(item => (
               <div className="review_item" key={item.id}>
-
                 <div className="review_title_wrap">
-
                   <span className="review_star">
                     {'★'.repeat(item.rating)}
                     {'☆'.repeat(5 - item.rating)}
@@ -368,63 +296,39 @@ function DetailView({ product, food }) {
 
                   <h3>{item.keywords.join(' · ')}</h3>
                 </div>
-
                 <p>{item.text}</p>
-
               </div>
             ))}
           </div>
 
             {/* ========== 04. 함께 구매하면 좋은 상품 ========== */}
             <div className="detail_content product_recommend">
-
               <h3>함께 구매하면 좋은 상품</h3>
-
               <div className="recommend_list">
-
                 {recommend.map(item => (
-                  <div className="recommend_item" key={item.id}>
-
+                  <div className="recommend_item" key={item.id} onClick={() => handleProductClick(item)}>
                     {/* 상품 이미지 영역 */}
                     <div className="recommend_img">
-
-                      <img
-                        className="product_photo"
-                        src={imageUrl(item.image)}
-                        alt={item.name}
-                      />
-
+                      <img className="product_photo" src={imageUrl(item.image)} alt={item.name}/>
                       {shippingBadge(item.shippingType, 'rocket_badge')}
-
                     </div>
 
                     {/* 상품 정보 영역 */}
                     <div className="recommend_info">
-
                       <h4>{item.name}</h4>
-
                       <p className="recommend_price">
                         <strong>{Number(item.price).toLocaleString('ko-KR')}</strong> 원
                       </p>
-
                     </div>
-
                   </div>
                 ))}
-
               </div>
-
             </div>
 
             {/* ========== 05. 교환 반품 ========== */}
-            <div
-              className="detail_content product_inquiry"
-              ref={inquiryRef}
-            >
+            <div className="detail_content product_inquiry" ref={inquiryRef}>
               <h3>교환 및 반품 안내</h3>
-
               <table className="return_table">
-
                 <colgroup>
                   <col style={{ width: '24%' }} />
                   <col style={{ width: '76%' }} />
@@ -435,7 +339,6 @@ function DetailView({ product, food }) {
                   {/* 교환 및 반품 신청기간 */}
                   <tr>
                     <th scope="row">교환/반품 신청기간</th>
-
                     <td>
                       <p>
                         {product.return_policy} 교환/반품 신청은 배송완료 후 7일 이내에 가능합니다.
@@ -454,7 +357,6 @@ function DetailView({ product, food }) {
                   {/* 교환 및 반품 배송비 */}
                   <tr>
                     <th scope="row">교환/반품 회수(배송)비용</th>
-
                     <td>
                       <p>
                         상품의 불량/하자 또는 표시광고 및 계약 내용과 다른 경우
@@ -626,8 +528,7 @@ function DetailView({ product, food }) {
               {/* 배송 안내 */}
               <div className="delivery_info">
 
-                <img
-                  src={location}
+                <img src={location}
                   alt=""
                   className="location_icon"
                 />
