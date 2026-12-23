@@ -1,3 +1,4 @@
+import { hasDiscount } from './pricing';
 import { useEffect, useState } from 'react';
 import apiClient from '../apiClient';
 import rocket from '../assets/images/rocket.svg';
@@ -27,7 +28,7 @@ export function imageUrl(path) {
 }
 
 export function discountRate(original, price) {
-  return Number(original) > Number(price) ? Math.round((1 - price / original) * 100) : 0;
+  return hasDiscount(original, price) ? Math.round((1 - price / original) * 100) : 0;
 }
 
 export function shippingBadge(type, className) {

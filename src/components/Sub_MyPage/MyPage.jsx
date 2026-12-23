@@ -1,7 +1,7 @@
 // src/components/Sub_MyPage/MyPage.jsx
 import wow from '../../assets/images/coupang_wow.svg';
-
-
+import {useRef, useState} from 'react';
+import QuantityControl from "../Common/QuantityControl";
 import travel from '../../assets/images/coupang_travel.svg';
 import play from '../../assets/images/coupang_play.svg';
 import icon1 from '../../assets/images/mypage_menu_icon_1.svg';
@@ -20,6 +20,7 @@ import '../styles/mypage.css';
 import { useCustomerAuth } from '../../context/CustomerAuthContext';
 import {useNavigate} from 'react-router';
 import { useShopData, imageUrl, discountRate, shippingBadge } from '../shopData';
+import apiClient from "../../apiClient";
 
 const statuses = {
   ORDERED: '주문 완료', SHIPPING: '배송 중', DELIVERED: '배송 완료',
@@ -28,11 +29,14 @@ const statuses = {
 
 function MyPage() {
   const navigate = useNavigate();
-  const { user } = useCustomerAuth();
+  const [quantity, setQuantity] = useState(1);
+  const {loading, isLoggedIn, user } = useCustomerAuth();
   const { userName, uid } = user.userInfo;
   const { data, error } = useShopData('/api/member/mypage', uid);
   const { orders = [], frequent = [], recommendations = [] } = data || {};
   const message = error || (!data ? '불러오는 중입니다.' : '');
+  const cartPendingRef = useRef(false);
+  const [isAddingCart, setIsAddingCart] = useState(false);
   const frequentProducts = frequent.map(item => {
     const base = Number(item.unit_base_quantity);
     const unitPrice = base && Number(item.unit_quantity) && item.unit_name
@@ -44,10 +48,33 @@ function MyPage() {
       discount: discountRate(item.originalPrice, item.price) || null, quantity: 1,
     };
   });
-  const handleProduct = (p_id) => {
-    navigate(`/product/${p_id}`);
+  const handleProduct = (item) => {
+    const query = item.categoryId ? '?category=' + item.categoryId : '';
+    navigate(`/sub/productDetail/${item.pId}${query}`);
   }
 
+  const handleAddToCart = async (item) => {
+    console.log(item);
+    return false;
+    if (loading || cartPendingRef.current) return;
+    if (!isLoggedIn) {
+      window.alert('로그인 후 장바구니를 이용해 주세요.');
+      navigate('/login');
+      return;
+    }
+    cartPendingRef.current = true;
+    setIsAddingCart(true);
+    try {
+      const { data } = await apiClient.post('/api/cart/items', { productId: item.id ,q:item.quantity });
+      window.alert(data.message || '장바구니에 상품 1개를 담았습니다.🥸🥺🥹🥹');
+    } catch (error) {
+      window.alert(error.response?.data?.message || '장바구니에 담지 못했습니다. 다시 시도해 주세요.😭');
+      if (error.response?.status === 401) navigate('/login');
+    } finally {
+      cartPendingRef.current = false;
+      setIsAddingCart(false);
+    }
+  }
   return (
     <div className='wrapper section_wrap'>
       <div className="mypage_wrap">
@@ -110,8 +137,8 @@ function MyPage() {
               <section className="current_status_wrap">
                 {!orders.length && <p>{message || '최근 주문이 없습니다.'}</p>}
                 {orders.map(item => (
-                  <button onClick={() => handleProduct(item.id)}>
-                  <div className="product" key={item.id}>
+
+                  <div className="product" key={item.id} onClick={() => handleProduct(item)}>
                     <div className="status_top">
                       <p>{item.date} 구매</p>
                       <p className={item.status === 'SHIPPING' ? 'shipping' : undefined}>
@@ -126,7 +153,6 @@ function MyPage() {
                     <p className="quantity">수량 {item.quantity}개</p>
                     <p className="price"><strong>{Number(item.price).toLocaleString('ko-KR')}</strong>원</p>
                   </div>
-                  </button>
                 ))}
               </section>
             </article>
@@ -147,34 +173,24 @@ function MyPage() {
                   {!frequent.length && <p>{message || '구매 내역이 없습니다.'}</p>}
                   {frequentProducts.map((item) => (
 
-                    <div className="frequent_item" key={item.id}>
-
+                    <div className="frequent_item" key={item.pId}>
                       {/* 01. 상품 이미지 */}
-                      <div className="product_img">
-                        <img
-                          src={item.image}
-                          alt={item.name}
-                        />
+                      <div className="product_img" onClick={() => handleProduct(item)}>
+                        <img src={item.image} alt={item.name}/>
                       </div>
 
                       {/* 02. 상품 정보 */}
-                      <div className="product_info">
-
+                      <div className="product_info" onClick={() => handleProduct(item)}>
                         <div className="info_top">
 
                           {/* 구매 횟수 */}
-                          <p className="purchase_count">
-                            {item.count}회 구매
-                          </p>
+                          <p className="purchase_count">{item.count}회 구매</p>
 
                           {/* 브랜드명이 있을 경우에만 출력 */}
-                          {item.brand && (
-                            <p className="brand">{item.brand}</p>
-                          )}
+                          {item.brand && (<p className="brand">{item.brand}</p>)}
 
                           {/* 상품명 */}
                           <h5>{item.name}</h5>
-
                         </div>
 
                         {/* 하단 가격 영역 */}
@@ -188,65 +204,26 @@ function MyPage() {
                           )}
 
                           <div className="price_info">
-
                             {/* 판매 가격 */}
-                            <p className="price">
-                              <strong>{item.price.toLocaleString()}</strong>원
-                            </p>
-
+                            <p className="price"><strong>{item.price.toLocaleString()}</strong>원</p>
                             {/* 할인율이 있을 경우에만 출력 */}
-                            {item.discount && (
-                              <span className="discount">
-                                {item.discount}%
-                              </span>
-                            )}
-
+                            {item.discount && (<span className="discount">{item.discount}%</span>)}
                             {/* 단위 가격이 있을 경우에만 출력 */}
-                            {item.unitPrice && (
-                              <span className="unit_price">
-                                {item.unitPrice}
-                              </span>
-                            )}
-
+                            {item.unitPrice && (<span className="unit_price">{item.unitPrice}</span>)}
                           </div>
-
                         </div>
-
                       </div>
 
                       {/* 03. 수량 및 장바구니 */}
                       <div className="product_actions">
-
-                        <div className="quantity_control">
-
-                          <button type="button" aria-label="수량 감소">
-                            <i className="fa-solid fa-minus"></i>
-                          </button>
-
-                          <span>{item.quantity}</span>
-
-                          <button type="button" aria-label="수량 증가">
-                            <i className="fa-solid fa-plus"></i>
-                          </button>
-
-                        </div>
-
-                        <button
-                          type="button"
-                          className="cart_btn"
-                          aria-label="장바구니 담기"
-                        >
+                        <QuantityControl value={quantity} onChange={setQuantity} width="80px" height="30px" backgroundColor="#f5f5f5" color="#333333" border="1px solid #dddddd" borderRadius="5px" fontSize="14px" />
+                        <button type="button" className="cart_btn" aria-label="장바구니 담기" onClick={() => handleAddToCart(item,quantity)}>
                           <img src={cart} alt='장바구니 담기' />
                         </button>
-
                       </div>
-
                     </div>
-
                   ))}
-
                 </section>
-
               </article>
 
 
@@ -261,7 +238,7 @@ function MyPage() {
                   {recommendations.map(item => {
                     const rate = discountRate(item.originalPrice, item.price);
                     return (
-                      <div className="product" key={item.id}>
+                      <div className="product" key={item.pId} onClick={() => handleProduct(item)}>
                         <div className="product_img">
                           <img src={imageUrl(item.image)} alt={item.name} className="product_photo" />
                           {shippingBadge(item.shippingType, 'rocket_badge')}

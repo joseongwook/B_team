@@ -1,3 +1,4 @@
+import { hasDiscount } from '../pricing';
 import React, { useState, useRef, useEffect } from 'react';
 import {useNavigate, useParams} from 'react-router';
 import View2 from '../../assets/images/view2.svg';
@@ -320,10 +321,10 @@ function ProductList() {
     cartPendingRef.current = true;
     setIsAddingCart(true);
     try {
-      const { data } = await apiClient.post('/api/cart/items', { productId: id });
-      window.alert(data.message || '장바구니에 상품 1개를 담았습니다.');
+      const { data } = await apiClient.post('/api/cart/items', { productId: id,q:1});
+      window.alert(data.message || '장바구니에 상품 1개를 담았습니다.🥸🥺🥹🥹');
     } catch (error) {
-      window.alert(error.response?.data?.message || '장바구니에 담지 못했습니다. 다시 시도해 주세요.');
+      window.alert(error.response?.data?.message || '장바구니에 담지 못했습니다. 다시 시도해 주세요.😭');
       if (error.response?.status === 401) navigate('/login');
     } finally {
       cartPendingRef.current = false;
@@ -458,7 +459,7 @@ function ProductList() {
                               <img src={item.image} alt={item.name} onClick={() => handleProductClick(item)}/>
 
                               {/* 할인율 */}
-                              {Number(item.discount_rate) > 0 && (
+                              {hasDiscount(item.original_price, item.price) && Number(item.discount_rate) > 0 && (
                                 <strong className="discount_badge">
                                   {item.discount_rate}
                                   <span className="percent">%</span>
@@ -474,7 +475,7 @@ function ProductList() {
                                 <p className="txt_p" onClick={() => handleProductClick(item)}>{item.name}</p>
 
                                 {/* 정상가 */}
-                                {Number(item.original_price) > 0 && (
+                                {hasDiscount(item.original_price, item.price) && (
                                   <span className="price cost">
                                     {Number(item.original_price).toLocaleString()}원
                                   </span>
