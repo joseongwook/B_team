@@ -55,7 +55,7 @@ function MainSlide() {
           swiperRef.current = swiper;
         }}
         spaceBetween={16} //슬라이드간격
-        slidesPerView={1.5} //보여지는 슬라이드 개수
+        slidesPerView={1.3} //보여지는 슬라이드 개수
         centeredSlides={true} //
         loop={true}
         navigation={{

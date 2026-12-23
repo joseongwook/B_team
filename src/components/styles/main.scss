@@ -1084,6 +1084,9 @@ main{background:#F6F8FF;}
   .contents02 .content_wrap .tab_content .product_list .product_list_item {
     width: 22%;
   }
+  .contents06 .join_coupang_wrap .join_member.left .text_box .txt_p, .contents06 .join_coupang_wrap .join_member.right .text_box .txt_p{
+    margin-bottom: 15%;
+  }
 }
 
 @media screen and (max-width:1440px) {
@@ -1129,6 +1132,15 @@ main{background:#F6F8FF;}
     font-size: $fs14;
   }
 }
+
+@media screen and (max-width:1360px) {
+	.contents06 .join_coupang_wrap .join_member.left .text_box, 
+	.contents06 .join_coupang_wrap .join_member.right .text_box{
+		left:36px;
+		top:10%;
+	}
+}
+
 @media screen and (max-width:1280px) {
     .contents01 .contents_slide_wrap .contents_slide01 .img_box .buy_count_badge {
         max-width: 100px;
@@ -1143,6 +1155,7 @@ main{background:#F6F8FF;}
     font-size: $fs20;
   }
   .contents02 .content_wrap .tab_content .product_list .product_list_item .img_box .discount_badge,
+  .contents02 .content_wrap .tab_content .product_list .product_list_item .text_box .info_box.bottom .discount .price_won,
   .contents03 .right .deal_prd_list .deal_prd_item .text_box .info_box .price_info .percent,
   .banner_wrap .img_box .text_box .txt_span{
     font-size: $fs18;
@@ -1164,6 +1177,10 @@ main{background:#F6F8FF;}
   }
   .banner_wrap .img_box .text_box .txt_p,
   .contents04 .content_slide_wrap .promothion_slide .swiper-slide .text_box .txt_p{
+    font-size: $fs26;
+  }
+  .contents06 .join_coupang_wrap .join_member.left .text_box .txt_p, .contents06 .join_coupang_wrap .join_member.right .text_box .txt_p,
+  .contents07 .service_wrap .service_box .text_box .txt_p{
     font-size: $fs26;
   }
   .contents03 .title_wrap .section_title{
@@ -1230,6 +1247,7 @@ main{background:#F6F8FF;}
     font-size: $fs18;
   }
   .contents02 .content_wrap .tab_content .product_list .product_list_item .img_box .discount_badge,
+  .contents02 .content_wrap .tab_content .product_list .product_list_item .text_box .info_box.bottom .discount .price_won,
   .contents03 .right .deal_prd_list .deal_prd_item .text_box .info_box .price_info .percent,
   .banner_wrap .img_box .text_box .txt_span{
     font-size: $fs18;
@@ -1251,6 +1269,10 @@ main{background:#F6F8FF;}
   }
   .banner_wrap .img_box .text_box .txt_p,
   .contents04 .content_slide_wrap .promothion_slide .swiper-slide .text_box .txt_p{
+    font-size: $fs24;
+  }
+  .contents06 .join_coupang_wrap .join_member.left .text_box .txt_p, .contents06 .join_coupang_wrap .join_member.right .text_box .txt_p,
+  .contents07 .service_wrap .service_box .text_box .txt_p{
     font-size: $fs24;
   }
   .contents03 .title_wrap .section_title{
@@ -1405,10 +1427,177 @@ main{background:#F6F8FF;}
 }
 
 @media screen and (max-width:600px) {
+  .section_wrap {
+    padding: 10% 0;
+  }
+  .main_slide_wrap .category_list_wrap {
+    overflow: hidden;
+    padding: 60px 0 0;
+  }
+  
+  .main_slide_wrap .category_list_wrap .category_list .img_wrap img {
+    max-width: 70px;
+  }
   .contents02 .content_wrap .tab_content .product_list .product_list_item {
-      width: 46%;
+    width: 46%;
+  }
+  .main_slide_wrap .main_slide .swiper-slide .text_box .txt_p,
+  .contents01 .contents_slide_wrap .contents_slide01 .text_box .info_box.bottom .discount,
+  .contents02 .content_wrap .tab_content .product_list .product_list_item .text_box .info_box.bottom .discount,
+  .contents02 .content_wrap .tab_wrap .tab_list .tab_item,
+  .contents03 .right .deal_prd_list .deal_prd_item .text_box .info_box .price_info .discount,
+  .contents05 .best_category_wrap .category_tab_content .contents_slide05 .best_product_list_item .text_box .info_box.bottom .discount {
+    font-size: $fs16;
+  }
+  .contents02 .content_wrap .tab_content .product_list .product_list_item .img_box .discount_badge,
+  .contents02 .content_wrap .tab_content .product_list .product_list_item .text_box .info_box.bottom .discount .price_won,
+  .contents03 .right .deal_prd_list .deal_prd_item .text_box .info_box .price_info .percent,
+  .banner_wrap .img_box .text_box .txt_span {
+    font-size: $fs14;
+  }
+  .contents01 .contents_slide_wrap .contents_slide01 .img_box .buy_count_badge,
+  .contents02 .content_wrap .tab_content .product_list .product_list_item .text_box .info_box .price.cost,
+  .contents03 .right .deal_prd_list .deal_prd_item .text_box .info_box .txt_p .price.cost,
+  .contents05 .best_category_wrap .category_tab_content .contents_slide05 .best_product_list_item .text_box .info_box .price.cost {
+    font-size: $fs14;
+  }
+  .contents01 .title_wrap .section_title,
+  .contents02 .content_wrap .title_wrap .section_title,
+  .contents03 .title_wrap .section_title,
+  .contents03 .left .timer_wrap,
+  .contents04 .title_wrap .section_title,
+  .contents05 .title_wrap .section_title,
+  .contents06 .title_wrap .section_title,
+  .contents07 .title_wrap .section_title {
+    font-size: $fs24;
+  }
+  .banner_wrap .img_box .text_box .txt_p,
+  .contents04 .content_slide_wrap .promothion_slide .swiper-slide .text_box .txt_p {
+    font-size: $fs22;
+  }
+  .contents06 .join_coupang_wrap .join_member.left .text_box .txt_p,
+  .contents06 .join_coupang_wrap .join_member.right .text_box .txt_p,
+  .contents07 .service_wrap .service_box .text_box .txt_p {
+    font-size: $fs22;
+  }
+  .contents03 .title_wrap .section_title {
+    font-size: $fs16;
+  }
+  .contents03 .left .title_wrap .txt_p {
+    font-size: $fs12;
+  }
+  .banner_wrap .img_box .text_box {
+    left: 5%;
+  }
+  .contents04 .content_slide_wrap .promothion_slide .swiper-slide .text_box .txt_p {
+    margin-bottom: 10%;
+  }
+  .contents03.section_wrap,
+  .contents05.section_wrap{
+    padding: 10% 0 20%;
+  }
+  .contents04.section_wrap,
+  .contents06.section_wrap{
+    padding: 20% 0% 10%;
+  }
+  .contents05 .best_category_wrap .category_tab_content .contents_slide05{
+    padding-bottom: 40px;
+  }
+  .contents06 .join_coupang_wrap .join_member.left .text_box,
+  .contents06 .join_coupang_wrap .join_member.right .text_box {
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .contents06 .join_coupang_wrap .join_member.left .more_btn,
+  .contents06 .join_coupang_wrap .join_member.right .more_btn {
+    margin: 0 auto;
+  }
+  .contents06 .join_coupang_wrap .join_member.left .text_box .txt_p,
+  .contents06 .join_coupang_wrap .join_member.right .text_box .txt_p {
+    margin-bottom: 10%;
   }
   .contents07 .service_wrap .service_box {
-      width: 100%;
+    width: 94%;
+    margin: $auto;
+    text-align: $txt_center;
+  }
+  .contents07 .service_wrap .service_box .img_box {
+    margin: 0 auto 5%;
+  }
+  .contents07 .service_wrap .service_box .text_box .txt_p {
+    margin-bottom: 0;
+  }
+  .contents07 .service_wrap .service_box .text_box .more_btn {
+    max-width: 90%;
+    margin: $auto;
+  }
+}
+@media screen and (max-width:560px) {
+
+    .main_slide_wrap .category_list_wrap .category_list {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0 12px 8px;
+    }
+
+    .main_slide_wrap .category_list_wrap .category_list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .main_slide_wrap .category_list_wrap .category_list > li,
+    .main_slide_wrap .category_list_wrap .category_list > li:nth-child(-n+4) {
+        flex: 0 0 auto;
+        width: auto;
+        min-width: 128px;
+        margin-bottom: 0;
+        white-space: nowrap;
+    }
+  .contents02 .content_wrap .tab_content .product_list .product_list_item{
+    width: 100%;
+  }
+  
+}
+
+@media screen and (max-width:490px) {
+  .main_slide_wrap .main_slide .swiper-slide .text_box .txt_p,
+  .contents01 .contents_slide_wrap .contents_slide01 .text_box .info_box.bottom .discount,
+  .contents02 .content_wrap .tab_content .product_list .product_list_item .text_box .info_box.bottom .discount,
+  .contents02 .content_wrap .tab_wrap .tab_list .tab_item,
+  .contents03 .right .deal_prd_list .deal_prd_item .text_box .info_box .price_info .discount,
+  .contents05 .best_category_wrap .category_tab_content .contents_slide05 .best_product_list_item .text_box .info_box.bottom .discount {
+    font-size: $fs14;
+  }
+  .contents01 .title_wrap .section_title,
+  .contents02 .content_wrap .title_wrap .section_title,
+  .contents03 .title_wrap .section_title,
+  .contents03 .left .timer_wrap,
+  .contents04 .title_wrap .section_title,
+  .contents05 .title_wrap .section_title,
+  .contents06 .title_wrap .section_title,
+  .contents07 .title_wrap .section_title {
+    font-size: $fs20;
+  }
+  .banner_wrap .img_box .text_box .txt_p,
+  .contents04 .content_slide_wrap .promothion_slide .swiper-slide .text_box .txt_p {
+    font-size: $fs18;
+  }
+  .contents06 .join_coupang_wrap .join_member.left .text_box .txt_p,
+  .contents06 .join_coupang_wrap .join_member.right .text_box .txt_p,
+  .contents07 .service_wrap .service_box .text_box .txt_p {
+    font-size: $fs18;
+  }
+  .contents03 .title_wrap .section_title {
+    font-size: $fs14;
   }
 }

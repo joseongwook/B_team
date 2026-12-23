@@ -899,11 +899,6 @@ footer {
 }
 
 @media screen and (max-width:1360px) {
-	.contents06 .join_coupang_wrap .join_member.left .text_box, 
-	.contents06 .join_coupang_wrap .join_member.right .text_box{
-		left:36px;
-		top:10%;
-	}
 	.footer_area .footer_info {
     width: 90%;
     gap: 70px;
@@ -1041,4 +1036,15 @@ footer {
 @media screen and (max-width:768px) {
 	.display_none_768{display: none!important;}
 	.display_show_768{display: block!important;}
+}
+
+
+@media screen and (max-width:600px) {
+	.top_banner{font-size: 13px;}
+	.top_banner .close_btn{ max-width: 20px; right: 15px;}
+	.m_header_wrap .m_logo_area {
+			max-width: 25%;
+			width: 160px;
+	}
+	.m_footer_area .m_footer_sns .sns_list li{width: 50px;}
 }

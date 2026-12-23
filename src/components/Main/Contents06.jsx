@@ -1,6 +1,6 @@
 import React from 'react'
-import GradientGreen from '../images/main/bg_join_member_green.svg';
-import GradientBlue from '../images/main/bg_join_member_blue.svg';
+import GradientGreen from '../images/main/bg_join_member_green.png';
+import GradientBlue from '../images/main/bg_join_member_blue.png';
 function Contents06() {
   return (
     <>
