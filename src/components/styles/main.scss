@@ -1132,6 +1132,15 @@ main{background:#F6F8FF;}
     font-size: $fs14;
   }
 }
+
+@media screen and (max-width:1360px) {
+	.contents06 .join_coupang_wrap .join_member.left .text_box, 
+	.contents06 .join_coupang_wrap .join_member.right .text_box{
+		left:36px;
+		top:10%;
+	}
+}
+
 @media screen and (max-width:1280px) {
     .contents01 .contents_slide_wrap .contents_slide01 .img_box .buy_count_badge {
         max-width: 100px;

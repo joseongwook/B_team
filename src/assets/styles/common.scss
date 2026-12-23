@@ -899,11 +899,6 @@ footer {
 }
 
 @media screen and (max-width:1360px) {
-	.contents06 .join_coupang_wrap .join_member.left .text_box, 
-	.contents06 .join_coupang_wrap .join_member.right .text_box{
-		left:36px;
-		top:10%;
-	}
 	.footer_area .footer_info {
     width: 90%;
     gap: 70px;
@@ -1045,6 +1040,8 @@ footer {
 
 
 @media screen and (max-width:600px) {
+	.top_banner{font-size: 13px;}
+	.top_banner .close_btn{ max-width: 20px; right: 15px;}
 	.m_header_wrap .m_logo_area {
 			max-width: 25%;
 			width: 160px;
