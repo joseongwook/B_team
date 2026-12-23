@@ -54,7 +54,7 @@ function Contents01({ items: externalItems, onCartClick }) {
           <Swiper
             modules={[Navigation, Pagination, Scrollbar, Autoplay]}
             spaceBetween={16}
-            slidesPerView={2}
+            slidesPerView={1.2}
             loop={listItems.length > 5}
             autoplay={{ delay: 3000 }}
             pagination={{ type: 'bullets', clickable: true }}

@@ -83,7 +83,7 @@ function Contents05() {
               key={currentTab ? currentTab.id : 'best-default'}
               modules={[Navigation, Pagination, Scrollbar, Autoplay]}
               spaceBetween={32}
-              slidesPerView={2}
+              slidesPerView={1.2}
               loop={slideItems.length > 3}
               navigation={{
                 prevEl: '.contents05 .best_product_btn_wrap .slide_prev',

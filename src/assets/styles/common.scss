@@ -1042,3 +1042,12 @@ footer {
 	.display_none_768{display: none!important;}
 	.display_show_768{display: block!important;}
 }
+
+
+@media screen and (max-width:600px) {
+	.m_header_wrap .m_logo_area {
+			max-width: 25%;
+			width: 160px;
+	}
+	.m_footer_area .m_footer_sns .sns_list li{width: 50px;}
+}

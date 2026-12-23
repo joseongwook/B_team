@@ -68,7 +68,8 @@
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .admin_board_content .admin_board_content_banner .admin_board_content_banner_text {
   min-width: 0;
@@ -332,6 +333,4 @@
   .admin_board_content .admin_board_content_bottom .admin_board_content_management ul {
     grid-template-columns: 1fr;
   }
-}
-
-/*# sourceMappingURL=admin_dashboard.css.map */
+}/*# sourceMappingURL=admin_dashboard.css.map */
