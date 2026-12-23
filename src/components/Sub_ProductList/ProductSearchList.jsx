@@ -21,23 +21,6 @@ const SORT_OPTIONS = [
   '신상품순',
 ];
 
-const isRatingFilter = name => /(평점|별점|rating)/i.test(name || '');
-
-
-const matchesRatingOption = (rating, label) => {
-  const numbers = (String(label).match(/\d+(?:\.\d+)?/g) || []).map(Number);
-  if (numbers.length >= 2 && /~|～|〜|부터.*까지|[-–—]/.test(label)) {
-    return rating >= numbers[0] && rating < numbers[1];
-  }
-  if (numbers.length !== 1) return false;
-  if (/이상|부터|>=|≥/.test(label)) {
-    return /초과|(^|[^<])>(?![=])/.test(label) ? rating > numbers[0] : rating >= numbers[0];
-  }
-  if (/이하|미만|<=|≤/.test(label)) {
-    return /미만|(^|[^>])<(?![=])/.test(label) ? rating < numbers[0] : rating <= numbers[0];
-  }
-  return rating === numbers[0];
-};
 
 function ProductSearchList() {
   const [categories, setCategories] = useState([]);
