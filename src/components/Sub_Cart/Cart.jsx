@@ -1,23 +1,24 @@
+import { hasDiscount } from '../pricing';
 import {useEffect, useState} from 'react';
 import { useCustomerAuth } from '../../context/CustomerAuthContext';
 import '../styles/cart.css';
 import { useNavigate } from 'react-router';
+import QuantityControl from "../Common/QuantityControl";
 
 // 배송 로고
 import rocket from '../../assets/images/rocket.svg';
 import rocket_fresh from '../../assets/images/rocket_fresh.svg';
 import rocket_direct from '../../assets/images/rocket_direct.svg';
 
-// 상품 이미지
+
 import apiClient from "../../apiClient";
-
-
 
 function Cart() {
 
   // ======================================
   // 01. 상품 데이터
   // ======================================
+
   const { loading: authLoading, isLoggedIn, user } = useCustomerAuth();
   const uid = user?.userInfo?.uid;
   const [products, setProducts] = useState([]);
@@ -25,6 +26,11 @@ function Cart() {
   const [error, setError] = useState('');
 
   const navigate = useNavigate();
+
+  const handleQuantityChange = (id, newQuantity) => {
+    setProducts(current =>current.map(product => product.id === id ? { ...product, quantity: newQuantity } : product)
+    );
+  };
 
   const handleOrder = () => {
     if (selectedCount === 0) {
@@ -175,20 +181,20 @@ function Cart() {
                     <div className="product_info">
                       <p className="product_name">{product.name}</p>
                       <div className="product_bottom">
-                        <del className="original_price">{product.originalPrice.toLocaleString()}원</del>
+                        {hasDiscount(product.originalPrice, product.price) && (
+                          <del className="original_price">{product.originalPrice.toLocaleString()}원</del>
+                        )}
                         <div className="price_box">
                           <strong className="price">{product.price.toLocaleString()}원</strong>
-                          <span className="discount">{product.discount}%</span>
+                          {hasDiscount(product.originalPrice, product.price) && Number(product.discount) > 0 && (
+                            <span className="discount">{product.discount}%</span>
+                          )}
                           <span className="unit_price">{product.unitPrice}</span>
                         </div>
 
 
                         {/* 수량 조절 */}
-                        <div className="quantity">
-                          <button type="button">−</button>
-                          <span>{product.quantity}</span>
-                          <button type="button">+</button>
-                        </div>
+                        <QuantityControl value={Number(product.quantity)} onChange={(newQuantity) => handleQuantityChange(product.id, newQuantity)}/>
                       </div>
                     </div>
                     {/* 상품 삭제 */}
@@ -286,11 +292,7 @@ function Cart() {
 
 
           {/* 주문하기 버튼 */}
-          <button
-            type="button"
-            className="order_btn"
-            onClick={handleOrder}
-          >
+          <button type="button" className="order_btn" onClick={handleOrder}>
             주문하기
           </button>
         </section>

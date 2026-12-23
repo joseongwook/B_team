@@ -1,3 +1,4 @@
+import { hasMainDiscount } from '../pricing';
 import React,{useState} from 'react'
 import { Link } from 'react-router'
 import { INITIAL_BEST_TABS, BEST_ICONS, getBestTabByIndex } from '../data/BestData';
@@ -118,10 +119,12 @@ function Contents05() {
                         <img src={BEST_ICONS.rocket} alt='로켓프레시' />
                       </span>
                       <img src={item.img} alt={item.alt} />
-                      <strong className='discount_badge'>
-                        {item.discount}
-                        <span className='percent'>%</span>
-                      </strong>
+                      {hasMainDiscount(item) && Number(item.discount) > 0 && (
+                        <strong className='discount_badge'>
+                          {item.discount}
+                          <span className='percent'>%</span>
+                        </strong>
+                      )}
                     </div>
 
                     <div className='text_box'>
@@ -131,7 +134,7 @@ function Contents05() {
                           <br />
                           {item.title[1]}
                         </p>
-                        <span className='price cost'>{item.cost}</span>
+                        {hasMainDiscount(item) && <span className='price cost'>{item.cost}</span>}
                       </div>
 
                       <div className='info_box bottom'>

@@ -1,3 +1,4 @@
+import { hasDiscount } from '../pricing';
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import Banner01 from '../images/product_list/product_category_banner01.png';
@@ -566,7 +567,7 @@ function Family() {
                               />
 
                               {/* 할인율 */}
-                              {Number(item.discount_rate) > 0 && (
+                              {hasDiscount(item.original_price, item.price) && Number(item.discount_rate) > 0 && (
                                 <strong className="discount_badge">
                                   {item.discount_rate}
                                   <span className="percent">%</span>
@@ -588,7 +589,7 @@ function Family() {
                                 </p>
 
                                 {/* 정상가 */}
-                                {Number(item.original_price) > 0 && (
+                                {hasDiscount(item.original_price, item.price) && (
                                   <span className="price cost">
                                     {Number(item.original_price).toLocaleString()}원
                                   </span>
