@@ -21,6 +21,9 @@ import ProductList from './components/Sub_ProductList/ProductList.jsx'
 import MemberShip from './components/Sub_MemberShip/MemberShip.jsx';
 import BestSale from './components/Sub_BestSale/BestSale.jsx';
 import MobileQuickbar from './layout/Mobile_Quickbar.jsx';
+import ProductSearchList from './components/Sub_ProductList/ProductSearchList.jsx';
+import {CustomerAuthProvider, RequireCustomerAuth} from './context/CustomerAuthContext';
+import Cart from './components/Sub_Cart/Cart.jsx';
 
 function CustomerApp() {
   return (
@@ -37,14 +40,6 @@ function CustomerApp() {
         <Route path="/sub/productList" element={<ProductList />} />
         <Route path="/sub/productList/:id?" element={<ProductList />} />
         <Route path="/sub/productSearch" element={<ProductSearchList />} />
-        {/*<Route path="/sub/fashion" element={<Fashion />} />*/}
-        {/*<Route path="/sub/living" element={<Living />} />*/}
-        {/*<Route path="/sub/food" element={<Food />} />*/}
-        {/*<Route path="/sub/digital" element={<Digital />} />*/}
-        {/*<Route path="/sub/mobility" element={<Mobility />} />*/}
-        {/*<Route path="/sub/hobby" element={<Hobby />} />*/}
-        {/*<Route path="/sub/family" element={<Family />} />*/}
-        {/*<Route path="/sub/rocket" element={<Rocket />} />*/}
         <Route path="/sub/order_payment" element={<OrderPayment />} />
         <Route path="/sub/order_payment_complete" element={<OrderPaymentComplete />} />
         <Route path="/sub/productDetail/:id" element={<ProductDetail />} />
