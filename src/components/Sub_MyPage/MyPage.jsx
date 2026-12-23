@@ -18,6 +18,7 @@ import star from '../../assets/images/star.svg';
 import '../styles/mypage.css';
 
 import { useCustomerAuth } from '../../context/CustomerAuthContext';
+import {useNavigate} from 'react-router';
 import { useShopData, imageUrl, discountRate, shippingBadge } from '../shopData';
 
 const statuses = {
@@ -26,7 +27,7 @@ const statuses = {
 };
 
 function MyPage() {
-
+  const navigate = useNavigate();
   const { user } = useCustomerAuth();
   const { userName, uid } = user.userInfo;
   const { data, error } = useShopData('/api/member/mypage', uid);
@@ -43,6 +44,9 @@ function MyPage() {
       discount: discountRate(item.originalPrice, item.price) || null, quantity: 1,
     };
   });
+  const handleProduct = (p_id) => {
+    navigate(`/product/${p_id}`);
+  }
 
   return (
     <div className='wrapper section_wrap'>
@@ -106,6 +110,7 @@ function MyPage() {
               <section className="current_status_wrap">
                 {!orders.length && <p>{message || '최근 주문이 없습니다.'}</p>}
                 {orders.map(item => (
+                  <button onClick={() => handleProduct(item.id)}>
                   <div className="product" key={item.id}>
                     <div className="status_top">
                       <p>{item.date} 구매</p>
@@ -121,6 +126,7 @@ function MyPage() {
                     <p className="quantity">수량 {item.quantity}개</p>
                     <p className="price"><strong>{Number(item.price).toLocaleString('ko-KR')}</strong>원</p>
                   </div>
+                  </button>
                 ))}
               </section>
             </article>
