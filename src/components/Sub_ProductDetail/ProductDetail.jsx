@@ -1,9 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useParams, useSearchParams } from 'react-router';
-import { useShopData, imageUrl, discountRate, shippingBadge } from '../shopData';
+import { useShopData, imageUrl, discountRate, shippingBadge } from '../Common/shopData';
 import discount from '../../assets/images/discount.svg';
 import location from '../../assets/images/location.svg';
 import QuantityControl from '../Common/QuantityControl';
+import useAddToCart from '../Common/useAddToCart';
 import {useNavigate} from 'react-router';
 
 import '../styles/detail_family.css';
@@ -100,6 +101,8 @@ function DetailView({ product, food }) {
   const [quantity, setQuantity] = useState(1);
   const [showAll, setShowAll] = useState(false);
   const [selectedOption, setSelectedOption] = useState(product.options[0]);
+  const { loading, isAddingCart, handleCartAdd } = useAddToCart();
+  const stock = Number(product.saleStatus) === 2 ? Number(selectedOption?.stock ?? 0) : 0;
   const delta = Number(selectedOption?.delta || 0);
   const price = Number(product.price) + delta;
   const original = Number(product.originalPrice) + delta;
@@ -565,11 +568,11 @@ function DetailView({ product, food }) {
                       <button
                         type="button"
                         className={`option_btn ${selectedOption === item ? 'active' : ''}`}
-                        disabled={!item.stock}
+                        disabled={isAddingCart || Number(item.stock) <= 0}
                         onClick={() => { setSelectedOption(item); setQuantity(1); }}
                         aria-pressed={selectedOption === item}
                       >
-                        {item.name}{!item.stock && ' (품절)'}
+                        {item.name}{Number(item.stock) <= 0 && ' (품절)'}
                       </button>
                     </li>
                   ))}
@@ -578,13 +581,28 @@ function DetailView({ product, food }) {
 
               <div className="quantity_wrap">
                 <span><p>수량</p><QuantityControl value={quantity} onChange={setQuantity}
-                  max={selectedOption?.stock ?? 0} disabled={!selectedOption?.stock} /></span>
+                  max={stock} disabled={isAddingCart || stock <= 0} /></span>
                 <p>{(price * quantity).toLocaleString('ko-KR')}원</p>
               </div>
 
               <div className="R_btn_wrap">
-                <button type="button" className="R_cart_btn">장바구니</button>
-                <button type="button" className="R_buy_btn">바로 구매</button>
+                <button
+                  type="button"
+                  className="R_cart_btn"
+                  disabled={loading || isAddingCart || quantity > stock}
+                  aria-busy={isAddingCart}
+                  onClick={() => handleCartAdd(product.id, quantity, selectedOption.id)}
+                >
+                  {stock <= 0 ? '품절' : '장바구니'}
+                </button>
+                <button
+                  type="button"
+                  className="R_buy_btn"
+                  disabled={loading || isAddingCart || quantity > stock}
+                  onClick={() => navigate(`/sub/order_payment/${product.id}/${selectedOption.id}/${quantity}`)}
+                >
+                  바로 구매
+                </button>
               </div>
 
               </section>

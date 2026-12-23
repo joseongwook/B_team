@@ -20,12 +20,14 @@ export function normalizeAuth(data) {
     };
 }
 
-export async function loginWithCredentials(credentials) {
+export async function loginWithCredentials(credentials, remember = false) {
     const response = await apiClient.post('/api/member/login', credentials);
     if (!response.data?.token) {
         throw new Error('로그인 응답에 인증 토큰이 없습니다.');
     }
-    localStorage.setItem(TOKEN_KEY, response.data.token);
+    clearAuthToken();
+    const storage = remember ? localStorage : sessionStorage;
+    storage.setItem(TOKEN_KEY, response.data.token);
     return normalizeAuth(response.data);
 }
 
@@ -35,5 +37,6 @@ export async function fetchCurrentUser() {
 }
 
 export function clearAuthToken() {
+    sessionStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(TOKEN_KEY);
 }

@@ -1,8 +1,8 @@
 import { hasDiscount } from './pricing';
 import { useEffect, useState } from 'react';
-import apiClient from '../apiClient';
-import rocket from '../assets/images/rocket.svg';
-import fresh from '../assets/images/rocket_fresh.svg';
+import apiClient from '../../apiClient';
+import rocket from '../../assets/images/rocket.svg';
+import fresh from '../../assets/images/rocket_fresh.svg';
 
 export function useShopData(path, uid) {
   const [result, setResult] = useState({});

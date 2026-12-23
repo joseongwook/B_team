@@ -1,4 +1,4 @@
-import { hasMainDiscount } from '../pricing';
+import { hasMainDiscount } from '../Common/pricing';
 import React,{useState} from 'react'
 import { Link } from 'react-router'
 import { INITIAL_BEST_TABS, BEST_ICONS, getBestTabByIndex } from '../data/BestData';

@@ -1,6 +1,6 @@
-import { hasDiscount } from '../pricing';
+import { hasDiscount } from '../Common/pricing';
 import React, { useState, useRef, useEffect } from 'react';
-import {useNavigate, useParams} from 'react-router';
+import {useNavigate, useParams, useSearchParams} from 'react-router';
 import View2 from '../../assets/images/view2.svg';
 import View3 from '../../assets/images/view3.svg';
 import rocket from '../images/product_list/rocket.svg';
@@ -11,7 +11,7 @@ import '../styles/product_list.scss';
 import ProductFilter from '../Sub_ProductList/ProductFilter';
 import ProductTop from './ProductTop';
 import apiClient from '../../apiClient';
-import {useCustomerAuth} from "../../context/CustomerAuthContext";
+import useAddToCart from '../Common/useAddToCart';
 
 const SORT_OPTIONS = [
   '추천순',
@@ -41,8 +41,7 @@ const matchesRatingOption = (rating, label) => {
 };
 
 function ProductList() {
-  const [categories, setCategories] = useState([]);
-  const [categoryTab, setCategoryTab] = useState(0);
+  const [allCategories, setAllCategories] = useState([]);
   const [products, setProducts] = useState([]);
   const [filters, setFilters] = useState([]);
   const [isLoadingCategories, setIsLoadingCategories] = useState(true);
@@ -51,8 +50,19 @@ function ProductList() {
   const [categoryError, setCategoryError] = useState('');
   const [productError, setProductError] = useState('');
   const [filterError, setFilterError] = useState('');
-  const {loading, isLoggedIn,user} = useCustomerAuth();
+  const { loading, isAddingCart, handleCartAdd } = useAddToCart();
   const { id = 0 } = useParams();
+  const [params, setParams] = useSearchParams();
+  const rootId = Number(id);
+  const directCategory = allCategories.find(item => item.id === rootId);
+  const firstChild = allCategories.find(item => item.parentId === rootId);
+  const listRootId = firstChild?.familyId ?? rootId;
+  const categories = allCategories.filter(item => directCategory
+    ? item.parentId === directCategory.parentId
+    : listRootId === 0 || item.familyId === listRootId);
+  const requestedTab = Number(params.get('categoryId'));
+  const selectedCategory = directCategory || categories.find(item => item.id === requestedTab) || firstChild;
+  const categoryTab = selectedCategory?.id ?? 0;
 
   // PC 상품 열 개수 (기본값: 3열, 선택 가능: 3열 / 4열)
   const [columnCount, setColumnCount] = useState(3);
@@ -93,13 +103,21 @@ function ProductList() {
   };
 
   useEffect(() => {
-      console.log('user : ',user);
-      console.log('isLoggedIn : ',isLoggedIn);
-
     updateScrollMask();
     window.addEventListener('resize', updateScrollMask);
     return () => window.removeEventListener('resize', updateScrollMask);
   }, []);
+
+  useEffect(() => {
+    if (isLoadingCategories) return;
+    const tabs = tabRef.current;
+    const active = tabs?.querySelector('.category_btn.active');
+    if (tabs) {
+      const left = active && active.getBoundingClientRect().left - tabs.getBoundingClientRect().left;
+      tabs.scrollLeft = active ? tabs.scrollLeft + left - (tabs.clientWidth - active.offsetWidth) / 2 : 0;
+    }
+    updateScrollMask();
+  }, [rootId, categoryTab, isLoadingCategories]);
 
   // 정렬 드롭다운 바깥 클릭 시 닫기
   useEffect(() => {
@@ -144,8 +162,13 @@ function ProductList() {
       dragStateRef.current.moved = false;
       return;
     }
-    setCategoryTab(Number(id));
-    setSelectedFilters([]);
+    if (directCategory) {
+      navigate({ pathname: '/sub/productList/' + id, search: params.toString() });
+    } else {
+      const next = new URLSearchParams(params);
+      next.set('categoryId', id);
+      setParams(next);
+    }
   };
 
   // 필터 세부 옵션 선택/해제 토글
@@ -185,33 +208,33 @@ function ProductList() {
     const controller = new AbortController();
     setIsLoadingCategories(true);
     setCategoryError('');
-    setCategoryTab(0);
-    setSelectedFilters([]);
-    apiClient.get(`/api/product/list/categories/${id}`, { signal: controller.signal }).then(({ data }) => {
+    apiClient.get('/api/product/list/categories/0', { signal: controller.signal }).then(({ data }) => {
         if (!Array.isArray(data)) throw new Error('카테고리 응답 형식이 올바르지 않습니다.');
-        setCategories([...data.map(item => ({
+        const unique = new Map(data.map(item => [Number(item.id), {
           id: Number(item.id),
           name: item.name,
-          breadcrumb: item.name,
+          familyId: Number(item.family_id),
+          familyName: item.family_name,
+          parentId: Number(item.parent_id),
           parentName: item.parent_name,
-        }))]);
+        }]));
+        setAllCategories([...unique.values()]);
         setCategoryError('');
       }).catch(error => {
         if (controller.signal.aborted) return;
-        console.error('패밀리 카테고리 조회 실패', error);
         setCategoryError(error.response?.data?.message || '카테고리를 불러오지 못했습니다.');
       }).finally(() => {
         if (!controller.signal.aborted) setIsLoadingCategories(false);
       });
     return () => controller.abort();
-  }, [id]);
+  }, []);
 
   useEffect(() => {
     if (isLoadingCategories || categoryError) return undefined;
     const controller = new AbortController();
     setIsLoadingProducts(true);
     setProductError('');
-    apiClient.get(`/api/product/list/${id}`, {
+    apiClient.get(`/api/product/list/${listRootId}`, {
       params: { categoryId: categoryTab || 0 },
       signal: controller.signal,
     }).then(({ data }) => {
@@ -219,13 +242,12 @@ function ProductList() {
         setProducts(data);
       }).catch(error => {
         if (controller.signal.aborted) return;
-        console.error('패밀리 상품 조회 실패', error);
         setProductError(error.response?.data?.message || '상품을 불러오지 못했습니다.');
       }).finally(() => {
         if (!controller.signal.aborted) setIsLoadingProducts(false);
       });
     return () => controller.abort();
-  }, [id, categoryTab, isLoadingCategories, categoryError]);
+  }, [listRootId, categoryTab, isLoadingCategories, categoryError]);
 
   useEffect(() => {
     if (isLoadingCategories || categoryError) return undefined;
@@ -240,7 +262,6 @@ function ProductList() {
         setFilters(data);
       }).catch(error => {
         if (controller.signal.aborted) return;
-        console.error('패밀리 필터 조회 실패', error);
         setFilterError(error.response?.data?.message || '필터를 불러오지 못했습니다.');
       }).finally(() => {
         if (!controller.signal.aborted) setIsLoadingFilters(false);
@@ -248,9 +269,14 @@ function ProductList() {
     return () => controller.abort();
   }, [id, categoryTab, isLoadingCategories, categoryError]);
 
-  const currentCategory = categories.find(item => item.id === categoryTab);
+  useEffect(() => setSelectedFilters([]), [rootId, categoryTab]);
+  const currentCategory = selectedCategory || categories.find(item =>
+    item.familyId === rootId || item.parentId === rootId
+  );
 
+  const delivery = Number(params.get('delivery'));
   const filteredProducts = products.filter((item) => {
+    if (delivery && (Number(item.shippingType) || 4) !== delivery) return false;
     const priceRange = selectedFilters.find(filter => filter.id === 'price-range');
     if (priceRange && (Number(item.price) < priceRange.min || Number(item.price) > priceRange.max)) return false;
 
@@ -308,35 +334,17 @@ function ProductList() {
     navigate(`/sub/productDetail/${item.id}${query}`);
   };
 
-  const cartPendingRef = useRef(false);
-  const [isAddingCart, setIsAddingCart] = useState(false);
-
-  const handleCartAdd = async (id) => {
-    if (loading || cartPendingRef.current) return;
-    if (!isLoggedIn) {
-      window.alert('로그인 후 장바구니를 이용해 주세요.');
-      navigate('/login');
-      return;
-    }
-    cartPendingRef.current = true;
-    setIsAddingCart(true);
-    try {
-      const { data } = await apiClient.post('/api/cart/items', { productId: id,q:1});
-      window.alert(data.message || '장바구니에 상품 1개를 담았습니다.🥸🥺🥹🥹');
-    } catch (error) {
-      window.alert(error.response?.data?.message || '장바구니에 담지 못했습니다. 다시 시도해 주세요.😭');
-      if (error.response?.status === 401) navigate('/login');
-    } finally {
-      cartPendingRef.current = false;
-      setIsAddingCart(false);
-    }
-  };
   return (
     <>
       <main>
         <section className="section_wrap product_list_page">
           {/* 상단 */}
-          <ProductTop currentCategory={currentCategory} />
+          <ProductTop currentCategory={currentCategory} rootId={rootId} categoryTab={categoryTab} />
+          {delivery > 0 && <button type="button" onClick={() => {
+            const next = new URLSearchParams(params);
+            next.delete('delivery');
+            setParams(next);
+          }}>배송 유형 필터 해제</button>}
 
           {/* 하단 */}
           <article className="product_list_wrap bottom">

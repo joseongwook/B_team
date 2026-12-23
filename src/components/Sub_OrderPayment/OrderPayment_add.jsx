@@ -2,7 +2,7 @@ import { useState } from 'react';
 import search from '../../assets/images/search_icon.svg';
 import '../styles/order_add.css';
 
-function OrderPayment_add() {
+function OrderPayment_add({ onSave }) {
 
   // ======================================
   // 01. 입력값 상태 관리
@@ -24,7 +24,12 @@ function OrderPayment_add() {
 
   const handleAddressSearch = () => {
 
-    new window.kakao.Postcode({
+    const Postcode = window.kakao?.Postcode || window.daum?.Postcode;
+    if (!Postcode) {
+      setErrors(prev => ({ ...prev, zipcode: '검색 서비스를 사용할 수 없습니다. 우편번호와 주소를 직접 입력해 주세요.' }));
+      return;
+    }
+    new Postcode({
 
       oncomplete: function (data) {
 
@@ -63,8 +68,8 @@ function OrderPayment_add() {
     }
 
     // 우편번호 검사
-    if (!zipcode.trim()) {
-      newErrors.zipcode = '우편번호를 입력하세요.';
+    if (!/^\d{5}$/.test(zipcode)) {
+      newErrors.zipcode = '우편번호 5자리를 입력하세요.';
     }
 
     // 주소 검사
@@ -98,15 +103,11 @@ function OrderPayment_add() {
       return;
     }
 
-    // 유효성 검사 통과
-    console.log('유효성 검사 통과!');
-
-    console.log({
-      receiver,
-      zipcode,
-      address,
-      detailAddress,
-      phone
+    onSave({
+      label: receiver.trim(),
+      address: [zipcode, address.trim(), detailAddress.trim()].filter(Boolean).join(' '),
+      phone,
+      request: '없음',
     });
   };
 
@@ -157,7 +158,7 @@ function OrderPayment_add() {
               id="zipcode"
               name="zipcode"
               value={zipcode}
-              readOnly
+              inputMode="numeric" maxLength={5} onChange={e => setZipcode(e.target.value)}
             />
 
             <button
@@ -187,8 +188,8 @@ function OrderPayment_add() {
             id="address"
             name="address"
             value={address}
-            placeholder="우편번호 검색 후 자동 입력"
-            readOnly
+            placeholder="주소 검색 또는 직접 입력"
+            onChange={e => setAddress(e.target.value)}
           />
 
           {/* 주소 오류 메시지 */}
