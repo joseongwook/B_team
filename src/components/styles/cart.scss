@@ -5,13 +5,17 @@
 
 
 
+
+
 // ======================================
 // 02. 배송 종류 탭
 // ======================================
 .blind{border: 0;clip: rect(0 0 0 0); clip-path: inset(50%);width: 1px;height: 1px;margin: -1px;overflow: hidden;padding: 0;position: absolute;white-space: nowrap;}
+
 .delivery_tab {
   display: flex;
   align-items: center;
+  border-bottom: 1px solid $colorGr;
 
   .rocket_btn {
     display: flex;
@@ -87,10 +91,29 @@
 .cart {
   display: flex;
   align-items: flex-start;
+  justify-content: center;
+
   width: 100%;
+  max-width: 1600px;
   min-height: 100vh;
-  background-color: $colorIb;
+
+  margin: 0 auto;
+
+  gap: 30px;
+  box-sizing: border-box;
+
+
   color: $colorCh;
+
+  // 왼쪽 장바구니 영역
+  .cart_L {
+    flex: 1;
+    min-width: 0;
+
+    h2{
+      margin-bottom: 20px;
+    }
+  }
 
 
   // ------------------------------------
@@ -140,11 +163,6 @@
   }
 
 
-  // ------------------------------------
-  // 03-2. 로켓배송 안내 및 전체 선택
-  // ------------------------------------
-
-  
 // ======================================
 // 03-2. 배송 안내 및 전체 선택 공통 영역
 // ======================================
@@ -153,9 +171,9 @@
 
     // 배송 안내 문구
     .delivery_notice {
-      font-size: $fs14;
+      font-size: $fs16;
       color: $colorCh;
-      margin: 10px 0 20px;
+      margin: 10px 0 30px;
     }
 
 
@@ -163,6 +181,7 @@
     .cart_select {
       display: flex;
       align-items: center;
+      margin-bottom: 5px;
 
       label {
         display: flex;
@@ -185,6 +204,7 @@
         color: $colorCh;
         text-decoration: underline;
         cursor: pointer;
+        margin-right: 10px;
       }
     }
 
@@ -427,11 +447,12 @@
     display: flex;
     justify-content: space-between;
     color: $colorCh;
+    margin-top: 10px;
 
     font: {
       family: $fontSuit;
-      size: 14px;
-      weight: $fw400;
+      size: $fs16;
+      weight: $fw600;
     }
 
     // 로켓배송 상품 추가하기
@@ -444,8 +465,8 @@
 
       font: {
         family: $fontSuit;
-        size: 14px;
-        weight: $fw400;
+        size: $fs16;
+        weight: $fw600;
       }
     }
   }
@@ -456,14 +477,15 @@
   // ====================================
 
   .cart_R {
-    position: sticky;
-    top: 20px;
-    align-self: flex-start;
-    flex-shrink: 0;
-    width: 320px;
-    margin-top: 130px;
-    margin-left: 30px;
-    color: $colorCh;
+  position: sticky;
+  top: 20px;
+  align-self: flex-start;
+
+  flex-shrink: 0;
+  width: 320px;
+  margin-top: 130px;
+
+  color: $colorCh;
 
 
     // ----------------------------------
