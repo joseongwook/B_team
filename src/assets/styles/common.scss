@@ -1041,6 +1041,8 @@ footer {
 
 
 @media screen and (max-width:600px) {
+	.display_none_600{display: none!important;}
+	.display_show_600{display: block!important;}
 	.top_banner{font-size: 13px;}
 	.top_banner .close_btn{ max-width: 20px; right: 15px;}
 	.m_header_wrap .m_logo_area {

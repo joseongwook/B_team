@@ -630,7 +630,6 @@
   // [설명] 기본 4열 / 클릭 시 3열
   .product_list {
     display: flex;
-    justify-content: space-between;
     align-items: stretch;
     flex-wrap: wrap;
     gap: 32px;

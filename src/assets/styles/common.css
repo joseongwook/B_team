@@ -934,6 +934,12 @@ footer {
   }
 }
 @media screen and (max-width: 600px) {
+  .display_none_600 {
+    display: none !important;
+  }
+  .display_show_600 {
+    display: block !important;
+  }
   .top_banner {
     font-size: 13px;
   }

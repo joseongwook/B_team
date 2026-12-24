@@ -550,7 +550,6 @@
 }
 .product_list_page .product_list {
   display: flex;
-  justify-content: space-between;
   align-items: stretch;
   flex-wrap: wrap;
   gap: 32px;
