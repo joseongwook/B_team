@@ -15,30 +15,10 @@ function OrderPaymentComplete() {
 
   return (
     <section className="order_complete section_wrap">
-
       <img src={rocket} alt="결제 완료" />
-      <p>결제가 완료되었습니다.</p>
-      {state.products.map(item => (
-        <div key={item.id}>
-          {item.name}{item.optionName && ` · ${item.optionName}`} · {item.quantity}개
-        </div>
-      ))}
-      <strong>결제 금액 {state.total.toLocaleString('ko-KR')}원</strong>
-
-      <button
-        type="button"
-        onClick={() => navigate(state.directPurchase ? `/sub/productDetail/${state.products[0].id}` : '/sub/cart')}
-      >
-        {state.directPurchase ? '상품 다시 보기' : '장바구니로 돌아가기'}
-      </button>
-
-      <button
-        type="button"
-        onClick={() => navigate('/')}
-      >
-        쿠팡 홈으로 돌아가기
-      </button>
-
+      <p>주문이 완료되었습니다. 감사합니다!</p>
+      <button type="button" onClick={() => navigate(state.directPurchase ? `/sub/productDetail/${state.products[0].id}` : '/sub/cart')}>{state.directPurchase ? '상품 다시 보기' : '장바구니로 돌아가기'}</button>
+      <button type="button" onClick={() => navigate('/')}>쿠팡 홈으로 돌아가기</button>
     </section>
   );
 }
