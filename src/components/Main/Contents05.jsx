@@ -70,10 +70,9 @@ function Contents05() {
           id: item.id,
           img: item.image,
           alt: item.alt || item.title || item.name,
-          title: [item.title || item.name, ''],
+          title: (item.title ?? '').split(/\s*·\s*/),
           discount: discountRate,
-          shippingType:
-            item.shippingType ?? (item.rocket_delivery === 1 ? 'ROCKET' : 'NORMAL'),
+          shippingType: item.shippingType,
           cost: originalPrice.toLocaleString('ko-KR') + ' 원',
           discountPrice: finalPrice.toLocaleString('ko-KR'),
           rating: Number(item.rating || 0).toFixed(1),
@@ -101,25 +100,13 @@ function Contents05() {
               {bestTabs.map((tab, idx) => {
                 const isActive = activeIndex === idx;
                 return (
-                  <li
-                    key={tab.id}
-                    className={`category_tab_menu ${isActive ? 'active' : ''}`}
-                    onClick={() => setActiveIndex(idx)}
-                  >
-                    <button
-                      type='button'
-                      className='category_tab_btn'
-                      onClick={() => setActiveIndex(idx)}
-                    >
+                  <li key={tab.id} className={`category_tab_menu ${isActive ? 'active' : ''}`} onClick={() => setActiveIndex(idx)}>
+                    <button type='button' className='category_tab_btn' onClick={() => setActiveIndex(idx)}>
                       {tab.label}
                     </button>
 
                     {isActive && (
-                      <Link
-                        to={tab.link}
-                        className='more_link on'
-                        onClick={(e) => e.stopPropagation()}
-                      >
+                      <Link to={tab.link} className='more_link on' onClick={(e) => e.stopPropagation()}>
                         더보기 +
                       </Link>
                     )}
@@ -134,16 +121,8 @@ function Contents05() {
               {bestTabs.map((tab, idx) => {
                 const isActive = activeIndex === idx;
                 return (
-                  <li
-                    key={tab.id}
-                    className={`category_tab_menu ${isActive ? 'active' : ''}`}
-                    onClick={() => setActiveIndex(idx)}
-                  >
-                    <button
-                      type='button'
-                      className='category_tab_btn'
-                      onClick={() => setActiveIndex(idx)}
-                    >
+                  <li key={tab.id} className={`category_tab_menu ${isActive ? 'active' : ''}`} onClick={() => setActiveIndex(idx)}>
+                    <button type='button' className='category_tab_btn' onClick={() => setActiveIndex(idx)}>
                       {tab.label}
                     </button>
                   </li>
@@ -155,12 +134,7 @@ function Contents05() {
           <div className='category_tab_content right'>
             {error && !hasApiData && <p role='alert'>{error}</p>}
 
-            <Swiper
-              key={`${currentTab ? currentTab.id : 'best-default'}-${hasApiData ? 'api' : 'local'}`}
-              modules={[Navigation, Pagination, Scrollbar, Autoplay]}
-              spaceBetween={32}
-              slidesPerView={1.2}
-              loop={slideItems.length > 3}
+            <Swiper key={`${currentTab ? currentTab.id : 'best-default'}-${hasApiData ? 'api' : 'local'}`} modules={[Navigation, Pagination, Scrollbar, Autoplay]} spaceBetween={32} slidesPerView={1.2} loop={slideItems.length > 3}
               navigation={{
                 prevEl: '.contents05 .best_product_btn_wrap .slide_prev',
                 nextEl: '.contents05 .best_product_btn_wrap .slide_next',
@@ -198,11 +172,7 @@ function Contents05() {
                     >
                       <div className='img_box'>
                         <span className='rocket_badge'>
-                          {item.isApi ? (
-                            shippingBadge(item.shippingType)
-                          ) : (
-                            <img src={BEST_ICONS.rocket} alt='로켓프레시' />
-                          )}
+                          {shippingBadge(item.shippingType)}
                         </span>
                         <img src={item.img} alt={item.alt} />
                         {hasMainDiscount(item) && Number(item.discount) > 0 && (

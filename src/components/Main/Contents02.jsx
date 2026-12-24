@@ -24,7 +24,6 @@ function Contents02() {
 
   const { data: saleProducts = [], error } = useShopData(apiUrl);
   const hasApiData = Array.isArray(saleProducts) && saleProducts.length > 0;
-  console.log(hasApiData);
 
   const items = hasApiData
     ? saleProducts.filter((item) => Number(item.discount_rate) > 0).slice(0, currentTab.items.length || saleProducts.length).map((item) => ({
