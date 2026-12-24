@@ -1,3 +1,6 @@
+// [역할] 관리자 기능으로 이동하는 메뉴를 표시합니다.
+// [흐름] 메뉴에 지정한 주소는 Admin_Main의 경로와 맞아야 합니다.
+
 import React from 'react';
 import { Link, useLocation } from 'react-router';
 

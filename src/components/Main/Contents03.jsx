@@ -1,3 +1,6 @@
+// [역할] 하루 특가 상품을 소개합니다.
+// [흐름] 상품 이미지와 가격을 묶어 특가 영역에 배치합니다.
+
 import React from 'react'
 import { Link } from 'react-router'
 import SpecialSale01 from '../images/main/special_slae_img01.png';

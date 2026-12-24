@@ -1,3 +1,6 @@
+// [역할] 관리자 주소와 본문 화면을 연결합니다.
+// [흐름] 공통 메뉴 안의 Outlet 자리에 선택한 하위 화면이 들어갑니다.
+
 import React from 'react'
 import {Routes, Route, Outlet} from "react-router";
 import AdminNav from './Admin_Nav'

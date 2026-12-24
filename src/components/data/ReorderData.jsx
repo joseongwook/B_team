@@ -1,3 +1,6 @@
+// [역할] 메인 재구매 영역의 예시 상품과 아이콘을 모아 둡니다.
+// [흐름] Contents01에서 서버 목록이 비어 있을 때만 이 배열을 사용합니다.
+
 import iconStar from '../../assets/images/star_icon.svg';
 import RoketDelivery from '../../assets/images/rocket.svg';
 import CartIcon from '../../assets/images/cart_icon_bk.svg';
@@ -11,17 +14,19 @@ import MainReorderimg06 from '../images/main/main_reorder_img06.jpg';
 import MainReorderimg07 from '../images/main/main_reorder_img07.jpg';
 import MainReorderimg08 from '../images/main/main_reorder_img08.jpg';
 
-export const REORDER_TARGET_PATH = 'sub/product_detail_baby';
+// [이동] 예시 번호는 서버 상품 번호가 아니므로 같은 분류의 목록을 엽니다.
+const REORDER_TARGET_PATH = '/sub/productList/72';
 
 export const REORDER_ICONS = {
   rocket: RoketDelivery,
-  rocketAlt: '로켓프레시',
+  rocketAlt: '로켓배송',
   star: iconStar,
   starAlt: '별점아이콘',
   cart: CartIcon,
-  cartAlt: '카트아이콘',
 };
 
+// [데이터] title은 두 줄로 나눌 상품명이고 buyCount는 구매 횟수입니다.
+// [표시] price와 reviewCount에는 이미 쉼표나 괄호가 들어 있습니다.
 export const INITIAL_REORDER_ITEMS = [
   {
     id: 'reorder-01',
@@ -112,17 +117,3 @@ export const INITIAL_REORDER_ITEMS = [
     path: REORDER_TARGET_PATH,
   },
 ];
-
-export function addReorderItem(items, newItem) {
-  return [...items, newItem];
-}
-
-export function updateReorderItem(items, itemId, patch) {
-  return items.map((item) =>
-    item.id === itemId ? { ...item, ...patch } : item
-  );
-}
-
-export function deleteReorderItem(items, itemId) {
-  return items.filter((item) => item.id !== itemId);
-}

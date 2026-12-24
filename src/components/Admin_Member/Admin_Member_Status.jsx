@@ -1,3 +1,6 @@
+// [역할] 회원 상태를 바꾸기 전에 변경 사유와 확인 여부를 받습니다.
+// [흐름] 저장은 부모가 전달한 onSave에 맡기고 실패하면 창 안에 오류를 표시합니다.
+
 import React, { useState } from 'react';
 import "../styles/admin_member_detail.scss";
 

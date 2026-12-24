@@ -1,3 +1,6 @@
+// [역할] 최근 본 상품과 자주 구매한 상품을 탭으로 보여 줍니다.
+// [흐름] 선택한 탭과 로그인 여부에 따라 표시할 예시 목록을 고릅니다.
+
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -10,7 +13,6 @@ import PlayImg from '../components/images/main/main_slide_play.png';
 import 'swiper/css';
 
 import {
-  INITIAL_RECENT_ITEMS,
   DEMO_RECENT_ITEMS,
   FREQUENT_ITEMS,
 } from '../components/data/QuickData';
@@ -21,27 +23,13 @@ function Quickbar({ isLoggedIn = false, onRequireLogin }) {
   // 'recent' | 'frequent'
   const [activeTab, setActiveTab] = useState('recent');
 
-  // [A] 디폴트("최근본상품이 없습니다") 볼 때 아래 줄 주석 해제
-  // const [recentItems, setRecentItems] = useState(INITIAL_RECENT_ITEMS);
-
-  // [B] 스와이퍼 동작 테스트할 때 아래 줄 주석 해제
-  const [recentItems, setRecentItems] = useState(DEMO_RECENT_ITEMS);
+  const recentItems = DEMO_RECENT_ITEMS;
 
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
 
   const currentItems = activeTab === 'recent' ? recentItems : isLoggedIn ? FREQUENT_ITEMS : [];
   const currentItem = currentItems[activeSlideIndex] || null;
-
-  const handleAddRecentItem = (product) => {
-    if (!product) return;
-    setRecentItems((prev) => {
-      const filtered = prev.filter((item) => item.id !== product.id);
-      return [product, ...filtered];
-    });
-    setActiveTab('recent');
-    setActiveSlideIndex(0);
-  };
 
   const handleTabClick = (tabKey) => {
     if (tabKey === 'frequent' && !isLoggedIn) {

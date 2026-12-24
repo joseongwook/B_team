@@ -1,3 +1,4 @@
+// [역할] 이미지 목록과 순서 변경 버튼을 배치합니다.
 .multi-image-upload {
   --upload-primary: #0074e9;
   --upload-border: #cdd2da;
@@ -9,7 +10,7 @@
   min-width: 0;
   box-sizing: border-box;
 
-  // 이미지 업로드 전체 영역
+  // [설명] 이미지 업로드 전체 영역
   .multi-upload-area {
     position: relative;
     width: 100%;
@@ -38,7 +39,7 @@
   }
 
 
-  // 이미지가 없을 때
+  // [설명] 이미지가 없을 때
   .multi-placeholder {
     display: flex;
     flex-direction: column;
@@ -58,7 +59,7 @@
   }
 
 
-  // 이미지 없음 아이콘
+  // [설명] 이미지 없음 아이콘
   .multi-upload-icon {
     display: flex;
     align-items: center;
@@ -103,7 +104,7 @@
   }
 
 
-  // 이미지 미리보기 목록
+  // [설명] 이미지 미리보기 목록
   .multi-preview-list {
     display: flex;
     align-items: flex-start;
@@ -114,7 +115,7 @@
   }
 
 
-  // 개별 이미지 영역
+  // [설명] 개별 이미지 영역
   .multi-preview-item {
     display: flex;
     flex-direction: column;
@@ -144,7 +145,7 @@
   }
 
 
-  // 이미지 순서 번호
+  // [설명] 이미지 순서 번호
   .image-number {
     position: absolute;
     top: 6px;
@@ -161,7 +162,7 @@
   }
 
 
-  // 개별 삭제 버튼
+  // [설명] 개별 삭제 버튼
   .image-remove {
     position: absolute;
     top: 6px;
@@ -190,7 +191,7 @@
   }
 
 
-  // 파일명
+  // [설명] 파일명
   .image-filename {
     display: block;
 
@@ -203,7 +204,7 @@
   }
 
 
-  // 순서 변경 버튼
+  // [설명] 순서 변경 버튼
   .image-order {
     display: flex;
     justify-content: center;
@@ -238,7 +239,7 @@
   }
 
 
-  // 이미지 추가 영역
+  // [설명] 이미지 추가 영역
   .multi-add-button {
     display: flex;
     flex-direction: column;
@@ -271,7 +272,7 @@
   }
 
 
-  // 하단 영역
+  // [설명] 하단 영역
   .multi-upload-footer {
     display: flex;
     align-items: center;
@@ -296,7 +297,7 @@
   }
 
 
-  // 공통 하단 버튼
+  // [설명] 공통 하단 버튼
   .select-file-button,
   .remove-all-button {
     min-width: 100px;
@@ -333,7 +334,7 @@
   }
 
 
-  // 하단 안내 문구
+  // [설명] 하단 안내 문구
   .multi-upload-guide {
     font-size: 11px;
     color: #929baa;
@@ -341,7 +342,7 @@
   }
 
 
-  // 오류 메시지
+  // [설명] 오류 메시지
   .multi-upload-error {
     padding: 8px 10px;
     border-radius: 4px;
@@ -425,7 +426,7 @@
   }
 
 
-  // 비활성화
+  // [설명] 비활성화
   &.disabled {
     opacity: 0.5;
 

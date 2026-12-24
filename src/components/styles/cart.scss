@@ -1,3 +1,4 @@
+// [역할] 장바구니의 배송 탭, 상품 행과 금액 요약을 배치합니다.
 
 @charset "utf-8";
 
@@ -30,7 +31,7 @@
     border-bottom: 5px solid transparent;
     cursor: pointer;
 
-    // 배송 로고
+    // [설명] 배송 로고
     img {
       display: block;
       width: 100px;
@@ -39,7 +40,7 @@
       filter: saturate(0);
     }
 
-    // 판매자배송 텍스트
+    // [설명] 판매자배송 텍스트
     span {
       color: #999;
 
@@ -50,28 +51,28 @@
       }
     }
 
-    // 활성화된 탭
+    // [설명] 활성화된 탭
     &.active {
       img {
         filter: saturate(1);
       }
 
-      // 로켓배송
+      // [설명] 로켓배송
       &:nth-child(1) {
         border-bottom-color: $colorBl;
       }
 
-      // 로켓프레시
+      // [설명] 로켓프레시
       &:nth-child(2) {
         border-bottom-color: $colorGre;
       }
 
-      // 로켓직구
+      // [설명] 로켓직구
       &:nth-child(3) {
         border-bottom-color: $colorPr;
       }
 
-      // 판매자배송
+      // [설명] 판매자배송
       &:last-child {
         border-bottom-color: $colorBl;
 
@@ -105,7 +106,7 @@
 
   color: $colorCh;
 
-  // 왼쪽 장바구니 영역
+  // [설명] 왼쪽 장바구니 영역
   .cart_L {
     flex: 1;
     min-width: 0;
@@ -132,7 +133,7 @@
     cursor: pointer;
     transition: 0.3s;
 
-    // 체크 표시
+    // [설명] 체크 표시
     &::after {
       content: '';
       position: absolute;
@@ -145,7 +146,7 @@
       transform: translate(-50%, -50%) rotate(45deg);
     }
 
-    // 선택된 상태
+    // [설명] 선택된 상태
     &:checked {
       background-color: $colorBl;
       border-color: $colorBl;
@@ -155,7 +156,7 @@
       }
     }
 
-    // 키보드 포커스
+    // [설명] 키보드 포커스
     &:focus-visible {
       outline: 2px solid $colorBl;
       outline-offset: 3px;
@@ -169,7 +170,7 @@
 
   .delivery_content {
 
-    // 배송 안내 문구
+    // [설명] 배송 안내 문구
     .delivery_notice {
       font-size: $fs16;
       color: $colorCh;
@@ -177,7 +178,7 @@
     }
 
 
-    // 전체 선택 및 삭제 영역
+    // [설명] 전체 선택 및 삭제 영역
     .cart_select {
       display: flex;
       align-items: center;
@@ -210,7 +211,7 @@
 
 
     // ====================================
-    // 빈 장바구니
+    // [설명] 빈 장바구니
     // ====================================
 
     .empty_cart {
@@ -237,7 +238,7 @@
     }
 
 
-    // 판매자배송 전용 여백
+    // [설명] 판매자배송 전용 여백
     &.seller {
       .cart_select {
         margin-top: 55px;
@@ -266,7 +267,7 @@
       gap: 20px;
       padding: 35px 20px;
 
-      // 마지막 상품을 제외한 구분선
+      // [설명] 마지막 상품을 제외한 구분선
       &:not(:last-child) {
         border-bottom: 1px solid $colorGr;
       }
@@ -296,7 +297,7 @@
         justify-content: space-between;
         height: 180px;
 
-        // 상품명
+        // [설명] 상품명
         .product_name {
           width: 210px;
           margin: 0;
@@ -317,19 +318,19 @@
           display: flex;
           flex-direction: column;
 
-          // 할인 전 가격
+          // [설명] 할인 전 가격
           .original_price {
             font-size: $fs18;
             color: $colorGr;
           }
 
-          // 판매 가격 및 할인율
+          // [설명] 판매 가격 및 할인율
           .price_box {
             display: flex;
             align-items: baseline;
             gap: 8px;
 
-            // 판매 가격
+            // [설명] 판매 가격
             .price {
               color: $colorCh;
 
@@ -340,7 +341,7 @@
               }
             }
 
-            // 할인율
+            // [설명] 할인율
             .discount {
               color: $colorPk;
 
@@ -351,7 +352,7 @@
               }
             }
 
-            // 개당 가격
+            // [설명] 개당 가격
             .unit_price {
               color: $colorGr;
 
@@ -374,7 +375,7 @@
             margin-top: 10px;
             color: $colorCh;
 
-            // 수량 증감 버튼
+            // [설명] 수량 증감 버튼
             button {
               background: transparent;
               border: none;
@@ -383,7 +384,7 @@
               cursor: pointer;
             }
 
-            // 현재 수량
+            // [설명] 현재 수량
             span {
               font: {
                 family: $fontSuit;
@@ -455,7 +456,7 @@
       weight: $fw600;
     }
 
-    // 로켓배송 상품 추가하기
+    // [설명] 로켓배송 상품 추가하기
     button {
       border: none;
       background: none;
@@ -503,7 +504,7 @@
       font-family: $fontSuit;
       color: $colorCh;
 
-      // 제목
+      // [설명] 제목
       h3 {
         margin-top: 0;
         padding-bottom: 10px;
@@ -532,7 +533,7 @@
 
       .discount_area {
 
-        // 총 할인 금액
+        // [설명] 총 할인 금액
         .total_discount {
           margin-top: 10px;
           font-weight: $fw600;
@@ -542,7 +543,7 @@
           }
         }
 
-        // 쿠팡 할인 및 쿠폰 할인
+        // [설명] 쿠팡 할인 및 쿠폰 할인
         .sub_discount {
           font-size: 14px;
           color: $colorGr;

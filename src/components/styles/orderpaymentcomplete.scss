@@ -1,3 +1,4 @@
+// [역할] 모의 결제 결과와 이동 버튼을 배치합니다.
 @charset "UTF-8"; 
 
 @use '../../assets/styles/variables' as *;
@@ -15,7 +16,7 @@
   font-family: $fontSuit;
   color: $colorCh;
 
-  // 주문 완료 이미지
+  // [설명] 주문 완료 이미지
   img {
     display: block;
     width: 60px;
@@ -23,7 +24,7 @@
     margin: 0 auto 25px;
   }
 
-  // 주문 완료 안내 문구
+  // [설명] 주문 완료 안내 문구
   p {
     margin-bottom: 40px;
 
@@ -33,7 +34,7 @@
     }
   }
 
-  // 버튼 공통 서식
+  // [설명] 버튼 공통 서식
     button {
     display: block;
     width: 400px;

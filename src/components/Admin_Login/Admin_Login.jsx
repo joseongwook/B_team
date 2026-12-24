@@ -1,3 +1,6 @@
+// [역할] 관리자 로그인 양식을 표시합니다.
+// [흐름] 사용자가 입력한 계정으로 인증하고 관리자 권한을 확인합니다.
+
 import React, { useState,useRef } from 'react';
 import "../styles/admin_login.scss";
 import { useNavigate } from 'react-router';

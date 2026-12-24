@@ -1,3 +1,6 @@
+// [역할] 카테고리별 상품을 조회하고 조건에 맞는 결과를 그립니다.
+// [흐름] 카테고리를 먼저 조회한 다음 선택된 탭의 상품과 필터를 각각 요청합니다.
+
 import { hasDiscount } from '../Common/pricing';
 import React, { useState, useRef, useEffect } from 'react';
 import {useNavigate, useParams, useSearchParams} from 'react-router';
@@ -13,6 +16,8 @@ import ProductTop from './ProductTop';
 import apiClient from '../../apiClient';
 import useAddToCart from '../Common/useAddToCart';
 
+import { filterProducts } from './filterProducts';
+
 const SORT_OPTIONS = [
   '추천순',
   '낮은가격순',
@@ -22,25 +27,9 @@ const SORT_OPTIONS = [
   '신상품순',
 ];
 
-const isRatingFilter = name => /(평점|별점|rating)/i.test(name || '');
-
-
-const matchesRatingOption = (rating, label) => {
-  const numbers = (String(label).match(/\d+(?:\.\d+)?/g) || []).map(Number);
-  if (numbers.length >= 2 && /~|～|〜|부터.*까지|[-–—]/.test(label)) {
-    return rating >= numbers[0] && rating < numbers[1];
-  }
-  if (numbers.length !== 1) return false;
-  if (/이상|부터|>=|≥/.test(label)) {
-    return /초과|(^|[^<])>(?![=])/.test(label) ? rating > numbers[0] : rating >= numbers[0];
-  }
-  if (/이하|미만|<=|≤/.test(label)) {
-    return /미만|(^|[^>])<(?![=])/.test(label) ? rating < numbers[0] : rating <= numbers[0];
-  }
-  return rating === numbers[0];
-};
-
-function ProductList() {
+function ProductList({ keyword = '' }) {
+  const [attempt, setAttempt] = useState(0);
+  const retry = () => setAttempt(n => n + 1);
   const [allCategories, setAllCategories] = useState([]);
   const [products, setProducts] = useState([]);
   const [filters, setFilters] = useState([]);
@@ -54,6 +43,7 @@ function ProductList() {
   const { id = 0 } = useParams();
   const [params, setParams] = useSearchParams();
   const rootId = Number(id);
+  // [조회] 세부 분류 주소로 들어오면 같은 부모를 가진 분류들을 탭으로 보여 줍니다.
   const directCategory = allCategories.find(item => item.id === rootId);
   const firstChild = allCategories.find(item => item.parentId === rootId);
   const listRootId = firstChild?.familyId ?? rootId;
@@ -64,13 +54,13 @@ function ProductList() {
   const selectedCategory = directCategory || categories.find(item => item.id === requestedTab) || firstChild;
   const categoryTab = selectedCategory?.id ?? 0;
 
-  // PC 상품 열 개수 (기본값: 3열, 선택 가능: 3열 / 4열)
+  // [설명] PC 상품 열 개수 (기본값: 3열, 선택 가능: 3열 / 4열)
   const [columnCount, setColumnCount] = useState(3);
 
-  // 왼쪽 필터에서 선택된 세부 옵션 목록
+  // [설명] 왼쪽 필터에서 선택된 세부 옵션 목록
   const [selectedFilters, setSelectedFilters] = useState([]);
 
-  // 정렬 드롭다운 상태
+  // [설명] 정렬 드롭다운 상태
   const [sortOption, setSortOption] = useState('추천순');
   const [isSortOpen, setIsSortOpen] = useState(false);
 
@@ -119,7 +109,7 @@ function ProductList() {
     updateScrollMask();
   }, [rootId, categoryTab, isLoadingCategories]);
 
-  // 정렬 드롭다운 바깥 클릭 시 닫기
+  // [설명] 정렬 드롭다운 바깥 클릭 시 닫기
   useEffect(() => {
     const handleOutsideClick = (e) => {
       if (sortWrapRef.current && !sortWrapRef.current.contains(e.target)) {
@@ -171,7 +161,7 @@ function ProductList() {
     }
   };
 
-  // 필터 세부 옵션 선택/해제 토글
+  // [설명] 필터 세부 옵션 선택/해제 토글
   const handleToggleFilter = (filterItem) => {
     setSelectedFilters((prev) => {
       if (filterItem.id === 'price-range') {
@@ -193,7 +183,7 @@ function ProductList() {
     });
   };
 
-  // 상단 칩 X 버튼 클릭 시 개별 해제
+  // [설명] 상단 칩 X 버튼 클릭 시 개별 해제
   const handleRemoveFilter = (id) => {
     setSelectedFilters((prev) => prev.filter((item) => item.id !== id));
   };
@@ -207,6 +197,8 @@ function ProductList() {
   useEffect(() => {
     const controller = new AbortController();
     setIsLoadingCategories(true);
+    setIsLoadingProducts(true);
+    setIsLoadingFilters(true);
     setCategoryError('');
     apiClient.get('/api/product/list/categories/0', { signal: controller.signal }).then(({ data }) => {
         if (!Array.isArray(data)) throw new Error('카테고리 응답 형식이 올바르지 않습니다.');
@@ -227,7 +219,7 @@ function ProductList() {
         if (!controller.signal.aborted) setIsLoadingCategories(false);
       });
     return () => controller.abort();
-  }, []);
+  }, [attempt]);
 
   useEffect(() => {
     if (isLoadingCategories || categoryError) return undefined;
@@ -269,66 +261,21 @@ function ProductList() {
     return () => controller.abort();
   }, [id, categoryTab, isLoadingCategories, categoryError]);
 
-  useEffect(() => setSelectedFilters([]), [rootId, categoryTab]);
+  useEffect(() => setSelectedFilters([]), [rootId, categoryTab, keyword]);
   const currentCategory = selectedCategory || categories.find(item =>
     item.familyId === rootId || item.parentId === rootId
   );
 
   const delivery = Number(params.get('delivery'));
-  const filteredProducts = products.filter((item) => {
-    if (delivery && (Number(item.shippingType) || 4) !== delivery) return false;
-    const priceRange = selectedFilters.find(filter => filter.id === 'price-range');
-    if (priceRange && (Number(item.price) < priceRange.min || Number(item.price) > priceRange.max)) return false;
-
-    const selectedByFilter = new Map();
-    selectedFilters.filter(filter => filter.filterId).forEach(filter => {
-        if (!selectedByFilter.has(filter.filterId)) selectedByFilter.set(filter.filterId, []);
-        selectedByFilter.get(filter.filterId).push(filter);
-      });
-
-    return Array.from(selectedByFilter.entries()).every(([filterId, selections]) => {
-      if (isRatingFilter(selections[0].group)) {
-        const rating = Number(item.rating) || 0;
-        return selections.some(selection => matchesRatingOption(rating, selection.label));
-      }
-
-      return (item.filter_values || []).some(filterValue => (
-        Number(filterValue.id) === Number(filterId)
-        && selections.some(selection => Number(selection.optionId) === Number(filterValue.option_id))
-      ));
-    });
-  });
-
-  // 상품 정렬
-  const sortedProducts = [...filteredProducts].sort((a, b) => {
-    switch (sortOption) {
-
-      case '낮은가격순':
-        return Number(a.price) - Number(b.price);
-
-      case '높은가격순':
-        return Number(b.price) - Number(a.price);
-
-      case '할인율순':
-        return Number(b.discount_rate) - Number(a.discount_rate);
-
-      // 신상품순 추가
-      case '신상품순':
-        return new Date(b.create_date) - new Date(a.create_date)
-          || b.id - a.id;
-
-      // 판매량순 추가
-      case '판매량순':
-        return Number(b.sales_count) - Number(a.sales_count);
-
-      default:
-        return 0;
-    }
-  });
+  // [계산] 메뉴를 여닫을 때처럼 조건이 그대로라면 이전 계산 결과를 사용합니다.
+  const sortedProducts = React.useMemo(
+    () => filterProducts(products, selectedFilters, delivery, sortOption, keyword),
+    [products, selectedFilters, delivery, sortOption, keyword]
+  );
 
   const navigate = useNavigate();
 
-  // 상품 상세 페이지 이동
+  // [설명] 상품 상세 페이지 이동
   const handleProductClick = (item) => {
     const query = item.parent_id ? '?category=' + item.parent_id : '';
     navigate(`/sub/productDetail/${item.id}${query}`);
@@ -338,25 +285,32 @@ function ProductList() {
     <>
       <main>
         <section className="section_wrap product_list_page">
-          {/* 상단 */}
-          <ProductTop currentCategory={currentCategory} rootId={rootId} categoryTab={categoryTab} />
+          {/* [화면] 상단 */}
+          {keyword ? (
+            <article className="product_list_wrap top">
+              <div className="title_wrap">
+                <h2 className="section_title">‘{keyword}’ 검색 결과</h2>
+                {!isLoadingProducts && !productError && !categoryError && <span role="status">{sortedProducts.length}개 상품</span>}
+              </div>
+            </article>
+          ) : <ProductTop currentCategory={currentCategory} rootId={rootId} categoryTab={categoryTab} />}
           {delivery > 0 && <button type="button" onClick={() => {
             const next = new URLSearchParams(params);
             next.delete('delivery');
             setParams(next);
           }}>배송 유형 필터 해제</button>}
 
-          {/* 하단 */}
+          {/* [화면] 하단 */}
           <article className="product_list_wrap bottom">
 
-            {/* 카테고리 탭 */}
+            {/* [화면] 카테고리 탭 */}
             <div ref={tabRef} onScroll={updateScrollMask} className={`category_tab ${!isAtStart ? 'has-left-fade' : ''} ${ !isAtEnd ? 'has-right-fade' : ''}`} onMouseDown={handleMouseDown} onMouseMove={handleMouseMove} onMouseUp={handleMouseUpOrLeave} onMouseLeave={handleMouseUpOrLeave}>
               {isLoadingCategories ? (
                 <p className="category_tab_message">카테고리를 불러오는 중입니다.</p>
               ) : categoryError ? (
-                <p className="category_tab_message">{categoryError}</p>
+                <p className="category_tab_message">{categoryError} <button type="button" onClick={retry}>다시 시도</button></p>
               ) : (
-                categories.map((item) => (
+                (keyword ? [{ id: 0, name: '전체' }, ...categories] : categories).map((item) => (
                 <button type="button" key={item.id} className={`category_btn ${categoryTab === item.id ? 'active' : ''}`} onClick={() => handleClick(item.id)} aria-pressed={categoryTab === item.id}>
                   {item.name}
                 </button>
@@ -364,12 +318,12 @@ function ProductList() {
               )}
             </div>
 
-            <div className="bottom_main">
-              {/* 공통 - 필터 */}
-              <ProductFilter filters={filters} isLoading={isLoadingFilters} error={filterError} selectedFilters={selectedFilters} onToggleFilter={handleToggleFilter}/>
+            <div className="bottom_main" style={categoryError ? { display: "none" } : undefined}>
+              {/* [화면] 공통 - 필터 */}
+              <ProductFilter key={keyword + ":" + categoryTab} retry={retry} maxPrice={products.reduce((max, item) => Math.max(max, Number(item.price) || 0), 0)} filters={filters} isLoading={isLoadingFilters} error={filterError} selectedFilters={selectedFilters} onToggleFilter={handleToggleFilter}/>
 
               <div className="bottom_R">
-                {/* 공통 - 선택된 필터 칩 + 위쪽 버튼 */}
+                {/* [화면] 공통 - 선택된 필터 칩 + 위쪽 버튼 */}
                 <div className="filter_btn">
                   {selectedFilters.length > 0 && (
                     <div className="selected_filter_list">
@@ -413,7 +367,7 @@ function ProductList() {
                   </div>
                 </div>
 
-                {/* 카테고리별 컨텐츠 */}
+                {/* [화면] 카테고리별 컨텐츠 */}
                 <div className="category_content">
 
                 <div className="category_diaper">
@@ -426,6 +380,7 @@ function ProductList() {
                     <div className="product_list_state" role="alert">
                       <span className="product_list_state_icon" aria-hidden="true">!</span>
                       <p>{productError}</p>
+                      <button type="button" onClick={retry}>다시 시도</button>
                     </div>
                   ) : sortedProducts.length === 0 ? (
                     <div className="product_list_state" role="status">
@@ -435,11 +390,11 @@ function ProductList() {
                           <path d="m17 17 7-10 7 10M17 25v8m7-8v8m7-8v8" />
                         </svg>
                       </span>
-                      <h3>{selectedFilters.length ? '조건에 맞는 상품이 없습니다.' : '등록된 상품이 없습니다.'}</h3>
+                      <h3>{selectedFilters.length || keyword ? '조건에 맞는 상품이 없습니다.' : '등록된 상품이 없습니다.'}</h3>
                       <p>
                         {selectedFilters.length
                           ? '선택한 필터를 변경하거나 해제해 보세요.'
-                          : '이 카테고리에는 아직 판매 중인 상품이 없습니다.'}
+                          : keyword ? '다른 상품명이나 브랜드로 검색해 보세요.' : '이 카테고리에는 아직 판매 중인 상품이 없습니다.'}
                       </p>
                       {selectedFilters.length > 0 && (
                         <button type="button" onClick={() => setSelectedFilters([])}>
@@ -451,7 +406,7 @@ function ProductList() {
                       <ul className={`product_list column${columnCount}`}>
                         {sortedProducts.map((item) => (
                           <li key={item.id} className="product_list_item">
-                            {/* 상품 이미지 영역 */}
+                            {/* [화면] 상품 이미지 영역 */}
                             <div className="img_box">
                               {Number(item.rocket_delivery) === 1 && (
                                 <span className="rocket_badge">
@@ -463,10 +418,10 @@ function ProductList() {
                                 <img src={cart} alt="장바구니 담기" />
                               </button>
 
-                              {/* 상품 썸네일 */}
-                              <img src={item.image} alt={item.name} onClick={() => handleProductClick(item)}/>
+                              {/* [화면] 상품 썸네일 */}
+                              <img loading="lazy" src={item.image} alt={item.name} onClick={() => handleProductClick(item)}/>
 
-                              {/* 할인율 */}
+                              {/* [화면] 할인율 */}
                               {hasDiscount(item.original_price, item.price) && Number(item.discount_rate) > 0 && (
                                 <strong className="discount_badge">
                                   {item.discount_rate}
@@ -476,13 +431,13 @@ function ProductList() {
 
                             </div>
 
-                            {/* 상품 정보 영역 */}
+                            {/* [화면] 상품 정보 영역 */}
                             <div className="text_box">
                               <div className="info_box top">
-                                {/* 상품명 */}
-                                <p className="txt_p" onClick={() => handleProductClick(item)}>{item.name}</p>
+                                {/* [화면] 상품명 */}
+                                <p className="txt_p" role="link" tabIndex={0} onKeyDown={event => { if (event.key === "Enter") handleProductClick(item); }} onClick={() => handleProductClick(item)}>{item.name}</p>
 
-                                {/* 정상가 */}
+                                {/* [화면] 정상가 */}
                                 {hasDiscount(item.original_price, item.price) && (
                                   <span className="price cost">
                                     {Number(item.original_price).toLocaleString()}원
@@ -493,7 +448,7 @@ function ProductList() {
 
                               <div className="info_box bottom">
 
-                                {/* 별점 및 리뷰 수 */}
+                                {/* [화면] 별점 및 리뷰 수 */}
                                 <div className="txt_p">
                                   {item.review_count > 0 ? (
                                     <>
@@ -514,7 +469,7 @@ function ProductList() {
                                   )}
                                 </div>
 
-                                {/* 판매가 */}
+                                {/* [화면] 판매가 */}
                                 <div className="price_info">
                                   <strong className="price discount">
                                     {Number(item.price).toLocaleString()}

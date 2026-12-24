@@ -1,3 +1,6 @@
+// [역할] 로그인 응답을 같은 형식으로 맞추고 토큰을 관리합니다.
+// [흐름] 로그인 유지 여부에 따라 브라우저를 닫아도 남는 저장소와 탭 전용 저장소를 구분합니다.
+
 import apiClient from '../apiClient';
 
 const TOKEN_KEY = 'jwtToken';

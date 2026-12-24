@@ -1,4 +1,5 @@
 @charset "utf-8";
+// [역할] 회원가입 입력란과 약관 목록을 배치합니다.
 
 @use '../../assets/styles/variables' as *;
 
@@ -41,12 +42,12 @@
   font-family: $fontSuit;
   color: $colorCh;
 
-  // 화면 중앙 정렬
+  // [설명] 화면 중앙 정렬
   display: flex;
   flex-direction: column;
   justify-content: center;
 
-  // 쿠팡 로고
+  // [설명] 쿠팡 로고
   > img {
     align-self: center;
     margin: 0 auto;
@@ -65,7 +66,7 @@
     text-align: center;
     margin-top: 20px;
 
-    // 회원정보 입력 안내
+    // [설명] 회원정보 입력 안내
     p {
       float: none;
       text-align: left;
@@ -103,7 +104,7 @@
         size: $fs16;
       }
 
-      // 입력창 활성화
+      // [설명] 입력창 활성화
       &:focus {
         outline: none;
         border-bottom-color: $colorBl;
@@ -153,7 +154,7 @@
       line-height: $lh_15;
 
 
-      // 체크박스
+      // [설명] 체크박스
       input[type="checkbox"] {
         appearance: none;
         position: relative;
@@ -171,7 +172,7 @@
         transition: 0.2s;
 
 
-        // 체크 표시
+        // [설명] 체크 표시
         &::before {
           content: '';
           position: absolute;
@@ -186,7 +187,7 @@
         }
 
 
-        // 선택된 상태
+        // [설명] 선택된 상태
         &:checked {
           background: $colorBl;
           border-color: $colorBl;
@@ -197,7 +198,7 @@
         }
 
 
-        // 키보드 포커스
+        // [설명] 키보드 포커스
         &:focus-visible {
           outline: 2px solid $colorBl;
           outline-offset: 3px;
@@ -214,14 +215,14 @@
       margin-top: 20px;
       margin-bottom: 20px;
 
-      // 전체 동의 제목
+      // [설명] 전체 동의 제목
       label {
         font-size: $fs16;
         font-weight: $fw700;
         color: $colorCh;
       }
 
-      // 전체 동의 안내 문구
+      // [설명] 전체 동의 안내 문구
       p {
         margin: 5px 0 0 28px;
         font-size: $fs12;
@@ -247,13 +248,13 @@
       background: $colorWh;
       list-style: none;
 
-      // 개별 약관 항목
+      // [설명] 개별 약관 항목
       > li {
         font-size: $fs14;
         color: $colorGr;
       }
 
-      // 하위 동의 항목 들여쓰기
+      // [설명] 하위 동의 항목 들여쓰기
       > .sub_agree {
         padding-left: 25px;
       }

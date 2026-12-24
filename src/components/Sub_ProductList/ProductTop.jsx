@@ -1,3 +1,6 @@
+// [역할] 상품 목록 위에 현재 카테고리 경로를 표시합니다.
+// [흐름] 상위 분류로 이동할 때는 이전 하위 탭 번호를 주소에서 제거합니다.
+
 import React from 'react';
 import { Link, useSearchParams } from 'react-router';
 import Banner01 from '../images/product_list/product_category_banner01.png';

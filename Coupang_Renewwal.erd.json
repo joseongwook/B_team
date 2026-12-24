@@ -434,7 +434,7 @@
       "03hb1mpozzei7gjuzzpkp8cfb": {
         "id": "03hb1mpozzei7gjuzzpkp8cfb",
         "name": "product_order",
-        "comment": "모의 주문 헤더 및 주문 당시 배송지/금액 스냅샷; 결제 연동 없음",
+        "comment": "주문 헤더 및 주문 당시 배송지/금액 스냅샷; 결제 연동 없음",
         "columnIds": [
           "8e12660a7c7e4fd0a09a4261",
           "b340d43a63384c35b88e1676",

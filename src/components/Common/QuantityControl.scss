@@ -1,16 +1,17 @@
+// [역할] 수량과 증감 버튼을 배치하고 비활성 상태를 구분합니다.
 .quantity-control {
   display: inline-flex;
   align-items: center;
   gap: 12px;
 
-  // 수량 라벨
+  // [설명] 수량 라벨
   .quantity-label {
     font-size: 14px;
     font-weight: 600;
     white-space: nowrap;
   }
 
-  // 수량 증감 전체 영역
+  // [설명] 수량 증감 전체 영역
   .quantity-box {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -24,7 +25,7 @@
     }
   }
 
-  // 현재 수량
+  // [설명] 현재 수량
   .quantity-value {
     display: flex;
     align-items: center;
@@ -36,7 +37,7 @@
     user-select: none;
   }
 
-  // 수량 증감 버튼
+  // [설명] 수량 증감 버튼
   .quantity-btn {
     position: relative;
 
@@ -73,7 +74,7 @@
       outline-offset: -2px;
     }
 
-    // 가로선
+    // [설명] 가로선
     span {
       position: relative;
       display: block;

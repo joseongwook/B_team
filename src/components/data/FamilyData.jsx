@@ -1,3 +1,6 @@
+// [역할] 유아용품 화면용 예시 상품과 아이콘을 보관합니다.
+// [흐름] 각 상품의 hasCart 값으로 담기 버튼을 표시할지 구분합니다.
+
 import product1 from '../images/product_list/productlist_family_01.jpg';
 import product2 from '../images/product_list/productlist_family_02.jpg';
 import product3 from '../images/product_list/productlist_family_03.jpg';

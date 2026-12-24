@@ -1,4 +1,5 @@
 @charset  "UTF-8";
+// [역할] 이미지 한 장의 선택 영역과 미리보기를 꾸밉니다.
 
 .image-upload {
   --upload-primary: #0074e9;
@@ -11,7 +12,7 @@
   min-width: 0;
   box-sizing: border-box;
 
-  // 이미지 미리보기 영역
+  // [설명] 이미지 미리보기 영역
   .upload-preview {
     position: relative;
     width: 100%;
@@ -33,7 +34,7 @@
     }
   }
 
-  // 미리보기 클릭 영역
+  // [설명] 미리보기 클릭 영역
   .preview-trigger {
     display: flex;
     align-items: center;
@@ -58,7 +59,7 @@
     }
   }
 
-  // 이미지 미등록 상태
+  // [설명] 이미지 미등록 상태
   .upload-placeholder {
     display: flex;
     flex-direction: column;
@@ -71,7 +72,7 @@
     text-align: center;
   }
 
-  // 이미지 아이콘
+  // [설명] 이미지 아이콘
   .upload-icon {
     display: flex;
     align-items: center;
@@ -98,7 +99,7 @@
     letter-spacing: 0.5px;
   }
 
-  // 이미지 없음 표시
+  // [설명] 이미지 없음 표시
   .upload-message {
     font-size: 12px;
     font-weight: 500;
@@ -112,7 +113,7 @@
     word-break: keep-all;
   }
 
-  // 파일 선택 버튼
+  // [설명] 파일 선택 버튼
   .upload-button {
     display: flex;
     align-items: center;
@@ -141,7 +142,7 @@
     }
   }
 
-  // 이미지 삭제 버튼
+  // [설명] 이미지 삭제 버튼
   .upload-remove {
     position: absolute;
     top: 7px;
@@ -169,7 +170,7 @@
     }
   }
 
-  // 선택한 파일 이름
+  // [설명] 선택한 파일 이름
   .upload-filename {
     display: block;
     overflow: hidden;
@@ -179,14 +180,14 @@
     color: #888;
   }
 
-  // 오류 메시지
+  // [설명] 오류 메시지
   .upload-error {
     font-size: 11px;
     color: #e53935;
     word-break: keep-all;
   }
 
-  // 비활성화 상태
+  // [설명] 비활성화 상태
   &.disabled {
     opacity: 0.5;
 

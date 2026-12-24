@@ -1,3 +1,6 @@
+// [역할] 주문과 재고 현황을 요약합니다.
+// [흐름] 서버가 보낸 상태 번호로 건수를 찾고 해당 항목이 없으면 0으로 표시합니다.
+
 import React,{useState,useEffect} from 'react';
 import { Link } from 'react-router';
 import "../styles/admin_dashboard.scss";
@@ -7,6 +10,7 @@ import {faAngleRight} from '@fortawesome/free-solid-svg-icons';
 import apiClient from '../../apiClient';
 
 function AdminDashBoard() {
+    const [failed, setFailed] = useState(false);
     const [lowStock, setLowStock] = useState([]);
     const [orderCount, setOrderCount] = useState([]);
     const [hiddenCount, setHiddenCount] = useState([]);
@@ -24,8 +28,10 @@ function AdminDashBoard() {
                 setHiddenCount(res.data.hiddenCount);
                 setOrderCount(res.data.orderCount);
             })
-            .catch(err => console.log(err));
+            .catch(() => setFailed(true));
     }, []);
+
+    if (failed) return <p role="alert">관리자 통계를 불러오지 못했습니다.</p>;
 
     return (
         <>

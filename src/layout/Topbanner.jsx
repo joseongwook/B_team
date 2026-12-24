@@ -1,5 +1,7 @@
+// [역할] 고객 화면 맨 위의 배송 안내를 표시합니다.
+// [흐름] App에서 Header보다 먼저 배치합니다.
+
 import React from 'react'
-// src/layout/Topbanner.jsx
 import "../assets/styles/common.css";
 import Close from '../assets/images/close_icon.svg'
 function Topbanner() {

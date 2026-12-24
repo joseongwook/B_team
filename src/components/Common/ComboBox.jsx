@@ -1,27 +1,8 @@
+// [역할] 여러 후보 중 하나를 고르는 선택 상자입니다.
+// [흐름] 보여 주는 이름과 실제 저장할 값을 구분하고 선택 결과는 onChange로 전달합니다.
+
 import React, { useState, useEffect, useRef } from "react";
 import "./ComboBox.scss";
-
-// 사용법
-
-/*
-import ComboBox from "../Common/ComboBox";
-const options = [
-    { value: "option1", label: "옵션 1" },
-    { value: "option2", label: "옵션 2" },
-    { value: "option3", label: "옵션 3" }
-];
-const [selectedOption, setSelectedOption] = useState(null);
-
-<ComboBox
-    label="카테고리 선택"
-    name="category"
-    options={options}
-    value={selectedOption}
-    onChange={setSelectedOption}
-    width="{넓이}"
-    height="{높이}"
-/>
-*/
 
 const ComboBox = (
     {
@@ -40,18 +21,18 @@ const ComboBox = (
     const [isOpen, setIsOpen] = useState(false);
     const comboRef = useRef(null);
 
-    // 현재 선택된 옵션
+    // [설명] 현재 선택된 옵션
     const selected = options.find(
         option => option.value === value
     );
 
-    // 옵션 선택
+    // [설명] 옵션 선택
     const handleSelect = (option) => {
         onChange?.(option.value);
         setIsOpen(false);
     };
 
-    // 콤보박스 외부 클릭 시 닫기
+    // [설명] 콤보박스 외부 클릭 시 닫기
     useEffect(() => {
         const handleClickOutside = (e) => {
             if (comboRef.current &&!comboRef.current.contains(e.target)){

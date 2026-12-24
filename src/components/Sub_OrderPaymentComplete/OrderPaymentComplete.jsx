@@ -1,4 +1,5 @@
-// src/components/Sub_OrderPaymentComplete/OrderPaymentComplete.jsx
+// [역할] 모의 결제 결과를 표시합니다.
+// [흐름] 이전 화면에서 넘긴 상품과 합계가 없으면 홈으로 가는 경로를 안내합니다.
 
 import { Link, useLocation, useNavigate } from 'react-router';
 import '../styles/orderpaymentcomplete.css';
@@ -15,7 +16,7 @@ function OrderPaymentComplete() {
   return (
     <section className="order_complete section_wrap">
 
-      <img src={rocket} alt="주문 완료" />
+      <img src={rocket} alt="결제 완료" />
       <p>결제가 완료되었습니다.</p>
       {state.products.map(item => (
         <div key={item.id}>

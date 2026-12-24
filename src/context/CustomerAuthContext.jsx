@@ -1,3 +1,6 @@
+// [역할] 고객 화면에서 로그인 정보를 함께 사용합니다.
+// [흐름] 새로고침하면 서버에서 사용자를 확인하고, 로그인이 필요한 경우 원래 주소를 기억합니다.
+
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router';
 import { clearAuthToken, fetchCurrentUser } from './jwtAuth';

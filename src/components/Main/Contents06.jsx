@@ -1,3 +1,6 @@
+// [역할] 회원가입 혜택을 소개합니다.
+// [흐름] 가입 대상에 따라 다른 안내와 이동 경로를 보여 줍니다.
+
 import React from 'react'
 import GradientGreen from '../images/main/bg_join_member_green.png';
 import GradientBlue from '../images/main/bg_join_member_blue.png';

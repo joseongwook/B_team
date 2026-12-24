@@ -1,4 +1,5 @@
 @charset "utf-8";
+// [역할] 기본 상품 상세 화면의 이미지와 구매 정보를 배치합니다.
 @use '../../assets/styles/variables' as *;
 
 .detail_wrap{
@@ -20,7 +21,7 @@
     .img_wrap {
       width: 100%;
 
-      // 메인 이미지
+      // [설명] 메인 이미지
       .main_img {
         width: 100%;
         max-height: 490px;
@@ -40,7 +41,7 @@
         }
       }
 
-      // 하단 썸네일 영역
+      // [설명] 하단 썸네일 영역
       .thumbnail_wrap {
         display: flex;
         justify-content: center;
@@ -68,12 +69,12 @@
             object-fit: cover;
           }
 
-          // 마우스를 올렸을 때
+          // [설명] 마우스를 올렸을 때
           &:hover {
             opacity: 1;
           }
 
-          // 선택된 이미지
+          // [설명] 선택된 이미지
           &.active {
             opacity: 1;
             border-color: $colorPm;
@@ -116,7 +117,7 @@
     .product_detail {
       width: 100%;
 
-      // 상세 이미지 영역
+      // [설명] 상세 이미지 영역
       .detail_img_wrap {
         position: relative;
         width: 100%;
@@ -130,7 +131,7 @@
           margin: 0;
         }
 
-        // 접힌 상태에서 하단 그라데이션
+        // [설명] 접힌 상태에서 하단 그라데이션
         &::after {
           content: '';
           position: absolute;
@@ -146,7 +147,7 @@
           pointer-events: none;
         }
 
-        // 상세 정보가 펼쳐진 상태
+        // [설명] 상세 정보가 펼쳐진 상태
         &.open {
           max-height: none;
 
@@ -156,7 +157,7 @@
         }
       }
 
-      // 열기 / 닫기 버튼
+      // [설명] 열기 / 닫기 버튼
       .detail_btn {
         display: flex;
         justify-content: center;
@@ -230,7 +231,7 @@
           border-right: 1px solid $colorGr;
           border-bottom: 1px solid $colorGr;
 
-          // 가장 오른쪽 테두리 제거
+          // [설명] 가장 오른쪽 테두리 제거
           &:last-child {
             border-right: none;
           }
@@ -244,7 +245,7 @@
           font-weight: $fw400;
         }
 
-        // 가장 아래쪽 테두리 제거
+        // [설명] 가장 아래쪽 테두리 제거
         tr:last-child {
           th, td {
             border-bottom: none;
@@ -292,14 +293,14 @@
         color: $colorBl;
       }
 
-      // 구매 후기
+      // [설명] 구매 후기
       > p:nth-of-type(1) {
         font-size: $fs26;
         font-weight: $fw700;
         margin-top: 10px;
       }
 
-      // 별점
+      // [설명] 별점
       > p:nth-of-type(2) {
         font-size: $fs18;
         font-weight: $fw600;
@@ -310,7 +311,7 @@
         }
       }
 
-      // 리뷰 키워드 필터
+      // [설명] 리뷰 키워드 필터
       > p:nth-of-type(3) {
         font-size: $fs16;
         font-weight: $fw700;
@@ -437,14 +438,14 @@
       margin-top: 30px;
       color: $colorCh;
 
-      // 교환 및 반품 안내 제목
+      // [설명] 교환 및 반품 안내 제목
       > h3 {
         font-size: $fs24;
         font-weight: $fw700;
         margin-bottom: 20px;
       }
 
-      // 교환 및 반품 안내 테이블
+      // [설명] 교환 및 반품 안내 테이블
       .return_table {
         width: 100%;
         border-collapse: collapse;
@@ -461,13 +462,13 @@
           word-break: keep-all;
         }
 
-        // 왼쪽 항목명
+        // [설명] 왼쪽 항목명
         th {
           font-weight: $fw700;
           padding-right: 20px;
         }
 
-        // 오른쪽 상세 내용
+        // [설명] 오른쪽 상세 내용
         td {
           font-weight: $fw400;
 
@@ -475,13 +476,13 @@
             font-weight: $fw700;
           }
 
-          // 반품 및 교환 배송비 강조
+          // [설명] 반품 및 교환 배송비 강조
           .return_price {
             font-weight: $fw700;
             margin: 5px 0;
           }
 
-          // 교환 및 반품 불가 목록
+          // [설명] 교환 및 반품 불가 목록
           .return_notice {
             margin-top: 5px;
             padding: 0;
@@ -498,7 +499,7 @@
         }
       }
 
-      // 하단 참고사항
+      // [설명] 하단 참고사항
       .return_caption {
         margin-top: 10px;
         font-size: $fs12;
@@ -528,7 +529,7 @@
     // ========== 상단 상품 정보 ==========
     .R_top {
 
-      // 로켓배송 및 할인 특가
+      // [설명] 로켓배송 및 할인 특가
       .R_icon {
         display: flex;
         align-items: center;
@@ -552,21 +553,21 @@
         }
       }
 
-      // 브랜드명
+      // [설명] 브랜드명
       > p:first-of-type {
         color: $colorBl;
         font-size: $fs16;
         font-weight: $fw600;
       }
 
-      // 상품명
+      // [설명] 상품명
       > h2 {
         font-size: $fs26;
         font-weight: $fw700;
         margin: 10px 0;
       }
 
-      // 별점 및 후기
+      // [설명] 별점 및 후기
       > p:last-of-type {
         font-size: $fs16;
 
@@ -583,14 +584,14 @@
       padding-top: 20px;
       border-top: 1px solid $colorGr;
 
-      // 상품 가격 영역
+      // [설명] 상품 가격 영역
       .price_wrap {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         margin-bottom: 20px;
 
-        // 할인율
+        // [설명] 할인율
         .discount_rate {
           font-size: $fs18;
           font-weight: $fw700;
@@ -598,7 +599,7 @@
           margin: 0 0 8px;
         }
 
-        // 할인 전 가격
+        // [설명] 할인 전 가격
         .original_price {
           font-size: $fs18;
           font-weight: $fw400;
@@ -606,7 +607,7 @@
           text-decoration: line-through;
         }
 
-        // 최종 판매 가격
+        // [설명] 최종 판매 가격
         .final_price {
           font-size: $fs26;
           font-weight: $fw700;
@@ -621,7 +622,7 @@
         }
       }
 
-      // 배송 안내
+      // [설명] 배송 안내
       .delivery_info {
         display: flex;
         align-items: flex-start;
@@ -653,7 +654,7 @@
         }
       }
 
-      // 상품 필수 정보
+      // [설명] 상품 필수 정보
       .R_info_title {
         font-size: $fs20;
         font-weight: $fw700;
@@ -661,7 +662,7 @@
         margin: 30px 0 15px;
       }
 
-      // 상품 필수정보 내용
+      // [설명] 상품 필수정보 내용
       .R_info {
         display: flex;
         justify-content: space-between;
@@ -682,14 +683,14 @@
           }
         }
 
-        // 왼쪽 항목명
+        // [설명] 왼쪽 항목명
         .R_info_L {
           font-weight: $fw400;
           color: $colorGr;
           text-align: left;
         }
 
-        // 오른쪽 상세 내용
+        // [설명] 오른쪽 상세 내용
         .R_info_R {
           font-weight: $fw700;
           color: $colorCh;

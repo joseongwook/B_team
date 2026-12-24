@@ -1,3 +1,6 @@
+// [역할] 주소에 따라 고객 화면과 관리자 화면을 나눕니다.
+// [흐름] RequireCustomerAuth 안에 있는 경로는 로그인 상태를 확인한 뒤 엽니다.
+
 import './assets/styles/reset.css';
 import { BrowserRouter, Routes, Route } from 'react-router';
 import Header from './layout/Header';
@@ -38,7 +41,6 @@ function CustomerApp() {
         <Route path="/signupcomplete" element={<SignUpComplete />} />
         <Route path="/business" element={<Business />} />
         <Route path="/sub/cscenter" element={<Cscenter />} />
-        <Route path="/sub/productList" element={<ProductList />} />
         <Route path="/sub/productList/:id?" element={<ProductList />} />
         <Route path="/sub/productSearch" element={<ProductSearchList />} />
         <Route path="/sub/order_payment_complete" element={<OrderPaymentComplete />} />

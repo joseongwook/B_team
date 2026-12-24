@@ -1,5 +1,8 @@
-import RoketDelivery from '../../assets/images/rocket.svg'; // 로켓프레시/로켓배송 아이콘 경로
-import iconStar from '../../assets/images/star_icon.svg';      // 별점 아이콘 경로
+// [역할] 할인 상품을 탭별로 묶어 둡니다.
+// [흐름] 각 탭의 items에는 상품명, 정상가, 할인 가격과 후기 정보가 들어 있습니다.
+
+import RoketDelivery from '../../assets/images/rocket.svg'; // [설명] 로켓프레시/로켓배송 아이콘 경로
+import iconStar from '../../assets/images/star_icon.svg';      // [설명] 별점 아이콘 경로
 
 import Sale_Beauty01 from '../images/main/sale_beauty_img01.jpg';
 import Sale_Beauty02 from '../images/main/sale_beauty_img02.jpg';
@@ -50,24 +53,6 @@ export const SALE_ICONS = {
   rocket: RoketDelivery,
   star: iconStar,
 };
-
-function createPlaceholderItems(category, prefix, images, alt) {
-  return images.map((img, i) => {
-    const num = String(i + 1).padStart(2, '0');
-    return {
-      id: `${prefix}-${num}`,
-      category,
-      img,
-      alt,
-      discount: 0,
-      title: [`${alt} 상품 ${i + 1}`, ''],
-      cost: '0 원',
-      rating: '0.0',
-      reviewCount: '(0)',
-      discountPrice: '0',
-    };
-  });
-}
 
 export const INITIAL_SALE_TABS = [
   {
@@ -590,25 +575,3 @@ export const INITIAL_SALE_TABS = [
     ],
   },
 ];
-
-export function addSaleItem(tabs, categoryId, newItem) {
-  return tabs.map((tab) =>
-    tab.id === categoryId ? { ...tab, items: [...tab.items, newItem] } : tab
-  );
-}
-
-export function updateSaleItem(tabs, itemId, patch) {
-  return tabs.map((tab) => ({
-    ...tab,
-    items: tab.items.map((item) =>
-      item.id === itemId ? { ...item, ...patch } : item
-    ),
-  }));
-}
-
-export function deleteSaleItem(tabs, itemId) {
-  return tabs.map((tab) => ({
-    ...tab,
-    items: tab.items.filter((item) => item.id !== itemId),
-  }));
-}

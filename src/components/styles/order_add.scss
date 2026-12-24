@@ -1,4 +1,5 @@
 @charset "utf-8";
+// [역할] 배송지 추가 창의 입력란과 버튼을 배치합니다.
 @use '../../assets/styles/variables' as *;
 
 .address_add {
@@ -27,7 +28,7 @@
         outline: none;
       }
 
-      // 우편번호 입력 영역
+      // [설명] 우편번호 입력 영역
       .zipcode_wrap {
         position: relative;
         width: 100%;

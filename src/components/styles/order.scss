@@ -1,3 +1,4 @@
+// [역할] 모의 결제 양식과 주문 금액 요약을 배치합니다.
 
 @charset "utf-8";
 
@@ -42,7 +43,7 @@
     cursor: pointer;
   }
 
-  // 라디오 버튼
+  // [설명] 라디오 버튼
 
   input[type="radio"] {
     appearance: none;
@@ -81,7 +82,7 @@
     }
   }
 
-  // 체크박스
+  // [설명] 체크박스
 
   input[type="checkbox"] {
     appearance: none;
@@ -120,7 +121,7 @@
     outline-offset: 3px;
   }
 
-  // 셀렉트 및 텍스트 입력창
+  // [설명] 셀렉트 및 텍스트 입력창
 
   select,
   input[type="text"],
@@ -194,7 +195,7 @@
           }
         }
       }
-      // 배송지 추가 모달
+      // [설명] 배송지 추가 모달
       .modal {
         position: fixed;
         inset: 0;
@@ -208,7 +209,7 @@
         .modal_inner {
           position: relative;
 
-          // 모달 닫기 버튼
+          // [설명] 모달 닫기 버튼
           .close_btn {
             position: absolute;
             top: 20px;
@@ -296,7 +297,7 @@
       .delivery {
         display: block;
 
-        // 도착 예정일
+        // [설명] 도착 예정일
 
         .arrive {
           display: flex;
@@ -337,7 +338,7 @@
               border-bottom: 1px dashed $colorGr;
             }
 
-            // 상품 이미지
+            // [설명] 상품 이미지
 
             .order_img {
               display: block;
@@ -348,7 +349,7 @@
               border-radius: 5px;
             }
 
-            // 상품 정보
+            // [설명] 상품 정보
 
             .order_info {
               display: flex;
@@ -469,7 +470,7 @@
           border-radius: 5px;
 
 
-          // 세부 결제 수단 선택
+          // [설명] 세부 결제 수단 선택
 
           .other_payment_option {
             display: flex;
@@ -485,7 +486,7 @@
           }
 
 
-          // 계좌이체
+          // [설명] 계좌이체
 
           .other_payment {
             select {
@@ -495,7 +496,7 @@
           }
 
 
-          // 법인카드, 휴대폰, 무통장입금 공통
+          // [설명] 법인카드, 휴대폰, 무통장입금 공통
 
           .corporate_card,
           .mobile_payment,
@@ -521,7 +522,7 @@
           }
 
 
-          // 현금영수증 신청
+          // [설명] 현금영수증 신청
 
           .cash_receipt {
             display: flex;
@@ -587,7 +588,7 @@
         }
 
 
-        // 금액 공통 행
+        // [설명] 금액 공통 행
 
         .price_row {
           display: flex;
@@ -635,7 +636,7 @@
         }
 
 
-        // 배송비
+        // [설명] 배송비
 
         .delivery_price {
           margin-bottom: 20px;
@@ -681,7 +682,7 @@
         border-bottom: 1px solid $colorGr;
         box-sizing: border-box;
 
-        // 약관 문구 및 보기 버튼
+        // [설명] 약관 문구 및 보기 버튼
         .agree_row {
           display: flex;
           justify-content: space-between;
@@ -717,7 +718,7 @@
           }
         }
 
-        // 오픈마켓 안내 문구
+        // [설명] 오픈마켓 안내 문구
         .agree_notice {
           margin: 20px 0 0;
           font-size: 12px;
@@ -727,7 +728,7 @@
         }
       }
 
-      // 최종 결제 동의 문구
+      // [설명] 최종 결제 동의 문구
       .agree_final {
         margin: 15px 5px 0;
         font-size: 12px;

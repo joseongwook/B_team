@@ -1,3 +1,6 @@
+// [역할] 고객 화면 하단의 안내와 링크를 표시합니다.
+// [흐름] 여러 페이지에서 같은 정보를 사용하도록 App에서 한 번 배치합니다.
+
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router';
 import "../assets/styles/common.css";
@@ -18,7 +21,7 @@ function Footer() {
   const [isSiteOpen, setIsSiteOpen] = useState(false);
   const siteWrapRef = useRef(null);
 
-  // 바깥 영역 클릭 시 닫기
+  // [설명] 바깥 영역 클릭 시 닫기
   useEffect(() => {
     const handleOutsideClick = (e) => {
       if (siteWrapRef.current && !siteWrapRef.current.contains(e.target)) {

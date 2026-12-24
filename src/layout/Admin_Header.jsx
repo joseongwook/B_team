@@ -1,3 +1,6 @@
+// [역할] 관리자 화면의 상단 영역을 구성합니다.
+// [흐름] AdminApp에서 본문과 분리해 페이지를 이동해도 같은 위치에 표시합니다.
+
 import React from 'react';
 import Logo from "../assets/images/logo.svg";
 import { useAdminAuth } from "../context/AdminAuthContext";

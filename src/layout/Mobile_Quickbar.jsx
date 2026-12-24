@@ -1,4 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+// [역할] 모바일 하단의 바로가기 메뉴를 보여 줍니다.
+// [흐름] 각 항목에 아이콘과 링크를 묶어 배치합니다.
+
+import React from 'react';
 import { Link } from 'react-router';
 import McateGoryMenu from '../assets/images/m_btn_category.png';
 import McateGoryHome from '../assets/images/m_btn_home.png';

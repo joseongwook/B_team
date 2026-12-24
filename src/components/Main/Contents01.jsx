@@ -1,3 +1,6 @@
+// [역할] 재구매 상품을 가로로 넘겨 볼 수 있게 합니다.
+// [흐름] 서버 상품이 없으면 예시를 보여 주고 실제 상품 번호가 있을 때만 담기 버튼을 표시합니다.
+
 import React from 'react';
 import { Link } from 'react-router';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -33,15 +36,9 @@ function formatPrice(price) {
   return Number.isFinite(num) ? num.toLocaleString('ko-KR') : price;
 }
 
-function Contents01({ items, onCartClick }) {
-  const listItems =
-    Array.isArray(items) && items.length > 0 ? items : INITIAL_REORDER_ITEMS;
-
-  const handleCart = (e, item) => {
-    e.preventDefault();
-    e.stopPropagation();
-    onCartClick?.(item);
-  };
+function Contents01({ items, onCartClick, busy }) {
+  const hasProducts = Array.isArray(items) && items.length > 0;
+  const listItems = hasProducts ? items : INITIAL_REORDER_ITEMS;
 
   return (
     <section className="section_wrap contents01">
@@ -71,47 +68,45 @@ function Contents01({ items, onCartClick }) {
           }}
         >
           {listItems.map((item) => {
-            const imgSrc =
-              item.image || item.img || REORDER_ICONS.fallback || '';
+            const imgSrc = item.image || item.img;
+            const detailPath = item.path || `/sub/productDetail/${item.id}`;
+            // [설명] 서버는 buy_count, 예시 배열은 buyCount라는 이름으로 구매 횟수를 보냅니다.
             const buyCount = item.buy_count ?? item.buyCount ?? 0;
             const reviewCount = item.review_count ?? item.reviewCount ?? 0;
-            const isRocket =
-              item.rocket_delivery ??
-              item.rocketDelivery ??
-              item.shippingType === 1;
+            const isRocket = Boolean(
+              item.rocket_delivery ?? item.rocketDelivery ?? (item.shippingType === 1)
+            );
 
             return (
               <SwiperSlide key={item.id}>
-                <Link
-                  to={item.path || `/product/${item.id}`}
-                  className="slide_link"
-                >
-                  <div className="img_box">
-                    {isRocket && (
-                      <span className="rocket_badge">
-                        <img
-                          src={REORDER_ICONS.rocket}
-                          alt={REORDER_ICONS.rocketAlt}
-                        />
-                      </span>
-                    )}
-                    <img
-                      src={imgSrc}
-                      alt={item.alt || item.title || '상품 이미지'}
-                      onError={(e) => {
-                        if (item.img && e.currentTarget.src !== item.img) {
-                          e.currentTarget.src = item.img;
-                        }
-                      }}
-                    />
-                    <div className="buy_count_badge">
-                      <span className="buy_count">{buyCount}</span>회 구매
+                <div className="slide_link">
+                  <Link to={detailPath}>
+                    <div className="img_box">
+                      {isRocket && (
+                        <span className="rocket_badge">
+                          <img
+                            src={REORDER_ICONS.rocket}
+                            alt={REORDER_ICONS.rocketAlt}
+                          />
+                        </span>
+                      )}
+                      <img
+                        src={imgSrc}
+                        alt={item.alt || item.title || '상품 이미지'}
+                        onError={(e) => {
+                          if (item.img && e.currentTarget.src !== item.img) {
+                            e.currentTarget.src = item.img;
+                          }
+                        }}
+                      />
+                      <div className="buy_count_badge">
+                        <span className="buy_count">{buyCount}</span>회 구매
+                      </div>
                     </div>
-                  </div>
-
+                  </Link>
                   <div className="text_box">
                     <div className="info_box top">
-                      <p className="txt_p">{renderTitleLines(item.title)}</p>
+                      <p className="txt_p"><Link to={detailPath}>{renderTitleLines(item.title)}</Link></p>
                     </div>
                     <div className="info_box bottom">
                       <div className="txt_p">
@@ -129,19 +124,19 @@ function Contents01({ items, onCartClick }) {
                         </strong>
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      className="button cart_btn"
-                      onClick={(e) => handleCart(e, item)}
-                    >
-                      <img
-                        src={REORDER_ICONS.cart}
-                        alt={REORDER_ICONS.cartAlt}
-                      />
-                      담기
-                    </button>
+                    {hasProducts && (
+                      <button
+                        type="button"
+                        className="button cart_btn"
+                        disabled={busy}
+                        onClick={() => onCartClick(item.id)}
+                      >
+                        <img src={REORDER_ICONS.cart} alt="" />
+                        담기
+                      </button>
+                    )}
                   </div>
-                </Link>
+                </div>
               </SwiperSlide>
             );
           })}

@@ -1,14 +1,11 @@
+// [역할] 빠른 메뉴에서 보여 줄 예시 상품을 정의합니다.
+// [흐름] 최근 본 목록과 자주 구매한 목록을 탭별로 구분합니다.
+
 import BestFamily01 from '../images/main/best_prd_family_img01.jpg';
 import BestFashion02 from '../images/main/best_prd_img02.jpg';
 import BestLiving03 from '../images/main/best_prd_living_img03.jpg';
 import BestFood04 from '../images/main/best_prd_food_img04.jpg';
 
-
-
-// 디폴트 빈 상태용
-export const INITIAL_RECENT_ITEMS = [];
-
-// 스와이퍼 테스트용 샘플 데이터 (주석 풀었다가 다시 주석 처리하면서 확인)
 export const DEMO_RECENT_ITEMS = [
   {
     id: 'recent-01',
@@ -33,7 +30,7 @@ export const DEMO_RECENT_ITEMS = [
   },
 ];
 
-// 로그인 시 보여줄 자주 산 상품 샘플
+// [설명] 로그인 시 보여줄 자주 산 상품 샘플
 export const FREQUENT_ITEMS = [
   {
     id: 'frequent-01',

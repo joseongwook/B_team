@@ -1,3 +1,6 @@
+// [역할] 관리자가 선택한 상품의 상세 정보를 보여 줍니다.
+// [흐름] 상품 번호를 이용해 조회한 정보를 항목별로 나누어 표시합니다.
+
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import '../styles/admin_product_detail.scss'

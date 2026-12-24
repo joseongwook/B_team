@@ -1,3 +1,6 @@
+// [역할] 서비스와 고객 지원 메뉴를 모아 보여 줍니다.
+// [흐름] 각 메뉴에 아이콘과 안내 문구를 함께 배치합니다.
+
 import React from 'react'
 import CsCenter from '../../assets/images/service_icon01.png'
 import ExChange from '../../assets/images/service_icon02.png'

@@ -1,3 +1,6 @@
+// [역할] 회원가입을 마친 사용자에게 결과를 안내합니다.
+// [흐름] 가입 양식과 분리해 완료 화면만 다시 표시할 수 있습니다.
+
 import userCheck from '../../assets/images/user-check.svg';
 import '../styles/signupcomplete.css';
 import { useNavigate } from 'react-router';

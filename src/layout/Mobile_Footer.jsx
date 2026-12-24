@@ -1,3 +1,6 @@
+// [역할] 작은 화면에 맞춘 하단 안내를 보여 줍니다.
+// [흐름] 화면 크기에 따라 보이는 영역은 공통 스타일에서 조절합니다.
+
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router';
 import "../assets/styles/common.css";
@@ -16,7 +19,7 @@ function Mobile_Foooter() {
     const [isSiteOpen, setIsSiteOpen] = useState(false);
     const siteWrapRef = useRef(null);
   
-    // 바깥 영역 클릭 시 닫기
+    // [설명] 바깥 영역 클릭 시 닫기
     useEffect(() => {
       const handleOutsideClick = (e) => {
         if (siteWrapRef.current && !siteWrapRef.current.contains(e.target)) {

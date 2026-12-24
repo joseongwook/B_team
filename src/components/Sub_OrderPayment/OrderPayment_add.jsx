@@ -1,12 +1,13 @@
+// [역할] 결제 화면에서 임시 배송지를 입력받습니다.
+// [흐름] 입력값을 확인한 뒤 onSave로 현재 주문 화면에만 전달합니다.
+
 import { useState } from 'react';
 import search from '../../assets/images/search_icon.svg';
 import '../styles/order_add.css';
 
 function OrderPayment_add({ onSave }) {
 
-  // ======================================
-  // 01. 입력값 상태 관리
-  // ======================================
+  // [설명] 입력값 상태 관리
 
   const [receiver, setReceiver] = useState('');
   const [zipcode, setZipcode] = useState('');
@@ -14,13 +15,11 @@ function OrderPayment_add({ onSave }) {
   const [detailAddress, setDetailAddress] = useState('');
   const [phone, setPhone] = useState('');
 
-  // 유효성 검사 오류 관리
+  // [설명] 유효성 검사 오류 관리
   const [errors, setErrors] = useState({});
 
 
-  // ======================================
-  // 02. 카카오 주소 검색
-  // ======================================
+  // [설명] 카카오 주소 검색
 
   const handleAddressSearch = () => {
 
@@ -41,7 +40,7 @@ function OrderPayment_add({ onSave }) {
             : data.jibunAddress
         );
 
-        // 상세주소 초기화
+        // [설명] 상세주소 초기화
         setDetailAddress('');
       }
 
@@ -49,9 +48,7 @@ function OrderPayment_add({ onSave }) {
   };
 
 
-  // ======================================
-  // 03. 유효성 검사
-  // ======================================
+  // [설명] 유효성 검사
 
   const errorStyle = {
     color: '#D00000',
@@ -62,43 +59,41 @@ function OrderPayment_add({ onSave }) {
 
     const newErrors = {};
 
-    // 배송지명 검사
+    // [설명] 배송지명 검사
     if (!receiver.trim()) {
       newErrors.receiver = '배송지명을 입력하세요.';
     }
 
-    // 우편번호 검사
+    // [설명] 우편번호 검사
     if (!/^\d{5}$/.test(zipcode)) {
       newErrors.zipcode = '우편번호 5자리를 입력하세요.';
     }
 
-    // 주소 검사
+    // [설명] 주소 검사
     if (!address.trim()) {
       newErrors.address = '주소를 입력하세요.';
     }
 
-    // 휴대폰 번호 검사
+    // [설명] 휴대폰 번호 검사
     if (!phone.trim()) {
       newErrors.phone = '휴대폰 번호를 입력하세요.';
     } else if (!/^010\d{8}$/.test(phone)) {
       newErrors.phone = '올바른 휴대폰 번호를 입력하세요.';
     }
 
-    // 오류 상태 업데이트
+    // [설명] 오류 상태 업데이트
     setErrors(newErrors);
 
-    // 오류가 없으면 true 반환
+    // [설명] 오류가 없으면 true 반환
     return Object.keys(newErrors).length === 0;
   };
 
 
-  // ======================================
-  // 04. 배송지 저장 함수
-  // ======================================
+  // [설명] 배송지 저장 함수
 
   const handleSave = () => {
 
-    // 유효성 검사 실패 시 함수 종료
+    // [설명] 유효성 검사 실패 시 함수 종료
     if (!validate()) {
       return;
     }
@@ -112,9 +107,7 @@ function OrderPayment_add({ onSave }) {
   };
 
 
-  // ======================================
-  // 05. 화면 출력
-  // ======================================
+  // [설명] 화면 출력
 
   return (
     <section className="address_add">
@@ -123,7 +116,7 @@ function OrderPayment_add({ onSave }) {
 
       <div className="address_form">
 
-        {/* 받는 사람 */}
+        {/* [화면] 받는 사람 */}
         <div className="input_group">
 
           <label htmlFor="receiver">
@@ -138,7 +131,7 @@ function OrderPayment_add({ onSave }) {
             onChange={(e) => setReceiver(e.target.value)}
           />
 
-          {/* 배송지명 오류 메시지 */}
+          {/* [화면] 배송지명 오류 메시지 */}
           {errors.receiver && (
             <p style={errorStyle}>{errors.receiver}</p>
           )}
@@ -146,7 +139,7 @@ function OrderPayment_add({ onSave }) {
         </div>
 
 
-        {/* 우편번호 */}
+        {/* [화면] 우편번호 */}
         <div className="input_group">
 
           <label htmlFor="zipcode">우편번호</label>
@@ -170,7 +163,7 @@ function OrderPayment_add({ onSave }) {
 
           </div>
 
-          {/* 우편번호 오류 메시지 */}
+          {/* [화면] 우편번호 오류 메시지 */}
           {errors.zipcode && (
             <p style={errorStyle}>{errors.zipcode}</p>
           )}
@@ -178,7 +171,7 @@ function OrderPayment_add({ onSave }) {
         </div>
 
 
-        {/* 기본 주소 */}
+        {/* [화면] 기본 주소 */}
         <div className="input_group">
 
           <label htmlFor="address">주소</label>
@@ -192,7 +185,7 @@ function OrderPayment_add({ onSave }) {
             onChange={e => setAddress(e.target.value)}
           />
 
-          {/* 주소 오류 메시지 */}
+          {/* [화면] 주소 오류 메시지 */}
           {errors.address && (
             <p style={errorStyle}>{errors.address}</p>
           )}
@@ -200,7 +193,7 @@ function OrderPayment_add({ onSave }) {
         </div>
 
 
-        {/* 상세 주소 */}
+        {/* [화면] 상세 주소 */}
         <div className="input_group">
 
           <label htmlFor="address_detail">
@@ -221,7 +214,7 @@ function OrderPayment_add({ onSave }) {
         </div>
 
 
-        {/* 휴대폰 번호 */}
+        {/* [화면] 휴대폰 번호 */}
         <div className="input_group">
 
           <label htmlFor="phone">휴대폰 번호</label>
@@ -238,7 +231,7 @@ function OrderPayment_add({ onSave }) {
             placeholder="'-'는 제외하고 입력해주세요."
           />
 
-          {/* 휴대폰 번호 오류 메시지 */}
+          {/* [화면] 휴대폰 번호 오류 메시지 */}
           {errors.phone && (
             <p style={errorStyle}>{errors.phone}</p>
           )}
@@ -246,7 +239,7 @@ function OrderPayment_add({ onSave }) {
         </div>
 
 
-        {/* 배송지 추가 버튼 */}
+        {/* [화면] 배송지 추가 버튼 */}
         <button
           type="button"
           className="save_btn"
