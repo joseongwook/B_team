@@ -397,9 +397,7 @@ function ProductList({ keyword = '' }) {
                           : keyword ? '다른 상품명이나 브랜드로 검색해 보세요.' : '이 카테고리에는 아직 판매 중인 상품이 없습니다.'}
                       </p>
                       {selectedFilters.length > 0 && (
-                        <button type="button" onClick={() => setSelectedFilters([])}>
-                          필터 초기화
-                        </button>
+                        <button type="button" onClick={() => setSelectedFilters([])}>필터 초기화</button>
                       )}
                     </div>
                   ) : (
