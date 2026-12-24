@@ -20,18 +20,14 @@ function Contents02() {
   const currentTab = saleTabs[activeIndex];
 
   const categoryId = TAB_CATEGORY_MAP[currentTab.id];
-  const apiUrl = categoryId
-    ? `/api/main/sale?categoryId=${categoryId}&limit=${Math.max(currentTab.items.length, 8)}`
-    : null;
+  const apiUrl = categoryId? `/api/main/sale?categoryId=${categoryId}&limit=${Math.max(currentTab.items.length, 8)}`: null;
 
   const { data: saleProducts = [], error } = useShopData(apiUrl);
   const hasApiData = Array.isArray(saleProducts) && saleProducts.length > 0;
+  console.log(hasApiData);
 
   const items = hasApiData
-    ? saleProducts
-        .filter((item) => Number(item.discount_rate) > 0)
-        .slice(0, currentTab.items.length || saleProducts.length)
-        .map((item) => ({
+    ? saleProducts.filter((item) => Number(item.discount_rate) > 0).slice(0, currentTab.items.length || saleProducts.length).map((item) => ({
           id: item.id,
           img: item.image,
           alt: item.alt || item.name,
@@ -59,11 +55,7 @@ function Contents02() {
           <div className='tab_wrap'>
             <ul className='tab_list'>
               {saleTabs.map((tab, idx) => (
-                <li
-                  key={tab.id}
-                  className={`tab_item ${tab.id} ${activeIndex === idx ? 'active' : ''}`}
-                  onClick={() => setActiveIndex(idx)}
-                >
+                <li key={tab.id} className={`tab_item ${tab.id} ${activeIndex === idx ? 'active' : ''}`} onClick={() => setActiveIndex(idx)}>
                   {tab.label}
                 </li>
               ))}
@@ -75,25 +67,14 @@ function Contents02() {
               {error && <li role="alert">{error}</li>}
               {items.map((item) => (
                 <li key={item.id} className='product_list_item'>
-                  <Link
-                    className='product_inner'
-                    to={`${TARGET_PATH}/${item.id}${categoryId ? `?category=${categoryId}` : ''}`}
-                  >
+                  <Link className='product_inner' to={`${TARGET_PATH}/${item.id}${categoryId ? `?category=${categoryId}` : ''}`}>
                     <div className='img_box'>
                       <span className='rocket_badge'>
-                        {hasApiData ? (
-                          shippingBadge(item.shippingType)
-                        ) : (
-                          <img src={SALE_ICONS.rocket} alt='로켓배송' />
-                        )}
+                        {shippingBadge(item.shippingType)}
                       </span>
-
                       <img src={item.img} alt={item.alt} />
-
                       {hasMainDiscount(item) && Number(item.discount) > 0 && (
-                        <strong className='discount_badge'>
-                          {item.discount}
-                          <span className='percent'>%</span>
+                        <strong className='discount_badge'>{item.discount}<span className='percent'>%</span>
                         </strong>
                       )}
                     </div>
