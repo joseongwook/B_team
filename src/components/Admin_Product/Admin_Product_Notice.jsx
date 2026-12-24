@@ -1,3 +1,6 @@
+// [역할] 상품 정보 고시의 항목명과 설명을 편집합니다.
+// [흐름] 행마다 고유 번호를 붙여 중간 행을 지워도 다른 입력값이 섞이지 않게 합니다.
+
 const AdminProductNotice = ({
                            value = [],
                            onChange,
@@ -8,7 +11,7 @@ const AdminProductNotice = ({
                            contentPlaceholder = "상세 내용을 입력해주세요.",
                        }) => {
 
-    // 행 추가
+    // [설명] 행 추가
     const handleAdd = () => {
         const newItem = {
             id: crypto.randomUUID(),
@@ -19,14 +22,14 @@ const AdminProductNotice = ({
         onChange([...value, newItem]);
     };
 
-    // 행 삭제
+    // [설명] 행 삭제
     const handleDelete = (id) => {
         onChange(
             value.filter((item) => item.id !== id)
         );
     };
 
-    // 입력값 변경
+    // [설명] 입력값 변경
     const handleChange = (id, name, inputValue) => {
         onChange(
             value.map((item) =>
@@ -43,17 +46,17 @@ const AdminProductNotice = ({
                 <ul>
                     {value.map((item) => (
                         <li key={item.id}>
-                            {/* 항목명 */}
+                            {/* [화면] 항목명 */}
                             <div className="productNotice_form_title">
                                 <input type="text" value={item.title} placeholder={titlePlaceholder} aria-label="항목명" onChange={(e) => handleChange( item.id,"title",e.target.value)}/>
                             </div>
 
-                            {/* 상세 내용 */}
+                            {/* [화면] 상세 내용 */}
                             <div className="productNotice_form_content">
                                 <input type="text" value={item.content} placeholder={contentPlaceholder} aria-label="상세 내용" onChange={(e) => handleChange(item.id,"content",e.target.value)}/>
                             </div>
 
-                            {/* 삭제 버튼 */}
+                            {/* [화면] 삭제 버튼 */}
                             <div className="productNotice_form_delete">
                                 <button type="button" aria-label="항목 삭제" onClick={() => handleDelete(item.id)}>
                                     −
@@ -65,7 +68,7 @@ const AdminProductNotice = ({
                 </ul>
             </div>
 
-            {/* 행 추가 버튼 */}
+            {/* [화면] 행 추가 버튼 */}
             <div className="productNotice_insert">
                 <button type="button" onClick={handleAdd}>
                     + 항목 추가

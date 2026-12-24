@@ -1,3 +1,6 @@
+// [역할] 상품의 옵션별 정보를 편집합니다.
+// [흐름] 옵션 행이 바뀌면 수정된 목록을 상위 등록 화면에 전달합니다.
+
 import React, { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch } from '@fortawesome/free-solid-svg-icons';

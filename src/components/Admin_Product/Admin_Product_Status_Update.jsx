@@ -1,3 +1,6 @@
+// [역할] 선택한 상품의 상태 변경 내용을 입력받습니다.
+// [흐름] 대상 상품과 바꿀 내용을 확인한 뒤 부모 화면의 저장 함수를 호출합니다.
+
 import React, { useState } from 'react';
 import '../styles/admin_product_list.scss';
 

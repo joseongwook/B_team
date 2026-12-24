@@ -1,3 +1,6 @@
+// [역할] 관리자 로그인 상태와 권한을 공유합니다.
+// [흐름] 인증 조회가 끝나야 관리자 메뉴를 보여 줄지 결정할 수 있습니다.
+
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { clearAuthToken, fetchCurrentUser } from './jwtAuth';

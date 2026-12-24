@@ -1,4 +1,5 @@
 @charset "utf-8";
+// [역할] 마이페이지의 주문 내역과 상품 목록을 배치합니다.
 
 @use '../../assets/styles/variables' as *;
 
@@ -74,7 +75,7 @@
     border-right: 1px dashed $colorGr;
     padding-right: 20px;
 
-    // 사용자 인사말
+    // [설명] 사용자 인사말
     h3 {
       width: 155px;
       display: flex;
@@ -88,7 +89,7 @@
       }
     }
 
-    // 마이페이지 GNB
+    // [설명] 마이페이지 GNB
     .mypage_gnb {
       margin-top: 20px;
       line-height: 40px;
@@ -122,7 +123,7 @@
 
 
   // ----------------------------------------
-  // 메뉴 영역
+  // [설명] 메뉴 영역
   // ----------------------------------------
 
   .menu {
@@ -130,7 +131,7 @@
     padding: 20px 0;
     box-sizing: border-box;
 
-    // 상단 메뉴
+    // [설명] 상단 메뉴
     .menu_top {
       display: flex;
       justify-content: space-around;
@@ -151,7 +152,7 @@
       }
     }
 
-    // 하단 메뉴
+    // [설명] 하단 메뉴
     .menu_bottom {
       display: flex;
       justify-content: space-around;
@@ -198,7 +199,7 @@
         margin: 30px 0px 15px 0px;
       }
 
-      // 주문 배송 현황 제목
+      // [설명] 주문 배송 현황 제목
       .current_status {
         display: flex;
         justify-content: space-between;
@@ -215,7 +216,7 @@
         }
       }
 
-      // 최근 주문 상품 목록
+      // [설명] 최근 주문 상품 목록
       .current_status_wrap {
         display: flex;
         align-items: stretch;
@@ -236,7 +237,7 @@
           flex: 1;
           min-width: 0;
 
-          // 구매 날짜 및 배송 상태
+          // [설명] 구매 날짜 및 배송 상태
           .status_top {
             display: flex;
             justify-content: space-between;
@@ -246,14 +247,14 @@
               color: $colorCh;
               font-weight: $fw700;
 
-              // 배송 중일 때만 파란색
+              // [설명] 배송 중일 때만 파란색
               &.shipping {
                 color: $colorBl;
               }
             }
           }
 
-          // 상품 이미지
+          // [설명] 상품 이미지
           .product_img {
             margin-top: 5px;
             position: relative;
@@ -267,7 +268,7 @@
               object-fit: cover;
             }
 
-            // 로켓배송 뱃지
+            // [설명] 로켓배송 뱃지
             .rocket_badge {
               position: absolute;
               top: 0;
@@ -282,7 +283,7 @@
             }
           }
 
-          // 상품명
+          // [설명] 상품명
           h5 {
             margin: 11px 0 15px;
             font-size: $fs16;
@@ -290,7 +291,7 @@
             line-height: $lh_12;
           }
 
-          // 구매 수량
+          // [설명] 구매 수량
           .quantity {
             margin-top: auto;
             margin-bottom: 5px;
@@ -298,7 +299,7 @@
             color: $colorGr;
           }
 
-          // 상품 가격
+          // [설명] 상품 가격
           .price {
             margin: 0;
             font-size: $fs20;
@@ -327,14 +328,14 @@
 
 
       // ----------------------------------------
-      // 자주 구매한 상품
+      // [설명] 자주 구매한 상품
       // ----------------------------------------
 
       .frequent_products {
         width: 500px;
 
 
-        // 제목 영역
+        // [설명] 제목 영역
         .frequent_products_top {
           display: flex;
           justify-content: space-between;
@@ -347,7 +348,7 @@
           }
         }
 
-        // 상품 목록
+        // [설명] 상품 목록
         .frequent_products_wrap {
 
           margin-top: 7px;
@@ -400,14 +401,14 @@
               flex: 1;
               min-width: 230px;
 
-              // 구매 횟수
+              // [설명] 구매 횟수
               .purchase_count {
                 margin: 0 0 3px;
                 font-size: 12px;
                 color: $colorBl;
               }
 
-              // 브랜드명
+              // [설명] 브랜드명
               .brand {
                 margin: 0;
                 font-size: 14px;
@@ -416,7 +417,7 @@
                 line-height: 1.5;
               }
 
-              // 상품명
+              // [설명] 상품명
               h5 {
                 margin: 0;
                 font-size: 14px;
@@ -425,11 +426,11 @@
                 color: $colorCh;
               }
 
-              // 전체 가격 영역
+              // [설명] 전체 가격 영역
               .price_wrap {
                 margin-top: auto;
 
-                // 할인 전 가격
+                // [설명] 할인 전 가격
                 .original_price {
                   display: block;
                   font-size: 14px;
@@ -439,14 +440,14 @@
                   text-decoration: line-through;
                 }
 
-                // 판매 가격, 할인율, 단위 가격
+                // [설명] 판매 가격, 할인율, 단위 가격
                 .price_info {
                   display: flex;
                   align-items: baseline;
                   flex-wrap: wrap;
                   gap: 6px;
 
-                  // 판매 가격
+                  // [설명] 판매 가격
                   .price {
                     margin: 0;
                     font-size: 20px;
@@ -461,7 +462,7 @@
                     }
                   }
 
-                  // 할인율
+                  // [설명] 할인율
                   .discount {
                     position: static;
                     background: none;
@@ -471,7 +472,7 @@
                     color: $colorPk;
                   }
 
-                  // 개당, 세트당 가격
+                  // [설명] 개당, 세트당 가격
                   .unit_price {
                     font-size: 10px;
                     color: $colorGr;
@@ -490,7 +491,7 @@
               flex-shrink: 0;
               width: 65px;
 
-              // 수량 조절
+              // [설명] 수량 조절
               .quantity_control {
                 display: flex;
                 justify-content: space-between;
@@ -508,7 +509,7 @@
                 }
               }
 
-              // 장바구니 버튼
+              // [설명] 장바구니 버튼
               .cart_btn {
                 display: flex;
                 justify-content: center;
@@ -540,13 +541,13 @@
 
 
       // ----------------------------------------
-      // 맞춤 추천 상품
+      // [설명] 맞춤 추천 상품
       // ----------------------------------------
 
       .recommended_products {
         width: 685px;
 
-        // 제목 영역
+        // [설명] 제목 영역
         .recommended_products_top {
           display: flex;
           justify-content: space-between;
@@ -559,7 +560,7 @@
           }
         }
 
-        // 추천 상품 목록
+        // [설명] 추천 상품 목록
         .recommended_products_wrap {
           display: flex;
           gap: 20px;
@@ -576,7 +577,7 @@
             height: 340px;
             min-width: 0;
 
-            // 상품 이미지
+            // [설명] 상품 이미지
             .product_img {
               position: relative;
               width: 100%;
@@ -586,7 +587,7 @@
                 width: 100%;
               }
 
-              // 로켓배송 뱃지
+              // [설명] 로켓배송 뱃지
               .rocket_badge {
                 position: absolute;
                 top: 0;
@@ -615,7 +616,7 @@
               }
             }
 
-            // 상품명
+            // [설명] 상품명
             h5 {
               margin: 10px 0 15px;
               font-size: $fs16;
@@ -623,7 +624,7 @@
               line-height: $lh_12;
             }
 
-            // 리뷰 및 가격 가로 배치
+            // [설명] 리뷰 및 가격 가로 배치
             .product_meta {
               display: flex;
               justify-content: space-between;
@@ -631,7 +632,7 @@
               gap: 5px;
               width: 100%;
 
-              // 별점 및 리뷰 수
+              // [설명] 별점 및 리뷰 수
               .review {
                 display: flex;
                 align-items: center;
@@ -651,7 +652,7 @@
               }
             }
 
-            // 상품 가격
+            // [설명] 상품 가격
             .price {
               font-size: $fs16;
               line-height: $lh_1;

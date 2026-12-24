@@ -1,5 +1,9 @@
+// [역할] 메인 화면의 배너와 상품 영역을 순서대로 배치합니다.
+// [흐름] 재구매 목록과 담기 함수를 Contents01에 전달합니다.
+
 import React, { useEffect, useState } from 'react';
 import apiClient from '../apiClient';
+import useAddToCart from '../components/Common/useAddToCart';
 import MainSlide from '../components/Main/MainSlide';
 import Contents01 from '../components/Main/Contents01';
 import Contents02 from '../components/Main/Contents02';
@@ -14,41 +18,28 @@ import Contents07 from '../components/Main/Contents07';
 function Main() {
   const [reorderItems, setReorderItems] = useState([]);
 
-useEffect(() => {
-  let ignore = false;
+  const { handleCartAdd, loading, isAddingCart } = useAddToCart();
 
-  apiClient
-    .get('/api/main/reorder', {
-      params: {
-        limit: 10,
-        categoryId: 72, // 유아 용품[cite: 5]
-      },
-    })
-    .then((res) => {
-      if (ignore) return;
-      const list = Array.isArray(res.data) ? res.data : res.data?.data;
-      if (Array.isArray(list)) {
-        setReorderItems(list);
-      }
-    })
-    .catch((err) => {
-      console.error('메인 재구매 상품 조회 실패:', err);
+  // [조회] 유아용품 분류에서 재구매 상품을 최대 10개 가져옵니다.
+  useEffect(() => {
+    const controller = new AbortController();
+    apiClient.get('/api/main/reorder', {
+      params: { limit: 10, categoryId: 72 },
+      signal: controller.signal,
+    }).then(({ data }) => {
+      const items = Array.isArray(data) ? data : data?.data;
+      if (!controller.signal.aborted && Array.isArray(items)) setReorderItems(items);
+    }).catch(error => {
+      if (!controller.signal.aborted) console.error('재구매 상품 조회 실패', error);
     });
-
-  return () => {
-    ignore = true;
-  };
-}, []);
-
-  const handleCartClick = (item) => {
-    console.log('담기:', item);
-  };
+    return () => controller.abort();
+  }, []);
 
   return (
     <>
       <main>
         <MainSlide />
-        <Contents01 items={reorderItems} onCartClick={handleCartClick} />
+        <Contents01 items={reorderItems} onCartClick={handleCartAdd} busy={loading || isAddingCart} />
         <Contents02 />
         <Contents03 />
         <Banner01 />

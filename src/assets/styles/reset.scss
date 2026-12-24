@@ -1,5 +1,6 @@
 @charset 'utf-8';
-// 초기화 서식
+// [역할] 브라우저마다 다른 기본 여백과 글꼴을 맞춥니다.
+// [설명] 초기화 서식
 *,
 *::before,
 *::after {box-sizing: border-box;margin: 0;padding: 0;}

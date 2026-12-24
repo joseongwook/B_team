@@ -1,3 +1,6 @@
+// [역할] 인기 상품 탭과 예시 상품을 모아 둡니다.
+// [흐름] Contents05에서 탭 번호로 선택한 상품 묶음을 읽습니다.
+
 import iconStar from '../../assets/images/star_icon.svg';
 import RoketDelivery from '../../assets/images/rocket.svg';
 import CartIcon from '../../assets/images/cart_icon_bk.svg';

@@ -1,3 +1,6 @@
+// [역할] 카테고리별 인기 상품을 표시합니다.
+// [흐름] 선택된 탭 번호로 BestData에서 해당 분류의 목록을 찾습니다.
+
 import { hasMainDiscount } from '../Common/pricing';
 import React,{useState} from 'react'
 import { Link } from 'react-router'

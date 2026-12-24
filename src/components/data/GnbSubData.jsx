@@ -1,3 +1,6 @@
+// [역할] 상단 메뉴의 하위 분류를 정의합니다.
+// [흐름] Header에서 메뉴 순서에 따라 하위 항목을 표시합니다.
+
 export const GnbSubMenus = [
   {
     id: 'fashion',

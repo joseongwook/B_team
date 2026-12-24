@@ -1,4 +1,5 @@
 @charset "UTF-8";
+// [역할] 고객 화면의 상단과 하단, 공통 너비와 화면 크기별 표시 규칙을 정합니다.
 
 /* 변수 선언 */
 @use '../styles/variables' as *;
@@ -243,7 +244,7 @@
 					padding: 4px 4px;
 				}
 
-				// 부모 li 정중앙 아래에 자동 정렬되는 서브메뉴
+				// [설명] 부모 li 정중앙 아래에 자동 정렬되는 서브메뉴
 				.gnb_sub_list {
 					position: absolute;
 					top: calc(100% + 42px); // 헤더 하단 선 아래 여백 (필요시 숫자만 조절)
@@ -277,7 +278,7 @@
 			}
 		}
 
-		// 뒤에 깔리는 흰색 배경 판 + 우측 배너
+		// [설명] 뒤에 깔리는 흰색 배경 판 + 우측 배너
 		.gnb_mega_bg {
 			position: fixed;
 			left: 0;

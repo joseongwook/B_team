@@ -1,3 +1,6 @@
+// [역할] 메인 상단의 행사 이미지를 순환합니다.
+// [흐름] 현재 슬라이드 위치와 재생 상태에 맞춰 조작 버튼을 표시합니다.
+
 import React,{useRef, useState} from 'react'
 import '../styles/main.css'
 import {Swiper, SwiperSlide} from 'swiper/react'
@@ -54,15 +57,15 @@ function MainSlide() {
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
         }}
-        spaceBetween={16} //슬라이드간격
-        slidesPerView={1.3} //보여지는 슬라이드 개수
+        spaceBetween={16} // [설명] 슬라이드간격
+        slidesPerView={1.3} // [설명] 보여지는 슬라이드 개수
         centeredSlides={true} //
         loop={true}
         navigation={{
           prevEl: '.main_slide_btn_wrap .slide_prev',
           nextEl: '.main_slide_btn_wrap .slide_next',
         }}
-        autoplay={{ delay: 2500, disableOnInteraction: false }} //자동슬라이드시간
+        autoplay={{ delay: 2500, disableOnInteraction: false }} // [설명] 자동슬라이드시간
         scrollbar={{ draggable: true }}
         pagination={{
           type: 'fraction',
@@ -73,7 +76,7 @@ function MainSlide() {
             return `<span class="${currentClass}"></span><span class="${totalClass}"></span>`;
           },
         }}
-        className="main_slide" //슬라이드서식 적용하고 싶으면 작성하기
+        className="main_slide" // [설명] 슬라이드서식 적용하고 싶으면 작성하기
         breakpoints={{
         768: {
           slidesPerView: 2.4,

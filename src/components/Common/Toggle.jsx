@@ -1,13 +1,8 @@
+// [역할] 켜짐과 꺼짐을 선택하는 스위치입니다.
+// [흐름] 현재 상태와 입력 가능 여부에 따라 버튼 모양과 동작을 정합니다.
+
 import './Toggle.scss';
 
-// 사용법
-/*
-import Toggle from "../Common/Toggle";
-
-const [isActive, setIsActive] = useState(false);
-
-<Toggle position="left" name="rocketYn" checked={isActive} onChange={(e) => setIsActive(e.target.checked)}/>
- */
 const Toggle = ({ children, position = 'right', ...props }) => {
     return (
         <label className={`toggle-wrap ${position}`}>

@@ -1,24 +1,36 @@
+// [역할] 가격 범위와 세부 조건을 입력받습니다.
+// [흐름] 가격은 적용 버튼으로 확정하고 선택한 조건은 부모 목록에 전달합니다.
+
 import React, { useEffect, useState } from 'react';
 
 const MIN_LIMIT = 0;
-const MAX_LIMIT = 100000;
+
 const STEP = 1000;
 
 function ProductFilter({
   filters = [],
   isLoading = false,
   error = '',
+  retry,
+  maxPrice = 0,
   selectedFilters = [],
   onToggleFilter,
 }) {
+  const limit = Math.max(100000, Math.ceil(maxPrice / STEP) * STEP);
   const [openFilterName, setOpenFilterName] = useState('');
   const [minVal, setMinVal] = useState(MIN_LIMIT);
-  const [maxVal, setMaxVal] = useState(MAX_LIMIT);
+  const [maxVal, setMaxVal] = useState(limit);
 
   useEffect(() => {
     if (filters.length > 0) setOpenFilterName(filters[0].name);
     else setOpenFilterName('');
   }, [filters]);
+
+  const appliedPrice = selectedFilters.find(item => item.id === 'price-range');
+  useEffect(() => {
+    setMinVal(appliedPrice?.min ?? MIN_LIMIT);
+    setMaxVal(appliedPrice?.max ?? limit);
+  }, [appliedPrice, limit]);
 
   const formatNumber = number => Number(number).toLocaleString('ko-KR');
   const parseNumber = value => {
@@ -37,15 +49,15 @@ function ProductFilter({
     });
   };
 
-  const minPercent = ((minVal - MIN_LIMIT) / (MAX_LIMIT - MIN_LIMIT)) * 100;
-  const maxPercent = ((maxVal - MIN_LIMIT) / (MAX_LIMIT - MIN_LIMIT)) * 100;
+  const minPercent = ((minVal - MIN_LIMIT) / (limit - MIN_LIMIT)) * 100;
+  const maxPercent = ((maxVal - MIN_LIMIT) / (limit - MIN_LIMIT)) * 100;
 
   return (
     <div className="bottom_L">
       <div className="filter product_filter">
         <p className="filter_main_title">필터</p>
         <div className="filter_box">
-          {isLoading ? ( <p className="filter_empty">필터를 불러오는 중입니다.</p>) : error ? (<p className="filter_empty">{error}</p>) : (
+          {isLoading ? ( <p className="filter_empty">필터를 불러오는 중입니다.</p>) : error ? (<p className="filter_empty">{error} <button type="button" onClick={retry}>다시 시도</button></p>) : (
             <dl>
               <dt className="blind">필터</dt>
               <div className={`filter_group ${openFilterName === '가격' ? 'is-open' : ''}`}>
@@ -60,7 +72,7 @@ function ProductFilter({
                       <div className="price_inputs">
                         <input type="text" className="price_input" value={formatNumber(minVal)} onChange={event => setMinVal(Math.min(parseNumber(event.target.value), maxVal))} aria-label="최소 금액"/>
                         <span className="tilde">~</span>
-                        <input type="text" className="price_input" value={formatNumber(maxVal)} onChange={event => setMaxVal(Math.max(parseNumber(event.target.value), minVal))} aria-label="최대 금액"/>
+                        <input type="text" className="price_input" value={formatNumber(maxVal)} onChange={event => setMaxVal(Math.min(limit, Math.max(parseNumber(event.target.value), minVal)))} aria-label="최대 금액"/>
                       </div>
                       <div className="range_slider_wrap">
                         <div className="slider_track">
@@ -72,8 +84,8 @@ function ProductFilter({
                             }}
                           />
                         </div>
-                        <input type="range" className="range_input range_min" min={MIN_LIMIT} max={MAX_LIMIT} step={STEP} value={minVal} onChange={event => setMinVal(Math.min(Number(event.target.value), maxVal - STEP))} aria-label="최소 금액 슬라이더"/>
-                        <input type="range" className="range_input range_max" min={MIN_LIMIT} max={MAX_LIMIT} step={STEP} value={maxVal} onChange={event => setMaxVal(Math.max(Number(event.target.value), minVal + STEP))} aria-label="최대 금액 슬라이더"/>
+                        <input type="range" className="range_input range_min" min={MIN_LIMIT} max={limit} step={STEP} value={minVal} onChange={event => setMinVal(Math.min(Number(event.target.value), maxVal))} aria-label="최소 금액 슬라이더"/>
+                        <input type="range" className="range_input range_max" min={MIN_LIMIT} max={limit} step={STEP} value={maxVal} onChange={event => setMaxVal(Math.max(Number(event.target.value), minVal))} aria-label="최대 금액 슬라이더"/>
                       </div>
                       <button type="submit" className="price_apply_btn">적용</button>
                     </form>

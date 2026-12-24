@@ -1,3 +1,6 @@
+// [역할] 로그인 확인과 장바구니 추가를 한 곳에서 처리합니다.
+// [흐름] pending은 화면이 다시 그려지기 전에도 연속 클릭을 막고 finally에서 해제합니다.
+
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import apiClient from '../../apiClient';

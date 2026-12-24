@@ -1,3 +1,6 @@
+// [역할] 선택한 회원의 상세 정보를 표시합니다.
+// [흐름] 회원 번호를 기준으로 데이터를 조회하고 상태 변경 창에 대상 정보를 전달합니다.
+
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import AdminMemberStatus from './Admin_Member_Status';

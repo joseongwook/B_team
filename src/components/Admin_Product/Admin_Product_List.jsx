@@ -1,3 +1,6 @@
+// [역할] 상품을 검색하고 선택한 상품을 일괄 관리합니다.
+// [흐름] 입력 중인 조건과 적용한 조건을 분리합니다. 상태 변경이나 삭제 뒤에는 통계와 목록을 다시 읽습니다.
+
 import React, {useEffect, useState} from 'react';
 import '../styles/admin_product_list.scss';
 import AdminProductStatusUpdate from './Admin_Product_Status_Update';
@@ -54,9 +57,19 @@ function AdminProductList(props) {
         status: filters.product_status?.join(',') || undefined,
     });
 
+    const [revision, setRevision] = useState(0);
+    const [listLoading, setListLoading] = useState(true);
+    const [listError, setListError] = useState(false);
+    const [summaryError, setSummaryError] = useState(false);
+    const refresh = () => setRevision(value => value + 1);
+
     useEffect(() => {
-        apiClient.get('/api/adminProduct/getData')
+        const controller = new AbortController();
+        const { signal } = controller;
+        setSummaryError(false);
+        apiClient.get('/api/adminProduct/getData', { signal })
             .then(res => {
+                if (signal.aborted) return;
                 setProductCount(res.data.productCount);
                 setNormalCount(res.data.normalCount);
                 setHiddenCount(res.data.hiddenCount);
@@ -71,21 +84,46 @@ function AdminProductList(props) {
                     ]
                 );
             })
-            .catch(err => console.log(err));
-    }, []);
+            .catch(() => { if (!signal.aborted) setSummaryError(true); });
+        return () => controller.abort();
+    }, [revision]);
 
     useEffect(() => {
+        const controller = new AbortController();
+        const { signal } = controller;
+        setSelectedProductIds([]);
+        setListData([]);
+        setListLoading(true);
+        setListError(false);
         apiClient.get('/api/adminProduct/searchList', {
-            params: getListParams(appliedFilters, currentPage),
-        })
-            .then((res) => {
-                console.log(res.data);
-                setListData(res.data.ListData);
-                setTotalPages(res.data.pagination.totalPage);
-                setSelectedProductIds([]);
-            })
-            .catch((err) => console.log(err));
-    }, [currentPage, appliedFilters]);
+            params: getListParams(appliedFilters, currentPage), signal,
+        }).then(({ data }) => {
+            if (signal.aborted) return;
+            const pages = Math.max(1, Number(data.pagination.totalPage));
+            if (!Array.isArray(data.ListData) || !Number.isSafeInteger(pages)) throw new Error();
+            setTotalPages(pages);
+            if (currentPage > pages) setCurrentPage(pages);
+            else setListData(data.ListData);
+        }).catch(() => {
+            if (!signal.aborted) setListError(true);
+        }).finally(() => {
+            if (!signal.aborted) setListLoading(false);
+        });
+        return () => controller.abort();
+    }, [currentPage, appliedFilters, revision]);
+
+    // [정렬] 서버가 한 페이지씩 보내므로 지금 받은 행만 복사해 정렬합니다.
+    const sortedRows = [...listData].sort((a, b) => {
+        const byName = () => String(a.p_name).localeCompare(b.p_name, 'ko');
+        const price = row => Number(String(row.price).replace(/[,원\s]/g, ''));
+        switch (form.search_sort) {
+            case 'name_asc': return byName();
+            case 'name_desc': return -byName();
+            case 'price_asc': return price(a) - price(b);
+            case 'price_desc': return price(b) - price(a);
+            default: return 0;
+        }
+    });
     const handleCheckBox = (e) => {
         const { value, checked } = e.target;
         setForm((currentForm) => {
@@ -99,6 +137,7 @@ function AdminProductList(props) {
 
     const handleFilterInputChange = (e) => {
         const { name, value } = e.target;
+        if ((name === 'price_min' || name === 'price_max') && !/^\d*$/.test(value)) return;
         setForm((currentForm) => ({...currentForm,[name]: value,}));};
 
     const handleFilterReset = () => {
@@ -144,24 +183,7 @@ function AdminProductList(props) {
         setModalProducts([]);
         setSelectedProductIds([]);
 
-        try {
-            const [listResponse, countResponse] = await Promise.all([
-                apiClient.get('/api/adminProduct/searchList', {
-                    params: getListParams(appliedFilters, currentPage),
-                }),
-                apiClient.get('/api/adminProduct/getData'),
-            ]);
-            setListData(listResponse.data.ListData);
-            setTotalPages(listResponse.data.pagination.totalPage);
-            setProductCount(countResponse.data.productCount);
-            setNormalCount(countResponse.data.normalCount);
-            setHiddenCount(countResponse.data.hiddenCount);
-            setLowStock(countResponse.data.lowStock);
-        } catch (error) {
-            console.error('상품 상태 변경 후 목록 갱신 실패', error);
-            window.alert('상태는 변경됐지만 목록을 갱신하지 못했습니다. 새로고침해 주세요.');
-        }
-
+        refresh();
         return response;
     };
 
@@ -201,33 +223,10 @@ function AdminProductList(props) {
                 }
             }
 
-            const [listResponse, countResponse] = await Promise.all([
-                apiClient.get('/api/adminProduct/searchList', {
-                    params: getListParams(appliedFilters, currentPage),
-                }),
-                apiClient.get('/api/adminProduct/getData'),
-            ]);
-
-            const refreshedTotalPages = Math.max(1, listResponse.data.pagination.totalPage);
-            setTotalPages(refreshedTotalPages);
-            setProductCount(countResponse.data.productCount);
-            setNormalCount(countResponse.data.normalCount);
-            setHiddenCount(countResponse.data.hiddenCount);
-            setLowStock(countResponse.data.lowStock);
-            setSelectedProductIds([]);
-
-            if (currentPage > refreshedTotalPages) {
-                setCurrentPage(refreshedTotalPages);
-            } else {
-                setListData(listResponse.data.ListData);
-            }
-
+            refresh();
             if (failedCount > 0) {
                 window.alert(`${failedCount}개 상품 삭제에 실패했습니다.`);
             }
-        } catch (error) {
-            console.error('상품 목록 갱신 실패', error);
-            window.alert('상품 삭제 후 목록을 갱신하지 못했습니다. 새로고침 후 확인해주세요.');
         } finally {
             setIsDeletingProducts(false);
         }
@@ -235,6 +234,10 @@ function AdminProductList(props) {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        if (form.price_min !== '' && form.price_max !== '' && Number(form.price_min) > Number(form.price_max)) {
+            window.alert('최저 가격은 최고 가격보다 클 수 없습니다.');
+            return;
+        }
         setAppliedFilters({
             ...form,
             search_text: form.search_text.trim(),
@@ -332,8 +335,8 @@ function AdminProductList(props) {
                                 <li className="admin_product_list_filter_content_li">
                                     <div className="price_title"><h4>가격범위</h4></div>
                                     <div className="price_content">
-                                        <input type="text" id="price_min" name="price_min" value={form.price_min} onChange={handleFilterInputChange} placeholder="최소가격"/>
-                                        <input type="text" id="price_max" name="price_max" value={form.price_max} onChange={handleFilterInputChange} placeholder="최대가격"/>
+                                        <input type="text" inputMode="numeric" id="price_min" name="price_min" value={form.price_min} onChange={handleFilterInputChange} placeholder="최소가격"/>
+                                        <input type="text" inputMode="numeric" id="price_max" name="price_max" value={form.price_max} onChange={handleFilterInputChange} placeholder="최대가격"/>
                                     </div>
                                 </li>
                             </ul>
@@ -345,11 +348,11 @@ function AdminProductList(props) {
                     </div>
                     <div className="admin_product_list_items">
                         <div className="admin_product_list_items_title">
-                            <h3>상품목록</h3>
+                            <h3>상품목록</h3><span>정렬은 현재 페이지에 적용됩니다.</span>
                         </div>
                         <div className="admin_product_list_items_search">
                             <input type="text" name="search_text" value={form.search_text} onChange={handleFilterInputChange} placeholder="상품명, 상품번호, 카테고리명으로 검색"/>
-                            <ComboBox label="정렬 기준 선택" name="search_sort" options={searchSortOptions} value={form.search_sort} onChange={(value) => setForm((currentForm) => ({ ...currentForm, search_sort: value }))} width="200px" />
+                            <ComboBox label="현재 페이지 정렬" name="search_sort" options={searchSortOptions} value={form.search_sort} onChange={(value) => setForm((currentForm) => ({ ...currentForm, search_sort: value }))} width="200px" />
                             <button type="submit">검색</button>
                         </div>
                         <div className="admin_product_list_items_buttons">
@@ -357,10 +360,15 @@ function AdminProductList(props) {
                                 <span className="admin_square"/>{selectedProductIds.length}건 선택됨
                             </div>
                             <div>
-                                <button type="button" onClick={openBulkStatusUpdate} disabled={selectedProductIds.length === 0}>일괄 상태 변경</button>
+                                <button type="button" onClick={openBulkStatusUpdate} disabled={selectedProductIds.length === 0 || isDeletingProducts}>일괄 상태 변경</button>
                                 <button type="button" onClick={handleDeleteSelectedProducts} disabled={selectedProductIds.length === 0 || isDeletingProducts}>선택 상품 삭제</button>
                             </div>
                         </div>
+                        {(listError || summaryError) && <p role="alert">
+                            {listError ? '상품 목록' : '상품 통계와 카테고리'} 조회에 실패했습니다. <button type="button" onClick={refresh}>다시 시도</button>
+                        </p>}
+                        {listLoading && <p role="status">상품을 불러오는 중입니다.</p>}
+                        {!listLoading && !listError && !listData.length && <p role="status">조건에 맞는 상품이 없습니다.</p>}
                         <div className="admin_product_list_items_table">
                             <table>
                                 <caption>상품 목록</caption>
@@ -387,8 +395,8 @@ function AdminProductList(props) {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                {listData.map((item, index) => (
-                                    <tr key={index}>
+                                {sortedRows.map(item => (
+                                    <tr key={item.p_id}>
                                         <th>
                                             <input type="checkbox" checked={selectedProductIds.includes(item.p_id)} onChange={(e) => handleProductSelection(e, item.p_id)}/>
                                         </th>
@@ -407,7 +415,7 @@ function AdminProductList(props) {
                                         <td>{item.price}</td>
                                         <td>{item.qty}</td>
                                         <td>{item.status}</td>
-                                        <td><button type="button" onClick={handlePopup(item)}>관리</button></td>
+                                        <td><button type="button" disabled={isDeletingProducts} onClick={handlePopup(item)}>관리</button></td>
                                     </tr>
                                 ))}
                                 {Array.from({ length: Math.max(0, 5 - listData.length) },(_, index) => (<tr key={`empty-${index}`} aria-hidden="true"><th /><td /><td /><td /><td /><td /><td /></tr>))}

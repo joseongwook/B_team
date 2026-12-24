@@ -1,3 +1,6 @@
+// [역할] 회원 목록을 검색하고 관리할 대상을 선택합니다.
+// [흐름] 검색 조건과 현재 페이지를 바탕으로 조회할 회원 범위를 정합니다.
+
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import "../styles/admin_member_list.scss";
@@ -276,11 +279,7 @@ function AdminMemberList() {
     return (
         <div className="admin_member_wrap">
             {isStatusModalOpen && (
-                <AdminMemberStatus
-                    members={members.filter((member) => selectedIds.includes(member.memberId))}
-                    onClose={() => setIsStatusModalOpen(false)}
-                    onSave={handleStatusSave}
-                />
+                <AdminMemberStatus members={members.filter((member) => selectedIds.includes(member.memberId))} onClose={() => setIsStatusModalOpen(false)} onSave={handleStatusSave}/>
             )}
             <section className="admin_member_title admin_page_title">
                 <div className="admin_member_title_left">

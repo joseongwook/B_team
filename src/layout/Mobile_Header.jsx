@@ -1,4 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+// [역할] 작은 화면에 맞춘 상단 메뉴를 보여 줍니다.
+// [흐름] 데스크톱용 Header와 함께 배치하고 화면 너비로 표시 여부를 정합니다.
+
+import React from 'react';
 import { Link } from 'react-router';
 import logoImg from '../assets/images/logo.svg';
 import MobileUser from '../assets/images/m_user_icon.svg';

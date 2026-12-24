@@ -1,3 +1,6 @@
+// [역할] 고객의 로그인 정보를 입력받습니다.
+// [흐름] 인증 결과에 따라 다음 화면으로 이동하거나 오류를 안내합니다.
+
 import React, { useState } from "react";
 import { useLocation, useNavigate } from 'react-router';
 import logo from '../../assets/images/logo.svg';
@@ -41,14 +44,14 @@ function Login() {
     <>
       <section className="login section_wrap">
 
-        {/* 공통 영역 : 쿠팡 로고 */}
+        {/* [화면] 공통 영역 : 쿠팡 로고 */}
         <img src={logo} alt="쿠팡 로고" />
 
 
         <h2>이메일 로그인</h2>
           <form id="tab1" className="email" onSubmit={handleLogin}>
 
-            {/* 아이디 입력창 */}
+            {/* [화면] 아이디 입력창 */}
             <div className="input_box">
               <input type="email" autoComplete="username" id="user_id" name="id" value={credentials.id} onChange={(event) => setCredentials((current) => ({ ...current, id: event.target.value }))} placeholder="쿠팡 아이디(이메일)를 입력해주세요" required/>
 
@@ -56,7 +59,7 @@ function Login() {
             </div>
 
 
-            {/* 비밀번호 입력창 */}
+            {/* [화면] 비밀번호 입력창 */}
             <div className="input_box">
               <input type={showPassword ? 'text' : 'password'} autoComplete="current-password" id="user_pw" name="password" value={credentials.password} onChange={(event) => setCredentials((current) => ({ ...current, password: event.target.value }))} placeholder="비밀번호를 입력해주세요" required/>
 
@@ -66,7 +69,7 @@ function Login() {
             </div>
 
 
-            {/* 로그인 옵션 */}
+            {/* [화면] 로그인 옵션 */}
             <div className="login_option">
 
               <label className="auto_login">
@@ -78,7 +81,7 @@ function Login() {
             </div>
 
 
-            {/* 로그인 및 회원가입 버튼 */}
+            {/* [화면] 로그인 및 회원가입 버튼 */}
             <div className="btn">
               <button type="submit" disabled={loading}>{loading ? '로그인 중...' : '로그인'}</button>
               <button type="button" onClick={() => navigate('/signup')}>회원가입</button>

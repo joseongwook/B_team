@@ -1,4 +1,7 @@
-import React, { useRef } from 'react'
+// [역할] 기획전 이미지를 슬라이드로 보여 줍니다.
+// [흐름] 화면 너비에 따라 한 번에 보여 주고 넘기는 개수를 바꿉니다.
+
+import React from 'react'
 import {Swiper, SwiperSlide} from 'swiper/react'
 import {Pagination, Navigation, Autoplay, Scrollbar} from 'swiper/modules'
 import 'swiper/css';

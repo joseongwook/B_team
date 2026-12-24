@@ -1,8 +1,10 @@
+// [역할] 가입 정보 입력과 약관 동의를 처리합니다.
+// [흐름] 개별 동의와 전체 동의를 맞춘 뒤 제출할 때 입력값을 확인합니다.
+
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 import apiClient from '../../apiClient';
 
-// src/components/Sub_SignUp/SignUp.jsx
 import logo from '../../assets/images/logo.svg';
 import '../styles/signup.css';
 
@@ -21,10 +23,10 @@ const agreements = [
 
 function SignUp() {
 
-  // 페이지 이동
+  // [설명] 페이지 이동
   const navigate = useNavigate();
 
-  // 회원가입 입력 정보
+  // [설명] 회원가입 입력 정보
   const [form, setForm] = useState({
     email: '',
     password: '',
@@ -33,24 +35,22 @@ function SignUp() {
     tel_no: ''
   });
 
-  // 에러 및 성공 메시지
+  // [설명] 에러 및 성공 메시지
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  // 비밀번호 표시 여부
+  // [설명] 비밀번호 표시 여부
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  // 동의한 약관 ID 저장
+  // [설명] 동의한 약관 ID 저장
   const [checkedAgreements, setCheckedAgreements] = useState([]);
 
-  // 회원가입 요청 진행 여부
+  // [설명] 회원가입 요청 진행 여부
   const [isSubmitting, setIsSubmitting] = useState(false);
 
 
-  // ========================================
-  // 입력값 변경
-  // ========================================
+  // [설명] 입력값 변경
 
   const handleChange = (e) => {
     setForm(prev => ({
@@ -63,7 +63,7 @@ function SignUp() {
   };
 
 
-  // 이메일 입력값 삭제
+  // [설명] 이메일 입력값 삭제
   const handleClearEmail = () => {
     setForm(prev => ({
       ...prev,
@@ -74,17 +74,15 @@ function SignUp() {
   };
 
 
-  // ========================================
-  // 약관 동의
-  // ========================================
+  // [설명] 약관 동의
 
-  // 전체 동의 여부
+  // [설명] 전체 동의 여부
   const isAllChecked =
     agreements.every(item =>
       checkedAgreements.includes(item.id)
     );
 
-  // 전체 동의 선택 및 해제
+  // [설명] 전체 동의 선택 및 해제
   const handleAllAgree = (e) => {
     if (e.target.checked) {
       setCheckedAgreements(
@@ -97,7 +95,7 @@ function SignUp() {
     setError('');
   };
 
-  // 개별 약관 선택 및 해제
+  // [설명] 개별 약관 선택 및 해제
   const handleAgree = (id) => {
     setCheckedAgreements(prev =>
       prev.includes(id)
@@ -109,9 +107,7 @@ function SignUp() {
   };
 
 
-  // ========================================
-  // 회원가입 처리
-  // ========================================
+  // [설명] 회원가입 처리
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -121,13 +117,13 @@ function SignUp() {
     setError('');
     setSuccess('');
 
-    // 이메일 확인
+    // [설명] 이메일 확인
     if (!form.email.trim()) {
       setError('이메일을 입력해주세요.');
       return;
     }
 
-    // 이메일 형식 확인
+    // [설명] 이메일 형식 확인
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(form.email.trim())) {
@@ -135,31 +131,31 @@ function SignUp() {
       return;
     }
 
-    // 비밀번호 확인
+    // [설명] 비밀번호 확인
     if (form.password.length < 4) {
       setError('비밀번호는 네 자 이상이어야 합니다.');
       return;
     }
 
-    // 비밀번호 일치 여부 확인
+    // [설명] 비밀번호 일치 여부 확인
     if (form.password !== form.confirmPassword) {
       setError('비밀번호가 일치하지 않습니다.');
       return;
     }
 
-    // 이름 확인
+    // [설명] 이름 확인
     if (!form.user_name.trim()) {
       setError('이름을 입력해주세요.');
       return;
     }
 
-    // 휴대폰 번호 확인
+    // [설명] 휴대폰 번호 확인
     if (!form.tel_no.trim()) {
       setError('휴대폰 번호를 입력해주세요.');
       return;
     }
 
-    // 필수 약관 동의 여부 확인
+    // [설명] 필수 약관 동의 여부 확인
     const requiredAgreements = [1, 2, 3, 4];
 
     const isRequiredChecked = requiredAgreements.every(
@@ -172,7 +168,7 @@ function SignUp() {
     }
 
 
-    // 회원가입 API 요청
+    // [설명] 회원가입 API 요청
     try {
 
       setIsSubmitting(true);
@@ -184,10 +180,10 @@ function SignUp() {
         tel_no: form.tel_no.trim()
       });
 
-      // 회원가입 성공
+      // [설명] 회원가입 성공
       alert('회원가입이 완료되었습니다!');
 
-      // 입력값 초기화
+      // [설명] 입력값 초기화
       setForm({
         email: '',
         password: '',
@@ -196,17 +192,17 @@ function SignUp() {
         tel_no: ''
       });
 
-      // 약관 동의 초기화
+      // [설명] 약관 동의 초기화
       setCheckedAgreements([]);
 
       navigate('/signupcomplete');
 
     } catch (err) {
 
-      // 오류 상태 확인
+      // [설명] 오류 상태 확인
       console.error('회원가입 실패:', err.response?.status);
 
-      // 오류 메시지 출력
+      // [설명] 오류 메시지 출력
       setError(
         err.response?.data?.error ||
         err.response?.data?.message ||
@@ -231,7 +227,7 @@ function SignUp() {
         <p>회원정보를 입력해주세요.</p>
 
 
-        {/* 아이디 입력창 */}
+        {/* [화면] 아이디 입력창 */}
         <div className="input_box">
 
           <input
@@ -256,7 +252,7 @@ function SignUp() {
         </div>
 
 
-        {/* 비밀번호 입력창 */}
+        {/* [화면] 비밀번호 입력창 */}
         <div className="input_box">
 
           <input
@@ -289,7 +285,7 @@ function SignUp() {
         </div>
 
 
-        {/* 비밀번호 확인 */}
+        {/* [화면] 비밀번호 확인 */}
         <div className="input_box">
 
           <input
@@ -324,7 +320,7 @@ function SignUp() {
         </div>
 
 
-        {/* 이름 */}
+        {/* [화면] 이름 */}
         <div className="input_box">
 
           <input
@@ -340,7 +336,7 @@ function SignUp() {
         </div>
 
 
-        {/* 휴대폰 번호 */}
+        {/* [화면] 휴대폰 번호 */}
         <div className="input_box">
 
           <input
@@ -358,11 +354,11 @@ function SignUp() {
       </div>
 
 
-      {/* 약관 동의 영역 */}
+      {/* [화면] 약관 동의 영역 */}
       <div className="agreement">
 
 
-        {/* 전체 동의 */}
+        {/* [화면] 전체 동의 */}
         <div className="agree_all">
 
           <label>
@@ -388,7 +384,7 @@ function SignUp() {
         </div>
 
 
-        {/* 개별 약관 동의 */}
+        {/* [화면] 개별 약관 동의 */}
         <ul className="agree_list">
 
           {agreements.map(item => (
@@ -419,13 +415,13 @@ function SignUp() {
         </ul>
 
 
-        {/* 개인정보 안내 */}
+        {/* [화면] 개인정보 안내 */}
         <p className="privacy_notice">
           개인정보 수집 및 이용 안내를 확인해주세요.
         </p>
 
 
-        {/* 에러 메시지 */}
+        {/* [화면] 에러 메시지 */}
         {error && (
           <p className="signup_error" role="alert">
             {error}
@@ -433,7 +429,7 @@ function SignUp() {
         )}
 
 
-        {/* 성공 메시지 */}
+        {/* [화면] 성공 메시지 */}
         {success && (
           <p className="signup_success" role="status">
             {success}
@@ -441,7 +437,7 @@ function SignUp() {
         )}
 
 
-        {/* 가입 버튼 */}
+        {/* [화면] 가입 버튼 */}
         <button
           type="button"
           className="join_btn"

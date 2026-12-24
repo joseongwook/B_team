@@ -1,4 +1,5 @@
 @charset "utf-8";
+// [역할] 카테고리 탭, 필터, 상품 열 수에 따른 카드 배치를 정합니다.
 @use '../../assets/styles/variables' as *;
 
 .product_list_page {
@@ -113,7 +114,7 @@
     border-radius: 20px;
     padding: 30px;
 
-    // 카테고리 탭
+    // [설명] 카테고리 탭
     // ======================================
     .category_tab {
       display: flex;
@@ -175,7 +176,7 @@
           size: $fs18;
         }
 
-        // 활성화된 탭
+        // [설명] 활성화된 탭
         &.active {
           color: $colorCh;
           border-bottom-color: $colorCh;
@@ -244,7 +245,7 @@
           }
         }
 
-        // 공용 필터 아코디언 & 이중 범위 슬라이더
+        // [설명] 공용 필터 아코디언 & 이중 범위 슬라이더
         .product_filter {
           .filter_box {
             dl {
@@ -626,7 +627,7 @@
     }
   }
 
-  // 기본 4열 / 클릭 시 3열
+  // [설명] 기본 4열 / 클릭 시 3열
   .product_list {
     display: flex;
     justify-content: space-between;

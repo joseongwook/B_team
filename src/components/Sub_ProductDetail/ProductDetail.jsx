@@ -1,3 +1,6 @@
+// [역할] 상품 정보, 옵션, 후기와 구매 버튼을 보여 줍니다.
+// [흐름] 상품 번호가 바뀌면 선택을 초기화하고 새 옵션의 재고와 추가 금액을 반영합니다.
+
 import React, { useState, useRef, useEffect } from 'react';
 import { useParams, useSearchParams } from 'react-router';
 import { useShopData, imageUrl, discountRate, shippingBadge } from '../Common/shopData';
@@ -14,8 +17,8 @@ export default function ProductDetail() {
   const { id } = useParams();
   const [params] = useSearchParams();
   const key = id ?? 'baby';
-  const { data, error } = useShopData('/api/product/detail/' + encodeURIComponent(key));
-  if (error) return <p role="alert">{error}</p>;
+  const { data, error, retry } = useShopData('/api/product/detail/' + encodeURIComponent(key));
+  if (error) return <p role="alert">{error} <button type="button" onClick={retry}>다시 시도</button></p>;
   if (!data) return <p>상품 정보를 불러오는 중입니다...</p>;
   const food = Number(data.parent_id ?? data.parentId ?? params.get('category')) === 31;
   return <DetailView key={key} product={data} food={food} />;
@@ -27,19 +30,19 @@ function productImage(item) {
 
 function DetailView({ product, food }) {
 
-  // 활성화된 탭 관리
+  // [설명] 활성화된 탭 관리
   const [detailTab, setDetailTab] = useState(1);
 
-  // 상세 정보 열기 / 닫기 상태 관리
+  // [설명] 상세 정보 열기 / 닫기 상태 관리
   const [isDetailOpen, setIsDetailOpen] = useState(false);
 
-  // 각 콘텐츠의 DOM 요소 기억
+  // [설명] 각 콘텐츠의 DOM 요소 기억
   const detailRef = useRef(null);
   const infoRef = useRef(null);
   const reviewRef = useRef(null);
   const inquiryRef = useRef(null);
 
-  // 탭 클릭 시 스크롤 이동
+  // [설명] 탭 클릭 시 스크롤 이동
   const moveToSection = (tab, ref) => {
     setDetailTab(tab);
 
@@ -49,7 +52,7 @@ function DetailView({ product, food }) {
     });
   };
 
-  // 스크롤 위치에 따라 활성화된 탭 변경
+  // [설명] 스크롤 위치에 따라 활성화된 탭 변경
   useEffect(() => {
 
     const handleScroll = () => {
@@ -82,27 +85,28 @@ function DetailView({ product, food }) {
 
     };
 
-    // 스크롤 이벤트 등록
+    // [설명] 스크롤 이벤트 등록
     window.addEventListener('scroll', handleScroll);
 
-    // 최초 실행
+    // [설명] 최초 실행
     handleScroll();
 
-    // 컴포넌트가 사라질 때 이벤트 제거
+    // [설명] 컴포넌트가 사라질 때 이벤트 제거
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
 
   }, []);
   const navigate = useNavigate();
-  // 현재 선택된 이미지 번호
+  // [설명] 현재 선택된 이미지 번호
   const [selectedImg, setSelectedImg] = useState(0);
 
   const [quantity, setQuantity] = useState(1);
   const [showAll, setShowAll] = useState(false);
-  const [selectedOption, setSelectedOption] = useState(product.options[0]);
+  // [선택] 첫 옵션이 품절이면 재고가 남은 옵션을 먼저 찾습니다.
+  const [selectedOption, setSelectedOption] = useState(() => product.options.find(item => Number(item.stock) > 0) ?? product.options[0]);
   const { loading, isAddingCart, handleCartAdd } = useAddToCart();
-  const stock = Number(product.saleStatus) === 2 ? Number(selectedOption?.stock ?? 0) : 0;
+  const stock = Number(product.saleStatus) === 2 ? (Number(selectedOption?.stock) || 0) : 0;
   const delta = Number(selectedOption?.delta || 0);
   const price = Number(product.price) + delta;
   const original = Number(product.originalPrice) + delta;
@@ -114,11 +118,12 @@ function DetailView({ product, food }) {
     ? (reviews.reduce((sum, item) => sum + Number(item.rating), 0) / reviews.length).toFixed(1)
     : '–';
   const reviewKeywords = [...new Set(reviews.flatMap(item => item.keywords))];
-  // 선택된 키워드 저장
+  // [설명] 선택된 키워드 저장
   const [selectedKeywords, setSelectedKeywords] = useState([]);
 
-  // 키워드 선택 및 해제
+  // [설명] 키워드 선택 및 해제
   const toggleKeyword = (keyword) => {
+    setShowAll(false);
     setSelectedKeywords(prev =>
       prev.includes(keyword)
         ? prev.filter(item => item !== keyword)
@@ -150,13 +155,13 @@ function DetailView({ product, food }) {
       <main>
         <div className="detail_wrap">
 
-          {/* ========== 왼쪽 영역 ========== */}
+          {/* [화면] 왼쪽 영역 */}
           <div className="detail_L">
 
-            {/* ========== 상품 이미지 영역 ========== */}
+            {/* [화면] 상품 이미지 영역 */}
             <div className="img_wrap">
 
-              {/* 메인 이미지 */}
+              {/* [화면] 메인 이미지 */}
               <div className="main_img">
                 {productImages.length > 0 ? (
                   <img
@@ -169,7 +174,7 @@ function DetailView({ product, food }) {
                 )}
               </div>
 
-              {/* 하단 썸네일 이미지 */}
+              {/* [화면] 하단 썸네일 이미지 */}
               <div className="thumbnail_wrap">
 
                 {productImages.map((item, index) => (
@@ -182,7 +187,7 @@ function DetailView({ product, food }) {
 
             </div>
 
-            {/* ========== 탭 메뉴 ========== */}
+            {/* [화면] 탭 메뉴 */}
             <div className="detail_tab">
               <button type="button" className={`tab_btn ${detailTab === 1 ? 'active' : ''}`} onClick={() => moveToSection(1, detailRef)}>제품 상세</button>
               <button type="button" className={`tab_btn ${detailTab === 2 ? 'active' : ''}`} onClick={() => moveToSection(2, infoRef)}>필수 정보</button>
@@ -190,24 +195,19 @@ function DetailView({ product, food }) {
               <button type="button" className={`tab_btn ${detailTab === 4 ? 'active' : ''}`} onClick={() => moveToSection(4, inquiryRef)}>교환ㆍ반품</button>
             </div>
 
-            {/* ========== 01. 제품 상세 ========== */}
+            {/* [화면] 제품 상세 */}
             <div className="detail_content product_detail" ref={detailRef}>
-              {/* 상세 이미지 영역 */}
+              {/* [화면] 상세 이미지 영역 */}
               <div id="product-detail-image" className={`detail_img_wrap ${isDetailOpen ? 'open' : ''}`}>
-                {/* 상품 상세 설명 이미지 */}
+                {/* [화면] 상품 상세 설명 이미지 */}
                 {detailImages.length > 0 ? (
-                  detailImages.map(item => (
-                    <img key={item.img_id} src={productImage(item)} alt="상품 상세 설명"/>
-                  ))
-                ) : (
-                  <p>{product.description || '상품 상세 정보 준비 중입니다.'}</p>
-                )}
+                  detailImages.map(item => (<img key={item.img_id} src={productImage(item)} alt="상품 상세 설명"/>))) : (<p>{product.description || '상품 상세 정보 준비 중입니다.'}</p>)}
               </div>
 
-              {/* 상세 정보 열기 / 닫기 버튼 */}
+              {/* [화면] 상세 정보 열기 / 닫기 버튼 */}
               <button type="button" className="detail_btn" aria-expanded={isDetailOpen} aria-controls="product-detail-image" onClick={() => {setIsDetailOpen(!isDetailOpen);
 
-                  // 상세 정보를 닫을 때 상단으로 이동
+                  // [설명] 상세 정보를 닫을 때 상단으로 이동
                   if (isDetailOpen) {
                     detailRef.current?.scrollIntoView({
                       behavior: 'smooth',
@@ -222,7 +222,7 @@ function DetailView({ product, food }) {
               </button>
             </div>
 
-            {/* ========== 02. 필수 정보 ========== */}
+            {/* [화면] 필수 정보 */}
             <div className="detail_content product_info" ref={infoRef}>
               <section>
                 <div className="info_L">
@@ -265,7 +265,7 @@ function DetailView({ product, food }) {
               </table>
             </div>
 
-            {/* ========== 03. 상품 후기 ========== */}
+            {/* [화면] 상품 후기 */}
             <div className="detail_content product_review" ref={reviewRef}>
               <div className="review_title">
                 <span>REVIEW</span>
@@ -304,19 +304,19 @@ function DetailView({ product, food }) {
             ))}
           </div>
 
-            {/* ========== 04. 함께 구매하면 좋은 상품 ========== */}
+            {/* [화면] 함께 구매하면 좋은 상품 */}
             <div className="detail_content product_recommend">
               <h3>함께 구매하면 좋은 상품</h3>
               <div className="recommend_list">
                 {recommend.map(item => (
                   <div className="recommend_item" key={item.id} onClick={() => handleProductClick(item)}>
-                    {/* 상품 이미지 영역 */}
+                    {/* [화면] 상품 이미지 영역 */}
                     <div className="recommend_img">
                       <img className="product_photo" src={imageUrl(item.image)} alt={item.name}/>
                       {shippingBadge(item.shippingType, 'rocket_badge')}
                     </div>
 
-                    {/* 상품 정보 영역 */}
+                    {/* [화면] 상품 정보 영역 */}
                     <div className="recommend_info">
                       <h4>{item.name}</h4>
                       <p className="recommend_price">
@@ -328,7 +328,7 @@ function DetailView({ product, food }) {
               </div>
             </div>
 
-            {/* ========== 05. 교환 반품 ========== */}
+            {/* [화면] 교환 반품 */}
             <div className="detail_content product_inquiry" ref={inquiryRef}>
               <h3>교환 및 반품 안내</h3>
               <table className="return_table">
@@ -339,7 +339,7 @@ function DetailView({ product, food }) {
 
                 <tbody>
 
-                  {/* 교환 및 반품 신청기간 */}
+                  {/* [화면] 교환 및 반품 신청기간 */}
                   <tr>
                     <th scope="row">교환/반품 신청기간</th>
                     <td>
@@ -357,7 +357,7 @@ function DetailView({ product, food }) {
                     </td>
                   </tr>
 
-                  {/* 교환 및 반품 배송비 */}
+                  {/* [화면] 교환 및 반품 배송비 */}
                   <tr>
                     <th scope="row">교환/반품 회수(배송)비용</th>
                     <td>
@@ -395,7 +395,7 @@ function DetailView({ product, food }) {
                     </td>
                   </tr>
 
-                  {/* 교환 및 반품 불가 안내 */}
+                  {/* [화면] 교환 및 반품 불가 안내 */}
                   <tr>
                     <th scope="row">교환/반품 불가 안내</th>
 
@@ -454,7 +454,7 @@ function DetailView({ product, food }) {
                 </tbody>
               </table>
 
-              {/* 하단 참고사항 */}
+              {/* [화면] 하단 참고사항 */}
               <div className="return_caption">
                 <p>
                   ※ 자세한 내용은 <strong>고객센터</strong>로 문의 부탁드립니다.
@@ -472,17 +472,17 @@ function DetailView({ product, food }) {
 
           </div>
 
-          {/* ========== 오른쪽 영역 ========== */}
+          {/* [화면] 오른쪽 영역 */}
           <div className="detail_R">
 
           <section className="R_top">
 
             <div className="R_icon">
 
-              {/* 로켓배송 여부 */}
+              {/* [화면] 로켓배송 여부 */}
               {shippingBadge(product.shippingType)}
 
-              {/* 할인 상품에만 할인 특가 표시 */}
+              {/* [화면] 할인 상품에만 할인 특가 표시 */}
               {rate > 0 && (
                 <div className="discount">
                   <img src={discount} alt="할인 특가" />
@@ -492,7 +492,7 @@ function DetailView({ product, food }) {
 
             </div>
 
-            {/* 브랜드 */}
+            {/* [화면] 브랜드 */}
             <p>{product.brand}</p>
             <h2>{product.name}</h2>
             <p>
@@ -505,21 +505,21 @@ function DetailView({ product, food }) {
             <section className="R_bottom">
               <div className="price_wrap">
 
-                {/* 할인율 */}
+                {/* [화면] 할인율 */}
                 {rate > 0 && (
                   <p className="discount_rate">
                     {rate}% 할인
                   </p>
                 )}
 
-                {/* 정상가 */}
+                {/* [화면] 정상가 */}
                 {rate > 0 && (
                   <del className="original_price">
                     {original.toLocaleString('ko-KR')} 원
                   </del>
                 )}
 
-                {/* 실제 판매가 */}
+                {/* [화면] 실제 판매가 */}
                 <p className="final_price">
                   <strong>
                     {price.toLocaleString('ko-KR')}
@@ -528,7 +528,7 @@ function DetailView({ product, food }) {
 
               </div>
 
-              {/* 배송 안내 */}
+              {/* [화면] 배송 안내 */}
               <div className="delivery_info">
 
                 <img src={location}
@@ -543,7 +543,7 @@ function DetailView({ product, food }) {
 
               </div>
 
-              {/* 상품 필수정보 */}
+              {/* [화면] 상품 필수정보 */}
               <h3 className="R_info_title">상품 필수정보</h3>
 
               <div className="R_info">
@@ -558,21 +558,15 @@ function DetailView({ product, food }) {
 
               </div>
 
-              {/* 옵션 선택 */}
-              {!food && product.options.length > 0 && <div className="option_wrap">
+              {/* [화면] 옵션 선택 */}
+              {product.options.length > (food ? 1 : 0) && <div className="option_wrap">
                 <h3>옵션 선택</h3>
 
                 <ul className="option_list">
                   {product.options.map(item => (
                     <li key={item.id}>
-                      <button
-                        type="button"
-                        className={`option_btn ${selectedOption === item ? 'active' : ''}`}
-                        disabled={isAddingCart || Number(item.stock) <= 0}
-                        onClick={() => { setSelectedOption(item); setQuantity(1); }}
-                        aria-pressed={selectedOption === item}
-                      >
-                        {item.name}{Number(item.stock) <= 0 && ' (품절)'}
+                      <button type="button" className={`option_btn ${selectedOption === item ? 'active' : ''}`} disabled={isAddingCart || !(Number(item.stock) > 0)} onClick={() => { setSelectedOption(item); setQuantity(1); }} aria-pressed={selectedOption === item}>
+                        {item.name}{!(Number(item.stock) > 0) && ' (품절)'}
                       </button>
                     </li>
                   ))}
@@ -586,23 +580,10 @@ function DetailView({ product, food }) {
               </div>
 
               <div className="R_btn_wrap">
-                <button
-                  type="button"
-                  className="R_cart_btn"
-                  disabled={loading || isAddingCart || quantity > stock}
-                  aria-busy={isAddingCart}
-                  onClick={() => handleCartAdd(product.id, quantity, selectedOption.id)}
-                >
+                <button type="button" className="R_cart_btn" disabled={loading || isAddingCart || quantity > stock} aria-busy={isAddingCart} onClick={() => handleCartAdd(product.id, quantity, selectedOption.id)}>
                   {stock <= 0 ? '품절' : '장바구니'}
                 </button>
-                <button
-                  type="button"
-                  className="R_buy_btn"
-                  disabled={loading || isAddingCart || quantity > stock}
-                  onClick={() => navigate(`/sub/order_payment/${product.id}/${selectedOption.id}/${quantity}`)}
-                >
-                  바로 구매
-                </button>
+                <button type="button" className="R_buy_btn" disabled={loading || isAddingCart || quantity > stock} onClick={() => navigate(`/sub/order_payment/${product.id}/${selectedOption.id}/${quantity}`)}>바로 구매</button>
               </div>
 
               </section>

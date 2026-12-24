@@ -1,3 +1,6 @@
+// [역할] 상품 등록에 필요한 분류, 가격, 이미지, 옵션을 입력받습니다.
+// [흐름] 입력값을 화면에서 관리하다가 submitProduct에서 저장 방식에 맞춰 서버로 보냅니다.
+
 import React, { useEffect, useState } from 'react';
 import "../styles/admin_product_regist.scss";
 import RoketG from '../../assets/images/orange_rocket.svg';
@@ -282,7 +285,7 @@ function AdminProductRegist() {
         };
     }, [productId, categories, isLoadingCategories, categoryLoadError]);
 
-    //Live Preview(미리보기)
+    // [설명] Live Preview(미리보기)
     useEffect(() => {
         if (!thumnailImage) {
             setThumbnailPreview("");
@@ -300,7 +303,7 @@ function AdminProductRegist() {
         return () => URL.revokeObjectURL(previewUrl);
     }, [thumnailImage]);
 
-    //카테고리선택
+    // [설명] 카테고리선택
     const selectedLeafCategory = category.length === 3
         ? categories.find(item => item.category_id === Number(category[2]))
         : null;
@@ -448,6 +451,7 @@ function AdminProductRegist() {
                 })),
         };
 
+        // [저장] 글자 정보는 JSON 문자열로 묶고 이미지 파일은 별도 항목으로 같은 요청에 넣습니다.
         const formData = new FormData();
         formData.append("payload", JSON.stringify(payload));
         if (thumnailImage instanceof File) formData.append("thumb", thumnailImage);

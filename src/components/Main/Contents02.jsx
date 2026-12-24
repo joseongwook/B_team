@@ -1,3 +1,6 @@
+// [역할] 할인 상품을 분류별로 보여 줍니다.
+// [흐름] 선택한 탭의 상품만 꺼내 가격과 할인 정보를 표시합니다.
+
 import { hasMainDiscount } from '../Common/pricing';
 import React, { useState } from 'react';
 import { Link } from 'react-router';
@@ -12,7 +15,7 @@ function Contents02() {
   const [activeIndex, setActiveIndex] = useState(0);
   const currentTab = saleTabs[activeIndex];
 
-  // 두 번째 탭인지 확인
+  // [설명] 두 번째 탭인지 확인
   const isTargetTab = currentTab.id === 'food';
   const { data: food = [], error } = useShopData(isTargetTab ? '/api/product/list/31' : null);
   const items = isTargetTab ? food.filter(item => item.discount_rate > 0)
@@ -25,7 +28,7 @@ function Contents02() {
       reviewCount: '(' + Number(item.review_count).toLocaleString('ko-KR') + ')',
     })) : currentTab.items;
 
-  // 두 번째 탭이면 Link, 나머지는 div
+  // [설명] 두 번째 탭이면 Link, 나머지는 div
   const ProductWrapper = isTargetTab ? Link : 'div';
 
   return (
@@ -39,7 +42,7 @@ function Contents02() {
             </p>
           </div>
 
-          {/* 탭 메뉴 */}
+          {/* [화면] 탭 메뉴 */}
           <div className='tab_wrap'>
             <ul className='tab_list'>
               {saleTabs.map((tab, idx) => (
@@ -50,7 +53,7 @@ function Contents02() {
             </ul>
           </div>
 
-          {/* 탭 콘텐츠 */}
+          {/* [화면] 탭 콘텐츠 */}
           <div className={`tab_content ${currentTab.id} active`}>
             <ul className='product_list'>
 
@@ -58,7 +61,7 @@ function Contents02() {
               {items.map((item) => (
                 <li key={item.id} className='product_list_item'>
 
-                  {/* 두 번째 탭에만 상세 페이지 링크 연결 */}
+                  {/* [화면] 두 번째 탭에만 상세 페이지 링크 연결 */}
                   <ProductWrapper className='product_inner' {...(isTargetTab ? { to: TARGET_PATH + '/' + item.id + '?category=31' } : {})}>
 
                     <div className='img_box'>

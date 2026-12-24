@@ -1,6 +1,9 @@
-// src/components/Sub_OrderPayment/OrderPayment.jsx
+// [역할] 바로 구매와 장바구니 주문을 같은 모의 결제 양식으로 보여 줍니다.
+// [흐름] 결제 직전에 가격과 재고를 다시 조회합니다. 실제 주문이나 청구는 생성하지 않습니다.
+
+import { canPurchase, matchesCartItem, orderTotals } from '../Common/order';
 import apiClient from '../../apiClient';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import '../styles/order.css';
 import { imageUrl, useShopData } from '../Common/shopData';
 import DeliveryDate from '../Common/DeliveryDate';
@@ -11,24 +14,30 @@ import Add from './OrderPayment_add';
 function OrderPayment() {
   const { productId, optionId, quantity } = useParams();
   const { state } = useLocation();
-  const selected = state?.products;
+  const selected = Array.isArray(state?.products) ? state.products : [];
   const path = productId ? '/api/product/detail/' + encodeURIComponent(productId)
     : selected?.length ? '/api/cart/getCart' : null;
-  const { data, error } = useShopData(path);
+  const { data, error, retry } = useShopData(path);
   if (!path) return <p>주문할 상품이 없습니다. <Link to="/sub/cart">장바구니로 이동</Link></p>;
-  if (error) return <p role="alert">{error}</p>;
+  if (error) return <p role="alert">{error} <button type="button" onClick={retry}>다시 시도</button></p>;
   if (!data) return <p role="status">주문 상품을 확인하고 있습니다.</p>;
 
   if (!productId) {
-    const products = selected.map(item => data.find(row => row.id === item.id));
-    const changed = products.some((item, i) => !item?.available || item.quantity > item.stock || item.quantity !== selected[i].quantity ||
-      item.optionId !== selected[i].optionId || item.deliveryType !== selected[i].deliveryType);
+    const rows = new Map(Array.isArray(data) ? data.map(item => [item.id, item]) : []);
+    const products = selected.map(item => rows.get(item?.id));
+    // [검증] 같은 행이 두 번 넘어왔거나 상품 정보가 달라지면 결제를 중단합니다.
+    const changed = new Set(products).size !== selected.length ||
+      products.some((item, i) => !matchesCartItem(item, selected[i]));
     if (changed) return <p role="alert">장바구니 상품이나 재고가 변경되었습니다. <Link to="/sub/cart">장바구니 확인</Link></p>;
     return <OrderForm products={products} path={path} />;
   }
-  const option = data.options.find(item => String(item.id) === optionId);
+  const option = data.options?.find(item => String(item.id) === optionId);
   const count = Number(quantity);
-  if (Number(data.saleStatus) !== 2 || !option || !Number.isSafeInteger(count) || count < 1 || count > Number(option.stock)) {
+  const delta = Number(option?.delta ?? 0);
+  const price = Number(data.price) + delta;
+  if (!option || data.price == null || !canPurchase({
+    available: Number(data.saleStatus) === 2, quantity: count, stock: option.stock, price,
+  })) {
     return (
       <p role="alert">
         선택한 옵션이나 수량을 주문할 수 없습니다.{' '}
@@ -36,7 +45,6 @@ function OrderPayment() {
       </p>
     );
   }
-  const delta = Number(option.delta || 0);
   const product = {
     id: data.id,
     name: data.name,
@@ -44,10 +52,10 @@ function OrderPayment() {
     optionId: option.id,
     optionName: option.name,
     quantity: count,
-    price: Number(data.price) + delta,
+    price,
     originalPrice: Number(data.originalPrice) + delta,
   };
-  return <OrderForm products={[product]} path={path} directPurchase />;
+  return <OrderForm key={[productId, optionId, quantity].join("-")} products={[product]} path={path} directPurchase />;
 }
 
 function OrderForm({ products, path, directPurchase = false }) {
@@ -61,19 +69,19 @@ function OrderForm({ products, path, directPurchase = false }) {
     setShowModal(false);
   };
   const navigate = useNavigate();
-  const total = products.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const discount = products.reduce((sum, item) =>
-    sum + Math.max(0, item.originalPrice - item.price) * item.quantity, 0);
+  const { total, discount } = orderTotals(products);
+  const pending = useRef(null);
+  useEffect(() => () => pending.current?.abort(), []);
 
   const [payment, setPayment] = useState('money');
   const [otherPayment, setOtherPayment] = useState('transfer');
 
   const [showModal, setShowModal] = useState(false);
 
-  // 선택된 배송지 관리
+  // [설명] 선택된 배송지 관리
   const [addressTab, setAddressTab] = useState('home');
 
-  // 배송지 데이터
+  // [설명] 배송지 데이터
   const addressData = {
     home: {
       address: '서울특별시 마포구 하늘빛로 24, 해온아파트 103동 802호',
@@ -90,23 +98,26 @@ function OrderForm({ products, path, directPurchase = false }) {
     }
   };
 
-  // 현재 선택된 배송지
+  // [설명] 현재 선택된 배송지
   const currentAddress = addressData[addressTab] || addresses[addressTab];
   const completeOrder = async () => {
-    if (checking) return;
+    if (pending.current) return;
+    const controller = new AbortController();
+    pending.current = controller;
     setChecking(true);
     setNotice('');
     try {
-      const { data } = await apiClient.get(path);
+      const { data } = await apiClient.get(path, { signal: controller.signal });
+      if (controller.signal.aborted) return;
       const changed = products.some(item => {
         if (directPurchase) {
           const option = data.options.find(row => row.id === item.optionId);
-          return Number(data.saleStatus) !== 2 || !option || option.stock < item.quantity ||
-            Number(data.price) + Number(option.delta || 0) !== item.price;
+          return !option || data.price == null || !canPurchase({
+            available: Number(data.saleStatus) === 2, quantity: item.quantity,
+            stock: option.stock, price: item.price,
+          }) || Number(data.price) + Number(option.delta ?? 0) !== item.price;
         }
-        const row = data.find(row => row.id === item.id);
-        return !row?.available || row.optionId !== item.optionId || row.deliveryType !== item.deliveryType ||
-          row.quantity !== item.quantity || row.stock < item.quantity || row.price !== item.price;
+        return !matchesCartItem(data.find(row => row.id === item.id), item);
       });
       if (changed) {
         setNotice('가격이나 재고가 변경되었습니다. 새로고침 후 주문 내용을 확인해 주세요.');
@@ -114,9 +125,10 @@ function OrderForm({ products, path, directPurchase = false }) {
       }
       navigate('/sub/order_payment_complete', { replace: true, state: { products, total, directPurchase } });
     } catch {
-      setNotice('상품 정보를 확인하지 못했습니다. 다시 시도해 주세요.');
+      if (!controller.signal.aborted) setNotice('상품 정보를 확인하지 못했습니다. 다시 시도해 주세요.');
     } finally {
-      setChecking(false);
+      pending.current = null;
+      if (!controller.signal.aborted) setChecking(false);
     }
   };
 
@@ -125,31 +137,32 @@ function OrderForm({ products, path, directPurchase = false }) {
   return (
     <main>
     <section className="order section_wrap">
-      {/* 주문결제 입력 및 요약 영역 */}
+      {/* [화면] 주문결제 입력 및 요약 영역 */}
       <h2>주문 / 결제</h2>
+      <p>결제 화면입니다. 실제 주문, 청구 및 배송은 진행되지 않습니다.</p>
       <div className="order_inner">
         <article className="order_L">
           
           <div className="address_top" style={{flexWrap: "wrap"}}>
             <h3>배송지</h3>
 
-            {/* 집 */}
+            {/* [화면] 집 */}
             <button type="button" className={addressTab === 'home' ? 'active' : ''} onClick={() => setAddressTab('home')} aria-pressed={addressTab === 'home'}>집</button>
 
-            {/* 회사 */}
+            {/* [화면] 회사 */}
             <button type="button" className={addressTab === 'company' ? 'active' : ''} onClick={() => setAddressTab('company')} aria-pressed={addressTab === 'company'}>회사</button>
 
             {addresses.map((item, i) => (
               <button type="button" key={i} className={addressTab === i ? 'active' : ''}
                 aria-pressed={addressTab === i} onClick={() => setAddressTab(i)}>{item.label}</button>
             ))}
-            {/* 배송지 추가 */}
+            {/* [화면] 배송지 추가 */}
             <button type="button" onClick={() => setShowModal(true)} aria-label="배송지 추가">
               <i className="fa-solid fa-plus"></i>
             </button>
           </div>
 
-          {/* 배송지 추가 모달 */}
+          {/* [화면] 배송지 추가 모달 */}
           {showModal && (
             <div className="modal">
               <div className="modal_inner">
@@ -166,7 +179,7 @@ function OrderForm({ products, path, directPurchase = false }) {
 
             <div className="badge">
 
-              {/* 기본 배송지일 때만 표시 */}
+              {/* [화면] 기본 배송지일 때만 표시 */}
               {currentAddress.isDefault && (
                 <p>기본 배송지</p>
               )}
@@ -178,13 +191,13 @@ function OrderForm({ products, path, directPurchase = false }) {
 
             <div className="address">
 
-              {/* 주소 */}
+              {/* [화면] 주소 */}
               <p>{currentAddress.address}</p>
 
-              {/* 전화번호 */}
+              {/* [화면] 전화번호 */}
               <p>{currentAddress.phone}</p>
 
-              {/* 배송 요청사항 */}
+              {/* [화면] 배송 요청사항 */}
               <p>
                 <strong>배송 요청사항 : </strong>
                 {currentAddress.request}
@@ -193,21 +206,21 @@ function OrderForm({ products, path, directPurchase = false }) {
             </div>
 
           </div>
-          {/* 배송 정보 영역 */}
+          {/* [화면] 배송 정보 영역 */}
           <div className="delivery">
 
-            {/* 배송 날짜 선택 컴포넌트 */}
+            {/* [화면] 배송 날짜 선택 컴포넌트 */}
             <DeliveryDate />
 
-            {/* 상품 목록 */}
+            {/* [화면] 상품 목록 */}
             <div className="order_list">
               {products.map((product) => (
                 <div className="order_item" key={product.id}>
 
-                  {/* 상품 이미지 */}
+                  {/* [화면] 상품 이미지 */}
                   <img className="order_img" src={product.image} alt={product.name}/>
 
-                  {/* 상품 정보 */}
+                  {/* [화면] 상품 정보 */}
                   <div className="order_info">
                     <p className="order_name">
                       {product.name}
@@ -242,9 +255,7 @@ function OrderForm({ products, path, directPurchase = false }) {
         </div>
 
 
-        {/* ======================================
-            02. 쿠페이 머니
-        ====================================== */}
+        {/* [화면] 쿠페이 머니 */}
 
         {payment === 'money' && (
           <div className="money_payment">
@@ -254,9 +265,7 @@ function OrderForm({ products, path, directPurchase = false }) {
         )}
 
 
-        {/* ======================================
-            03. 신용/체크카드
-        ====================================== */}
+        {/* [화면] 신용/체크카드 */}
 
         {payment === 'card' && (
           <div className="card_payment">
@@ -273,14 +282,12 @@ function OrderForm({ products, path, directPurchase = false }) {
         )}
 
 
-        {/* ======================================
-            04. 다른 결제 수단
-        ====================================== */}
+        {/* [화면] 다른 결제 수단 */}
 
         {payment === 'other' && (
           <div className="other_payment_wrap">
 
-            {/* 세부 결제 수단 선택 */}
+            {/* [화면] 세부 결제 수단 선택 */}
 
             <div className="other_payment_option">
               <input type="radio" id="transfer" name="other_payment" checked={otherPayment === 'transfer'} onChange={() => setOtherPayment('transfer')}/>
@@ -297,7 +304,7 @@ function OrderForm({ products, path, directPurchase = false }) {
             </div>
 
 
-            {/* 04-1. 계좌이체 */}
+            {/* [화면] 04-1. 계좌이체 */}
 
             {otherPayment === 'transfer' && (
               <div className="other_payment">
@@ -314,7 +321,7 @@ function OrderForm({ products, path, directPurchase = false }) {
             )}
 
 
-            {/* 04-2. 법인카드 */}
+            {/* [화면] 04-2. 법인카드 */}
 
             {otherPayment === 'corporate' && (
               <div className="corporate_card">
@@ -340,7 +347,7 @@ function OrderForm({ products, path, directPurchase = false }) {
             )}
 
 
-            {/* 04-3. 휴대폰 결제 */}
+            {/* [화면] 04-3. 휴대폰 결제 */}
 
             {otherPayment === 'mobile' && (
               <div className="mobile_payment">
@@ -362,7 +369,7 @@ function OrderForm({ products, path, directPurchase = false }) {
             )}
 
 
-            {/* 04-4. 무통장입금 */}
+            {/* [화면] 04-4. 무통장입금 */}
 
             {otherPayment === 'virtual' && (
               <div className="virtual_payment">
@@ -394,9 +401,7 @@ function OrderForm({ products, path, directPurchase = false }) {
         )}
 
 
-        {/* ======================================
-            05. 기본 결제 수단 설정
-        ====================================== */}
+        {/* [화면] 기본 결제 수단 설정 */}
 
         <div className="default_payment">
           <input type="checkbox" id="default_card" />
@@ -410,13 +415,13 @@ function OrderForm({ products, path, directPurchase = false }) {
 
           <h3>최종 결제 금액</h3>
 
-          {/* 총 선택 상품 금액 */}
+          {/* [화면] 총 선택 상품 금액 */}
           <div className="price_row">
             <span>총 상품 가격</span>
             <strong>{(total + discount).toLocaleString('ko-KR')}원</strong>
           </div>
 
-          {/* 할인 금액 */}
+          {/* [화면] 할인 금액 */}
           <div className="discount_area">
 
             <div className="price_row total_discount">
@@ -436,13 +441,13 @@ function OrderForm({ products, path, directPurchase = false }) {
 
           </div>
 
-          {/* 배송비 */}
+          {/* [화면] 배송비 */}
           <div className="price_row delivery_price">
             <span>배송비</span>
             <strong>+ 0원</strong>
           </div>
 
-          {/* 최종 주문 금액 */}
+          {/* [화면] 최종 주문 금액 */}
           <div className="price_row total_price">
             <span>총 주문 금액</span>
             <strong>{total.toLocaleString('ko-KR')}원</strong>
@@ -450,7 +455,7 @@ function OrderForm({ products, path, directPurchase = false }) {
 
         </div>
 
-        {/* 약관 동의 */}
+        {/* [화면] 약관 동의 */}
         <section className="agree">
 
           {[
@@ -482,7 +487,7 @@ function OrderForm({ products, path, directPurchase = false }) {
         </p>
         
 
-        {/* 주문하기 버튼 */}
+        {/* [화면] 주문하기 버튼 */}
         {notice && <p role="alert">{notice}</p>}
         <button type="button" className="order_btn" disabled={checking} onClick={completeOrder}>
           {checking ? '확인 중…' : '결제하기'}
