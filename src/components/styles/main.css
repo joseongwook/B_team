@@ -1118,6 +1118,7 @@ main {
   .contents02 .content_wrap .tab_content .product_list .product_list_item .img_box .discount_badge,
   .contents02 .content_wrap .tab_content .product_list .product_list_item .text_box .info_box.bottom .discount .price_won,
   .contents03 .right .deal_prd_list .deal_prd_item .text_box .info_box .price_info .percent,
+  .contents05 .best_category_wrap .category_tab_content .contents_slide05 .best_product_list_item .text_box .info_box.bottom .discount .price_won,
   .banner_wrap .img_box .text_box .txt_span {
     font-size: 1.125rem;
   }
@@ -1206,6 +1207,7 @@ main {
   .contents02 .content_wrap .tab_content .product_list .product_list_item .img_box .discount_badge,
   .contents02 .content_wrap .tab_content .product_list .product_list_item .text_box .info_box.bottom .discount .price_won,
   .contents03 .right .deal_prd_list .deal_prd_item .text_box .info_box .price_info .percent,
+  .contents05 .best_category_wrap .category_tab_content .contents_slide05 .best_product_list_item .text_box .info_box.bottom .discount .price_won,
   .banner_wrap .img_box .text_box .txt_span {
     font-size: 1.125rem;
   }
@@ -1386,6 +1388,7 @@ main {
   .contents02 .content_wrap .tab_content .product_list .product_list_item .img_box .discount_badge,
   .contents02 .content_wrap .tab_content .product_list .product_list_item .text_box .info_box.bottom .discount .price_won,
   .contents03 .right .deal_prd_list .deal_prd_item .text_box .info_box .price_info .percent,
+  .contents05 .best_category_wrap .category_tab_content .contents_slide05 .best_product_list_item .text_box .info_box.bottom .discount .price_won,
   .banner_wrap .img_box .text_box .txt_span {
     font-size: 0.875rem;
   }
@@ -1404,6 +1407,7 @@ main {
   .contents06 .title_wrap .section_title,
   .contents07 .title_wrap .section_title {
     font-size: 1.5rem;
+    margin-bottom: 12px;
   }
   .banner_wrap .img_box .text_box .txt_p,
   .contents04 .content_slide_wrap .promothion_slide .swiper-slide .text_box .txt_p {
@@ -1413,9 +1417,6 @@ main {
   .contents06 .join_coupang_wrap .join_member.right .text_box .txt_p,
   .contents07 .service_wrap .service_box .text_box .txt_p {
     font-size: 1.375rem;
-  }
-  .contents03 .title_wrap .section_title {
-    font-size: 1rem;
   }
   .contents03 .left .title_wrap .txt_p {
     font-size: 0.75rem;
@@ -1525,8 +1526,5 @@ main {
   .contents06 .join_coupang_wrap .join_member.right .text_box .txt_p,
   .contents07 .service_wrap .service_box .text_box .txt_p {
     font-size: 1.125rem;
-  }
-  .contents03 .title_wrap .section_title {
-    font-size: 0.875rem;
   }
 }/*# sourceMappingURL=main.css.map */

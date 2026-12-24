@@ -4,9 +4,9 @@
 import React from 'react';
 import { Link } from 'react-router';
 import logoImg from '../assets/images/logo.svg';
-import MobileUser from '../assets/images/m_user_icon.svg';
-import MobileBussiness from '../assets/images/m_bussiness_icon.svg';
-import MobileSearch from '../assets/images/m_search_icon.svg';
+import MobileUser from '../assets/images/m_btn_user.png'
+import MobileBussiness from '../assets/images/m_bussiness_icon.png';
+import MobileSearch from '../assets/images/m_search_icon.png';
 
 function Mobile_Header() {
   return (

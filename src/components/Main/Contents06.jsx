@@ -3,19 +3,22 @@
 
 import React from 'react'
 import GradientGreen from '../images/main/bg_join_member_green.png';
+import mGradientGreen from '../images/main/m_bg_join_member_green.png';
 import GradientBlue from '../images/main/bg_join_member_blue.png';
+import mGradientBlue from '../images/main/m_bg_join_member_blue.png';
 function Contents06() {
   return (
     <>
       <section className='section_wrap contents06'>
         <article className='title_wrap'>
-          <h2 className='section_title'>쿠팡 회원가입하고 다양한 혜택을 만나보세요!</h2>
+          <h2 className='section_title'>쿠팡 회원가입하고<br className='pc_hidden display_show_600'/> 다양한 혜택을 만나보세요!</h2>
           <p className='txt_p'>첫 구매 웰컴 쿠폰부터<br className='pc_hidden display_show_768'/> 로켓배송 무료체험까지 지금 바로 시작하세요.</p>
         </article>
         <article className='join_coupang_wrap inner'>
           <div className='join_member generalmember left'>
             <div className='img_box'>
-              <img src={GradientGreen} alt=''/>
+              <img className='display_none_600' src={GradientGreen} alt=''/>
+              <img className='pc_hidden display_show_600' src={mGradientGreen} alt=''/>
               <div className='text_box'>
                 <p className='txt_p'>
                   <span className='txt_span top'>쿠팡 일반 회원</span>
@@ -28,7 +31,8 @@ function Contents06() {
           </div>
           <div className='join_member wowmember right'>
             <div className='img_box'>
-              <img src={GradientBlue} alt=''/>
+              <img className='display_none_600' src={GradientBlue} alt=''/>
+              <img className='pc_hidden display_show_600' src={mGradientBlue} alt=''/>
               <div className='text_box'>
                 <p className='txt_p'>
                   <span className='txt_span top'>와우 멤버십</span>
