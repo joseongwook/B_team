@@ -2,7 +2,6 @@
   "name": "front_end",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://joseongwook.github.io/B_team_Front",
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
