@@ -19,7 +19,6 @@
     "react": "^19.3.1",
     "react-datepicker": "^9.1.0",
     "react-dom": "^19.3.1",
-    "react-router": "^8.5.3",
     "react-router-dom": "^7.18.7",
     "react-scripts": "5.0.1",
     "swiper": "^14.4.0",
@@ -29,8 +28,12 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+<<<<<<< HEAD
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
+=======
+    "eject": "react-scripts eject"
+>>>>>>> e2d2c81 (Update package.json to remove unused dependencies)
   },
   "eslintConfig": {
     "extends": [
@@ -51,7 +54,6 @@
     ]
   },
   "devDependencies": {
-    "gh-pages": "^6.3.0",
     "sass": "^1.108.2"
   }
 }
