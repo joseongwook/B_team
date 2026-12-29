@@ -1,8 +1,5 @@
-// [역할] 주소에 따라 고객 화면과 관리자 화면을 나눕니다.
-// [흐름] RequireCustomerAuth 안에 있는 경로는 로그인 상태를 확인한 뒤 엽니다.
-
 import './assets/styles/reset.css';
-import { BrowserRouter, Routes, Route } from 'react-router';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from './layout/Header';
 import Main from './layout/Main';
 import Footer from './layout/Footer';
@@ -10,7 +7,7 @@ import MobileHeader from './layout/Mobile_Header';
 import MobileFooter from './layout/Mobile_Footer';
 import Topbanner from './layout/Topbanner';
 import Login from './components/Sub_Login/Login.jsx';
-import SignUP from './components/Sub_SignUp/SignUp.jsx';
+import SignUp from './components/Sub_SignUp/SignUp.jsx';
 import SignUpComplete from './components/Sub_SignUpComplete/SignUpComplete.jsx';
 import Business from './components/Sub_Business/Business.jsx';
 import Cscenter from './components/Sub_Cscenter/Cscenter.jsx';
@@ -37,7 +34,7 @@ function CustomerApp() {
       <Routes>
         <Route path="/" element={<Main />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<SignUP />} />
+        <Route path="/signup" element={<SignUp />} />
         <Route path="/signupcomplete" element={<SignUpComplete />} />
         <Route path="/business" element={<Business />} />
         <Route path="/sub/cscenter" element={<Cscenter />} />
@@ -64,7 +61,7 @@ function CustomerApp() {
 
 function App() {
   return (
-    <BrowserRouter basename={process.env.PUBLIC_URL}>
+    <BrowserRouter>
       <Routes>
         <Route path="/admin/*" element={<AdminApp />} />
         <Route path="/*" element={<CustomerApp />} />
