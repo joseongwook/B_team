@@ -1,5 +1,5 @@
 import './assets/styles/reset.css';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router';
 import Header from './layout/Header';
 import Main from './layout/Main';
 import Footer from './layout/Footer';
