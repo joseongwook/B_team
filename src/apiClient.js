@@ -6,7 +6,7 @@ import axios from 'axios';
 const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
 
 const apiClient = axios.create({
-    baseURL: isLocal ? 'http://localhost:5000' : 'https://port-0-coupang-backend-my6qh2zb917771d0.sel3.cloudtype.app',
+    baseURL: isLocal ? 'http://localhost:5000' : 'https://port-0-coupangdatabase-my8b1r176661a966.sel3.cloudtype.app/',
     timeout: 10000,
     headers: {
         'Content-Type': 'application/json',
