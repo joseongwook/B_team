@@ -48,6 +48,8 @@ import Sale_BabyProduct05 from '../images/main/sale_baby_img05.jpg';
 import Sale_BabyProduct06 from '../images/main/sale_baby_img06.jpg';
 import Sale_BabyProduct07 from '../images/main/sale_baby_img07.jpg';
 import Sale_BabyProduct08 from '../images/main/sale_baby_img08.jpg';
+import {shippingBadge} from "../Common/shopData";
+import React from "react";
 
 export const SALE_ICONS = {
   rocket: RoketDelivery,
@@ -65,6 +67,7 @@ export const INITIAL_SALE_TABS = [
         category: 'beauty',
         img: Sale_Beauty01,
         alt: '뷰티이미지',
+        shippingType: 1,
         discount: 45,
         title: ['클리오 베일 틴트 & 치크 팔레트 세트', '01호 누드 블랭킷'],
         cost: '47,000 원',
@@ -77,6 +80,7 @@ export const INITIAL_SALE_TABS = [
         category: 'beauty',
         img: Sale_Beauty02,
         alt: '뷰티이미지',
+        shippingType: 1,
         discount: 25,
         title: ['조율 아쿠아 선에센스 무기자차', '100ml + 50ml 기획세트'],
         cost: '24,300 원',
@@ -89,6 +93,7 @@ export const INITIAL_SALE_TABS = [
         category: 'beauty',
         img: Sale_Beauty03,
         alt: '뷰티이미지',
+        shippingType: 1,
         discount: 35,
         title: ['아임프롬 피부 진정 허브 워터 토너', '& 수분 크림 듀오'],
         cost: '49,200 원',
@@ -101,6 +106,7 @@ export const INITIAL_SALE_TABS = [
         category: 'beauty',
         img: Sale_Beauty04,
         alt: '뷰티이미지',
+        shippingType: 1,
         discount: 15,
         title: ['입생로랑 루쥬 볼립테 샤인 립스틱', '01호 누드 블랭킷'],
         cost: '54,000 원',
@@ -114,6 +120,7 @@ export const INITIAL_SALE_TABS = [
         img: Sale_Beauty05,
         alt: '뷰티이미지',
         discount: 15,
+        shippingType: 1,
         title: ['라운드랩 1025 독도 클렌저', '150ml 대용량 1+1'],
         cost: '18,200 원',
         rating: '4.2',
@@ -126,6 +133,7 @@ export const INITIAL_SALE_TABS = [
         img: Sale_Beauty06,
         alt: '뷰티이미지',
         discount: 10,
+        shippingType: 1,
         title: ['일리윤 세라마이드 아토 집중', '보습 로션 528ml, 2개입'],
         cost: '24,100 원',
         rating: '4.2',
@@ -143,6 +151,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.1',
         reviewCount: '(2,111)',
         discountPrice: '24,500',
+        shippingType: 1,
       },
       {
         id: 'beauty-08',
@@ -155,6 +164,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.2',
         reviewCount: '(1,031)',
         discountPrice: '24,500',
+        shippingType: 1,
       },
     ],
   },
@@ -174,6 +184,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.7',
         reviewCount: '(309)',
         discountPrice: '23,280',
+        shippingType: 2,
       },
       {
         id: 'food-02',
@@ -186,6 +197,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.6',
         reviewCount: '(24,509)',
         discountPrice: '16,390',
+        shippingType: 2,
       },
       {
         id: 'food-03',
@@ -198,6 +210,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.8',
         reviewCount: '(1,289)',
         discountPrice: '7,984',
+        shippingType: 2,
       },
       {
         id: 'food-04',
@@ -210,6 +223,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.5',
         reviewCount: '(316)',
         discountPrice: '13,660',
+        shippingType: 2,
       },
       {
         id: 'food-05',
@@ -222,6 +236,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.6',
         reviewCount: '(24,509)',
         discountPrice: '16,070',
+        shippingType: 2,
       },
       {
         id: 'food-06',
@@ -234,6 +249,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.8',
         reviewCount: '(22,237)',
         discountPrice: '15,940',
+        shippingType: 2,
       },
       {
         id: 'food-07',
@@ -246,6 +262,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.7',
         reviewCount: '(5,269)',
         discountPrice: '15,920',
+        shippingType: 2,
       },
       {
         id: 'food-08',
@@ -258,6 +275,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.6',
         reviewCount: '(24,509)',
         discountPrice: '16,390',
+        shippingType: 2,
       },
     ],
   },
@@ -278,6 +296,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.7',
         reviewCount: '(4)',
         discountPrice: '39,000',
+        shippingType: 1,
       },
       {
         id: 'kitchen-02',
@@ -290,6 +309,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.7',
         reviewCount: '(201)',
         discountPrice: '6,540',
+        shippingType: 1,
       },
       {
         id: 'kitchen-03',
@@ -302,6 +322,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.8',
         reviewCount: '(49)',
         discountPrice: '56,170',
+        shippingType: 1,
       },
       {
         id: 'kitchen-04',
@@ -314,6 +335,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.5',
         reviewCount: '(28)',
         discountPrice: '39,900',
+        shippingType: 1,
       },
       {
         id: 'kitchen-05',
@@ -326,6 +348,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.7',
         reviewCount: '(829)',
         discountPrice: '20,850',
+        shippingType: 1,
       },
       {
         id: 'kitchen-06',
@@ -338,6 +361,7 @@ export const INITIAL_SALE_TABS = [
         rating: '5.0',
         reviewCount: '(3)',
         discountPrice: '72,010',
+        shippingType: 1,
       },
       {
         id: 'kitchen-07',
@@ -350,6 +374,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.8',
         reviewCount: '(154)',
         discountPrice: '25,670',
+        shippingType: 1,
       },
       {
         id: 'kitchen-08',
@@ -362,6 +387,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.4',
         reviewCount: '(2,509)',
         discountPrice: '20,450',
+        shippingType: 1,
       },
     ],
   },
@@ -383,6 +409,7 @@ export const INITIAL_SALE_TABS = [
         rating: '5.0',
         reviewCount: '(9)',
         discountPrice: '1,005,518',
+        shippingType: 1,
       },
       {
         id: 'digital-02',
@@ -395,6 +422,7 @@ export const INITIAL_SALE_TABS = [
         rating: '5.0',
         reviewCount: '(4)',
         discountPrice: '510,190',
+        shippingType: 1,
       },
       {
         id: 'digital-03',
@@ -407,6 +435,7 @@ export const INITIAL_SALE_TABS = [
         rating: '3.0',
         reviewCount: '(1)',
         discountPrice: '590,800',
+        shippingType: 1,
       },
       {
         id: 'digital-04',
@@ -419,6 +448,7 @@ export const INITIAL_SALE_TABS = [
         rating: '5.0',
         reviewCount: '(1)',
         discountPrice: '1,317,887',
+        shippingType: 1,
       },
       {
         id: 'digital-05',
@@ -431,6 +461,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.7',
         reviewCount: '(563)',
         discountPrice: '330,264',
+        shippingType: 1,
       },
       {
         id: 'digital-06',
@@ -443,6 +474,7 @@ export const INITIAL_SALE_TABS = [
         rating: '5.0',
         reviewCount: '(1)',
         discountPrice: '3,437,280',
+        shippingType: 1,
       },
       {
         id: 'digital-07',
@@ -467,6 +499,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.2',
         reviewCount: '(5)',
         discountPrice: '2,632,000',
+        shippingType: 1,
       },
     ],
   },
@@ -487,6 +520,7 @@ export const INITIAL_SALE_TABS = [
         rating: '5.0',
         reviewCount: '(23)',
         discountPrice: '40,200',
+        shippingType: 1,
       },
       {
         id: 'baby-02',
@@ -499,6 +533,7 @@ export const INITIAL_SALE_TABS = [
         rating: '5.0',
         reviewCount: '(2)',
         discountPrice: '13,900',
+        shippingType: 1,
       },
       {
         id: 'baby-03',
@@ -511,6 +546,7 @@ export const INITIAL_SALE_TABS = [
         rating: '5.0',
         reviewCount: '(1)',
         discountPrice: '7,900',
+        shippingType: 1,
       },
       {
         id: 'baby-04',
@@ -523,6 +559,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.0',
         reviewCount: '(3)',
         discountPrice: '8,900',
+        shippingType: 1,
       },
       {
         id: 'baby-05',
@@ -535,6 +572,7 @@ export const INITIAL_SALE_TABS = [
         rating: '5.0',
         reviewCount: '(1)',
         discountPrice: '9,900',
+        shippingType: 1,
       },
       {
         id: 'baby-06',
@@ -547,6 +585,7 @@ export const INITIAL_SALE_TABS = [
         rating: '5.0',
         reviewCount: '(2)',
         discountPrice: '7,200',
+        shippingType: 1,
       },
       {
         id: 'baby-07',
@@ -559,6 +598,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.9',
         reviewCount: '(28)',
         discountPrice: '8,936',
+        shippingType: 1,
       },
       {
         id: 'baby-08',
@@ -571,6 +611,7 @@ export const INITIAL_SALE_TABS = [
         rating: '4.2',
         reviewCount: '(5)',
         discountPrice: '9,500',
+        shippingType: 1,
       },
     ],
   },

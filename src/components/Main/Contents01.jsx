@@ -62,8 +62,8 @@ function Contents01({ items, onCartClick, busy }) {
           scrollbar={{ draggable: true }}
           className="contents_slide01"
           breakpoints={{
-            768: { slidesPerView: 2, spaceBetween: 12 },
-            1024: { slidesPerView: 3, spaceBetween: 12 },
+            768: { slidesPerView: 3, spaceBetween: 12 },
+            1024: { slidesPerView: 4, spaceBetween: 14 },
             1360: { slidesPerView: 5, spaceBetween: 16 },
           }}
         >
