@@ -115,7 +115,7 @@ function Contents01({ items, onCartClick, busy }) {
                           alt={REORDER_ICONS.starAlt}
                         />
                         <span className="rating_score">{item.rating ?? 0}</span>
-                        <span className="review_count">{reviewCount}</span>
+                        <span className="review_count">({reviewCount})</span>
                       </div>
                       <div className="price_info">
                         <strong className="price discount">

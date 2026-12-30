@@ -39,13 +39,13 @@
 
     .login_btn {
       flex: 1;
-      height: 40px;
       background: transparent;
       border: none;
       box-sizing: border-box;
       border-bottom: 4px solid $colorGr;
       color: $colorGr;
       cursor: pointer;
+      padding-bottom: 10px;
 
       font: {
         family: $fontSuit;
@@ -292,4 +292,18 @@
   }
 
   
+}
+
+
+@media screen and (max-width:999px) {
+  .login{
+    width: 94%;
+  }
+}
+
+@media screen and (max-width:600px) {
+  .login > img{
+    max-width: 266px;
+    width: 60%;
+  }
 }

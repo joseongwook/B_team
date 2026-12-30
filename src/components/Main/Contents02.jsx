@@ -32,7 +32,7 @@ function Contents02() {
           alt: item.alt || item.name,
           title: (item.name ?? '').split(/\s*·\s*/),
           discount: Number(item.discount_rate),
-          shippingType: item.shippingType,
+          shippingType: Number(item.shippingType),
           cost: Number(item.original_price).toLocaleString('ko-KR') + ' 원',
           discountPrice: Number(item.price).toLocaleString('ko-KR'),
           rating: Number(item.rating || 0).toFixed(1),
