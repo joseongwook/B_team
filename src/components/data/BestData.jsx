@@ -42,6 +42,7 @@ import BestMobility02 from '../images/main/best_prd_mobility_img02.jpg';
 import BestMobility03 from '../images/main/best_prd_mobility_img03.jpg';
 import BestMobility04 from '../images/main/best_prd_mobility_img04.jpg';
 import BestMobility05 from '../images/main/best_prd_mobility_img05.jpg';
+import BestMobility06 from '../images/main/best_prd_mobility_img06.jpg';
 
 import BestHobby01 from '../images/main/best_prd_hobby_img01.jpg';
 import BestHobby02 from '../images/main/best_prd_hobby_img02.jpg';
@@ -510,6 +511,18 @@ export const INITIAL_BEST_TABS = [
         rating: '4.8',
         reviewCount: '(612건)',
         discountPrice: '13,660',
+      },
+      {
+        id: 'mobility-06',
+        category: 'mobility',
+        img: BestMobility06,
+        alt: '모빌리티이미지',
+        discount: 4,
+        title: ['전동휠가방 모빌리티', '대용량 하드백'],
+        cost: '123,030 원',
+        rating: '4.2',
+        reviewCount: '(1131건)',
+        discountPrice: '116,880',
       },
     ],
   },

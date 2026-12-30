@@ -56,7 +56,7 @@ function Contents05() {
   const hasApiData = Array.isArray(apiProducts) && apiProducts.length > 0;
 
   const slideItems = hasApiData
-    ? apiProducts.slice(0, 5).map((item) => {
+    ? apiProducts.slice(0, 6).map((item) => {
         const originalPrice = Number(item.original_price ?? item.p_price ?? item.price ?? 0);
         const finalPrice = Number(item.price ?? originalPrice);
         const discountRate =
