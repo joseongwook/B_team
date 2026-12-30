@@ -15,7 +15,7 @@ import ProductFilter from '../Sub_ProductList/ProductFilter';
 import ProductTop from './ProductTop';
 import apiClient from '../../apiClient';
 import useAddToCart from '../Common/useAddToCart';
-
+import {imageUrl} from '../Common/shopData';
 import { filterProducts } from './filterProducts';
 
 const SORT_OPTIONS = [
@@ -417,7 +417,7 @@ function ProductList({ keyword = '' }) {
                               </button>
 
                               {/* [화면] 상품 썸네일 */}
-                              <img loading="lazy" src={item.image} alt={item.name} onClick={() => handleProductClick(item)}/>
+                              <img loading="lazy" src={imageUrl(item.image)} alt={item.name} onClick={() => handleProductClick(item)}/>
 
                               {/* [화면] 할인율 */}
                               {hasDiscount(item.original_price, item.price) && Number(item.discount_rate) > 0 && (
