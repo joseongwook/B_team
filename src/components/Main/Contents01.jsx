@@ -62,8 +62,8 @@ function Contents01({ items, onCartClick, busy }) {
           scrollbar={{ draggable: true }}
           className="contents_slide01"
           breakpoints={{
-            768: { slidesPerView: 3, spaceBetween: 12 },
-            1024: { slidesPerView: 4, spaceBetween: 14 },
+            768: { slidesPerView: 2, spaceBetween: 12 },
+            1024: { slidesPerView: 3, spaceBetween: 12 },
             1360: { slidesPerView: 5, spaceBetween: 16 },
           }}
         >
@@ -115,7 +115,7 @@ function Contents01({ items, onCartClick, busy }) {
                           alt={REORDER_ICONS.starAlt}
                         />
                         <span className="rating_score">{item.rating ?? 0}</span>
-                        <span className="review_count">{reviewCount}</span>
+                        <span className="review_count">({reviewCount})</span>
                       </div>
                       <div className="price_info">
                         <strong className="price discount">

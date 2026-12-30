@@ -49,9 +49,9 @@ function Login() {
 
         {/* 공통 영역 : 로그인 탭 버튼 */}
         <div className="login_tab">
-          <button className={`login_btn ${loginTab === 1 ? 'active' : ''}`} onClick={() => setLoginTab(1)}>이메일 로그인</button>
-          <button className={`login_btn ${loginTab === 2 ? 'active' : ''}`} onClick={() => setLoginTab(2)}>휴대폰번호 로그인</button>
-          <button className={`login_btn ${loginTab === 3 ? 'active' : ''}`} onClick={() => setLoginTab(3)}>QR코드 로그인</button>
+          <button className={`login_btn ${loginTab === 1 ? 'active' : ''}`} onClick={() => setLoginTab(1)}>이메일<br className="pc_hidden display_show_430"/> 로그인</button>
+          <button className={`login_btn ${loginTab === 2 ? 'active' : ''}`} onClick={() => setLoginTab(2)}>휴대폰번호<br className="pc_hidden display_show_430"/> 로그인</button>
+          <button className={`login_btn ${loginTab === 3 ? 'active' : ''}`} onClick={() => setLoginTab(3)}>QR코드<br className="pc_hidden display_show_430"/> 로그인</button>
         </div>
 
 
@@ -142,8 +142,12 @@ function Login() {
 
             <div className="qr_L">
               <p>쿠팡 앱을 통해 바로 로그인하려면 다음 단계에 따라 진행해주세요.</p>
-              <ol>
+              <ol className="display_none_600">
                 <li>휴대폰 카메라로 우측 QR코드를 스캔하세요.</li>
+                <li>화면에서 아래의 숫자를 선택하면 로그인 됩니다.</li>
+              </ol>
+              <ol className="pc_hidden display_show_600">
+                <li>휴대폰 카메라로 아래 QR코드를 스캔하세요.</li>
                 <li>화면에서 아래의 숫자를 선택하면 로그인 됩니다.</li>
               </ol>
               <div className="code">

@@ -552,7 +552,7 @@
                 overflow-y: auto;
                 z-index: 1;
                 position: absolute;
-                left: 0;
+                left: 12px;
                 top: 100%;
                 width: 120px;
                 max-height: 120px;
@@ -703,6 +703,7 @@
           display: flex;
           justify-content: space-between;
           align-items: flex-end;
+          position: relative;
 
           .txt_p {
             font-size: $fs16;
@@ -719,6 +720,8 @@
             color: $colorGr;
             text-decoration: line-through;
             font-weight: $fw400;
+            position: absolute;
+            right: 0;
           }
 
           &.bottom {
@@ -787,5 +790,25 @@
         }
       }
     }
+  }
+}
+
+@media screen and (max-width:1600px) {
+  .product_list_page{
+    width:94%;
+  }
+  .product_list_page .product_list .product_list_item .text_box .info_box{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 60%;
+  }
+}
+
+@media screen and (max-width:1440px) {
+  .product_list_page .product_list .product_list_item .img_box .discount_badge{
+    font-size: $fs20;
+    height: 50px;
+    width: 50px;
   }
 }

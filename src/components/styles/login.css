@@ -69,13 +69,13 @@
 }
 .login .login_tab .login_btn {
   flex: 1;
-  height: 40px;
   background: transparent;
   border: none;
   box-sizing: border-box;
   border-bottom: 4px solid #A7AABC;
   color: #A7AABC;
   cursor: pointer;
+  padding-bottom: 10px;
   font-family: "SUIT Variable";
   font-weight: 700;
   font-size: 1.125rem;
@@ -253,4 +253,16 @@
   padding: 0 10px;
   font-size: 0.875rem;
   color: #434656;
+}
+
+@media screen and (max-width: 999px) {
+  .login {
+    width: 94%;
+  }
+}
+@media screen and (max-width: 600px) {
+  .login > img {
+    max-width: 266px;
+    width: 60%;
+  }
 }/*# sourceMappingURL=login.css.map */

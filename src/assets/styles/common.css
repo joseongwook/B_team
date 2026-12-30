@@ -862,6 +862,9 @@ footer {
   .display_show_1024 {
     display: block !important;
   }
+  .header .gnb_list_wrap .gnb_mega_bg .gnb_mega_banner {
+    display: none;
+  }
   .m_footer_area {
     width: 90%;
     margin: 0 auto;
@@ -1009,5 +1012,13 @@ footer {
   }
   .m_footer_area .m_footer_sns .sns_list li {
     width: 50px;
+  }
+}
+@media screen and (max-width: 430px) {
+  .display_none_430 {
+    display: none !important;
+  }
+  .display_show_430 {
+    display: block !important;
   }
 }/*# sourceMappingURL=common.css.map */
