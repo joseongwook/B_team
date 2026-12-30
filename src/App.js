@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './assets/styles/reset.css';
 import { BrowserRouter, Routes, Route } from 'react-router';
 import Header from './layout/Header';
@@ -26,11 +27,16 @@ import MobileQuickbar from './layout/Mobile_Quickbar.jsx';
 import { CustomerAuthProvider, RequireCustomerAuth } from './context/CustomerAuthContext';
 
 function CustomerApp() {
+  const [isTopBannerOpen, setIsTopBannerOpen] = useState(true);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+
   return (
     <CustomerAuthProvider>
-      <Topbanner />
-      <Header />
-      <MobileHeader />
+      {isTopBannerOpen && (
+        <Topbanner onClose={() => setIsTopBannerOpen(false)} />
+      )}
+      <Header isSearchOpen={isSearchOpen} setIsSearchOpen={setIsSearchOpen} />
+      <MobileHeader onOpenSearch={() => setIsSearchOpen(true)} />
       <Routes>
         <Route path="/" element={<Main />} />
         <Route path="/login" element={<Login />} />

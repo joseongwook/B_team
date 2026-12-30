@@ -13,6 +13,7 @@
 /* PC에서 숨김 */
 .pc_hidden{display: none!important;}
 
+
 /* 탑배너 영역 */
 .top_banner {
 	background: $colorPm;
@@ -39,8 +40,10 @@
 
 /* 헤더 영역 */
 .header {
+	position: relative;
 	padding: 15px 3.5% 10px;
 	border-bottom: 1px solid $colorGr;
+	background: $colorWh;
 
 	.lnb_area {
 		.lnb_list {
@@ -109,6 +112,7 @@
 
 		.all_mega_menu_wrap {
 			position: fixed;
+			top: var(--header-bottom, 140px);
 			left: 0;
 			width: 100%;
 			z-index: 9999;
@@ -169,13 +173,12 @@
 				display: block;
 				font-size: $fs26;
 				font-weight: $fw700;
-				color: $colorCh;
+				color: $colorBl;
 				line-height: 1.35;
 				padding-bottom: 10px;
 				margin-bottom: 14px;
 				border-bottom: 2px solid $colorCh;
 				text-decoration: none;
-				color: $colorBl;
 			}
 
 			.all_mega_depth2_list {
@@ -247,7 +250,7 @@
 				// [설명] 부모 li 정중앙 아래에 자동 정렬되는 서브메뉴
 				.gnb_sub_list {
 					position: absolute;
-					top: calc(100% + 42px); // 헤더 하단 선 아래 여백 (필요시 숫자만 조절)
+					top: calc(100% + 42px);
 					left: 50%;
 					transform: translateX(-50%);
 					z-index: 10000;
@@ -281,6 +284,7 @@
 		// [설명] 뒤에 깔리는 흰색 배경 판 + 우측 배너
 		.gnb_mega_bg {
 			position: fixed;
+			top: var(--header-bottom, 140px);
 			left: 0;
 			width: 100%;
 			height: 55vh;
@@ -315,7 +319,6 @@
 			}
 		}
 	}
-
 
 	.search_area {
 		position: relative;
@@ -489,6 +492,7 @@
 		}
 	}
 }
+
 
 /* 하단 푸터 영역 */
 footer {
@@ -1037,15 +1041,16 @@ footer {
 	.display_none_999{display: none!important;}
 	.display_show_999{display: block!important;}
 	header{
-    position: relative;
-    box-shadow: 0px 3px 5px -2px rgba(0, 0, 0, 0.25);
+		position: relative;
+		box-shadow: 0px 3px 5px -2px rgba(0, 0, 0, 0.25);
 	}
 	footer{
-		padding-bottom: calc(70px + 24px + env(safe-area-inset-bottom));
+		padding-bottom: calc(86px + 24px + env(safe-area-inset-bottom));
 	}
 	.m_quick_bar{
 		width: 100%;
-		height: 70px;
+		min-height: 78px;
+		padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
 		position: fixed;
 		left: 0;
 		bottom: 0;
@@ -1057,17 +1062,164 @@ footer {
 			justify-content: space-around;
 			align-items: center;
 			text-align: center;
+			height: 100%;
 			>li{
 				width: 25%;
-				>a{
+				>a,
+				>.quick_btn{
 					display: flex;
-        	margin: 5px 0;
+					margin: 5px 0;
 					flex-direction: column;
 					justify-content: center;
 					align-items: center;
-					gap:5px;
+					gap: 5px;
+					width: 100%;
+					padding: 0;
+					background: none;
+					border: none;
+					cursor: pointer;
 					img{
 						max-width: 40px;
+					}
+				}
+				>.quick_btn.is-active .txt_p {
+					color: $colorBl;
+					font-weight: $fw700;
+				}
+			}
+		}
+	}
+
+	.m_category_overlay {
+		position: fixed;
+		inset: 0 0 calc(78px + env(safe-area-inset-bottom)) 0;
+		background: $colorWh;
+		z-index: 9998;
+		display: flex;
+		flex-direction: column;
+
+		.m_category_header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			height: 54px;
+			padding: 0 16px;
+			border-bottom: 1px solid #e5e5e5;
+			flex-shrink: 0;
+
+			.m_category_title {
+				font-size: 17px;
+				font-weight: $fw700;
+				color: $colorCh;
+			}
+
+			.m_category_close {
+				width: 36px;
+				height: 36px;
+				background: none;
+				border: none;
+				font-size: 34px;
+				line-height: 1;
+				color: $colorCh;
+				cursor: pointer;
+			}
+		}
+
+		.m_category_body {
+			flex: 1;
+			min-height: 0;
+			display: flex;
+		}
+
+		.m_category_depth1_list {
+			width: 108px;
+			flex-shrink: 0;
+			background: #f6f7f9;
+			border-right: 1px solid #e5e5e5;
+			overflow-y: auto;
+
+			.m_category_depth1_btn {
+				display: block;
+				width: 100%;
+				padding: 15px 10px;
+				text-align: left;
+				font-size: $fs20;
+				font-weight: $fw500;
+				color: $colorCh;
+				background: transparent;
+				border: none;
+				border-left: 3px solid transparent;
+				cursor: pointer;
+
+				&.is-active {
+					background: $colorWh;
+					color: $colorBl;
+					font-weight: $fw700;
+					border-left-color: $colorBl;
+				}
+			}
+		}
+
+		.m_category_panel {
+			flex: 1;
+			min-width: 0;
+			padding: 16px;
+			overflow-y: auto;
+
+			.m_category_panel_top {
+				display: flex;
+				justify-content: flex-end;
+				margin-bottom: 14px;
+
+				.m_category_all_link {
+					font-size: 13px;
+					font-weight: $fw700;
+					color: $colorBl;
+					text-decoration: none;
+				}
+			}
+
+			.m_category_groups {
+				display: flex;
+				flex-direction: column;
+				gap: 20px;
+			}
+
+			.m_category_group {
+				padding-bottom: 16px;
+				border-bottom: 1px solid #ececec;
+
+				&:last-child {
+					border-bottom: none;
+				}
+			}
+
+			.m_category_depth2_link {
+				display: block;
+				font-size: $fs18;
+				font-weight: $fw700;
+				color: $colorCh;
+				margin-bottom: 10px;
+				text-decoration: none;
+			}
+
+			.m_category_depth3_list {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+
+				li a {
+					display: inline-block;
+					padding: 6px 10px;
+					font-size: $fs16;
+					color: #444;
+					background: #f5f5f5;
+					border-radius: 6px;
+					text-decoration: none;
+
+					&:hover {
+						color: $colorBl;
+						background: #eef5ff;
 					}
 				}
 			}
@@ -1109,8 +1261,8 @@ footer {
 	.top_banner{font-size: 13px;}
 	.top_banner .close_btn{ max-width: 20px; right: 15px;}
 	.m_header_wrap .m_logo_area {
-			max-width: 25%;
-			width: 160px;
+		max-width: 25%;
+		width: 160px;
 	}
 	.m_footer_area .m_footer_sns .sns_list li{width: 50px;}
 }

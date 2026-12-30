@@ -8,7 +8,7 @@ import MobileUser from '../assets/images/m_btn_user.png'
 import MobileBussiness from '../assets/images/m_bussiness_icon.png';
 import MobileSearch from '../assets/images/m_search_icon.png';
 
-function Mobile_Header() {
+function Mobile_Header({ onOpenSearch }) {
   return (
     <header className='pc_hidden display_show_999'>
       <div className='m_header_wrap'>
@@ -23,12 +23,21 @@ function Mobile_Header() {
           <ul className="m_lnb_list">
             <li><Link to='/login'><img src={MobileUser} alt='로그인/회원가입'/></Link></li>
             <li><Link to='/business'><img src={MobileBussiness} alt='판매자 가입'/></Link></li>
-            <li><Link to='/sub/cscenter'><img src={MobileSearch} alt='검색'/></Link></li>
+            <li>
+              <button
+                type="button"
+                className="m_search_open_btn"
+                onClick={onOpenSearch}
+                aria-label="검색 열기"
+              >
+                <img src={MobileSearch} alt='검색'/>
+              </button>
+            </li>
           </ul>
         </nav>
       </div>
     </header>
-  )
+  );
 }
 
 export default Mobile_Header

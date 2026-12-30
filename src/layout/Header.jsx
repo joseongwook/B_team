@@ -175,7 +175,7 @@ function getThirdDepthItems(subItem, fallbackPath) {
   }));
 }
 
-function Header() {
+function Header({ isSearchOpen: externalIsSearchOpen, setIsSearchOpen: externalSetIsSearchOpen }) {
   const { isLoggedIn, logout } = useCustomerAuth();
   const [isGnbOpen, setIsGnbOpen] = useState(false);
   const [isAllMenuOpen, setIsAllMenuOpen] = useState(false);
@@ -184,8 +184,11 @@ function Header() {
   const megaInnerRef = useRef(null);
   const allMenuWrapRef = useRef(null);
 
-  // [설명] 검색창 드롭다운 상태 및 데이터
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  // [설명] 검색창 드롭다운 상태 및 데이터 (부모에서 내려오면 공유 상태 사용)
+  const [internalIsSearchOpen, setInternalIsSearchOpen] = useState(false);
+  const isSearchOpen = externalIsSearchOpen ?? internalIsSearchOpen;
+  const setIsSearchOpen = externalSetIsSearchOpen ?? setInternalIsSearchOpen;
+
   const navigate = useNavigate();
   const [searchKeyword, setSearchKeyword] = useState('');
   const [recentKeywords, setRecentKeywords] = useState([
@@ -194,6 +197,7 @@ function Header() {
     '바이슈코 향수',
   ]);
   const searchWrapRef = useRef(null);
+  const searchInputRef = useRef(null);
 
   const updateMegaTop = () => {
     const targetEl = gnbListRef.current || allMenuWrapRef.current;
@@ -259,7 +263,7 @@ function Header() {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
     };
-  }, [isGnbOpen]);
+  }, [isGnbOpen, setIsSearchOpen]);
 
   // [설명] 전체보기 메가메뉴 열린 상태에서 스크롤 시 닫기
   useEffect(() => {
@@ -305,6 +309,16 @@ function Header() {
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
+  }, [isSearchOpen, setIsSearchOpen]);
+
+  // [설명] 모바일 검색 오버레이 열릴 때 입력창 포커스
+  useEffect(() => {
+    if (!isSearchOpen) return;
+    if (window.innerWidth <= 999) {
+      requestAnimationFrame(() => {
+        searchInputRef.current?.focus();
+      });
+    }
   }, [isSearchOpen]);
 
   const handleToggleAllMenu = () => {
@@ -348,7 +362,7 @@ function Header() {
   };
 
   return (
-    <header className="header display_none_999">
+    <header className={`header display_none_999 ${isSearchOpen ? 'is-mobile-search-open' : ''}`}>
       <nav className="lnb_area">
         <ul className="lnb_list">
           {isLoggedIn?(
@@ -390,7 +404,7 @@ function Header() {
           </button>
 
           {isAllMenuOpen && (
-            <div className="all_mega_menu_wrap" style={{ top: `${megaTop + 15}px` }}>
+            <div className="all_mega_menu_wrap" style={{ top: `${megaTop + 11}px` }}>
               <div className="all_mega_inner">
                 <div className="all_mega_header">
                   <strong className="all_mega_title">전체 카테고리</strong>
@@ -504,7 +518,14 @@ function Header() {
 
         <div ref={searchWrapRef} className="search_area">
           <form className="search_box" onSubmit={handleSearchSubmit}>
-            <input className="search_input" type="text" name="q" aria-label="상품 검색" value={searchKeyword} placeholder="검색어를 입력해주세요"
+            <input
+              ref={searchInputRef}
+              className="search_input"
+              type="text"
+              name="q"
+              aria-label="상품 검색"
+              value={searchKeyword}
+              placeholder="검색어를 입력해주세요"
               onFocus={() => {
                 setIsGnbOpen(false);
                 setIsAllMenuOpen(false);
