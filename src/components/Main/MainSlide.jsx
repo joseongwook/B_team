@@ -13,9 +13,9 @@ import Mainslideimg02 from '../images/main/main_slide_img02.jpg';
 import Mainslideimg03 from '../images/main/main_slide_img03.jpg';
 import Mainslideimg04 from '../images/main/main_slide_img04.jpg';
 import Mainslideimg05 from '../images/main/main_slide_img05.jpg';
-import Mainslideimg06 from '../images/main/main_slide_img06.png';
-import Mainslideimg07 from '../images/main/main_slide_img07.png';
-import Mainslideimg08 from '../images/main/main_slide_img08.png';
+import Mainslideimg06 from '../images/main/main_slide_img06.jpg';
+import Mainslideimg07 from '../images/main/main_slide_img07.jpg';
+import Mainslideimg08 from '../images/main/main_slide_img08.jpg';
 
 
 import Categoryimg01 from '../images/main/category_menu01.png'
