@@ -34,7 +34,7 @@ function buildBestApiUrl(tab) {
   const cfg = BEST_TAB_CONFIG[tab.id];
   if (!cfg) return null;
 
-  const params = new URLSearchParams({ limit: '12' });
+  const params = new URLSearchParams({ limit: '12', onlyDiscount: '0' });
   if (cfg.categoryId) params.set('categoryId', String(cfg.categoryId));
   if (cfg.rocketOnly) params.set('rocketOnly', '1');
 

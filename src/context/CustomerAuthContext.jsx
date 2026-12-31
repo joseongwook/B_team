@@ -28,7 +28,7 @@ export function CustomerAuthProvider({ children }) {
                 user: currentAuth.isLoggedIn ? currentAuth.user : null,
                 error: null,
             });
-            return currentAuth.isLoggedIn;
+            return currentAuth;
         } catch (error) {
             const status = error.response?.status;
             if ([401, 403, 431].includes(status)) clearAuthToken();
