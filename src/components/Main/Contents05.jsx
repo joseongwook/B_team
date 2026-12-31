@@ -65,14 +65,6 @@ function Contents05() {
             : originalPrice > finalPrice && originalPrice > 0
               ? Math.round(((originalPrice - finalPrice) / originalPrice) * 100)
               : 0;
-        console.log('[Contents05]', {
-          tabId: currentTab?.id,
-          apiUrl,
-          hasApiData,
-          apiLength: Array.isArray(apiProducts) ? apiProducts.length : 0,
-          firstRawApi: apiProducts?.[0],
-          firstSlideItem: slideItems?.[0],
-        });
         return {
           id: item.id,
           img: item.image,
