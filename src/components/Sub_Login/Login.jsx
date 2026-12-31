@@ -25,13 +25,16 @@ function Login() {
 
     try {
       await loginWithCredentials({ ...credentials, id: credentials.id.trim() }, remember);
-      const isLoggedIn = await refreshAuth();
-      if (!isLoggedIn) {
+      const currentAuth = await refreshAuth();
+      if (!currentAuth?.isLoggedIn) {
         setErrorMessage('로그인 정보를 확인할 수 없습니다. 다시 로그인해 주세요.');
         return;
       }
 
-      navigate(location.state?.from?.pathname || '/', { replace: true });
+      const destination = currentAuth.adminYn
+        ? '/admin/dashboard'
+        : location.state?.from?.pathname || '/';
+      navigate(destination, { replace: true });
     } catch (error) {
       setErrorMessage(error.response?.data?.message || '로그인 중 오류가 발생했습니다. 다시 시도해 주세요.');
     } finally {
