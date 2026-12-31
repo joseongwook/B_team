@@ -976,7 +976,7 @@ footer {
   }
   .m_quick_bar .quick_list > li > a img,
   .m_quick_bar .quick_list > li > .quick_btn img {
-    max-width: 40px;
+    max-width: 24px;
   }
   .m_quick_bar .quick_list > li > .quick_btn.is-active .txt_p {
     color: #0073E9;
@@ -1115,7 +1115,7 @@ footer {
     gap: 30px;
   }
   .m_header_wrap .m_lnb_area .m_lnb_list > li {
-    width: 30px;
+    width: 24px;
   }
 }
 @media screen and (max-width: 768px) {

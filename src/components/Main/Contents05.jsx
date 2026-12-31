@@ -40,7 +40,7 @@ function buildBestApiUrl(tab) {
 
   if (!cfg.categoryId && !cfg.rocketOnly) return null;
 
-  return `/api/main/reorder?${params.toString()}`;
+  return `/api/main/sale?${params.toString()}`;
 }
 
 function Contents05() {

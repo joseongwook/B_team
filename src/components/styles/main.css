@@ -1232,6 +1232,9 @@ main {
   .contents03 .left .title_wrap .txt_p {
     font-size: 0.875rem;
   }
+  .main_slide_wrap .category_list_wrap .category_list .img_wrap img {
+    max-width: 70px;
+  }
   .contents02 .content_wrap .tab_content .product_list .product_list_item {
     width: 46%;
   }
@@ -1495,15 +1498,6 @@ main {
   }
 }
 @media screen and (max-width: 490px) {
-  .main_slide_wrap .main_slide .swiper-slide .text_box .txt_p,
-  .contents01 .contents_slide_wrap .contents_slide01 .text_box .info_box.bottom .discount,
-  .contents02 .content_wrap .tab_content .product_list .product_list_item .text_box .info_box.bottom .discount,
-  .contents02 .content_wrap .tab_wrap .tab_list .tab_item,
-  .contents03 .right .deal_prd_list .deal_prd_item .text_box .info_box .price_info .discount,
-  .category_tab_menu,
-  .contents05 .best_category_wrap .category_tab_content .contents_slide05 .best_product_list_item .text_box .info_box.bottom .discount {
-    font-size: 0.875rem;
-  }
   .contents01 .title_wrap .section_title,
   .contents02 .content_wrap .title_wrap .section_title,
   .contents03 .title_wrap .section_title,

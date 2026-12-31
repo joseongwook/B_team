@@ -76,7 +76,7 @@ function Contents01({ items, onCartClick, busy }) {
             const isRocket = Boolean(
               item.rocket_delivery ?? item.rocketDelivery ?? (item.shippingType === 1)
             );
-
+            const title = Array.isArray(item.title) ? item.title : (item.title ?? '').split(/\s*·\s*/);
             return (
               <SwiperSlide key={item.id}>
                 <div className="slide_link">
@@ -106,7 +106,7 @@ function Contents01({ items, onCartClick, busy }) {
                   </Link>
                   <div className="text_box">
                     <div className="info_box top">
-                      <p className="txt_p"><Link to={detailPath}>{renderTitleLines(item.title)}</Link></p>
+                      <p className="txt_p"><Link to={detailPath}>{renderTitleLines(title)}</Link></p>
                     </div>
                     <div className="info_box bottom">
                       <div className="txt_p">

@@ -8,7 +8,7 @@
   width: 100%;
   max-width: 1600px;
   gap: 55px;
-  padding-top: 70px;
+  padding:70px 0;
 
   .detail_L{
     width: 945px;
@@ -513,13 +513,13 @@
 
   .detail_R {
     width: 475px;
-    padding: 30px;
+    padding: 26px 30px;
     background-color: $colorWh;
     border: 1px solid $colorPm;
     border-radius: 15px;
     position: sticky;
     align-self: flex-start;
-    top: 30px;
+    top: 20px;
     box-sizing: border-box;
 
     // ========== 상단 상품 정보 ==========
@@ -530,7 +530,7 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        margin-bottom: 15px;
+        margin-bottom: 12px;
 
         > img {
           width: 100px;
@@ -560,7 +560,8 @@
       > h2 {
         font-size: $fs26;
         font-weight: $fw700;
-        margin: 10px 0;
+        margin: 8px 0;
+        line-height: 1.25;
       }
 
       // [설명] 별점 및 후기
@@ -576,8 +577,8 @@
     // ========== 하단 구매 정보 ==========
     .R_bottom {
       width: 100%;
-      margin-top: 20px;
-      padding-top: 20px;
+      margin-top: 16px;
+      padding-top: 16px;
       border-top: 1px solid $colorGr;
 
       // [설명] 상품 가격 영역
@@ -585,14 +586,14 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        margin-bottom: 20px;
+        margin-bottom: 14px;
 
         // [설명] 할인율
         .discount_rate {
           font-size: $fs18;
           font-weight: $fw700;
           color: $colorPk;
-          margin: 0 0 8px;
+          margin: 0 0 4px;
         }
 
         // [설명] 할인 전 가격
@@ -608,7 +609,7 @@
           font-size: $fs26;
           font-weight: $fw700;
           color: $colorDr;
-          line-height: 1.2;
+          line-height: 1.15;
           margin: 0;
 
           strong {
@@ -636,7 +637,7 @@
 
           p {
             font-size: $fs18;
-            line-height: 1.6;
+            line-height: 1.45;
 
             &:first-child {
               color: $colorCh;
@@ -655,7 +656,7 @@
         font-size: $fs20;
         font-weight: $fw700;
         color: $colorCh;
-        margin: 30px 0 15px;
+        margin: 20px 0 10px;
       }
 
       // [설명] 상품 필수정보 내용
@@ -665,17 +666,17 @@
         width: 100%;
         font-size: $fs18;
         border-bottom: 1px solid $colorGr;
-        padding-bottom: 20px;
+        padding-bottom: 14px;
 
         .R_info_L,
         .R_info_R {
           display: flex;
           flex-direction: column;
-          gap: 20px;
+          gap: 12px;
 
           p {
             margin: 0;
-            line-height: 1.5;
+            line-height: 1.4;
           }
         }
 
@@ -694,22 +695,20 @@
         }
       }
 
-
         h3 {
           font-size: $fs20;
           font-weight: $fw700;
-          margin-bottom: 15px;
+          margin: 14px 0 10px;
         }
 
-        
       .quantity_wrap {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin:20px 0px 20px 0px;
+        margin: 14px 0;
         background-color: $colorPm;
         height: 50px;
-        padding: 20px;
+        padding: 0 20px;
         border-radius: 10px;
 
         span{
@@ -727,7 +726,7 @@
       .R_btn_wrap{
         display: flex;
         width: 100%;
-        height: 60px;
+        height: 56px;
         font-weight: $fw700;
         font-size: $fs16;
         gap: 15px;
