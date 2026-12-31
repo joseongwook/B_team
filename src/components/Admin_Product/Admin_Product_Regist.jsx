@@ -471,7 +471,7 @@ function AdminProductRegist() {
                 : await apiClient.post("/api/adminProduct/createData", formData, {
                     headers: { "Content-Type": "multipart/form-data" },
                 });
-            setSubmitMessage(response.data.message);
+            setSubmitMessage(response.data?.message || "상품이 저장되었습니다.");
         } catch (error) {
             const responseError = error.response?.data?.error;
             const reason = responseError || {
@@ -532,7 +532,7 @@ function AdminProductRegist() {
                     <p>상품의 판매&middot;카테고리&middot;가격&middot;재고&middot;노출 상태를 조회하고 필요한 상품을 수정합니다.</p>
                 </div>
                 <div className="admin_product_regist_title_right">
-                    <input type="button" value={isEditMode ? "상품수정" : "상품등록"} className="admin_product_regist_title_btn"/>
+                    <input type="button" value={isEditMode ? "상품수정" : "상품등록"} onClick={() => submitProduct("REGISTER")} className="admin_product_regist_title_btn"/>
                 </div>
             </section>
             <section className="admin_product_regist_flow">
@@ -832,7 +832,6 @@ function AdminProductRegist() {
                                         <p><b>조치:</b> {submitError.action}</p>
                                     </div>
                                 )}
-                                {submitMessage && <p className="submit_message" role="status">{submitMessage}</p>}
                             </div>
                         </article>
                     </div>
@@ -923,6 +922,19 @@ function AdminProductRegist() {
                     </article>
                 </div>
             </section>
+            {submitMessage && (
+                <dialog
+                    className="product_submit_dialog"
+                    ref={dialog => dialog?.showModal()}
+                    aria-labelledby="product_submit_message"
+                    onCancel={event => event.preventDefault()}
+                >
+                    <p id="product_submit_message">{submitMessage}</p>
+                    <button type="button" onClick={() => navigate("/admin/product-list", { replace: true })}>
+                        확인
+                    </button>
+                </dialog>
+            )}
         </div>
     );
 }
